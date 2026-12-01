@@ -6,6 +6,7 @@ import {
   buildFilterCommands,
   readFilterFromDevice,
   cloneFilterSettings,
+  parseSharedFilterSettings,
   type FilterSettings,
   type FilterFeatures,
 } from '../lib/config/filterCommands'
@@ -458,8 +459,12 @@ export function useSerialDevice() {
 
     // DMC packet-filter - restore only on filter-capable firmware (regular firmware
     // has no device.filter, so this is skipped). Applied vs the device's current
-    // filter on save.
-    if (data.filter && device.filter) patch.filter = data.filter as FilterSettings
+    // filter on save. Sanitized, so a backup from an older toolbox gets defaults for
+    // fields it does not have.
+    if (data.filter && device.filter) {
+      const filter = parseSharedFilterSettings(JSON.stringify(data.filter))
+      if (filter) patch.filter = filter
+    }
 
     // DMC MQTT observer settings - restore only on MQTT-capable firmware. Diff
     // against the device's loaded state if available, else firmware defaults

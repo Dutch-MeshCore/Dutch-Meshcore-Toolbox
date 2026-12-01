@@ -5589,10 +5589,20 @@ select option {
   display: inline-flex; align-items: center; gap: .35rem;
   padding: .15rem .5rem; border-radius: 999px;
   background: var(--surf2); font-size: .85rem;
+  max-width: 100%;
 }
+.filter-channel-chip > span { min-width: 0; overflow-wrap: anywhere; }
+.filter-channel-chip .chip-flag, .filter-channel-chip .chip-remove { flex: none; }
 .filter-channel-chip .chip-remove {
   background: none; border: none; cursor: pointer; font-size: 1rem; line-height: 1;
   color: inherit; padding: 0;
+}
+.filter-channel-chip .chip-flag {
+  background: none; border: 1px solid currentColor; border-radius: 999px; cursor: pointer;
+  color: inherit; font: inherit; font-size: .72rem; line-height: 1.2; padding: .05rem .4rem; opacity: .55;
+}
+.filter-channel-chip .chip-flag[aria-pressed="true"] {
+  background: var(--accent); border-color: var(--accent); color: #fff; opacity: 1;
 }
 .filter-channel-add { display: flex; gap: .5rem; margin-top: .4rem; }
 .filter-type-table { width: 100%; border-collapse: collapse; margin-top: .5rem; font-size: .9rem; }

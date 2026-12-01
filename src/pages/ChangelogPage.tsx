@@ -34,6 +34,40 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
   en: {
     firmware: [
       {
+        version: 'v1.18.0.1 · dev',
+        date: '2026-12-01',
+        title: 'Packet filter',
+        items: [
+          <><strong>Blocked channels match by key</strong>: <code>filter channel add</code> compared only the one-byte channel hash, so every entry also dropped about 1 in 256 unrelated channels. It now also checks the channel key. Entries saved by older firmware get this after the update. <code>filter channel add hash &lt;name&gt;</code> keeps the old match; <code>filter channel list</code> marks those entries, e.g. <code>#test (5c hash)</code>. <Doc href={DOCS.packetFilter}>Packet filter reference</Doc>.</>,
+          <><strong>Fix:</strong> the malformed scan no longer drops private channels whose hash byte happens to equal that of Public.</>,
+          <><strong>Fix:</strong> group text is rate-limited last, so traffic that the channel list, the age limit or the rules already drop no longer uses up the budget of the other channels.</>,
+          <><strong>Fix:</strong> <code>filter hops</code>, <code>rate</code> and <code>hash</code> refuse out-of-range numbers instead of wrapping them (<code>filter hops 3 300</code> stored 44), and <code>filter malformed</code> answers a wrong argument.</>,
+          <><strong>Fix:</strong> channel names over 31 characters are refused. They were cut off before; a name that was stored cut off stays that way, so remove it and add the right one.</>,
+          <>The statistics replies (<code>filter stats channel|path|sender|text</code>, <code>filter count</code>) put a space after each comma. The companion filter shares this.</>,
+          <>Not yet tested on hardware.</>,
+        ],
+      },
+      {
+        version: 'v1.18.0.1 · dev',
+        date: '2026-12-01',
+        title: 'MQTT Observer',
+        items: [
+          <><strong>Pull OTA</strong> only accepts an image from the same server, over https and under the firmware path of its own channel. Anything else answers <code>ERR: manifest file URL not allowed</code>. A custom <code>OTA_MANIFEST_BASE_URL</code> has to end in <code>/v</code> with its images under the sibling <code>/fw/</code>.</>,
+          <><strong>Fix:</strong> <code>set radio.watchdog</code> now works on room servers; it replied OK but stayed at 5 minutes. <strong>A value set there earlier takes effect after the update</strong>, including <code>0</code> (off).</>,
+          <>The troubleshooting guide explains WiFi disconnect reason 2 (<code>auth expired</code>): try <code>set wifi.txpower 20</code>. <Doc href={DOCS.mqttImpl}>MQTT implementation guide</Doc>.</>,
+          <>Not yet tested on hardware.</>,
+        ],
+      },
+      {
+        version: 'v1.18.0.1',
+        date: '2026-11-23',
+        title: 'All DMC branches',
+        items: [
+          <>Pre-release of all six DMC sets: Repeater, PacketLog Repeater, MQTT Repeater, MQTT Room Server, Companion Filter and Companion Observer. LilyGo T3 STM32 boards are left out: the firmware no longer fits.</>,
+          <>Merged upstream MeshCore <code>dev</code>: the screen code of companions, repeaters and room servers was reorganised, repeaters can push sensor telemetry, and RAK boards sync the clock from an I2C GPS.</>,
+        ],
+      },
+      {
         version: 'v1.18.0 · dev',
         date: '2026-11-22',
         title: 'Companion Observer (new)',
@@ -183,6 +217,17 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
     ],
     toolbox: [
       {
+        version: 'Filter: hash-only channels & key matching',
+        date: '2026-12-01',
+        items: [
+          <><strong>Fix:</strong> a channel blocked with <code>filter channel add hash</code> was read as a channel named e.g. <code>#bot (23 hash)</code>, so applying, sharing or restoring the filter lost the hash-only mode. The last channel of a long, cut-off list was misread too. Files saved with the wrong name are repaired when you load them.</>,
+          <><strong>Filter CLI, Filter guide and USB Setup</strong>: each blocked channel has a <strong>Hash only</strong> switch. On older firmware the command would block a channel named <code>hash</code>, so with a node connected the switch only appears when the node supports it, and the Filter CLI generator warns about it.</>,
+          <>Channel names over 31 bytes are refused, like the firmware does. Restoring a backup now checks the filter settings in it.</>,
+          <><strong>CLI Wiki and Filter guide</strong>: updated for the 1 December dev builds (matching by key, <code>filter channel add hash</code>, rate-limit order, malformed scan). <code>filter age</code> is now described in both directions.</>,
+          <><strong>USB Setup</strong>: the help of the filter panel described options that do not exist; rewritten.</>,
+        ],
+      },
+      {
         version: 'Flasher & CLI Wiki: Companion Observer',
         date: '2026-11-23',
         items: [
@@ -287,6 +332,40 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
   },
   nl: {
     firmware: [
+      {
+        version: 'v1.18.0.1 · dev',
+        date: '2026-12-01',
+        title: 'Pakketfilter',
+        items: [
+          <><strong>Geblokkeerde kanalen worden aan hun sleutel herkend</strong>: <code>filter channel add</code> vergeleek alleen de kanaal-hash van één byte, waardoor elk geblokkeerd kanaal ook ongeveer 1 op 256 andere kanalen liet vallen. Nu wordt ook de kanaalsleutel gecontroleerd. Kanalen die met oudere firmware zijn opgeslagen, krijgen dit na de update. <code>filter channel add hash &lt;naam&gt;</code> houdt de oude vergelijking; <code>filter channel list</code> markeert die kanalen, bijv. <code>#test (5c hash)</code>. <Doc href={DOCS.packetFilter}>Referentie pakketfilter</Doc>.</>,
+          <><strong>Fix:</strong> de malformed-scan laat geen privékanalen meer vallen waarvan de hash-byte toevallig gelijk is aan die van Public.</>,
+          <><strong>Fix:</strong> de snelheidslimiet voor groepstekst wordt als laatste toegepast, zodat verkeer dat al wegvalt door de kanaallijst, de leeftijdsgrens of de regels het budget van de andere kanalen niet meer opmaakt.</>,
+          <><strong>Fix:</strong> <code>filter hops</code>, <code>rate</code> en <code>hash</code> weigeren getallen buiten het bereik in plaats van ze af te kappen (<code>filter hops 3 300</code> sloeg 44 op), en <code>filter malformed</code> geeft antwoord op een verkeerd argument.</>,
+          <><strong>Fix:</strong> kanaalnamen van meer dan 31 tekens worden geweigerd. Eerder werden ze afgekapt; een afgekapt opgeslagen naam blijft zo staan, dus verwijder die en voeg de juiste toe.</>,
+          <>De statistieken (<code>filter stats channel|path|sender|text</code>, <code>filter count</code>) hebben nu een spatie na elke komma. Dat geldt ook voor het companion-filter.</>,
+          <>Nog niet op hardware getest.</>,
+        ],
+      },
+      {
+        version: 'v1.18.0.1 · dev',
+        date: '2026-12-01',
+        title: 'MQTT Observer',
+        items: [
+          <><strong>Pull-OTA</strong> accepteert alleen een image van dezelfde server, via https en onder het firmware-pad van het eigen kanaal. Al het andere geeft <code>ERR: manifest file URL not allowed</code>. Een eigen <code>OTA_MANIFEST_BASE_URL</code> moet eindigen op <code>/v</code>, met de images onder <code>/fw/</code> ernaast.</>,
+          <><strong>Fix:</strong> <code>set radio.watchdog</code> werkt nu op room-servers; het antwoordde OK maar bleef op 5 minuten staan. <strong>Een daar eerder ingestelde waarde gaat na de update gelden</strong>, ook <code>0</code> (uit).</>,
+          <>De handleiding legt wifi-verbreekreden 2 (<code>auth expired</code>) uit: probeer <code>set wifi.txpower 20</code>. <Doc href={DOCS.mqttImpl}>MQTT-implementatiegids</Doc>.</>,
+          <>Nog niet op hardware getest.</>,
+        ],
+      },
+      {
+        version: 'v1.18.0.1',
+        date: '2026-11-23',
+        title: 'Alle DMC-branches',
+        items: [
+          <>Pre-release van alle zes DMC-sets: Repeater, PacketLog-repeater, MQTT-repeater, MQTT-room-server, companion-filter en Companion Observer. LilyGo T3 STM32-borden zitten er niet bij: de firmware past niet meer.</>,
+          <>Upstream MeshCore <code>dev</code> samengevoegd: de schermcode van companions, repeaters en room-servers is opnieuw ingedeeld, repeaters kunnen sensortelemetrie versturen en RAK-borden zetten de klok gelijk met een I2C-GPS.</>,
+        ],
+      },
       {
         version: 'v1.18.0 · dev',
         date: '2026-11-22',
@@ -437,6 +516,17 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
     ],
     toolbox: [
       {
+        version: 'Filter: kanalen op alleen hash & herkenning op sleutel',
+        date: '2026-12-01',
+        items: [
+          <><strong>Fix:</strong> een kanaal dat met <code>filter channel add hash</code> was geblokkeerd, werd gelezen als een kanaal met een naam als <code>#bot (23 hash)</code>, waardoor bij toepassen, delen of terugzetten de modus verloren ging. Ook het laatste kanaal van een lange, afgekapte lijst werd verkeerd gelezen. Bestanden met de verkeerde naam worden bij het laden hersteld.</>,
+          <><strong>Filter-CLI, filtergids en USB Setup</strong>: elk geblokkeerd kanaal heeft een schakelaar <strong>Alleen hash</strong>, ook in de generator. Op oudere firmware zou de opdracht een kanaal met de naam <code>hash</code> blokkeren, dus met een verbonden node verschijnt de schakelaar alleen als de node het ondersteunt, en de generator waarschuwt ervoor.</>,
+          <>Kanaalnamen van meer dan 31 bytes worden geweigerd, net als in de firmware. Bij het terugzetten van een back-up worden de filterinstellingen nu gecontroleerd.</>,
+          <><strong>CLI Wiki en filtergids</strong>: bijgewerkt voor de dev-builds van 1 december (herkenning op sleutel, <code>filter channel add hash</code>, volgorde van de snelheidslimiet, malformed-scan). <code>filter age</code> is nu in beide richtingen beschreven.</>,
+          <><strong>USB Setup</strong>: de hulptekst van het filterpaneel beschreef opties die niet bestaan; herschreven.</>,
+        ],
+      },
+      {
         version: 'Flasher & CLI Wiki: Companion Observer',
         date: '2026-11-23',
         items: [
@@ -541,6 +631,40 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
   },
   de: {
     firmware: [
+      {
+        version: 'v1.18.0.1 · dev',
+        date: '2026-12-01',
+        title: 'Paketfilter',
+        items: [
+          <><strong>Blockierte Kanäle werden am Schlüssel erkannt</strong>: <code>filter channel add</code> verglich nur den Kanal-Hash von einem Byte, dadurch verwarf jeder Eintrag auch etwa 1 von 256 fremden Kanälen. Jetzt wird auch der Kanalschlüssel geprüft. Mit älterer Firmware gespeicherte Einträge bekommen das nach dem Update. <code>filter channel add hash &lt;Name&gt;</code> behält den alten Vergleich; <code>filter channel list</code> markiert diese Einträge, z. B. <code>#test (5c hash)</code>. <Doc href={DOCS.packetFilter}>Referenz Paketfilter</Doc>.</>,
+          <><strong>Fix:</strong> die Malformed-Prüfung verwirft keine privaten Kanäle mehr, deren Hash-Byte zufällig dem von Public entspricht.</>,
+          <><strong>Fix:</strong> das Ratenlimit für Gruppentext greift zuletzt, damit Verkehr, den Kanalliste, Altersgrenze oder Regeln ohnehin verwerfen, das Budget der anderen Kanäle nicht mehr aufbraucht.</>,
+          <><strong>Fix:</strong> <code>filter hops</code>, <code>rate</code> und <code>hash</code> lehnen Zahlen außerhalb des Bereichs ab, statt sie überlaufen zu lassen (<code>filter hops 3 300</code> speicherte 44), und <code>filter malformed</code> antwortet auf ein falsches Argument.</>,
+          <><strong>Fix:</strong> Kanalnamen mit mehr als 31 Zeichen werden abgelehnt. Vorher wurden sie abgeschnitten; ein abgeschnitten gespeicherter Name bleibt so, also entfernen und den richtigen hinzufügen.</>,
+          <>Die Statistiken (<code>filter stats channel|path|sender|text</code>, <code>filter count</code>) haben nun ein Leerzeichen nach jedem Komma. Das gilt auch für den Companion-Filter.</>,
+          <>Noch nicht auf Hardware getestet.</>,
+        ],
+      },
+      {
+        version: 'v1.18.0.1 · dev',
+        date: '2026-12-01',
+        title: 'MQTT Observer',
+        items: [
+          <><strong>Pull-OTA</strong> akzeptiert nur ein Image vom selben Server, über https und unter dem Firmware-Pfad des eigenen Kanals. Alles andere ergibt <code>ERR: manifest file URL not allowed</code>. Eine eigene <code>OTA_MANIFEST_BASE_URL</code> muss auf <code>/v</code> enden, mit den Images unter <code>/fw/</code> daneben.</>,
+          <><strong>Fix:</strong> <code>set radio.watchdog</code> wirkt jetzt auf Room-Servern; es antwortete OK, blieb aber bei 5 Minuten. <strong>Ein dort früher gesetzter Wert gilt nach dem Update</strong>, auch <code>0</code> (aus).</>,
+          <>Die Anleitung erklärt den WLAN-Trennungsgrund 2 (<code>auth expired</code>): versuche <code>set wifi.txpower 20</code>. <Doc href={DOCS.mqttImpl}>MQTT-Implementierungsanleitung</Doc>.</>,
+          <>Noch nicht auf Hardware getestet.</>,
+        ],
+      },
+      {
+        version: 'v1.18.0.1',
+        date: '2026-11-23',
+        title: 'Alle DMC-Branches',
+        items: [
+          <>Pre-Release aller sechs DMC-Sets: Repeater, PacketLog-Repeater, MQTT-Repeater, MQTT-Room-Server, Companion-Filter und Companion Observer. LilyGo-T3-STM32-Boards sind nicht dabei: die Firmware passt nicht mehr.</>,
+          <>Upstream MeshCore <code>dev</code> zusammengeführt: der Anzeige-Code von Companions, Repeatern und Room-Servern wurde neu geordnet, Repeater können Sensor-Telemetrie senden, und RAK-Boards stellen die Uhr über ein I2C-GPS.</>,
+        ],
+      },
       {
         version: 'v1.18.0 · dev',
         date: '2026-11-22',
@@ -690,6 +814,17 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
       },
     ],
     toolbox: [
+      {
+        version: 'Filter: Kanäle nur per Hash & Erkennung am Schlüssel',
+        date: '2026-12-01',
+        items: [
+          <><strong>Fix:</strong> ein mit <code>filter channel add hash</code> blockierter Kanal wurde als Kanal mit einem Namen wie <code>#bot (23 hash)</code> gelesen, beim Anwenden, Teilen oder Wiederherstellen ging der Modus verloren. Auch der letzte Kanal einer langen, abgeschnittenen Liste wurde falsch gelesen. Dateien mit dem falschen Namen werden beim Laden repariert.</>,
+          <><strong>Filter-CLI, Filter-Anleitung und USB Setup</strong>: jeder blockierte Kanal hat einen Schalter <strong>Nur Hash</strong>, auch im Generator. Auf älterer Firmware würde der Befehl einen Kanal namens <code>hash</code> blockieren; bei verbundenem Knoten erscheint der Schalter daher nur, wenn der Knoten ihn unterstützt, und der Generator warnt davor.</>,
+          <>Kanalnamen mit mehr als 31 Bytes werden abgelehnt, wie in der Firmware. Beim Wiederherstellen eines Backups werden die Filtereinstellungen jetzt geprüft.</>,
+          <><strong>CLI Wiki und Filter-Anleitung</strong>: aktualisiert für die Dev-Builds vom 1. Dezember (Erkennung am Schlüssel, <code>filter channel add hash</code>, Reihenfolge des Ratenlimits, Malformed-Prüfung). <code>filter age</code> ist nun in beide Richtungen beschrieben.</>,
+          <><strong>USB Setup</strong>: der Hilfetext des Filter-Panels beschrieb Optionen, die es nicht gibt; neu geschrieben.</>,
+        ],
+      },
       {
         version: 'Flasher & CLI Wiki: Companion Observer',
         date: '2026-11-23',

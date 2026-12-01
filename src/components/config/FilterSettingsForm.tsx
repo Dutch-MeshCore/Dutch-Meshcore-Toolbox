@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import {
-  PAYLOAD_TYPES, cloneFilterSettings, isValidPathPrefix, ALL_FILTER_FEATURES,
+  PAYLOAD_TYPES, cloneFilterSettings, isValidChannelName, isValidPathPrefix, ALL_FILTER_FEATURES,
   FILTER_CHANNEL_MAX, FILTER_PATH_MAX, FILTER_RULE_MAX, FILTER_WATCH_MAX,
   FILTER_SENDER_LEN, FILTER_TEXT_LEN, FILTER_ADVERT_MAX_HOURS, FILTER_AGE_MAX_MINS,
   type FilterSettings, type FilterFeatures, type FilterRule,
@@ -21,6 +21,9 @@ const copy = {
     minHash: 'Min path-hash bytes (1–3)',
     malformed: 'Scan public-channel text for malformed UTF-8',
     blocked: 'Blocked channels',
+    hashOnly: 'Hash only',
+    hashOnlyTitle: 'Block every channel with the same hash byte',
+    hashOnlyHint: 'A blocked channel matches by its key. "Hash only" blocks every channel that shares its hash byte (about 1 in 256). Firmware without this option would block a channel named "hash" instead: it needs a DMC dev build from 1 December 2026 or newer.',
     none: 'None',
     channelPlaceholder: '#channel or Public',
     add: 'Add',
@@ -59,6 +62,9 @@ const copy = {
     minHash: 'Min. path-hash bytes (1–3)',
     malformed: 'Scan tekst op publieke kanalen op ongeldige UTF-8',
     blocked: 'Geblokkeerde kanalen',
+    hashOnly: 'Alleen hash',
+    hashOnlyTitle: 'Blokkeer elk kanaal met dezelfde hash-byte',
+    hashOnlyHint: 'Een geblokkeerd kanaal wordt herkend aan zijn sleutel. "Alleen hash" blokkeert elk kanaal met dezelfde hash-byte (ongeveer 1 op 256). Firmware zonder deze optie zou een kanaal met de naam "hash" blokkeren: er is een DMC-dev-build van 1 december 2026 of nieuwer nodig.',
     none: 'Geen',
     channelPlaceholder: '#kanaal of Public',
     add: 'Toevoegen',
@@ -97,6 +103,9 @@ const copy = {
     minHash: 'Min. Path-Hash-Bytes (1–3)',
     malformed: 'Text öffentlicher Kanäle auf fehlerhaftes UTF-8 prüfen',
     blocked: 'Blockierte Kanäle',
+    hashOnly: 'Nur Hash',
+    hashOnlyTitle: 'Jeden Kanal mit demselben Hash-Byte blockieren',
+    hashOnlyHint: 'Ein blockierter Kanal wird an seinem Schlüssel erkannt. "Nur Hash" blockiert jeden Kanal mit demselben Hash-Byte (etwa 1 von 256). Firmware ohne diese Option würde stattdessen einen Kanal namens "hash" blockieren: nötig ist ein DMC-Dev-Build vom 1. Dezember 2026 oder neuer.',
     none: 'Keine',
     channelPlaceholder: '#Kanal oder Public',
     add: 'Hinzufügen',
@@ -140,7 +149,7 @@ function clampInt(v: string, min: number, max: number): number {
 }
 
 /** Removable chips plus an add box; `normalize` returns null to reject the input. */
-function ChipList({ label, items, max, placeholder, c, normalize, onChange }: {
+function ChipList({ label, items, max, placeholder, c, normalize, onChange, flag }: {
   label: string
   items: string[]
   max: number
@@ -148,6 +157,8 @@ function ChipList({ label, items, max, placeholder, c, normalize, onChange }: {
   c: Copy
   normalize: (raw: string) => string | null
   onChange: (next: string[]) => void
+  /** Optional on/off switch per chip. */
+  flag?: { label: string; title: string; items: string[]; toggle: (item: string) => void }
 }) {
   const [input, setInput] = useState('')
   function add() {
@@ -163,7 +174,14 @@ function ChipList({ label, items, max, placeholder, c, normalize, onChange }: {
         {items.length === 0 && <span className="field-hint">{c.none}</span>}
         {items.map(it => (
           <span key={it} className="filter-channel-chip">
-            {it}
+            <span>{it}</span>
+            {flag && (
+              <button
+                type="button" className="chip-flag" title={flag.title}
+                aria-label={`${it}: ${flag.label}`} aria-pressed={flag.items.includes(it)}
+                onClick={() => flag.toggle(it)}
+              >{flag.label}</button>
+            )}
             <button
               type="button" className="chip-remove" aria-label={c.remove(it)}
               onClick={() => onChange(items.filter(x => x !== it))}
@@ -361,11 +379,25 @@ export default function FilterSettingsForm({ value, onChange, features = ALL_FIL
         <ChipList
           label={c.blocked} items={value.channels} max={FILTER_CHANNEL_MAX}
           placeholder={c.channelPlaceholder} c={c}
-          // The device splits CLI args on spaces, so a name with whitespace would be
-          // silently truncated on-device – reject it here.
-          normalize={v => (v && !/\s/.test(v) ? v : null)}
-          onChange={channels => patch(s => { s.channels = channels })}
+          // The device splits CLI args on spaces and refuses names over 31 bytes
+          // (older firmware cut them off) – reject those here.
+          normalize={v => (isValidChannelName(v) ? v : null)}
+          onChange={channels => patch(s => {
+            s.channels = channels
+            s.hashOnly = s.hashOnly.filter(ch => channels.includes(ch))
+          })}
+          flag={features.channelHash ? {
+            label: c.hashOnly,
+            title: c.hashOnlyTitle,
+            items: value.hashOnly ?? [],
+            toggle: ch => patch(s => {
+              s.hashOnly = s.hashOnly.includes(ch) ? s.hashOnly.filter(x => x !== ch) : [...s.hashOnly, ch]
+            }),
+          } : undefined}
         />
+      )}
+      {repeater && features.channelHash && value.channels.length > 0 && (
+        <p className="field-hint">{c.hashOnlyHint}</p>
       )}
 
       {repeater && (
