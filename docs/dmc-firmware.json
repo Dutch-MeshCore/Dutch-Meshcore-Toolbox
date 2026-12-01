@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-30T14:52:56.573Z",
+  "generated": "2026-12-01T22:12:07.614Z",
   "staticPath": "",
   "role": {
     "companion_radio_ble": {
@@ -127,7 +127,7 @@
               "files": [
                 {
                   "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/GAT562_30S_Mesh_Kit_repeater-v1.18.0.1-d3d8a99.zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/GAT562_30S_Mesh_Kit_repeater-v1.18.0.1-ff92ab3.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -179,7 +179,7 @@
               "files": [
                 {
                   "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/GAT562_Mesh_EVB_Pro_repeater-v1.18.0.1-d3d8a99.zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/GAT562_Mesh_EVB_Pro_repeater-v1.18.0.1-ff92ab3.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -231,7 +231,7 @@
               "files": [
                 {
                   "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/GAT562_Mesh_Tracker_Pro_repeater-v1.18.0.1-d3d8a99.zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/GAT562_Mesh_Tracker_Pro_repeater-v1.18.0.1-ff92ab3.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -295,7 +295,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Generic_E22_sx1262_repeater-v1.18.0.1-d3d8a99.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Generic_E22_sx1262_repeater-v1.18.0.1-ff92ab3.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -305,7 +305,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Generic_E22_sx1262_repeater-v1.18.0.1-d3d8a99-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Generic_E22_sx1262_repeater-v1.18.0.1-ff92ab3-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -392,7 +392,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Generic_E22_sx1268_repeater-v1.18.0.1-d3d8a99.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Generic_E22_sx1268_repeater-v1.18.0.1-ff92ab3.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -402,7 +402,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Generic_E22_sx1268_repeater-v1.18.0.1-d3d8a99-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Generic_E22_sx1268_repeater-v1.18.0.1-ff92ab3-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -489,7 +489,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Heltec_ct62_repeater-v1.18.0.1-d3d8a99.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Heltec_ct62_repeater-v1.18.0.1-ff92ab3.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -499,7 +499,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Heltec_ct62_repeater-v1.18.0.1-d3d8a99-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Heltec_ct62_repeater-v1.18.0.1-ff92ab3-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -586,7 +586,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Heltec_E213_repeater-v1.18.0.1-d3d8a99.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Heltec_E213_repeater-v1.18.0.1-ff92ab3.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -596,7 +596,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Heltec_E213_repeater-v1.18.0.1-d3d8a99-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Heltec_E213_repeater-v1.18.0.1-ff92ab3-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -683,7 +683,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Heltec_E290_repeater-v1.18.0.1-d3d8a99.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Heltec_E290_repeater-v1.18.0.1-ff92ab3.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -693,7 +693,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Heltec_E290_repeater-v1.18.0.1-d3d8a99-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Heltec_E290_repeater-v1.18.0.1-ff92ab3-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -768,7 +768,7 @@
               "files": [
                 {
                   "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Heltec_mesh_solar_repeater-v1.18.0.1-d3d8a99.zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Heltec_mesh_solar_repeater-v1.18.0.1-ff92ab3.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -832,7 +832,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/heltec_rc32_repeater-v1.18.0.1-d3d8a99.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/heltec_rc32_repeater-v1.18.0.1-ff92ab3.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -842,7 +842,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/heltec_rc32_repeater-v1.18.0.1-d3d8a99-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/heltec_rc32_repeater-v1.18.0.1-ff92ab3-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -929,7 +929,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/heltec_rc32_without_display_repeater-v1.18.0.1-d3d8a99.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/heltec_rc32_without_display_repeater-v1.18.0.1-ff92ab3.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -939,7 +939,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/heltec_rc32_without_display_repeater-v1.18.0.1-d3d8a99-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/heltec_rc32_without_display_repeater-v1.18.0.1-ff92ab3-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -1014,7 +1014,7 @@
               "files": [
                 {
                   "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/heltec_rc52_repeater-v1.18.0.1-d3d8a99.zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/heltec_rc52_repeater-v1.18.0.1-ff92ab3.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -1048,7 +1048,7 @@
               "files": [
                 {
                   "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/heltec_rc52_without_display_repeater-v1.18.0.1-d3d8a99.zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/heltec_rc52_without_display_repeater-v1.18.0.1-ff92ab3.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -1082,7 +1082,7 @@
               "files": [
                 {
                   "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Heltec_t096_repeater-v1.18.0.1-d3d8a99.zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Heltec_t096_repeater-v1.18.0.1-ff92ab3.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -1134,7 +1134,7 @@
               "files": [
                 {
                   "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Heltec_t1_repeater-v1.18.0.1-d3d8a99.zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Heltec_t1_repeater-v1.18.0.1-ff92ab3.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -1186,7 +1186,7 @@
               "files": [
                 {
                   "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Heltec_t114_repeater-v1.18.0.1-d3d8a99.zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Heltec_t114_repeater-v1.18.0.1-ff92ab3.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -1247,7 +1247,7 @@
               "files": [
                 {
                   "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Heltec_t114_without_display_repeater-v1.18.0.1-d3d8a99.zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Heltec_t114_without_display_repeater-v1.18.0.1-ff92ab3.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -1299,7 +1299,7 @@
               "files": [
                 {
                   "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Heltec_tower_v2_repeater-v1.18.0.1-d3d8a99.zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Heltec_tower_v2_repeater-v1.18.0.1-ff92ab3.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -1363,7 +1363,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/heltec_tracker_v2_repeater-v1.18.0.1-d3d8a99.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/heltec_tracker_v2_repeater-v1.18.0.1-ff92ab3.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -1373,7 +1373,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/heltec_tracker_v2_repeater-v1.18.0.1-d3d8a99-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/heltec_tracker_v2_repeater-v1.18.0.1-ff92ab3-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -1460,7 +1460,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Heltec_v2_repeater-v1.18.0.1-d3d8a99.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Heltec_v2_repeater-v1.18.0.1-ff92ab3.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -1470,7 +1470,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Heltec_v2_repeater-v1.18.0.1-d3d8a99-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Heltec_v2_repeater-v1.18.0.1-ff92ab3-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -1557,7 +1557,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Heltec_v3_repeater-v1.18.0.1-d3d8a99.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Heltec_v3_repeater-v1.18.0.1-ff92ab3.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -1567,7 +1567,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Heltec_v3_repeater-v1.18.0.1-d3d8a99-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Heltec_v3_repeater-v1.18.0.1-ff92ab3-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -1674,7 +1674,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/heltec_v4_repeater-v1.18.0.1-d3d8a99.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/heltec_v4_repeater-v1.18.0.1-ff92ab3.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -1684,7 +1684,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/heltec_v4_repeater-v1.18.0.1-d3d8a99-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/heltec_v4_repeater-v1.18.0.1-ff92ab3-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -1791,7 +1791,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/heltec_v4_expansionkit_repeater-v1.18.0.1-d3d8a99.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/heltec_v4_expansionkit_repeater-v1.18.0.1-ff92ab3.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -1801,7 +1801,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/heltec_v4_expansionkit_repeater-v1.18.0.1-d3d8a99-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/heltec_v4_expansionkit_repeater-v1.18.0.1-ff92ab3-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -1888,7 +1888,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/heltec_v4_r8_repeater-v1.18.0.1-d3d8a99.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/heltec_v4_r8_repeater-v1.18.0.1-ff92ab3.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -1898,7 +1898,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/heltec_v4_r8_repeater-v1.18.0.1-d3d8a99-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/heltec_v4_r8_repeater-v1.18.0.1-ff92ab3-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -1985,7 +1985,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/heltec_v4_r8_tft_repeater-v1.18.0.1-d3d8a99.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/heltec_v4_r8_tft_repeater-v1.18.0.1-ff92ab3.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -1995,7 +1995,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/heltec_v4_r8_tft_repeater-v1.18.0.1-d3d8a99-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/heltec_v4_r8_tft_repeater-v1.18.0.1-ff92ab3-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -2082,7 +2082,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/heltec_v4_tft_repeater-v1.18.0.1-d3d8a99.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/heltec_v4_tft_repeater-v1.18.0.1-ff92ab3.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -2092,7 +2092,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/heltec_v4_tft_repeater-v1.18.0.1-d3d8a99-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/heltec_v4_tft_repeater-v1.18.0.1-ff92ab3-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -2179,7 +2179,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Heltec_Wireless_Paper_repeater-v1.18.0.1-d3d8a99.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Heltec_Wireless_Paper_repeater-v1.18.0.1-ff92ab3.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -2189,7 +2189,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Heltec_Wireless_Paper_repeater-v1.18.0.1-d3d8a99-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Heltec_Wireless_Paper_repeater-v1.18.0.1-ff92ab3-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -2276,7 +2276,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Heltec_Wireless_Tracker_repeater-v1.18.0.1-d3d8a99.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Heltec_Wireless_Tracker_repeater-v1.18.0.1-ff92ab3.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -2286,7 +2286,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Heltec_Wireless_Tracker_repeater-v1.18.0.1-d3d8a99-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Heltec_Wireless_Tracker_repeater-v1.18.0.1-ff92ab3-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -2373,7 +2373,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Heltec_WSL3_repeater-v1.18.0.1-d3d8a99.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Heltec_WSL3_repeater-v1.18.0.1-ff92ab3.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -2383,7 +2383,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Heltec_WSL3_repeater-v1.18.0.1-d3d8a99-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Heltec_WSL3_repeater-v1.18.0.1-ff92ab3-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -2458,7 +2458,7 @@
               "files": [
                 {
                   "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/ikoka_handheld_nrf_e22_30dbm_repeater-v1.18.0.1-d3d8a99.zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/ikoka_handheld_nrf_e22_30dbm_repeater-v1.18.0.1-ff92ab3.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -2510,7 +2510,7 @@
               "files": [
                 {
                   "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/ikoka_nano_nrf_22dbm_repeater-v1.18.0.1-d3d8a99.zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/ikoka_nano_nrf_22dbm_repeater-v1.18.0.1-ff92ab3.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -2562,7 +2562,7 @@
               "files": [
                 {
                   "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/ikoka_nano_nrf_30dbm_repeater-v1.18.0.1-d3d8a99.zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/ikoka_nano_nrf_30dbm_repeater-v1.18.0.1-ff92ab3.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -2614,7 +2614,7 @@
               "files": [
                 {
                   "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/ikoka_nano_nrf_33dbm_repeater-v1.18.0.1-d3d8a99.zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/ikoka_nano_nrf_33dbm_repeater-v1.18.0.1-ff92ab3.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -2666,7 +2666,7 @@
               "files": [
                 {
                   "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/ikoka_stick_nrf_22dbm_repeater-v1.18.0.1-d3d8a99.zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/ikoka_stick_nrf_22dbm_repeater-v1.18.0.1-ff92ab3.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -2718,7 +2718,7 @@
               "files": [
                 {
                   "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/ikoka_stick_nrf_30dbm_repeater-v1.18.0.1-d3d8a99.zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/ikoka_stick_nrf_30dbm_repeater-v1.18.0.1-ff92ab3.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -2770,7 +2770,7 @@
               "files": [
                 {
                   "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/ikoka_stick_nrf_33dbm_repeater-v1.18.0.1-d3d8a99.zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/ikoka_stick_nrf_33dbm_repeater-v1.18.0.1-ff92ab3.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -2822,7 +2822,7 @@
               "files": [
                 {
                   "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/KeepteenLT1_repeater-v1.18.0.1-d3d8a99.zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/KeepteenLT1_repeater-v1.18.0.1-ff92ab3.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -2874,7 +2874,7 @@
               "files": [
                 {
                   "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/LilyGo_T_Impulse_Plus_repeater-v1.18.0.1-d3d8a99.zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/LilyGo_T_Impulse_Plus_repeater-v1.18.0.1-ff92ab3.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -2938,7 +2938,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/LilyGo_TBeam_1W_repeater-v1.18.0.1-d3d8a99.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/LilyGo_TBeam_1W_repeater-v1.18.0.1-ff92ab3.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -2948,7 +2948,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/LilyGo_TBeam_1W_repeater-v1.18.0.1-d3d8a99-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/LilyGo_TBeam_1W_repeater-v1.18.0.1-ff92ab3-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -3035,7 +3035,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/LilyGo_TDeck_repeater-v1.18.0.1-d3d8a99.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/LilyGo_TDeck_repeater-v1.18.0.1-ff92ab3.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -3045,7 +3045,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/LilyGo_TDeck_repeater-v1.18.0.1-d3d8a99-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/LilyGo_TDeck_repeater-v1.18.0.1-ff92ab3-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -3120,7 +3120,7 @@
               "files": [
                 {
                   "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/LilyGo_T-Echo_repeater-v1.18.0.1-d3d8a99.zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/LilyGo_T-Echo_repeater-v1.18.0.1-ff92ab3.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -3181,7 +3181,7 @@
               "files": [
                 {
                   "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/LilyGo_T-Echo_Card_repeater-v1.18.0.1-d3d8a99.zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/LilyGo_T-Echo_Card_repeater-v1.18.0.1-ff92ab3.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -3233,7 +3233,7 @@
               "files": [
                 {
                   "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/LilyGo_T-Echo-Lite_repeater-v1.18.0.1-d3d8a99.zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/LilyGo_T-Echo-Lite_repeater-v1.18.0.1-ff92ab3.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -3297,7 +3297,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/LilyGo_TETH_Elite_sx1262_repeater-v1.18.0.1-d3d8a99.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/LilyGo_TETH_Elite_sx1262_repeater-v1.18.0.1-ff92ab3.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -3307,7 +3307,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/LilyGo_TETH_Elite_sx1262_repeater-v1.18.0.1-d3d8a99-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/LilyGo_TETH_Elite_sx1262_repeater-v1.18.0.1-ff92ab3-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -3394,7 +3394,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/LilyGo_TLora_V2_1_1_6_repeater-v1.18.0.1-d3d8a99.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/LilyGo_TLora_V2_1_1_6_repeater-v1.18.0.1-ff92ab3.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -3404,7 +3404,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/LilyGo_TLora_V2_1_1_6_repeater-v1.18.0.1-d3d8a99-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/LilyGo_TLora_V2_1_1_6_repeater-v1.18.0.1-ff92ab3-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -3491,7 +3491,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/LilyGo_T3S3_sx1262_repeater-v1.18.0.1-d3d8a99.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/LilyGo_T3S3_sx1262_repeater-v1.18.0.1-ff92ab3.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -3501,7 +3501,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/LilyGo_T3S3_sx1262_repeater-v1.18.0.1-d3d8a99-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/LilyGo_T3S3_sx1262_repeater-v1.18.0.1-ff92ab3-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -3588,7 +3588,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/LilyGo_T3S3_sx1276_repeater-v1.18.0.1-d3d8a99.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/LilyGo_T3S3_sx1276_repeater-v1.18.0.1-ff92ab3.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -3598,7 +3598,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/LilyGo_T3S3_sx1276_repeater-v1.18.0.1-d3d8a99-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/LilyGo_T3S3_sx1276_repeater-v1.18.0.1-ff92ab3-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -3685,7 +3685,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/M5Stack_Unit_C6L_repeater-v1.18.0.1-d3d8a99.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/M5Stack_Unit_C6L_repeater-v1.18.0.1-ff92ab3.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -3695,7 +3695,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/M5Stack_Unit_C6L_repeater-v1.18.0.1-d3d8a99-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/M5Stack_Unit_C6L_repeater-v1.18.0.1-ff92ab3-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -3770,7 +3770,7 @@
               "files": [
                 {
                   "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Mesh_pocket_repeater-v1.18.0.1-d3d8a99.zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Mesh_pocket_repeater-v1.18.0.1-ff92ab3.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -3834,7 +3834,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Meshadventurer_sx1262_repeater-v1.18.0.1-d3d8a99.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Meshadventurer_sx1262_repeater-v1.18.0.1-ff92ab3.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -3844,7 +3844,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Meshadventurer_sx1262_repeater-v1.18.0.1-d3d8a99-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Meshadventurer_sx1262_repeater-v1.18.0.1-ff92ab3-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -3931,7 +3931,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Meshadventurer_sx1268_repeater-v1.18.0.1-d3d8a99.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Meshadventurer_sx1268_repeater-v1.18.0.1-ff92ab3.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -3941,7 +3941,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Meshadventurer_sx1268_repeater-v1.18.0.1-d3d8a99-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Meshadventurer_sx1268_repeater-v1.18.0.1-ff92ab3-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -4028,7 +4028,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/meshnology_w12_repeater-v1.18.0.1-d3d8a99.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/meshnology_w12_repeater-v1.18.0.1-ff92ab3.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -4038,7 +4038,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/meshnology_w12_repeater-v1.18.0.1-d3d8a99-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/meshnology_w12_repeater-v1.18.0.1-ff92ab3-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -4113,7 +4113,7 @@
               "files": [
                 {
                   "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/MeshTracker_X1_repeater-v1.18.0.1-d3d8a99.zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/MeshTracker_X1_repeater-v1.18.0.1-ff92ab3.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -4165,7 +4165,7 @@
               "files": [
                 {
                   "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Minewsemi_me25ls01_repeater-v1.18.0.1-d3d8a99.zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Minewsemi_me25ls01_repeater-v1.18.0.1-ff92ab3.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -4217,7 +4217,7 @@
               "files": [
                 {
                   "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/muzi_base_duo_repeater-v1.18.0.1-d3d8a99.zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/muzi_base_duo_repeater-v1.18.0.1-ff92ab3.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -4251,7 +4251,7 @@
               "files": [
                 {
                   "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/muzi_base_uno_repeater-v1.18.0.1-d3d8a99.zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/muzi_base_uno_repeater-v1.18.0.1-ff92ab3.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -4285,7 +4285,7 @@
               "files": [
                 {
                   "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Nano_G2_Ultra_repeater-v1.18.0.1-d3d8a99.zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Nano_G2_Ultra_repeater-v1.18.0.1-ff92ab3.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -4339,7 +4339,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/nucleo_wl55jc_repeater-v1.18.0.1-d3d8a99.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/nucleo_wl55jc_repeater-v1.18.0.1-ff92ab3.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -4374,7 +4374,7 @@
               "files": [
                 {
                   "type": "uf2",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Pico2W_repeater-v1.18.0.1-d3d8a99.uf2",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Pico2W_repeater-v1.18.0.1-ff92ab3.uf2",
                   "title": "Firmware update"
                 }
               ]
@@ -4408,7 +4408,7 @@
               "files": [
                 {
                   "type": "uf2",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/PicoW_repeater-v1.18.0.1-d3d8a99.uf2",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/PicoW_repeater-v1.18.0.1-ff92ab3.uf2",
                   "title": "Firmware update"
                 }
               ]
@@ -4460,7 +4460,7 @@
               "files": [
                 {
                   "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/ProMicro_repeater-v1.18.0.1-d3d8a99.zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/ProMicro_repeater-v1.18.0.1-ff92ab3.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -4512,7 +4512,7 @@
               "files": [
                 {
                   "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/R1Neo_repeater-v1.18.0.1-d3d8a99.zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/R1Neo_repeater-v1.18.0.1-ff92ab3.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -4564,7 +4564,7 @@
               "files": [
                 {
                   "type": "uf2",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/RAK_11310_repeater-v1.18.0.1-d3d8a99.uf2",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/RAK_11310_repeater-v1.18.0.1-ff92ab3.uf2",
                   "title": "Firmware update"
                 }
               ]
@@ -4616,7 +4616,7 @@
               "files": [
                 {
                   "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/RAK_3401_repeater-v1.18.0.1-d3d8a99.zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/RAK_3401_repeater-v1.18.0.1-ff92ab3.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -4670,7 +4670,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/RAK_3x72_repeater-v1.18.0.1-d3d8a99.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/RAK_3x72_repeater-v1.18.0.1-ff92ab3.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -4725,7 +4725,7 @@
               "files": [
                 {
                   "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/RAK_WisMesh_Tag_repeater-v1.18.0.1-d3d8a99.zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/RAK_WisMesh_Tag_repeater-v1.18.0.1-ff92ab3.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -4789,7 +4789,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/RAK_3112_repeater-v1.18.0.1-d3d8a99.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/RAK_3112_repeater-v1.18.0.1-ff92ab3.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -4799,7 +4799,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/RAK_3112_repeater-v1.18.0.1-d3d8a99-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/RAK_3112_repeater-v1.18.0.1-ff92ab3-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -4874,7 +4874,7 @@
               "files": [
                 {
                   "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/RAK_4631_repeater-v1.18.0.1-d3d8a99.zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/RAK_4631_repeater-v1.18.0.1-ff92ab3.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -4935,7 +4935,7 @@
               "files": [
                 {
                   "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/SenseCap_Solar_repeater-v1.18.0.1-d3d8a99.zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/SenseCap_Solar_repeater-v1.18.0.1-ff92ab3.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -5008,7 +5008,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Station_G2_repeater-v1.18.0.1-d3d8a99.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Station_G2_repeater-v1.18.0.1-ff92ab3.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -5018,7 +5018,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Station_G2_repeater-v1.18.0.1-d3d8a99-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Station_G2_repeater-v1.18.0.1-ff92ab3-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -5105,7 +5105,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Station_G2_logging_repeater-v1.18.0.1-d3d8a99.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Station_G2_logging_repeater-v1.18.0.1-ff92ab3.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -5115,7 +5115,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Station_G2_logging_repeater-v1.18.0.1-d3d8a99-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Station_G2_logging_repeater-v1.18.0.1-ff92ab3-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -5202,7 +5202,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Station_G3_ESP32_repeater-v1.18.0.1-d3d8a99.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Station_G3_ESP32_repeater-v1.18.0.1-ff92ab3.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -5212,7 +5212,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Station_G3_ESP32_repeater-v1.18.0.1-d3d8a99-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Station_G3_ESP32_repeater-v1.18.0.1-ff92ab3-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -5299,7 +5299,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Station_G3_ESP32_logging_repeater-v1.18.0.1-d3d8a99.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Station_G3_ESP32_logging_repeater-v1.18.0.1-ff92ab3.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -5309,7 +5309,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Station_G3_ESP32_logging_repeater-v1.18.0.1-d3d8a99-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Station_G3_ESP32_logging_repeater-v1.18.0.1-ff92ab3-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -5396,7 +5396,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/T_Beam_S3_Supreme_SX1262_repeater-v1.18.0.1-d3d8a99.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/T_Beam_S3_Supreme_SX1262_repeater-v1.18.0.1-ff92ab3.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -5406,7 +5406,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/T_Beam_S3_Supreme_SX1262_repeater-v1.18.0.1-d3d8a99-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/T_Beam_S3_Supreme_SX1262_repeater-v1.18.0.1-ff92ab3-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -5493,7 +5493,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Tbeam_SX1262_repeater-v1.18.0.1-d3d8a99.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Tbeam_SX1262_repeater-v1.18.0.1-ff92ab3.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -5503,7 +5503,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Tbeam_SX1262_repeater-v1.18.0.1-d3d8a99-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Tbeam_SX1262_repeater-v1.18.0.1-ff92ab3-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -5590,7 +5590,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Tbeam_SX1276_repeater-v1.18.0.1-d3d8a99.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Tbeam_SX1276_repeater-v1.18.0.1-ff92ab3.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -5600,7 +5600,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Tbeam_SX1276_repeater-v1.18.0.1-d3d8a99-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Tbeam_SX1276_repeater-v1.18.0.1-ff92ab3-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -5675,7 +5675,7 @@
               "files": [
                 {
                   "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/t1000e_repeater-v1.18.0.1-d3d8a99.zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/t1000e_repeater-v1.18.0.1-ff92ab3.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -5739,7 +5739,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Tenstar_C3_sx1262_repeater-v1.18.0.1-d3d8a99.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Tenstar_C3_sx1262_repeater-v1.18.0.1-ff92ab3.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -5749,7 +5749,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Tenstar_C3_sx1262_repeater-v1.18.0.1-d3d8a99-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Tenstar_C3_sx1262_repeater-v1.18.0.1-ff92ab3-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -5836,7 +5836,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Tenstar_C3_sx1268_repeater-v1.18.0.1-d3d8a99.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Tenstar_C3_sx1268_repeater-v1.18.0.1-ff92ab3.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -5846,7 +5846,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Tenstar_C3_sx1268_repeater-v1.18.0.1-d3d8a99-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Tenstar_C3_sx1268_repeater-v1.18.0.1-ff92ab3-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -5921,7 +5921,7 @@
               "files": [
                 {
                   "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/ThinkNode_M1_repeater-v1.18.0.1-d3d8a99.zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/ThinkNode_M1_repeater-v1.18.0.1-ff92ab3.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -5973,7 +5973,7 @@
               "files": [
                 {
                   "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/ThinkNode_M3_repeater-v1.18.0.1-d3d8a99.zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/ThinkNode_M3_repeater-v1.18.0.1-ff92ab3.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -6025,7 +6025,7 @@
               "files": [
                 {
                   "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/ThinkNode_M4_repeater-v1.18.0.1-d3d8a99.zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/ThinkNode_M4_repeater-v1.18.0.1-ff92ab3.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -6059,7 +6059,7 @@
               "files": [
                 {
                   "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/ThinkNode_M6_repeater-v1.18.0.1-d3d8a99.zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/ThinkNode_M6_repeater-v1.18.0.1-ff92ab3.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -6123,7 +6123,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/ThinkNode_M7_repeater-v1.18.0.1-d3d8a99.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/ThinkNode_M7_repeater-v1.18.0.1-ff92ab3.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -6133,7 +6133,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/ThinkNode_M7_repeater-v1.18.0.1-d3d8a99-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/ThinkNode_M7_repeater-v1.18.0.1-ff92ab3-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -6208,7 +6208,7 @@
               "files": [
                 {
                   "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/ThinkNode_M8_repeater-v1.18.0.1-d3d8a99.zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/ThinkNode_M8_repeater-v1.18.0.1-ff92ab3.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -6244,7 +6244,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Tiny_Relay_repeater-v1.18.0.1-d3d8a99.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Tiny_Relay_repeater-v1.18.0.1-ff92ab3.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -6299,7 +6299,7 @@
               "files": [
                 {
                   "type": "uf2",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/waveshare_rp2040_lora_repeater-v1.18.0.1-d3d8a99.uf2",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/waveshare_rp2040_lora_repeater-v1.18.0.1-ff92ab3.uf2",
                   "title": "Firmware update"
                 }
               ]
@@ -6363,7 +6363,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Waveshare_S3_LR1121_repeater-v1.18.0.1-d3d8a99.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Waveshare_S3_LR1121_repeater-v1.18.0.1-ff92ab3.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -6373,7 +6373,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Waveshare_S3_LR1121_repeater-v1.18.0.1-d3d8a99-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Waveshare_S3_LR1121_repeater-v1.18.0.1-ff92ab3-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -6408,7 +6408,7 @@
               "files": [
                 {
                   "type": "uf2",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/wio_wm1110_repeater-v1.18.0.1-d3d8a99.uf2",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/wio_wm1110_repeater-v1.18.0.1-ff92ab3.uf2",
                   "title": "Firmware update"
                 }
               ]
@@ -6462,7 +6462,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/wio-e5_repeater-v1.18.0.1-d3d8a99.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/wio-e5_repeater-v1.18.0.1-ff92ab3.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -6519,7 +6519,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/wio-e5-mini_repeater-v1.18.0.1-d3d8a99.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/wio-e5-mini_repeater-v1.18.0.1-ff92ab3.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -6574,7 +6574,7 @@
               "files": [
                 {
                   "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/WioTrackerL1_repeater-v1.18.0.1-d3d8a99.zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/WioTrackerL1_repeater-v1.18.0.1-ff92ab3.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -6626,7 +6626,7 @@
               "files": [
                 {
                   "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/WioTrackerL1-1W_repeater-v1.18.0.1-d3d8a99.zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/WioTrackerL1-1W_repeater-v1.18.0.1-ff92ab3.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -6660,7 +6660,7 @@
               "files": [
                 {
                   "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/WioTrackerL1Eink_repeater-v1.18.0.1-d3d8a99.zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/WioTrackerL1Eink_repeater-v1.18.0.1-ff92ab3.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -6706,7 +6706,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Xiao_C3_repeater-v1.18.0.1-d3d8a99.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Xiao_C3_repeater-v1.18.0.1-ff92ab3.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -6716,7 +6716,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Xiao_C3_repeater-v1.18.0.1-d3d8a99-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Xiao_C3_repeater-v1.18.0.1-ff92ab3-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -6791,7 +6791,7 @@
               "files": [
                 {
                   "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Xiao_nrf52_repeater-v1.18.0.1-d3d8a99.zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Xiao_nrf52_repeater-v1.18.0.1-ff92ab3.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -6843,7 +6843,7 @@
               "files": [
                 {
                   "type": "uf2",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Xiao_rp2040_repeater-v1.18.0.1-d3d8a99.uf2",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Xiao_rp2040_repeater-v1.18.0.1-ff92ab3.uf2",
                   "title": "Firmware update"
                 }
               ]
@@ -6907,7 +6907,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Xiao_S3_repeater-v1.18.0.1-d3d8a99.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Xiao_S3_repeater-v1.18.0.1-ff92ab3.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -6917,7 +6917,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Xiao_S3_repeater-v1.18.0.1-d3d8a99-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Xiao_S3_repeater-v1.18.0.1-ff92ab3-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -7004,7 +7004,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Xiao_S3_WIO_repeater-v1.18.0.1-d3d8a99.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Xiao_S3_WIO_repeater-v1.18.0.1-ff92ab3.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -7014,7 +7014,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Xiao_S3_WIO_repeater-v1.18.0.1-d3d8a99-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Xiao_S3_WIO_repeater-v1.18.0.1-ff92ab3-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -12729,7 +12729,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Ebyte_EoRa-S3_room_server_observer_mqtt-v1.18.0.1-f314fba.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Ebyte_EoRa-S3_room_server_observer_mqtt-v1.18.0.1-f09ac79.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -12739,7 +12739,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Ebyte_EoRa-S3_room_server_observer_mqtt-v1.18.0.1-f314fba-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Ebyte_EoRa-S3_room_server_observer_mqtt-v1.18.0.1-f09ac79-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -12778,7 +12778,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Ebyte_EoRa-S3_repeater_observer_mqtt-v1.18.0.1-f314fba.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Ebyte_EoRa-S3_repeater_observer_mqtt-v1.18.0.1-f09ac79.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -12788,7 +12788,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Ebyte_EoRa-S3_repeater_observer_mqtt-v1.18.0.1-f314fba-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Ebyte_EoRa-S3_repeater_observer_mqtt-v1.18.0.1-f09ac79-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -12835,7 +12835,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Heltec_E213_room_server_observer_mqtt-v1.18.0.1-f314fba.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Heltec_E213_room_server_observer_mqtt-v1.18.0.1-f09ac79.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -12845,7 +12845,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Heltec_E213_room_server_observer_mqtt-v1.18.0.1-f314fba-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Heltec_E213_room_server_observer_mqtt-v1.18.0.1-f09ac79-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -12884,7 +12884,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Heltec_E213_repeater_observer_mqtt-v1.18.0.1-f314fba.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Heltec_E213_repeater_observer_mqtt-v1.18.0.1-f09ac79.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -12894,7 +12894,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Heltec_E213_repeater_observer_mqtt-v1.18.0.1-f314fba-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Heltec_E213_repeater_observer_mqtt-v1.18.0.1-f09ac79-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -12941,7 +12941,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Heltec_E290_room_server_observer_mqtt-v1.18.0.1-f314fba.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Heltec_E290_room_server_observer_mqtt-v1.18.0.1-f09ac79.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -12951,7 +12951,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Heltec_E290_room_server_observer_mqtt-v1.18.0.1-f314fba-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Heltec_E290_room_server_observer_mqtt-v1.18.0.1-f09ac79-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -12990,7 +12990,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Heltec_E290_repeater_observer_mqtt-v1.18.0.1-f314fba.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Heltec_E290_repeater_observer_mqtt-v1.18.0.1-f09ac79.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -13000,7 +13000,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Heltec_E290_repeater_observer_mqtt-v1.18.0.1-f314fba-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Heltec_E290_repeater_observer_mqtt-v1.18.0.1-f09ac79-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -13047,7 +13047,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_rc32_room_server_observer_mqtt-v1.18.0.1-f314fba.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_rc32_room_server_observer_mqtt-v1.18.0.1-f09ac79.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -13057,7 +13057,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_rc32_room_server_observer_mqtt-v1.18.0.1-f314fba-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_rc32_room_server_observer_mqtt-v1.18.0.1-f09ac79-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -13096,7 +13096,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_rc32_repeater_observer_mqtt-v1.18.0.1-f314fba.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_rc32_repeater_observer_mqtt-v1.18.0.1-f09ac79.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -13106,7 +13106,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_rc32_repeater_observer_mqtt-v1.18.0.1-f314fba-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_rc32_repeater_observer_mqtt-v1.18.0.1-f09ac79-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -13153,7 +13153,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_rc32_without_display_room_server_observer_mqtt-v1.18.0.1-f314fba.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_rc32_without_display_room_server_observer_mqtt-v1.18.0.1-f09ac79.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -13163,7 +13163,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_rc32_without_display_room_server_observer_mqtt-v1.18.0.1-f314fba-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_rc32_without_display_room_server_observer_mqtt-v1.18.0.1-f09ac79-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -13202,7 +13202,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_rc32_without_display_repeater_observer_mqtt-v1.18.0.1-f314fba.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_rc32_without_display_repeater_observer_mqtt-v1.18.0.1-f09ac79.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -13212,7 +13212,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_rc32_without_display_repeater_observer_mqtt-v1.18.0.1-f314fba-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_rc32_without_display_repeater_observer_mqtt-v1.18.0.1-f09ac79-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -13259,7 +13259,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Heltec_T190_room_server_observer_mqtt-v1.18.0.1-f314fba.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Heltec_T190_room_server_observer_mqtt-v1.18.0.1-f09ac79.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -13269,7 +13269,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Heltec_T190_room_server_observer_mqtt-v1.18.0.1-f314fba-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Heltec_T190_room_server_observer_mqtt-v1.18.0.1-f09ac79-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -13348,7 +13348,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Heltec_T190_repeater_observer_mqtt-v1.18.0.1-f314fba.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Heltec_T190_repeater_observer_mqtt-v1.18.0.1-f09ac79.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -13358,7 +13358,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Heltec_T190_repeater_observer_mqtt-v1.18.0.1-f314fba-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Heltec_T190_repeater_observer_mqtt-v1.18.0.1-f09ac79-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -13445,7 +13445,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_tracker_v1_1_room_server_observer_mqtt-v1.18.0.1-f314fba.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_tracker_v1_1_room_server_observer_mqtt-v1.18.0.1-f09ac79.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -13455,7 +13455,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_tracker_v1_1_room_server_observer_mqtt-v1.18.0.1-f314fba-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_tracker_v1_1_room_server_observer_mqtt-v1.18.0.1-f09ac79-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -13514,7 +13514,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_tracker_v1_1_repeater_observer_mqtt-v1.18.0.1-f314fba.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_tracker_v1_1_repeater_observer_mqtt-v1.18.0.1-f09ac79.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -13524,7 +13524,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_tracker_v1_1_repeater_observer_mqtt-v1.18.0.1-f314fba-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_tracker_v1_1_repeater_observer_mqtt-v1.18.0.1-f09ac79-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -13591,7 +13591,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_tracker_v2_room_server_observer_mqtt-v1.18.0.1-f314fba.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_tracker_v2_room_server_observer_mqtt-v1.18.0.1-f09ac79.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -13601,7 +13601,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_tracker_v2_room_server_observer_mqtt-v1.18.0.1-f314fba-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_tracker_v2_room_server_observer_mqtt-v1.18.0.1-f09ac79-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -13660,7 +13660,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_tracker_v2_repeater_observer_mqtt-v1.18.0.1-f314fba.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_tracker_v2_repeater_observer_mqtt-v1.18.0.1-f09ac79.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -13670,7 +13670,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_tracker_v2_repeater_observer_mqtt-v1.18.0.1-f314fba-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_tracker_v2_repeater_observer_mqtt-v1.18.0.1-f09ac79-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -13737,7 +13737,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Heltec_v2_room_server_observer_mqtt-v1.18.0.1-f314fba.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Heltec_v2_room_server_observer_mqtt-v1.18.0.1-f09ac79.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -13747,7 +13747,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Heltec_v2_room_server_observer_mqtt-v1.18.0.1-f314fba-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Heltec_v2_room_server_observer_mqtt-v1.18.0.1-f09ac79-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -13786,7 +13786,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Heltec_v2_repeater_observer_mqtt-v1.18.0.1-f314fba.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Heltec_v2_repeater_observer_mqtt-v1.18.0.1-f09ac79.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -13796,7 +13796,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Heltec_v2_repeater_observer_mqtt-v1.18.0.1-f314fba-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Heltec_v2_repeater_observer_mqtt-v1.18.0.1-f09ac79-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -13843,7 +13843,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Heltec_v3_room_server_observer_mqtt-v1.18.0.1-f314fba.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Heltec_v3_room_server_observer_mqtt-v1.18.0.1-f09ac79.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -13853,7 +13853,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Heltec_v3_room_server_observer_mqtt-v1.18.0.1-f314fba-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Heltec_v3_room_server_observer_mqtt-v1.18.0.1-f09ac79-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -13932,7 +13932,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Heltec_v3_repeater_observer_mqtt-v1.18.0.1-f314fba.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Heltec_v3_repeater_observer_mqtt-v1.18.0.1-f09ac79.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -13942,7 +13942,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Heltec_v3_repeater_observer_mqtt-v1.18.0.1-f314fba-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Heltec_v3_repeater_observer_mqtt-v1.18.0.1-f09ac79-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -14029,7 +14029,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_v4_room_server_observer_mqtt-v1.18.0.1-f314fba.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_v4_room_server_observer_mqtt-v1.18.0.1-f09ac79.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -14039,7 +14039,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_v4_room_server_observer_mqtt-v1.18.0.1-f314fba-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_v4_room_server_observer_mqtt-v1.18.0.1-f09ac79-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -14118,7 +14118,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_v4_repeater_observer_mqtt-v1.18.0.1-f314fba.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_v4_repeater_observer_mqtt-v1.18.0.1-f09ac79.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -14128,7 +14128,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_v4_repeater_observer_mqtt-v1.18.0.1-f314fba-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_v4_repeater_observer_mqtt-v1.18.0.1-f09ac79-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -14215,7 +14215,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_v4_expansionkit_room_server_observer_mqtt-v1.18.0.1-f314fba.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_v4_expansionkit_room_server_observer_mqtt-v1.18.0.1-f09ac79.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -14225,7 +14225,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_v4_expansionkit_room_server_observer_mqtt-v1.18.0.1-f314fba-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_v4_expansionkit_room_server_observer_mqtt-v1.18.0.1-f09ac79-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -14304,7 +14304,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_v4_expansionkit_repeater_observer_mqtt-v1.18.0.1-f314fba.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_v4_expansionkit_repeater_observer_mqtt-v1.18.0.1-f09ac79.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -14314,7 +14314,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_v4_expansionkit_repeater_observer_mqtt-v1.18.0.1-f314fba-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_v4_expansionkit_repeater_observer_mqtt-v1.18.0.1-f09ac79-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -14401,7 +14401,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_v4_r8_room_server_observer_mqtt-v1.18.0.1-f314fba.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_v4_r8_room_server_observer_mqtt-v1.18.0.1-f09ac79.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -14411,7 +14411,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_v4_r8_room_server_observer_mqtt-v1.18.0.1-f314fba-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_v4_r8_room_server_observer_mqtt-v1.18.0.1-f09ac79-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -14450,7 +14450,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_v4_r8_repeater_observer_mqtt-v1.18.0.1-f314fba.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_v4_r8_repeater_observer_mqtt-v1.18.0.1-f09ac79.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -14460,7 +14460,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_v4_r8_repeater_observer_mqtt-v1.18.0.1-f314fba-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_v4_r8_repeater_observer_mqtt-v1.18.0.1-f09ac79-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -14507,7 +14507,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_v4_r8_tft_room_server_observer_mqtt-v1.18.0.1-f314fba.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_v4_r8_tft_room_server_observer_mqtt-v1.18.0.1-f09ac79.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -14517,7 +14517,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_v4_r8_tft_room_server_observer_mqtt-v1.18.0.1-f314fba-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_v4_r8_tft_room_server_observer_mqtt-v1.18.0.1-f09ac79-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -14556,7 +14556,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_v4_r8_tft_repeater_observer_mqtt-v1.18.0.1-f314fba.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_v4_r8_tft_repeater_observer_mqtt-v1.18.0.1-f09ac79.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -14566,7 +14566,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_v4_r8_tft_repeater_observer_mqtt-v1.18.0.1-f314fba-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_v4_r8_tft_repeater_observer_mqtt-v1.18.0.1-f09ac79-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -14613,7 +14613,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_v4_r8_tft_portrait_room_server_observer_mqtt-v1.18.0.1-f314fba.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_v4_r8_tft_portrait_room_server_observer_mqtt-v1.18.0.1-f09ac79.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -14623,7 +14623,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_v4_r8_tft_portrait_room_server_observer_mqtt-v1.18.0.1-f314fba-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_v4_r8_tft_portrait_room_server_observer_mqtt-v1.18.0.1-f09ac79-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -14662,7 +14662,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_v4_r8_tft_portrait_repeater_observer_mqtt-v1.18.0.1-f314fba.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_v4_r8_tft_portrait_repeater_observer_mqtt-v1.18.0.1-f09ac79.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -14672,7 +14672,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_v4_r8_tft_portrait_repeater_observer_mqtt-v1.18.0.1-f314fba-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_v4_r8_tft_portrait_repeater_observer_mqtt-v1.18.0.1-f09ac79-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -14719,7 +14719,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Heltec_Wireless_Paper_room_server_observer_mqtt-v1.18.0.1-f314fba.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Heltec_Wireless_Paper_room_server_observer_mqtt-v1.18.0.1-f09ac79.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -14729,7 +14729,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Heltec_Wireless_Paper_room_server_observer_mqtt-v1.18.0.1-f314fba-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Heltec_Wireless_Paper_room_server_observer_mqtt-v1.18.0.1-f09ac79-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -14768,7 +14768,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Heltec_Wireless_Paper_repeater_observer_mqtt-v1.18.0.1-f314fba.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Heltec_Wireless_Paper_repeater_observer_mqtt-v1.18.0.1-f09ac79.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -14778,7 +14778,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Heltec_Wireless_Paper_repeater_observer_mqtt-v1.18.0.1-f314fba-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Heltec_Wireless_Paper_repeater_observer_mqtt-v1.18.0.1-f09ac79-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -14825,7 +14825,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Heltec_Wireless_Tracker_room_server_observer_mqtt-v1.18.0.1-f314fba.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Heltec_Wireless_Tracker_room_server_observer_mqtt-v1.18.0.1-f09ac79.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -14835,7 +14835,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Heltec_Wireless_Tracker_room_server_observer_mqtt-v1.18.0.1-f314fba-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Heltec_Wireless_Tracker_room_server_observer_mqtt-v1.18.0.1-f09ac79-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -14894,7 +14894,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Heltec_Wireless_Tracker_repeater_observer_mqtt-v1.18.0.1-f314fba.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Heltec_Wireless_Tracker_repeater_observer_mqtt-v1.18.0.1-f09ac79.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -14904,7 +14904,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Heltec_Wireless_Tracker_repeater_observer_mqtt-v1.18.0.1-f314fba-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Heltec_Wireless_Tracker_repeater_observer_mqtt-v1.18.0.1-f09ac79-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -14971,7 +14971,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Heltec_WSL3_room_server_observer_mqtt-v1.18.0.1-f314fba.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Heltec_WSL3_room_server_observer_mqtt-v1.18.0.1-f09ac79.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -14981,7 +14981,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Heltec_WSL3_room_server_observer_mqtt-v1.18.0.1-f314fba-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Heltec_WSL3_room_server_observer_mqtt-v1.18.0.1-f09ac79-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -15060,7 +15060,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Heltec_WSL3_repeater_observer_mqtt-v1.18.0.1-f314fba.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Heltec_WSL3_repeater_observer_mqtt-v1.18.0.1-f09ac79.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -15070,7 +15070,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Heltec_WSL3_repeater_observer_mqtt-v1.18.0.1-f314fba-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Heltec_WSL3_repeater_observer_mqtt-v1.18.0.1-f09ac79-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -15157,7 +15157,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/LilyGo_TBeam_1W_room_server_observer_mqtt-v1.18.0.1-f314fba.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/LilyGo_TBeam_1W_room_server_observer_mqtt-v1.18.0.1-f09ac79.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -15167,7 +15167,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/LilyGo_TBeam_1W_room_server_observer_mqtt-v1.18.0.1-f314fba-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/LilyGo_TBeam_1W_room_server_observer_mqtt-v1.18.0.1-f09ac79-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -15226,7 +15226,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/LilyGo_TBeam_1W_repeater_observer_mqtt-v1.18.0.1-f314fba.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/LilyGo_TBeam_1W_repeater_observer_mqtt-v1.18.0.1-f09ac79.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -15236,7 +15236,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/LilyGo_TBeam_1W_repeater_observer_mqtt-v1.18.0.1-f314fba-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/LilyGo_TBeam_1W_repeater_observer_mqtt-v1.18.0.1-f09ac79-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -15303,7 +15303,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/LilyGo_TETH_Elite_sx1262_room_server_observer_mqtt-v1.18.0.1-f314fba.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/LilyGo_TETH_Elite_sx1262_room_server_observer_mqtt-v1.18.0.1-f09ac79.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -15313,7 +15313,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/LilyGo_TETH_Elite_sx1262_room_server_observer_mqtt-v1.18.0.1-f314fba-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/LilyGo_TETH_Elite_sx1262_room_server_observer_mqtt-v1.18.0.1-f09ac79-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -15352,7 +15352,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/LilyGo_TETH_Elite_sx1262_repeater_observer_mqtt-v1.18.0.1-f314fba.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/LilyGo_TETH_Elite_sx1262_repeater_observer_mqtt-v1.18.0.1-f09ac79.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -15362,7 +15362,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/LilyGo_TETH_Elite_sx1262_repeater_observer_mqtt-v1.18.0.1-f314fba-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/LilyGo_TETH_Elite_sx1262_repeater_observer_mqtt-v1.18.0.1-f09ac79-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -15409,7 +15409,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/LilyGo_TLora_V2_1_1_6_room_server_observer_mqtt-v1.18.0.1-f314fba.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/LilyGo_TLora_V2_1_1_6_room_server_observer_mqtt-v1.18.0.1-f09ac79.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -15419,7 +15419,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/LilyGo_TLora_V2_1_1_6_room_server_observer_mqtt-v1.18.0.1-f314fba-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/LilyGo_TLora_V2_1_1_6_room_server_observer_mqtt-v1.18.0.1-f09ac79-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -15478,7 +15478,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/LilyGo_TLora_V2_1_1_6_repeater_observer_mqtt-v1.18.0.1-f314fba.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/LilyGo_TLora_V2_1_1_6_repeater_observer_mqtt-v1.18.0.1-f09ac79.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -15488,7 +15488,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/LilyGo_TLora_V2_1_1_6_repeater_observer_mqtt-v1.18.0.1-f314fba-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/LilyGo_TLora_V2_1_1_6_repeater_observer_mqtt-v1.18.0.1-f09ac79-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -15555,7 +15555,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/LilyGo_T3S3_sx1262_room_server_observer_mqtt-v1.18.0.1-f314fba.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/LilyGo_T3S3_sx1262_room_server_observer_mqtt-v1.18.0.1-f09ac79.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -15565,7 +15565,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/LilyGo_T3S3_sx1262_room_server_observer_mqtt-v1.18.0.1-f314fba-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/LilyGo_T3S3_sx1262_room_server_observer_mqtt-v1.18.0.1-f09ac79-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -15644,7 +15644,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/LilyGo_T3S3_sx1262_repeater_observer_mqtt-v1.18.0.1-f314fba.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/LilyGo_T3S3_sx1262_repeater_observer_mqtt-v1.18.0.1-f09ac79.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -15654,7 +15654,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/LilyGo_T3S3_sx1262_repeater_observer_mqtt-v1.18.0.1-f314fba-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/LilyGo_T3S3_sx1262_repeater_observer_mqtt-v1.18.0.1-f09ac79-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -15741,7 +15741,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/LilyGo_T3S3_sx1276_room_server_observer_mqtt-v1.18.0.1-f314fba.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/LilyGo_T3S3_sx1276_room_server_observer_mqtt-v1.18.0.1-f09ac79.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -15751,7 +15751,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/LilyGo_T3S3_sx1276_room_server_observer_mqtt-v1.18.0.1-f314fba-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/LilyGo_T3S3_sx1276_room_server_observer_mqtt-v1.18.0.1-f09ac79-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -15790,7 +15790,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/LilyGo_T3S3_sx1276_repeater_observer_mqtt-v1.18.0.1-f314fba.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/LilyGo_T3S3_sx1276_repeater_observer_mqtt-v1.18.0.1-f09ac79.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -15800,7 +15800,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/LilyGo_T3S3_sx1276_repeater_observer_mqtt-v1.18.0.1-f314fba-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/LilyGo_T3S3_sx1276_repeater_observer_mqtt-v1.18.0.1-f09ac79-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -15847,7 +15847,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/meshnology_w12_room_server_observer_mqtt-v1.18.0.1-f314fba.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/meshnology_w12_room_server_observer_mqtt-v1.18.0.1-f09ac79.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -15857,7 +15857,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/meshnology_w12_room_server_observer_mqtt-v1.18.0.1-f314fba-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/meshnology_w12_room_server_observer_mqtt-v1.18.0.1-f09ac79-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -15896,7 +15896,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/meshnology_w12_repeater_observer_mqtt-v1.18.0.1-f314fba.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/meshnology_w12_repeater_observer_mqtt-v1.18.0.1-f09ac79.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -15906,7 +15906,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/meshnology_w12_repeater_observer_mqtt-v1.18.0.1-f314fba-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/meshnology_w12_repeater_observer_mqtt-v1.18.0.1-f09ac79-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -15953,7 +15953,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/RAK_3112_room_server_observer_mqtt-v1.18.0.1-f314fba.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/RAK_3112_room_server_observer_mqtt-v1.18.0.1-f09ac79.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -15963,7 +15963,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/RAK_3112_room_server_observer_mqtt-v1.18.0.1-f314fba-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/RAK_3112_room_server_observer_mqtt-v1.18.0.1-f09ac79-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -16042,7 +16042,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/RAK_3112_repeater_observer_mqtt-v1.18.0.1-f314fba.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/RAK_3112_repeater_observer_mqtt-v1.18.0.1-f09ac79.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -16052,7 +16052,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/RAK_3112_repeater_observer_mqtt-v1.18.0.1-f314fba-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/RAK_3112_repeater_observer_mqtt-v1.18.0.1-f09ac79-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -16139,7 +16139,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Station_G2_room_server_observer_mqtt-v1.18.0.1-f314fba.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Station_G2_room_server_observer_mqtt-v1.18.0.1-f09ac79.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -16149,7 +16149,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Station_G2_room_server_observer_mqtt-v1.18.0.1-f314fba-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Station_G2_room_server_observer_mqtt-v1.18.0.1-f09ac79-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -16228,7 +16228,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Station_G2_repeater_observer_mqtt-v1.18.0.1-f314fba.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Station_G2_repeater_observer_mqtt-v1.18.0.1-f09ac79.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -16238,7 +16238,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Station_G2_repeater_observer_mqtt-v1.18.0.1-f314fba-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Station_G2_repeater_observer_mqtt-v1.18.0.1-f09ac79-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -16325,7 +16325,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Station_G3_ESP32_room_server_observer_mqtt-v1.18.0.1-f314fba.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Station_G3_ESP32_room_server_observer_mqtt-v1.18.0.1-f09ac79.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -16335,7 +16335,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Station_G3_ESP32_room_server_observer_mqtt-v1.18.0.1-f314fba-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Station_G3_ESP32_room_server_observer_mqtt-v1.18.0.1-f09ac79-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -16394,7 +16394,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Station_G3_ESP32_repeater_observer_mqtt-v1.18.0.1-f314fba.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Station_G3_ESP32_repeater_observer_mqtt-v1.18.0.1-f09ac79.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -16404,7 +16404,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Station_G3_ESP32_repeater_observer_mqtt-v1.18.0.1-f314fba-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Station_G3_ESP32_repeater_observer_mqtt-v1.18.0.1-f09ac79-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -16471,7 +16471,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Station_G3_ESP32_r2_room_server_observer_mqtt-v1.18.0.1-f314fba.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Station_G3_ESP32_r2_room_server_observer_mqtt-v1.18.0.1-f09ac79.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -16481,7 +16481,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Station_G3_ESP32_r2_room_server_observer_mqtt-v1.18.0.1-f314fba-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Station_G3_ESP32_r2_room_server_observer_mqtt-v1.18.0.1-f09ac79-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -16520,7 +16520,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Station_G3_ESP32_r2_repeater_observer_mqtt-v1.18.0.1-f314fba.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Station_G3_ESP32_r2_repeater_observer_mqtt-v1.18.0.1-f09ac79.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -16530,7 +16530,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Station_G3_ESP32_r2_repeater_observer_mqtt-v1.18.0.1-f314fba-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Station_G3_ESP32_r2_repeater_observer_mqtt-v1.18.0.1-f09ac79-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -16577,7 +16577,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/T_Beam_S3_Supreme_SX1262_room_server_observer_mqtt-v1.18.0.1-f314fba.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/T_Beam_S3_Supreme_SX1262_room_server_observer_mqtt-v1.18.0.1-f09ac79.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -16587,7 +16587,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/T_Beam_S3_Supreme_SX1262_room_server_observer_mqtt-v1.18.0.1-f314fba-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/T_Beam_S3_Supreme_SX1262_room_server_observer_mqtt-v1.18.0.1-f09ac79-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -16666,7 +16666,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/T_Beam_S3_Supreme_SX1262_repeater_observer_mqtt-v1.18.0.1-f314fba.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/T_Beam_S3_Supreme_SX1262_repeater_observer_mqtt-v1.18.0.1-f09ac79.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -16676,7 +16676,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/T_Beam_S3_Supreme_SX1262_repeater_observer_mqtt-v1.18.0.1-f314fba-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/T_Beam_S3_Supreme_SX1262_repeater_observer_mqtt-v1.18.0.1-f09ac79-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -16763,7 +16763,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Tbeam_SX1262_room_server_observer_mqtt-v1.18.0.1-f314fba.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Tbeam_SX1262_room_server_observer_mqtt-v1.18.0.1-f09ac79.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -16773,7 +16773,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Tbeam_SX1262_room_server_observer_mqtt-v1.18.0.1-f314fba-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Tbeam_SX1262_room_server_observer_mqtt-v1.18.0.1-f09ac79-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -16852,7 +16852,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Tbeam_SX1262_repeater_observer_mqtt-v1.18.0.1-f314fba.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Tbeam_SX1262_repeater_observer_mqtt-v1.18.0.1-f09ac79.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -16862,7 +16862,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Tbeam_SX1262_repeater_observer_mqtt-v1.18.0.1-f314fba-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Tbeam_SX1262_repeater_observer_mqtt-v1.18.0.1-f09ac79-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -16949,7 +16949,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Tbeam_SX1276_room_server_observer_mqtt-v1.18.0.1-f314fba.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Tbeam_SX1276_room_server_observer_mqtt-v1.18.0.1-f09ac79.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -16959,7 +16959,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Tbeam_SX1276_room_server_observer_mqtt-v1.18.0.1-f314fba-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Tbeam_SX1276_room_server_observer_mqtt-v1.18.0.1-f09ac79-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -17038,7 +17038,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Tbeam_SX1276_repeater_observer_mqtt-v1.18.0.1-f314fba.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Tbeam_SX1276_repeater_observer_mqtt-v1.18.0.1-f09ac79.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -17048,7 +17048,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Tbeam_SX1276_repeater_observer_mqtt-v1.18.0.1-f314fba-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Tbeam_SX1276_repeater_observer_mqtt-v1.18.0.1-f09ac79-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -17135,7 +17135,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/ThinkNode_M7_room_server_observer_mqtt-v1.18.0.1-f314fba.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/ThinkNode_M7_room_server_observer_mqtt-v1.18.0.1-f09ac79.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -17145,7 +17145,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/ThinkNode_M7_room_server_observer_mqtt-v1.18.0.1-f314fba-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/ThinkNode_M7_room_server_observer_mqtt-v1.18.0.1-f09ac79-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -17204,7 +17204,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/ThinkNode_M7_repeater_observer_mqtt-v1.18.0.1-f314fba.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/ThinkNode_M7_repeater_observer_mqtt-v1.18.0.1-f09ac79.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -17214,7 +17214,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/ThinkNode_M7_repeater_observer_mqtt-v1.18.0.1-f314fba-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/ThinkNode_M7_repeater_observer_mqtt-v1.18.0.1-f09ac79-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -17281,7 +17281,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Waveshare_S3_LR1121_room_server_observer_mqtt-v1.18.0.1-f314fba.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Waveshare_S3_LR1121_room_server_observer_mqtt-v1.18.0.1-f09ac79.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -17291,7 +17291,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Waveshare_S3_LR1121_room_server_observer_mqtt-v1.18.0.1-f314fba-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Waveshare_S3_LR1121_room_server_observer_mqtt-v1.18.0.1-f09ac79-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -17330,7 +17330,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Waveshare_S3_LR1121_repeater_observer_mqtt-v1.18.0.1-f314fba.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Waveshare_S3_LR1121_repeater_observer_mqtt-v1.18.0.1-f09ac79.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -17340,7 +17340,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Waveshare_S3_LR1121_repeater_observer_mqtt-v1.18.0.1-f314fba-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Waveshare_S3_LR1121_repeater_observer_mqtt-v1.18.0.1-f09ac79-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -17387,7 +17387,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Xiao_S3_room_server_observer_mqtt-v1.18.0.1-f314fba.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Xiao_S3_room_server_observer_mqtt-v1.18.0.1-f09ac79.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -17397,7 +17397,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Xiao_S3_room_server_observer_mqtt-v1.18.0.1-f314fba-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Xiao_S3_room_server_observer_mqtt-v1.18.0.1-f09ac79-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -17436,7 +17436,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Xiao_S3_repeater_observer_mqtt-v1.18.0.1-f314fba.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Xiao_S3_repeater_observer_mqtt-v1.18.0.1-f09ac79.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -17446,7 +17446,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Xiao_S3_repeater_observer_mqtt-v1.18.0.1-f314fba-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Xiao_S3_repeater_observer_mqtt-v1.18.0.1-f09ac79-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -17493,7 +17493,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Xiao_S3_WIO_room_server_observer_mqtt-v1.18.0.1-f314fba.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Xiao_S3_WIO_room_server_observer_mqtt-v1.18.0.1-f09ac79.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -17503,7 +17503,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Xiao_S3_WIO_room_server_observer_mqtt-v1.18.0.1-f314fba-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Xiao_S3_WIO_room_server_observer_mqtt-v1.18.0.1-f09ac79-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -17582,7 +17582,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Xiao_S3_WIO_repeater_observer_mqtt-v1.18.0.1-f314fba.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Xiao_S3_WIO_repeater_observer_mqtt-v1.18.0.1-f09ac79.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -17592,7 +17592,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Xiao_S3_WIO_repeater_observer_mqtt-v1.18.0.1-f314fba-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Xiao_S3_WIO_repeater_observer_mqtt-v1.18.0.1-f09ac79-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -22802,7 +22802,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-companion-observer-dev/Heltec_v3_companion_observer_wifi-v1.18.0.1-76c0a0d.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-companion-observer-dev/Heltec_v3_companion_observer_wifi-v1.18.0.1-a720e60.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -22812,7 +22812,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-companion-observer-dev/Heltec_v3_companion_observer_wifi-v1.18.0.1-76c0a0d-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-companion-observer-dev/Heltec_v3_companion_observer_wifi-v1.18.0.1-a720e60-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -22859,7 +22859,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-companion-observer-dev/heltec_v4_companion_observer_wifi-v1.18.0.1-76c0a0d.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-companion-observer-dev/heltec_v4_companion_observer_wifi-v1.18.0.1-a720e60.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -22869,7 +22869,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-companion-observer-dev/heltec_v4_companion_observer_wifi-v1.18.0.1-76c0a0d-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-companion-observer-dev/heltec_v4_companion_observer_wifi-v1.18.0.1-a720e60-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -22916,7 +22916,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-companion-observer-dev/heltec_v4_expansionkit_companion_observer_wifi-v1.18.0.1-76c0a0d.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-companion-observer-dev/heltec_v4_expansionkit_companion_observer_wifi-v1.18.0.1-a720e60.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -22926,7 +22926,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-companion-observer-dev/heltec_v4_expansionkit_companion_observer_wifi-v1.18.0.1-76c0a0d-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-companion-observer-dev/heltec_v4_expansionkit_companion_observer_wifi-v1.18.0.1-a720e60-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -22973,7 +22973,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-companion-observer-dev/Waveshare_S3_LR1121_companion_observer_wifi-v1.18.0.1-76c0a0d.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-companion-observer-dev/Waveshare_S3_LR1121_companion_observer_wifi-v1.18.0.1-a720e60.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -22983,7 +22983,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-companion-observer-dev/Waveshare_S3_LR1121_companion_observer_wifi-v1.18.0.1-76c0a0d-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-companion-observer-dev/Waveshare_S3_LR1121_companion_observer_wifi-v1.18.0.1-a720e60-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -23030,7 +23030,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-companion-observer-dev/Xiao_S3_WIO_companion_observer_wifi-v1.18.0.1-76c0a0d.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-companion-observer-dev/Xiao_S3_WIO_companion_observer_wifi-v1.18.0.1-a720e60.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -23040,7 +23040,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-companion-observer-dev/Xiao_S3_WIO_companion_observer_wifi-v1.18.0.1-76c0a0d-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-companion-observer-dev/Xiao_S3_WIO_companion_observer_wifi-v1.18.0.1-a720e60-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
