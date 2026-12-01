@@ -28,6 +28,9 @@ import {
   ALL_FILTER_FEATURES,
   COMPANION_FILTER_FEATURES,
   isCompanionFilterReply,
+  parseFilterHashOnly,
+  isValidChannelName,
+  type FilterSettings,
 } from '../lib/config/filterCommands'
 
 describe('filter model', () => {
@@ -189,7 +192,7 @@ describe('buildFilterCommands', () => {
     next.ageMins = 5
     next.paths = ['AA']
     next.senders = [{ pattern: 'X', secs: 0, prob: 100 }]
-    const none = { soft: false, dryrun: false, advert: false, age: false, path: false, rules: false, companion: false }
+    const none = { soft: false, channelHash: false, dryrun: false, advert: false, age: false, path: false, rules: false, companion: false }
     expect(buildFilterCommands(next, base, none)).toEqual([])
   })
 
@@ -312,6 +315,7 @@ describe('filter reply parsers', () => {
       hops: '[TYPE: MAX_HOPS]\n00: 8',
       rate: '[TYPE: LIMIT,SECS,SOFT]\n05: 20,60,10',
       channels: 'None',
+      channelUsage: '> filter channel [list | add [hash] | remove] <#name | Public>',
       hash: '> Filter: minimal 1 bytes path hash size',
       malformed: '> Filter: malformed text scan off',
       dryrun: '> Filter: dry-run on',
@@ -341,7 +345,7 @@ describe('filter reply parsers', () => {
       hops: '', rate: '[TYPE: LIMIT,SECS]\n00: 5,60', channels: 'None', hash: '', malformed: '',
       dryrun: err, advert: err, age: err, paths: err, senders: err, texts: err, watch: err,
     })
-    expect(f).toEqual({ soft: false, dryrun: false, advert: false, age: false, path: false, rules: false, companion: false })
+    expect(f).toEqual({ soft: false, channelHash: false, dryrun: false, advert: false, age: false, path: false, rules: false, companion: false })
   })
 })
 
@@ -534,5 +538,138 @@ describe('companion receive filter (meshcomod)', () => {
       'filter age 30',
       'filter on',
     ])
+  })
+})
+
+describe('hash-only blocked channels (filter channel add hash)', () => {
+  const CHANNEL_USAGE = '> filter channel [list | add [hash] | remove] <#name | Public>'
+
+  it('reads the name of a hash-only entry without its marker', () => {
+    expect(parseFilterChannels('#nl (23),#bot (23 hash)')).toEqual(['#nl', '#bot'])
+    expect(parseFilterHashOnly('#nl (23),#bot (23 hash)')).toEqual(['#bot'])
+    expect(parseFilterHashOnly('None')).toEqual([])
+    expect(parseFilterHashOnly('')).toEqual([])
+  })
+
+  it('keeps a channel that is literally named hash apart from the marker', () => {
+    expect(parseFilterChannels('hash (d0),#x (1f hash)')).toEqual(['hash', '#x'])
+    expect(parseFilterHashOnly('hash (d0),#x (1f hash)')).toEqual(['#x'])
+  })
+
+  it('reads the last name of a truncated list', () => {
+    expect(parseFilterChannels('#nl (23),#bot (a3)..')).toEqual(['#nl', '#bot'])
+    expect(parseFilterChannels('#nl (23),#bot (a3 hash)..')).toEqual(['#nl', '#bot'])
+    expect(parseFilterHashOnly('#nl (23),#bot (a3 hash)..')).toEqual(['#bot'])
+    expect(parseFilterPaths('A1B2,C3..')).toEqual(['A1B2', 'C3'])
+    expect(parseFilterWatch('Public (11),#bots (a3)..')).toEqual(['#bots'])
+  })
+
+  it('adds, keeps and switches the mode of an entry', () => {
+    const base = defaultFilterSettings()
+    base.channels = ['#a', '#b']
+    base.hashOnly = ['#b']
+    expect(buildFilterCommands(cloneFilterSettings(base), base)).toEqual([])
+
+    const next = cloneFilterSettings(base)
+    next.channels = ['#a', '#b', '#c', '#d']
+    next.hashOnly = ['#a', '#c']
+    expect(buildFilterCommands(next, base)).toEqual([
+      'filter channel add hash #a',  // key -> hash
+      'filter channel add #b',       // hash -> key
+      'filter channel add hash #c',
+      'filter channel add #d',
+    ])
+  })
+
+  it('removes a hash-only entry by its plain name', () => {
+    const base = defaultFilterSettings()
+    base.channels = ['#b']
+    base.hashOnly = ['#b']
+    const next = cloneFilterSettings(base)
+    next.channels = []
+    next.hashOnly = []
+    expect(buildFilterCommands(next, base)).toEqual(['filter channel remove #b'])
+  })
+
+  it('never sends "add hash" to firmware without it: that would block a channel named hash', () => {
+    const base = defaultFilterSettings()
+    base.channels = ['#a']
+    const next = cloneFilterSettings(base)
+    next.channels = ['#a', '#b']
+    next.hashOnly = ['#a', '#b']
+    expect(buildFilterCommands(next, base, { ...ALL_FILTER_FEATURES, channelHash: false }))
+      .toEqual(['filter channel add #b'])
+  })
+
+  it('clones hashOnly, also from settings saved before it existed', () => {
+    const a = defaultFilterSettings()
+    const b = cloneFilterSettings(a)
+    b.hashOnly.push('#x')
+    expect(a.hashOnly).toEqual([])
+    const old = { ...defaultFilterSettings() } as Partial<FilterSettings>
+    delete old.hashOnly
+    expect(cloneFilterSettings(old as FilterSettings).hashOnly).toEqual([])
+    expect(buildFilterCommands(old as FilterSettings, defaultFilterSettings())).toEqual([])
+  })
+
+  function fakeDevice(usage: string, list: string) {
+    const sent: string[] = []
+    const replies: Record<string, string> = {
+      filter: '> Filter on: Blocked [ Hops: 0 | Rate: 0 | Channel: 0 | Hash: 0 | Malformed: 0 ]',
+      'filter channel': usage,
+      'filter channel list': list,
+    }
+    return { sent, send: async (cmd: string) => { sent.push(cmd); return replies[cmd] ?? '> Filter: command error' } }
+  }
+
+  it('reads the mode from the device and detects support', async () => {
+    const dev = fakeDevice(CHANNEL_USAGE, '#nl (23),#bot (23 hash)')
+    const read = await readFilterFromDevice(dev.send)
+    expect(read?.settings.channels).toEqual(['#nl', '#bot'])
+    expect(read?.settings.hashOnly).toEqual(['#bot'])
+    expect(read?.features.channelHash).toBe(true)
+  })
+
+  it('detects firmware without it', async () => {
+    const dev = fakeDevice('> filter channel [list | add | remove] <#name | Public>', '#nl (23)')
+    const read = await readFilterFromDevice(dev.send)
+    expect(read?.features.channelHash).toBe(false)
+    expect(read?.settings.hashOnly).toEqual([])
+  })
+
+  it('survives a share round trip', () => {
+    const s = defaultFilterSettings()
+    s.channels = ['#a', '#b']
+    s.hashOnly = ['#b']
+    const back = parseSharedFilterSettings(serializeFilterSettings(s))
+    expect(back?.channels).toEqual(['#a', '#b'])
+    expect(back?.hashOnly).toEqual(['#b'])
+  })
+
+  it('repairs names saved by a toolbox that kept the marker', () => {
+    const back = parseSharedFilterSettings(JSON.stringify({ channels: ['#nl', '#bot (23 hash)'] }))
+    expect(back?.channels).toEqual(['#nl', '#bot'])
+    expect(back?.hashOnly).toEqual(['#bot'])
+  })
+
+  it('drops hashOnly names that are not blocked, and names the firmware refuses', () => {
+    const ok = '#' + 'a'.repeat(30)        // 31 bytes
+    const long = '#' + 'a'.repeat(31)      // 32 bytes
+    const umlauts = '#' + '\u00fc'.repeat(16) // 33 bytes, 17 characters
+    const back = parseSharedFilterSettings(JSON.stringify({
+      channels: [ok, long, umlauts], hashOnly: [ok, long, '#other', 7],
+    }))
+    expect(back?.channels).toEqual([ok])
+    expect(back?.hashOnly).toEqual([ok])
+    expect(isValidChannelName(ok)).toBe(true)
+    expect(isValidChannelName(long)).toBe(false)
+    expect(isValidChannelName(umlauts)).toBe(false)
+    expect(isValidChannelName('')).toBe(false)
+    expect(isValidChannelName('#a b')).toBe(false)
+  })
+
+  it('reads the spaced and the compact filter count reply', () => {
+    expect(parseFilterCount('[TYPE: HOPS, RATE]\n05: 2, 10')[5]).toEqual({ hops: 2, rate: 10 })
+    expect(parseFilterCount('[TYPE: HOPS,RATE]\n05: 2,10')[5]).toEqual({ hops: 2, rate: 10 })
   })
 })

@@ -28,6 +28,7 @@ export const PAYLOAD_TYPE_COUNT = PAYLOAD_TYPES.length
 
 // Firmware limits (Filter.h, FilterStats.h, PathBlock.h, SenderRules.h, MessageAge.h).
 export const FILTER_CHANNEL_MAX = 16
+export const FILTER_CHANNEL_LEN = 31 // bytes, including the '#'
 export const FILTER_PATH_MAX = 8
 export const FILTER_RULE_MAX = 8
 export const FILTER_WATCH_MAX = 4
@@ -55,6 +56,11 @@ export interface FilterSettings {
   enabled: boolean
   perType: PerTypePrefs[] // length 12, indexed by payload type
   channels: string[]
+  /**
+   * The entries of `channels` that match on the hash byte alone (`filter channel add
+   * hash`), so they also block every other channel that shares it. The rest match by key.
+   */
+  hashOnly: string[]
   minHashBytes: number
   malformed: boolean
   dryrun: boolean
@@ -75,6 +81,8 @@ export interface FilterSettings {
  */
 export interface FilterFeatures {
   soft: boolean
+  /** `filter channel add hash`. Without it that command blocks a channel named "hash". */
+  channelHash: boolean
   dryrun: boolean
   advert: boolean
   age: boolean
@@ -89,12 +97,12 @@ export interface FilterFeatures {
 }
 
 export const ALL_FILTER_FEATURES: FilterFeatures = {
-  soft: true, dryrun: true, advert: true, age: true, path: true, rules: true, companion: false,
+  soft: true, channelHash: true, dryrun: true, advert: true, age: true, path: true, rules: true, companion: false,
 }
 
 /** What the companion receive filter supports (meshcomod companion-v1.18.0.1-pre2). */
 export const COMPANION_FILTER_FEATURES: FilterFeatures = {
-  soft: false, dryrun: false, advert: false, age: true, path: true, rules: true, companion: true,
+  soft: false, channelHash: false, dryrun: false, advert: false, age: true, path: true, rules: true, companion: true,
 }
 
 const DEFAULT_HOPS = 8
@@ -120,6 +128,7 @@ export function defaultFilterSettings(): FilterSettings {
     enabled: false,
     perType: defaultPerType(),
     channels: [],
+    hashOnly: [],
     minHashBytes: 1,
     malformed: false,
     dryrun: false,
@@ -137,6 +146,7 @@ export function cloneFilterSettings(s: FilterSettings): FilterSettings {
     enabled: s.enabled,
     perType: s.perType.map(p => ({ ...p })),
     channels: [...s.channels],
+    hashOnly: [...(s.hashOnly ?? [])], // absent in settings saved before it existed
     minHashBytes: s.minHashBytes,
     malformed: s.malformed,
     dryrun: s.dryrun,
@@ -197,8 +207,13 @@ export function buildFilterCommands(
       cmds.push(`filter rate ${i} ${n.rateLimit} ${n.rateSecs}${soft > 0 ? ` ${soft}` : ''}`)
     }
   }
+  // Adding a listed channel again switches its mode.
+  const hashOnly = (s: FilterSettings, ch: string) => features.channelHash && (s.hashOnly ?? []).includes(ch)
   for (const ch of repeater ? next.channels : []) {
-    if (!base.channels.includes(ch)) cmds.push(`filter channel add ${ch}`)
+    const want = hashOnly(next, ch)
+    if (!base.channels.includes(ch) || want !== hashOnly(base, ch)) {
+      cmds.push(`filter channel add ${want ? 'hash ' : ''}${ch}`)
+    }
   }
   for (const ch of repeater ? base.channels : []) {
     if (!next.channels.includes(ch)) cmds.push(`filter channel remove ${ch}`)
@@ -279,18 +294,30 @@ export function parseFilterRate(reply: string): { limit: number; secs: number; s
   return out
 }
 
-/** Split a comma-separated list reply (`None` = empty), dropping `(hex)` / `: count` suffixes. */
-function parseNameList(reply: string): string[] {
-  const body = reply.replace(/^>\s*/, '').trim()
+/**
+ * Split a comma-separated list reply (`None` = empty). Entries that do not fit the
+ * reply are left out by the firmware, which then ends it with `..`.
+ */
+function listItems(reply: string): string[] {
+  const body = reply.replace(/^>\s*/, '').trim().replace(/\.\.$/, '')
   if (!body || /^none$/i.test(body)) return []
-  return body
-    .split(',')
-    .map(s => s.trim().replace(/\s*:\s*\d+.*$/, '').replace(/\s*\([0-9a-fA-F]{1,2}\)\s*$/, '').trim())
+  return body.split(',').map(s => s.trim()).filter(Boolean)
+}
+
+/** The names in a list reply, dropping `(hex)` / `(hex hash)` / `: count` suffixes. */
+function parseNameList(reply: string): string[] {
+  return listItems(reply)
+    .map(s => s.replace(/\s*:\s*\d+.*$/, '').replace(/\s*\([0-9a-fA-F]{1,2}(?: hash)?\)$/, '').trim())
     .filter(Boolean)
 }
 
 export function parseFilterChannels(reply: string): string[] {
   return parseNameList(reply)
+}
+
+/** The channels `filter channel list` marks as hash only: `#nl (23),#bot (23 hash)`. */
+export function parseFilterHashOnly(reply: string): string[] {
+  return parseNameList(listItems(reply).filter(s => /\([0-9a-fA-F]{1,2} hash\)$/.test(s)).join(','))
 }
 
 export function parseFilterHash(reply: string): number | null {
@@ -366,6 +393,8 @@ export interface FilterReplies {
   hops: string
   rate: string
   channels: string
+  /** Reply to a bare `filter channel`: the usage line, which names `add [hash]` if supported. */
+  channelUsage?: string
   hash: string
   malformed: string
   dryrun?: string
@@ -392,6 +421,7 @@ export function assembleFilterSettings(replies: FilterReplies): FilterSettings {
     }
   }
   s.channels = parseFilterChannels(replies.channels)
+  s.hashOnly = parseFilterHashOnly(replies.channels)
   const hash = parseFilterHash(replies.hash)
   if (hash !== null) s.minHashBytes = hash
   s.malformed = parseFilterMalformed(replies.malformed)
@@ -409,6 +439,7 @@ export function assembleFilterSettings(replies: FilterReplies): FilterSettings {
 export function detectFilterFeatures(replies: FilterReplies): FilterFeatures {
   return {
     soft: /LIMIT,SECS,SOFT/i.test(replies.rate),
+    channelHash: /add \[hash\]/i.test(replies.channelUsage ?? ''),
     dryrun: parseFilterDryrun(replies.dryrun ?? '') !== null,
     advert: parseFilterAdvert(replies.advert ?? '') !== null,
     age: parseFilterAge(replies.age ?? '') !== null,
@@ -445,6 +476,7 @@ export async function readFilterFromDevice(
     hops: await send('filter hops'),
     rate: await send('filter rate'),
     channels: await send('filter channel list'),
+    channelUsage: await send('filter channel'),
     hash: await send('filter hash'),
     malformed: await send('filter malformed'),
     dryrun: await send('filter dryrun'),
@@ -502,6 +534,11 @@ function cleanRules(v: unknown, maxLen: number): FilterRule[] {
   return out
 }
 
+/** True for a channel name the firmware stores whole: no spaces, at most 31 bytes. */
+export function isValidChannelName(name: string): boolean {
+  return name.length > 0 && !/\s/.test(name) && new TextEncoder().encode(name).length <= FILTER_CHANNEL_LEN
+}
+
 /** True for a path prefix the firmware accepts: 2-8 hex digits, whole bytes. */
 export function isValidPathPrefix(p: string): boolean {
   return /^(?:[0-9a-fA-F]{2}){1,4}$/.test(p)
@@ -544,7 +581,14 @@ export function parseSharedFilterSettings(text: string): FilterSettings | null {
   const age = clampInt(raw.ageMins, 0, FILTER_AGE_MAX_MINS)
   if (age !== null) s.ageMins = age
 
-  s.channels = cleanNames(raw.channels, FILTER_CHANNEL_MAX)
+  // Before the toolbox knew hash-only entries it read `#bot (23 hash)` as the name.
+  const marker = /^(\S+) \([0-9a-fA-F]{1,2} hash\)$/
+  const names = Array.isArray(raw.channels) ? raw.channels : []
+  const marked = names.flatMap(n => (typeof n === 'string' && marker.exec(n)?.[1]) || [])
+  s.channels = cleanNames(
+    names.map(n => (typeof n === 'string' ? n.replace(marker, '$1') : n)), FILTER_CHANNEL_MAX, isValidChannelName)
+  s.hashOnly = cleanNames(
+    [...(Array.isArray(raw.hashOnly) ? raw.hashOnly : []), ...marked], FILTER_CHANNEL_MAX, n => s.channels.includes(n))
   s.paths = cleanNames(raw.paths, FILTER_PATH_MAX, isValidPathPrefix).map(p => p.toUpperCase())
   s.watch = cleanNames(raw.watch, FILTER_WATCH_MAX, w => w.startsWith('#'))
   s.senders = cleanRules(raw.senders, FILTER_SENDER_LEN)
