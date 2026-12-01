@@ -30,7 +30,7 @@ export default function SerialConsole({ content, onSend, onClose }: Props) {
     <div className="serial-overlay">
       <div className="serial-overlay-header">
         <button className="btn" onClick={onClose}>← {t('flasher_close')}</button>
-        <span style={{ fontWeight: 600 }}>{t('flasher_console')}</span>
+        <span className="fw-600">{t('flasher_console')}</span>
       </div>
       <pre className="serial-console" ref={scrollRef}>{content}</pre>
       <div className="serial-input-row">

@@ -41,28 +41,34 @@ export function getRoleFwValue(
     ?? ''
 }
 
+const VERSION_LABEL = /^v?(\d+(?:\.\d+)*)(-[A-Za-z][\w.]*)?(.*)$/
+
 /**
- * Compare two version strings (e.g. "1.16.0" vs "1.9.0") so the newest sorts
- * first. Numeric segments are compared numerically (so 16 > 9), falling back to
- * a string compare for any non-numeric remainder.
+ * Compare two version labels ("1.16.0", "v1.18.0.1-dev – App update") so the newest
+ * sorts first. Numbers are compared numerically (16 > 9); a pre-release ("-dev") sorts
+ * below the stable release of the same version, so a list never opens on a dev build
+ * while its stable release exists. Anything else falls back to a string compare.
  */
 export function compareVersionsDesc(a: string, b: string): number {
-  const pa = a.split(/[.\-+]/)
-  const pb = b.split(/[.\-+]/)
-  const len = Math.max(pa.length, pb.length)
-  for (let i = 0; i < len; i++) {
-    const sa = pa[i] ?? ''
-    const sb = pb[i] ?? ''
-    const na = Number(sa)
-    const nb = Number(sb)
-    const bothNumeric = sa !== '' && sb !== '' && !Number.isNaN(na) && !Number.isNaN(nb)
-    if (bothNumeric) {
-      if (na !== nb) return nb - na
-    } else if (sa !== sb) {
-      return sb.localeCompare(sa)
-    }
+  const ma = a.match(VERSION_LABEL)
+  const mb = b.match(VERSION_LABEL)
+  if (!ma || !mb) return b.localeCompare(a)
+
+  const na = ma[1].split('.').map(Number)
+  const nb = mb[1].split('.').map(Number)
+  for (let i = 0; i < Math.max(na.length, nb.length); i++) {
+    const diff = (nb[i] ?? 0) - (na[i] ?? 0)
+    if (diff !== 0) return diff
   }
-  return 0
+
+  const preA = ma[2] ?? ''
+  const preB = mb[2] ?? ''
+  if (preA !== preB) {
+    if (!preA) return -1
+    if (!preB) return 1
+    return preB.localeCompare(preA, undefined, { numeric: true })
+  }
+  return mb[3].localeCompare(ma[3])
 }
 
 /** Sort version strings newest-first (latest version at the top). */
@@ -76,9 +82,12 @@ export function getFirmwarePath(file: { name: string }, staticPath: string, base
   return `${base}${staticPath}/${file.name}`
 }
 
+/**
+ * Base for firmware file names that are not absolute URLs. No list carries such a name
+ * any more, and the host no longer resolves (checked 2026-12-01), so this never serves
+ * a file. It stays because FlashOptions.tsx and useFlasher.ts still pass it along.
+ */
 export const FLASHER_BASE_URL = 'https://flasher.dutchmeshcore.nl'
-export const CONFIG_JSON_URL =
-  'https://raw.githubusercontent.com/Elektr0Vodka/flasher.dutchmeshcore.nl/main/config.json'
 
 /**
  * GitHub *release-asset* downloads (github.com/.../releases/download/...) don't send

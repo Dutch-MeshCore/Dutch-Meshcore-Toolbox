@@ -1,0 +1,153 @@
+/* Toolbox glue for the shared DMC shell (src/shell/, vendored from EU-Meshcore-Analyzer/Branding and hash-locked).
+   Loaded after the shell's fonts, tokens, base and shell stylesheets and before the toolbox's own
+   globals.css and devices.css. Nothing here restyles the shell: it only fits it into the React app.
+   Tokens only, no raw colours (src/test/colourRatchet.test.ts). */
+
+/* base.css makes <body> a flex column so the footer sits at the bottom of a short page. In the React
+   app the header, main and footer are children of #root, so #root carries that column. */
+#root {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-width: 0;
+}
+
+main {
+  flex: 1 0 auto;
+  min-width: 0;
+}
+
+/* <main> takes focus from the skip link (tabindex="-1"): it is a target, not a control, so no ring. */
+main:focus,
+main:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+/* Skip link: the first thing in the page, off screen until it has keyboard focus. */
+.skip-link {
+  position: absolute;
+  left: var(--gutter);
+  top: 8px;
+  z-index: 100;
+  padding: 8px 14px;
+  border-radius: var(--control-radius);
+  background: var(--primary);
+  color: var(--primary-ink);
+  font-family: var(--label-font);
+  font-size: var(--label-size);
+  letter-spacing: var(--label-spacing);
+  text-transform: var(--label-transform);
+  text-decoration: none;
+  transform: translateY(-300%);
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: none;
+  color: var(--primary-ink);
+}
+
+/* The toolbox mark is #dmc/toolbox (nav.toolbox.json), 90px wider than the sister sites' #dmc. From
+   1024px, where the full menu appears, up to the width at which brand, five menu items and the controls
+   fit in Dutch and German, the header has no room for the section label next to the mark, so it goes;
+   the section stays visible there as the highlighted menu item. (shell.css hides the label on a phone
+   itself, below 480px.) */
+@media (min-width: 1024px) and (max-width: 1239px) {
+  .navbar .brand-sub {
+    display: none;
+  }
+}
+
+/* The mega menus are full-width panels under the header: on a short window they scroll inside
+   themselves instead of running off the bottom of the screen. */
+.dd-menu.mega {
+  max-height: calc(100dvh - var(--header-h) - 1px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* shell.css gives the promo card rows but no column. On the sister sites every mega menu has an
+   "overview" link (.mega-all) that fills row 2 and so pushes the card into the last column; the toolbox
+   menus have no overview pages, and without that link the card lands in the first column. Name the
+   column, which is what the track sizes in shell.css mean. (Reported for the Branding repo.) */
+.mega-inner > .mega-card {
+  grid-column: -2 / -1;
+}
+
+/* ── Page wrapper (src/components/page/PageLayout.tsx) ───────────────────────────────────────────
+   One content width for every page. The channel browser and the flasher may use the shell's full
+   container width. */
+.page-content {
+  width: min(var(--page-w, 960px), calc(100% - 2 * var(--gutter)));
+}
+
+.page-head-actions {
+  margin-top: 16px;
+}
+
+/* ── 404 page (src/components/layout/NotFoundPage.tsx), built from base.css components ─────────── */
+.not-found-page {
+  padding-block: 48px 64px;
+}
+
+/* Own names, not .grid and .card: globals.css still has the channel browser's rules under those. */
+.not-found-groups {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  margin-top: 16px;
+}
+
+.not-found-group {
+  padding: 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+
+.not-found-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+/* ── LEGACY CONTENT SHIM ──────────────────────────────────────────────────────────────────────────
+   The toolbox pages were written against a global reset: no margins on paragraphs and headings,
+   inline labels, auto-width fields, wrapping table cells. base.css styles those bare elements for
+   pages built from its components (page-head, card, note, field, table-wrap). Until a page is rebuilt
+   on those components, its wrapper (.page or .device-page) keeps the old element defaults.
+   :where() holds the specificity at one element, so every class rule in globals.css still wins.
+   Remove a line here once no page under those wrappers depends on it. */
+:where(.page, .device-page) :is(p, h1, h2, h3) {
+  margin: 0;
+}
+
+/* The shell's display-size h1 is for a page-head; a legacy page title without its own size stays compact. */
+:where(.page, .device-page) h1 {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0;
+}
+
+:where(.page, .device-page) label {
+  display: inline;
+  margin-bottom: 0;
+  font-size: inherit;
+  font-weight: inherit;
+  color: inherit;
+}
+
+:where(.page, .device-page) :is(input, select, textarea) {
+  width: auto;
+  min-height: 0;
+}
+
+:where(.page, .device-page) :is(th, td) {
+  white-space: normal;
+}
+/* ── END OF LEGACY CONTENT SHIM ───────────────────────────────────────────────────────────────── */

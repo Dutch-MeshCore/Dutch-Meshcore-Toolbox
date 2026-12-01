@@ -62,7 +62,7 @@ export default function HardwareSettingsForm({ value, onChange }: Props) {
               </div>
               <div className="field-group">
                 <label>ESP-NOW secret</label>
-                <input type="password" value={value.bridgeSecret} maxLength={16}
+                <input type="password" value={value.bridgeSecret} maxLength={15}
                   onChange={e => patch(s => { s.bridgeSecret = e.target.value })} />
               </div>
             </div>

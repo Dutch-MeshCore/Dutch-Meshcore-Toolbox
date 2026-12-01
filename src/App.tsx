@@ -1,5 +1,7 @@
 import { HashRouter, Routes, Route, Navigate } from 'react-router-dom'
 import { LangProvider } from './hooks/useLang'
+import ShellLayout from './components/layout/ShellLayout'
+import NotFoundPage from './components/layout/NotFoundPage'
 import HomePage from './pages/HomePage'
 import IndexPage from './pages/IndexPage'
 import MqttCliPage from './pages/MqttCliPage'
@@ -14,11 +16,11 @@ import ChangelogPage from './pages/ChangelogPage'
 import CliWikiPage from './pages/CliWikiPage'
 import GettingStartedPage from './pages/GettingStartedPage'
 
-export default function App() {
+/** Every page renders inside the shared DMC shell (header, drawer, main, footer). */
+export function AppRoutes() {
   return (
-    <LangProvider>
-    <HashRouter>
-      <Routes>
+    <Routes>
+      <Route element={<ShellLayout />}>
         <Route path="/" element={<HomePage />} />
         <Route path="/channel-browser" element={<IndexPage />} />
         <Route path="/mqtt-cli" element={<MqttCliPage />} />
@@ -33,9 +35,18 @@ export default function App() {
         <Route path="/changelog" element={<ChangelogPage />} />
         <Route path="/cli-wiki" element={<CliWikiPage />} />
         <Route path="/getting-started" element={<GettingStartedPage />} />
-        <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
-    </HashRouter>
+        <Route path="*" element={<NotFoundPage />} />
+      </Route>
+    </Routes>
+  )
+}
+
+export default function App() {
+  return (
+    <LangProvider>
+      <HashRouter>
+        <AppRoutes />
+      </HashRouter>
     </LangProvider>
   )
 }

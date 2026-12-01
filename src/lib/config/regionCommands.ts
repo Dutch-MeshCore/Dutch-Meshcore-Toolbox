@@ -225,6 +225,15 @@ export function isDcGateSupportedReply(reply: string): boolean {
   return v === 'on' || v === 'off'
 }
 
+/**
+ * True when the firmware really gates, not only stores the setting. Room servers share the
+ * CLI that answers `get dc.gate`, and fall back to it for `get dc.gate.status`; only a
+ * repeater has the gating code and answers with the live duty cycle.
+ */
+export function isDcGateImplemented(gateReply: string, statusReply: string): boolean {
+  return isDcGateSupportedReply(gateReply) && /\bgate level\b/i.test(statusReply)
+}
+
 /** Parse bare `region home` reply ' home is <name>' (' home is *' means unset). */
 export function parseRegionHome(reply: string): string | null {
   const m = reply.match(/home is(?:\s+now)?\s+(.+?)\s*$/i)

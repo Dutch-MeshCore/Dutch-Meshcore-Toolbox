@@ -1,10 +1,10 @@
 /**
- * CORS proxy for GitHub release assets — Cloudflare Pages Function.
+ * CORS proxy for GitHub release assets – Cloudflare Pages Function.
  *
  * Served same-origin at `/fw-proxy` on the toolbox domain, so the in-browser
  * flasher can `fetch()` release-hosted firmware. (GitHub release downloads don't
  * send `Access-Control-Allow-Origin`; same-origin means the browser applies no
- * CORS at all — the CORS headers below are belt-and-suspenders.)
+ * CORS at all – the CORS headers below are belt-and-suspenders.)
  *
  * NOT an open proxy: only `https://github.com/<org>/<repo>/releases/download/...`
  * URLs are allowed.

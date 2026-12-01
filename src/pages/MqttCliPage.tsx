@@ -1,12 +1,16 @@
-import { useEffect, useMemo, useState } from 'react'
-import { useLocation } from 'react-router-dom'
-import Navbar from '../components/layout/Navbar'
+import { useMemo, useState } from 'react'
 import { useLang } from '../hooks/useLang'
-import { useToast } from '../hooks/useToast'
-import Toast from '../components/ui/Toast'
+import PageHead from '../components/page/PageHead'
+import PageLayout from '../components/page/PageLayout'
+import Freshness from '../components/page/Freshness'
+import SectionHeading from '../components/page/SectionHeading'
+import CopyButton from '../components/page/CopyButton'
+import HelpCmdTables, { type HelpGroup } from '../components/page/HelpCmdTables'
+import type { PageSection } from '../lib/siteSearch'
+import type { Lang } from '../i18n'
 import { parseServerUrl } from '../utils/mqttUtils'
-
-type AuthMode = 'none' | 'jwt' | 'token' | 'pass'
+import { LINKS } from '../data/links'
+import { FIRMWARE_DEFAULT_SLOTS, MQTT_CLI_PRESETS as PRESETS, type MqttCliPreset as Preset } from '../data/mqtt'
 
 interface CustomConfig {
   server: string
@@ -18,32 +22,6 @@ interface CustomConfig {
   password: string
   topic: string
 }
-
-interface Preset {
-  id: string
-  label: string
-  auth: AuthMode
-  needsIata: boolean
-  region: string
-}
-
-const PRESETS: Preset[] = [
-  { id: 'none', label: 'None (disabled)', auth: 'none', needsIata: false, region: '' },
-  { id: 'dutchmeshcore-1', label: 'DutchMeshCore 1', auth: 'jwt', needsIata: true, region: 'NL' },
-  { id: 'dutchmeshcore-2', label: 'DutchMeshCore 2', auth: 'jwt', needsIata: true, region: 'NL' },
-  { id: 'analyzer-us', label: 'Analyzer US (LetsMesh)', auth: 'jwt', needsIata: true, region: 'US' },
-  { id: 'analyzer-eu', label: 'Analyzer EU (LetsMesh)', auth: 'jwt', needsIata: true, region: 'EU' },
-  { id: 'meshmapper', label: 'MeshMapper', auth: 'jwt', needsIata: true, region: 'Global' },
-  { id: 'meshrank', label: 'MeshRank', auth: 'token', needsIata: false, region: 'Global' },
-  { id: 'waev', label: 'WAEV', auth: 'jwt', needsIata: true, region: 'AU' },
-  { id: 'meshomatic', label: 'MeshOmatic (US East)', auth: 'jwt', needsIata: true, region: 'US' },
-  { id: 'cascadiamesh', label: 'CascadiaMesh', auth: 'jwt', needsIata: true, region: 'US' },
-  { id: 'tennmesh', label: 'TennMesh', auth: 'pass', needsIata: true, region: 'US' },
-  { id: 'nashmesh', label: 'NashMe.sh', auth: 'pass', needsIata: true, region: 'US' },
-  { id: 'chimesh', label: 'ChiMesh', auth: 'jwt', needsIata: true, region: 'US' },
-  { id: 'meshat.se', label: 'Meshat.se', auth: 'pass', needsIata: true, region: 'SE' },
-  { id: 'custom', label: 'Custom', auth: 'none', needsIata: false, region: '' },
-]
 
 const AIRPORTS = [
   ['AMS', 'Schiphol Airport'],
@@ -65,14 +43,13 @@ const AIRPORTS = [
 
 const copy = {
   nl: {
-    title: 'MeshCore MQTT Instelling',
     sub: 'Stel je MQTT-slots in en krijg kant-en-klare CLI-opdrachten voor je node.',
     bannerTitle: 'DutchMeshCore Firmware',
     bannerSub: 'Deze tool is afgestemd op de DutchMeshCore MQTT-firmware en het Nederlandse meshnetwerk.',
     stepsTitle: 'Hoe gebruik je deze tool',
     steps: 'Kies een IATA-luchthavencode, kies de MQTT-presets die je wil inschakelen, vul tokens in waar nodig en kopieer de gegenereerde opdrachten naar de MeshCore CLI.',
     defaultsTitle: 'Standaard slots',
-    defaults: 'DutchMeshCore firmware gebruikt standaard slot 1 voor dutchmeshcore-1 en slot 2 voor dutchmeshcore-2. Meestal hoef je alleen je IATA-code te zetten.',
+    defaults: 'DutchMeshCore firmware gebruikt standaard slot 1 voor dutchmeshcore-1, slot 2 voor dutchmeshcore-2 en slot 3 voor meshcore-analyzer-eu. Meestal hoef je alleen je IATA-code te zetten.',
     beta: 'Gegenereerde opdrachten kunnen onvolledig of onjuist zijn. Controleer altijd de uitvoer voordat je deze toepast op je node.',
     privacy: 'Deze pagina slaat niets op en verstuurt niets. Alles wordt alleen lokaal gebruikt om opdrachten te genereren.',
     global: 'Algemene instellingen',
@@ -89,18 +66,13 @@ const copy = {
     emailHint: 'Optioneel, voor eigendomsverificatie of observermeldingen.',
     slots: 'MQTT-slots (1-6)',
     slotWarningTitle: 'Experimentele slots 3-6',
-    slotWarning: 'Slots 3 tot en met 6 werken alleen op modules met PSRAM wanneer je zelf firmware bouwt met -D MAX_MQTT_BROKERS=6. Deze ondersteuning is zeer experimenteel.',
+    slotWarning: 'Met PSRAM kun je 6 slots instellen, waarvan er 5 tegelijk actief zijn. Zonder PSRAM zijn er 2 tegelijk actief en worden slots 4 tot en met 6 niet gebruikt; de instelling blijft bewaard. Een eigen build is niet nodig.',
     output: 'Gegenereerde opdrachten',
     copyAll: 'Alles kopiëren',
-    copy: 'Kopieer',
-    copied: 'Gekopieerd!',
     empty: 'Selecteer een preset om opdrachten te genereren.',
     token: 'Token',
     tokenHint: 'Haal je MeshRank-token op via',
-    copiedAll: 'Alle opdrachten gekopieerd!',
-    nothing: 'Nog niets om te kopiëren.',
     help: 'Commandoreferentie',
-    footer: 'MeshCore MQTT Insteltool - 2026',
     customServer: 'Server-URL',
     customServerHint: 'Volledige broker-URL inclusief pad, bijv. wss://my-broker.example.com:443/mqtt',
     customPort: 'Poort',
@@ -114,18 +86,15 @@ const copy = {
     customPassword: 'Wachtwoord',
     customTopic: 'Aangepast topic (optioneel)',
     customTopicHint: 'Placeholders: {iata} {device} {token} {type}',
-    noFreeSlot: 'Geen vrij slot – kies er handmatig een',
-    brokerApplied: 'Toegepast op slot {n}',
   },
   en: {
-    title: 'MeshCore MQTT Setup',
     sub: 'Configure MQTT slots and get ready-to-paste CLI commands for your node.',
     bannerTitle: 'DutchMeshCore Firmware',
     bannerSub: 'This tool is tailored for DutchMeshCore MQTT firmware and the Dutch mesh network.',
     stepsTitle: 'How to use this tool',
     steps: 'Choose an IATA airport code, pick the MQTT presets you want to enable, fill tokens where needed, and copy the generated commands into the MeshCore CLI.',
     defaultsTitle: 'Default slots',
-    defaults: 'DutchMeshCore firmware uses slot 1 for dutchmeshcore-1 and slot 2 for dutchmeshcore-2 by default. Usually you only need to set your IATA code.',
+    defaults: 'DutchMeshCore firmware uses slot 1 for dutchmeshcore-1, slot 2 for dutchmeshcore-2 and slot 3 for meshcore-analyzer-eu by default. Usually you only need to set your IATA code.',
     beta: 'Generated commands may be incomplete or incorrect. Always review the output before applying it to your node.',
     privacy: 'This page does not store or send anything. Everything is only used locally to generate commands.',
     global: 'Global settings',
@@ -142,18 +111,13 @@ const copy = {
     emailHint: 'Optional, for ownership verification or observer notifications.',
     slots: 'MQTT slots (1-6)',
     slotWarningTitle: 'Experimental slots 3-6',
-    slotWarning: 'Slots 3 through 6 only work on modules with PSRAM when you build your own firmware with -D MAX_MQTT_BROKERS=6. This support is highly experimental.',
+    slotWarning: 'With PSRAM you can set 6 slots, 5 of them active at a time. Without PSRAM 2 are active at a time and slots 4 through 6 are not used; the setting is kept. No custom build is needed.',
     output: 'Generated commands',
     copyAll: 'Copy all',
-    copy: 'Copy',
-    copied: 'Copied!',
     empty: 'Select a preset to generate commands.',
     token: 'Token',
     tokenHint: 'Get your MeshRank token at',
-    copiedAll: 'All commands copied!',
-    nothing: 'Nothing to copy yet.',
     help: 'Command reference',
-    footer: 'MeshCore MQTT Setup Tool - 2026',
     customServer: 'Server URL',
     customServerHint: 'Full broker URL including path, e.g. wss://my-broker.example.com:443/mqtt',
     customPort: 'Port',
@@ -167,18 +131,15 @@ const copy = {
     customPassword: 'Password',
     customTopic: 'Custom topic (optional)',
     customTopicHint: 'Placeholders: {iata} {device} {token} {type}',
-    noFreeSlot: 'No free slot – select one manually',
-    brokerApplied: 'Applied to slot {n}',
   },
   de: {
-    title: 'MeshCore MQTT-Einrichtung',
     sub: 'Konfiguriere MQTT-Slots und erhalte fertige CLI-Befehle zum Einfügen für deinen Knoten.',
     bannerTitle: 'DutchMeshCore Firmware',
     bannerSub: 'Dieses Tool ist auf die DutchMeshCore MQTT-Firmware und das niederländische Meshnetzwerk abgestimmt.',
     stepsTitle: 'So benutzt du dieses Tool',
     steps: 'Wähle einen IATA-Flughafencode, wähle die MQTT-Presets, die du aktivieren möchtest, trage Tokens ein, wo nötig, und kopiere die generierten Befehle in die MeshCore CLI.',
     defaultsTitle: 'Standard-Slots',
-    defaults: 'DutchMeshCore Firmware verwendet standardmäßig Slot 1 für dutchmeshcore-1 und Slot 2 für dutchmeshcore-2. Meistens musst du nur deinen IATA-Code festlegen.',
+    defaults: 'DutchMeshCore Firmware verwendet standardmäßig Slot 1 für dutchmeshcore-1, Slot 2 für dutchmeshcore-2 und Slot 3 für meshcore-analyzer-eu. Meistens musst du nur deinen IATA-Code festlegen.',
     beta: 'Generierte Befehle können unvollständig oder falsch sein. Überprüfe die Ausgabe immer, bevor du sie auf deinen Knoten anwendest.',
     privacy: 'Diese Seite speichert und sendet nichts. Alles wird nur lokal verwendet, um Befehle zu generieren.',
     global: 'Globale Einstellungen',
@@ -195,18 +156,13 @@ const copy = {
     emailHint: 'Optional, zur Eigentumsprüfung oder für observer-Benachrichtigungen.',
     slots: 'MQTT-Slots (1-6)',
     slotWarningTitle: 'Experimentelle Slots 3-6',
-    slotWarning: 'Slots 3 bis 6 funktionieren nur auf Modulen mit PSRAM, wenn du deine eigene Firmware mit -D MAX_MQTT_BROKERS=6 baust. Diese Unterstützung ist hochgradig experimentell.',
+    slotWarning: 'Mit PSRAM lassen sich 6 Slots einstellen, 5 davon gleichzeitig aktiv. Ohne PSRAM sind 2 gleichzeitig aktiv und die Slots 4 bis 6 werden nicht benutzt; die Einstellung bleibt gespeichert. Ein eigener Build ist nicht nötig.',
     output: 'Generierte Befehle',
     copyAll: 'Alle kopieren',
-    copy: 'Kopieren',
-    copied: 'Kopiert!',
     empty: 'Wähle ein Preset, um Befehle zu generieren.',
     token: 'Token',
     tokenHint: 'Hol dir deinen MeshRank-Token unter',
-    copiedAll: 'Alle Befehle kopiert!',
-    nothing: 'Noch nichts zum Kopieren.',
     help: 'Befehlsreferenz',
-    footer: 'MeshCore MQTT-Einrichtungstool - 2026',
     customServer: 'Server-URL',
     customServerHint: 'Vollständige broker-URL inklusive Pfad, z. B. wss://my-broker.example.com:443/mqtt',
     customPort: 'Port',
@@ -220,32 +176,97 @@ const copy = {
     customPassword: 'Passwort',
     customTopic: 'Benutzerdefiniertes Topic (optional)',
     customTopicHint: 'Platzhalter: {iata} {device} {token} {type}',
-    noFreeSlot: 'Kein freier Slot – wähle manuell einen aus',
-    brokerApplied: 'Auf Slot {n} angewendet',
   },
 }
 
 function normalizeIata(value: string) {
-  return value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8)
+  return value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 3)
 }
 
-function authBadge(auth: AuthMode) {
+function authBadge(auth: Preset['auth']) {
   if (auth === 'jwt') return ['badge-jwt', 'JWT']
   if (auth === 'token') return ['badge-token', 'Token']
   if (auth === 'pass') return ['badge-pass', 'User/Pass']
   return ['badge-none', 'none']
 }
 
-export default function MqttCliPage() {
-  const { lang } = useLang()
+/** The sections of the page: language-independent ids, titles in the chosen language (also used by the search). */
+const SECTION_KEYS = [['settings', 'global'], ['slots', 'slots'], ['commands', 'output']] as const
+
+/** Comment lines in the generated commands. */
+const COMMENTS = {
+  iata: { nl: 'Stel je IATA-code in', en: 'Set your IATA code', de: 'IATA-Code festlegen' },
+  email: { nl: 'Stel je e-mailadres in', en: 'Set your email address', de: 'E-Mail-Adresse festlegen' },
+  recommended: { nl: 'Aanbevolen observer-instellingen', en: 'Recommended observer settings', de: 'Empfohlene Observer-Einstellungen' },
+  reboot: { nl: 'Herstart om instellingen toe te passen', en: 'Reboot to apply settings', de: 'Neustart, um Einstellungen zu übernehmen' },
+}
+
+/** The command reference of the help dialog. */
+const HELP_GROUPS: HelpGroup[] = [
+  {
+    title: { nl: 'Algemeen MQTT', en: 'Global MQTT', de: 'Globales MQTT' },
+    rows: [
+      { cmd: 'set mqtt.iata <code>', text: { nl: 'IATA-luchthavencode (automatisch hoofdletters).', en: 'IATA airport code (auto-uppercased).', de: 'IATA-Flughafencode (automatisch Großbuchstaben).' } },
+      { cmd: 'set mqtt.email <email>', text: { nl: 'E-mailadres eigenaar.', en: 'Owner email address.', de: 'E-Mail-Adresse des Eigentümers.' } },
+      { cmd: 'set mqtt.origin <name>', text: { nl: 'Overschrijft de origin-naam.', en: 'Overrides the origin name.', de: 'Überschreibt den origin-Namen.' } },
+      { cmd: 'set mqtt.status <on|off>', text: { nl: 'Schakel statuspublicatie in/uit.', en: 'Enable/disable status publishing.', de: 'Statusveröffentlichung aktivieren/deaktivieren.' } },
+      { cmd: 'set mqtt.packets <on|off>', text: { nl: 'Schakel pakket-uplinking in/uit.', en: 'Enable/disable packet uplinking.', de: 'Paket-Uplinking aktivieren/deaktivieren.' } },
+      { cmd: 'set mqtt.raw <on|off>', text: { nl: 'Schakel raw frame-uplinking in/uit.', en: 'Enable/disable raw frame uplinking.', de: 'Raw-Frame-Uplinking aktivieren/deaktivieren.' } },
+      { cmd: 'set mqtt.rx <on|off>', text: { nl: 'Uplink ontvangen (RX) pakketten.', en: 'Uplink received (RX) packets.', de: 'Empfangene (RX) Pakete per Uplink senden.' } },
+      { cmd: 'set mqtt.tx <on|off|advert>', text: { nl: 'Uplink verzonden (TX) pakketten.', en: 'Uplink transmitted (TX) packets.', de: 'Gesendete (TX) Pakete per Uplink senden.' } },
+      { cmd: 'set mqtt.interval <minutes>', text: { nl: 'Status publicatie-interval (1–60 min).', en: 'Status publish interval (1–60 min).', de: 'Intervall der Statusveröffentlichung (1–60 min).' } },
+    ],
+  },
+  {
+    title: { nl: 'Per slot', en: 'Per slot', de: 'Pro Slot' },
+    rows: [
+      { cmd: 'set mqtt<N>.preset <name>', text: { nl: 'Kiest de preset voor slot N.', en: 'Selects the preset for slot N.', de: 'Wählt das preset für Slot N.' } },
+      { cmd: 'set mqtt<N>.token <token>', text: { nl: 'Per-slot token (bijv. MeshRank).', en: 'Per-slot token (e.g. MeshRank).', de: 'Token pro Slot (z. B. MeshRank).' } },
+      { cmd: 'get mqtt.presets', text: { nl: 'Toont alle beschikbare presets.', en: 'Lists all available presets.', de: 'Listet alle verfügbaren presets auf.' } },
+    ],
+  },
+  {
+    title: { nl: 'Aangepast slot (preset: custom)', en: 'Custom slot (preset: custom)', de: 'Benutzerdefinierter Slot (preset: custom)' },
+    rows: [
+      { cmd: 'set mqtt<N>.server <url>', text: { nl: 'Broker-URL.', en: 'Broker URL.', de: 'Broker-URL.' } },
+      { cmd: 'set mqtt<N>.port <port>', text: { nl: 'Broker-poort (1–65535).', en: 'Broker port (1–65535).', de: 'Broker-Port (1–65535).' } },
+      { cmd: 'set mqtt<N>.audience <host>', text: { nl: 'JWT-audience (Ed25519-authenticatie). Leegmaken → gebruiker/wachtwoord.', en: 'JWT audience (Ed25519 auth). Clear to revert to user/pass.', de: 'JWT-Audience (Ed25519-Authentifizierung). Leeren → Benutzer/Passwort.' } },
+      { cmd: 'set mqtt<N>.username <user>', text: { nl: 'Gebruikersnaam (gebruiker/wachtwoord).', en: 'Username (user/pass auth).', de: 'Benutzername (Benutzer/Passwort).' } },
+      { cmd: 'set mqtt<N>.password <pass>', text: { nl: 'Wachtwoord (gebruiker/wachtwoord).', en: 'Password (user/pass auth).', de: 'Passwort (Benutzer/Passwort).' } },
+      { cmd: 'set mqtt<N>.topic <template>', text: { nl: 'Aangepast topic-template. Placeholders: {iata} {device} {token} {type}.', en: 'Custom topic template. Placeholders: {iata} {device} {token} {type}.', de: 'Benutzerdefiniertes Topic-Template. Platzhalter: {iata} {device} {token} {type}.' } },
+    ],
+  },
+  {
+    title: 'WiFi',
+    rows: [
+      { cmd: 'set wifi.ssid <ssid>', text: { nl: 'WiFi-netwerknaam.', en: 'WiFi network name.', de: 'WiFi-Netzwerkname.' } },
+      { cmd: 'set wifi.pwd <password>', text: { nl: 'WiFi-wachtwoord.', en: 'WiFi password.', de: 'WiFi-Passwort.' } },
+      { cmd: 'set wifi.powersave <none|min|max>', text: { nl: 'WiFi energiebesparing.', en: 'WiFi power saving mode.', de: 'WiFi-Energiesparmodus.' } },
+      { cmd: 'set wifi.ipv6 <on|off>', text: { nl: 'WiFi IPv6: MQTT verbindt eerst via IPv6, terugval op IPv4 (standaard on).', en: 'WiFi IPv6: MQTT connects IPv6-first with IPv4 fallback (default on).', de: 'WiFi-IPv6: MQTT verbindet zuerst über IPv6, Rückfall auf IPv4 (Standard on).' } },
+    ],
+  },
+  {
+    title: { nl: 'Operationeel', en: 'Operational', de: 'Betrieb' },
+    rows: [
+      { cmd: 'reboot', text: { nl: 'Herstart de node om instellingen toe te passen.', en: 'Reboot the node to apply settings.', de: 'Startet den Knoten neu, um Einstellungen zu übernehmen.' } },
+    ],
+  },
+]
+
+export function pageSections(lang: Lang): PageSection[] {
   const c = copy[lang]
-  const { toasts, toast } = useToast()
+  return SECTION_KEYS.map(([id, key]) => ({ id, title: c[key] }))
+}
+
+export default function MqttCliPage() {
+  const { lang, t } = useLang()
+  const c = copy[lang]
   const [iataSelect, setIataSelect] = useState('')
   const [iataCustom, setIataCustom] = useState('')
   const [wifiSsid, setWifiSsid] = useState('')
   const [wifiPassword, setWifiPassword] = useState('')
   const [email, setEmail] = useState('')
-  const [slots, setSlots] = useState(['dutchmeshcore-1', 'dutchmeshcore-2', 'none', 'none', 'none', 'none'])
+  const [slots, setSlots] = useState([...FIRMWARE_DEFAULT_SLOTS])
   const [tokens, setTokens] = useState(['', '', '', '', '', ''])
   const emptyCustomConfig = (): CustomConfig => ({
     server: '', port: '', authMode: 'none',
@@ -254,24 +275,7 @@ export default function MqttCliPage() {
   const [customConfigs, setCustomConfigs] = useState<CustomConfig[]>(
     Array.from({ length: 6 }, emptyCustomConfig)
   )
-  const [copiedLine, setCopiedLine] = useState<number | null>(null)
   const [helpOpen, setHelpOpen] = useState(false)
-
-  const location = useLocation()
-
-  useEffect(() => {
-    const prefill = (location.state as { prefill?: Partial<CustomConfig> })?.prefill
-    if (!prefill) return
-    const firstFree = slots.findIndex(s => s === 'none')
-    if (firstFree === -1) {
-      toast(c.noFreeSlot, 'err')
-      return
-    }
-    updateSlot(firstFree, 'custom')
-    updateCustomConfig(firstFree, prefill)
-    toast(c.brokerApplied.replace('{n}', String(firstFree + 1)), 'ok')
-    window.history.replaceState({}, '')
-  }, []) // eslint-disable-line react-hooks/exhaustive-deps – intentionally runs once on mount
 
   const presetMap = useMemo(() => Object.fromEntries(PRESETS.map(p => [p.id, p])) as Record<string, Preset>, [])
   const iata = iataSelect === 'other' ? normalizeIata(iataCustom) : iataSelect
@@ -279,8 +283,10 @@ export default function MqttCliPage() {
   const commands = useMemo(() => {
     const lines: Array<{ type: 'comment' | 'cmd'; text: string }> = []
     const active = slots.map((id, idx) => ({ preset: presetMap[id], idx })).filter(s => s.preset.id !== 'none')
+    // Choosing None for a slot the firmware fills by default has to switch it off.
+    const turnedOff = slots.map((id, idx) => ({ id, idx })).filter(s => s.id === 'none' && FIRMWARE_DEFAULT_SLOTS[s.idx] !== 'none')
     const hasWifi = wifiSsid.trim() !== '' || wifiPassword.trim() !== ''
-    if (active.length === 0 && !hasWifi && !email.trim()) return lines
+    if (active.length === 0 && turnedOff.length === 0 && !hasWifi && !email.trim()) return lines
 
     if (hasWifi) {
       lines.push({ type: 'comment', text: c.wifiSection })
@@ -289,17 +295,17 @@ export default function MqttCliPage() {
     }
 
     if (active.some(s => s.preset.needsIata)) {
-      lines.push({ type: 'comment', text: lang === 'de' ? 'IATA-Code festlegen' : lang === 'nl' ? 'Stel je IATA-code in' : 'Set your IATA code' })
+      lines.push({ type: 'comment', text: COMMENTS.iata[lang] })
       lines.push({ type: 'cmd', text: `set mqtt.iata ${iata || 'XXX'}` })
     }
 
     if (email.trim()) {
-      lines.push({ type: 'comment', text: lang === 'de' ? 'E-Mail-Adresse festlegen' : lang === 'nl' ? 'Stel je e-mailadres in' : 'Set your email address' })
+      lines.push({ type: 'comment', text: COMMENTS.email[lang] })
       lines.push({ type: 'cmd', text: `set mqtt.email ${email.trim()}` })
     }
 
     if (active.length > 0) {
-      lines.push({ type: 'comment', text: lang === 'de' ? 'Empfohlene Observer-Einstellungen' : lang === 'nl' ? 'Aanbevolen observer-instellingen' : 'Recommended observer settings' })
+      lines.push({ type: 'comment', text: COMMENTS.recommended[lang] })
       lines.push({ type: 'cmd', text: 'set mqtt.status on' })
       lines.push({ type: 'cmd', text: 'set mqtt.raw on' })
       lines.push({ type: 'cmd', text: 'set mqtt.interval 1' })
@@ -325,7 +331,12 @@ export default function MqttCliPage() {
       }
     }
 
-    lines.push({ type: 'comment', text: lang === 'de' ? 'Neustart, um Einstellungen zu übernehmen' : lang === 'nl' ? 'Herstart om instellingen toe te passen' : 'Reboot to apply settings' })
+    for (const { idx } of turnedOff) {
+      lines.push({ type: 'comment', text: `Slot ${idx + 1} - ${presetMap.none.label}` })
+      lines.push({ type: 'cmd', text: `set mqtt${idx + 1}.preset none` })
+    }
+
+    lines.push({ type: 'comment', text: COMMENTS.reboot[lang] })
     lines.push({ type: 'cmd', text: 'reboot' })
     return lines
   }, [c.wifiSection, customConfigs, email, iata, lang, presetMap, slots, tokens, wifiSsid, wifiPassword])
@@ -353,26 +364,12 @@ export default function MqttCliPage() {
     )
   }
 
-  async function copyCommand(text: string, index: number) {
-    await navigator.clipboard.writeText(text)
-    setCopiedLine(index)
-    window.setTimeout(() => setCopiedLine(null), 1500)
-  }
-
-  async function copyAll() {
-    const lines = commands.filter(line => line.type === 'cmd').map(line => line.text)
-    if (lines.length === 0) {
-      toast(c.nothing, 'err')
-      return
-    }
-    await navigator.clipboard.writeText(lines.join('\n'))
-    toast(c.copiedAll, 'ok')
-  }
+  const copyAllText = commands.filter(line => line.type === 'cmd').map(line => line.text).join('\n')
 
   return (
     <>
-      <Navbar />
-      <main className="page mqtt-page">
+      <PageLayout>
+        <PageHead lead={c.sub} />
         <div className="fw-banner">
           <span className="fw-banner-icon">🇳🇱</span>
           <div className="fw-banner-text">
@@ -387,40 +384,36 @@ export default function MqttCliPage() {
           <span className="beta-banner-text"><strong>Beta – </strong>{c.beta}</span>
         </div>
 
-        <div className="header">
-          <h1>{c.title}</h1>
-          <p>{c.sub}</p>
-        </div>
 
         <details className="info-panel" open>
           <summary><span>{c.stepsTitle}</span><span className="arrow">▼</span></summary>
           <div className="info-panel-body">
-            <div className="info-box">
+            <div className="note">
               <h4>{c.stepsTitle}</h4>
               <p>{c.steps}</p>
             </div>
-            <div className="info-box warn">
+            <div className="note warn">
               <h4>{c.defaultsTitle}</h4>
               <p>{c.defaults}</p>
             </div>
-            <div className="info-box">
+            <div className="note">
               <h4>Links</h4>
               <div className="quick-links">
                 <a className="quick-link" href="https://www.iata.org/en/publications/directories/code-search/" target="_blank" rel="noopener noreferrer">IATA</a>
                 <a className="quick-link" href="https://meshrank.net" target="_blank" rel="noopener noreferrer">MeshRank</a>
-                <a className="quick-link" href="https://flasher.meshcore.io/" target="_blank" rel="noopener noreferrer">MeshCore Flasher</a>
+                <a className="quick-link" href={LINKS.meshcoreFlasher.url} target="_blank" rel="noopener noreferrer">MeshCore Flasher</a>
                 <a className="quick-link" href="https://github.com/Dutch-MeshCore/MeshCore" target="_blank" rel="noopener noreferrer">Firmware Repo</a>
               </div>
             </div>
           </div>
         </details>
 
-        <div className="info-box privacy-box">
+        <div className="note privacy-box">
           <span>🔒</span>
           <p>{c.privacy}</p>
         </div>
 
-        <p className="section-title">{c.global}</p>
+        <SectionHeading id="settings" className="section-title">{c.global}</SectionHeading>
         <div className="global-card">
           <div className="global-wifi-row">
             <div className="field-group">
@@ -455,8 +448,8 @@ export default function MqttCliPage() {
           </div>
         </div>
 
-        <p className="section-title">{c.slots}</p>
-        <div className="info-box warn slot-warning">
+        <SectionHeading id="slots" className="section-title">{c.slots}</SectionHeading>
+        <div className="note warn slot-warning">
           <h4>{c.slotWarningTitle}</h4>
           <p>{c.slotWarning}</p>
         </div>
@@ -594,12 +587,14 @@ export default function MqttCliPage() {
           })}
         </div>
 
+        <Freshness facts={PRESETS} />
+
         <div className="output-section">
           <div className="output-header">
-            <p className="section-title">{c.output}</p>
+            <SectionHeading id="commands" className="section-title">{c.output}</SectionHeading>
             <div className="output-actions">
               <button className="icon-btn" onClick={() => setHelpOpen(true)} title={c.help}>?</button>
-              <button className="btn btn-accent" onClick={copyAll}>{c.copyAll}</button>
+              <CopyButton variant="primary" label={c.copyAll} text={copyAllText} disabled={copyAllText === ''} />
             </div>
           </div>
           <div className="output-box">
@@ -610,87 +605,28 @@ export default function MqttCliPage() {
             ) : (
               <div key={index} className="cmd-line">
                 <code>{line.text}</code>
-                <button className={`btn btn-sm${copiedLine === index ? ' copied' : ''}`} onClick={() => copyCommand(line.text, index)}>
-                  {copiedLine === index ? c.copied : c.copy}
-                </button>
+                <CopyButton text={line.text} />
               </div>
             ))}
           </div>
         </div>
 
-        <footer className="site-footer">
-          <a href="https://dutchmeshcore.nl" target="_blank" rel="noopener noreferrer">DutchMeshCore.nl</a>
-          {' '}– <a href="https://github.com/Dutch-MeshCore/Dutch-Meshcore-Toolbox" target="_blank" rel="noopener noreferrer">Toolbox Repo</a>
-          {' '}– {c.footer}
-        </footer>
-      </main>
+      </PageLayout>
 
       {helpOpen && (
         <div className="help-overlay open" role="dialog" aria-modal="true" onClick={event => { if (event.target === event.currentTarget) setHelpOpen(false) }}>
           <div className="help-dialog">
             <div className="help-dialog-head">
               <h3>{c.help}</h3>
-              <button className="help-close-btn" onClick={() => setHelpOpen(false)} aria-label="Close">×</button>
+              <button className="help-close-btn" onClick={() => setHelpOpen(false)} aria-label={t('close')}>×</button>
             </div>
             <div className="help-body">
-              <p className="help-section-title">{lang === 'de' ? 'Globales MQTT' : lang === 'nl' ? 'Algemeen MQTT' : 'Global MQTT'}</p>
-              <table className="help-cmd-table">
-                <tbody>
-                  <tr><td><code>set mqtt.iata &lt;code&gt;</code></td><td>{lang === 'de' ? 'IATA-Flughafencode (automatisch Großbuchstaben).' : lang === 'nl' ? 'IATA-luchthavencode (automatisch hoofdletters).' : 'IATA airport code (auto-uppercased).'}</td></tr>
-                  <tr><td><code>set mqtt.email &lt;email&gt;</code></td><td>{lang === 'de' ? 'E-Mail-Adresse des Eigentümers.' : lang === 'nl' ? 'E-mailadres eigenaar.' : 'Owner email address.'}</td></tr>
-                  <tr><td><code>set mqtt.origin &lt;name&gt;</code></td><td>{lang === 'de' ? 'Überschreibt den origin-Namen.' : lang === 'nl' ? 'Overschrijft de origin-naam.' : 'Overrides the origin name.'}</td></tr>
-                  <tr><td><code>set mqtt.status &lt;on|off&gt;</code></td><td>{lang === 'de' ? 'Statusveröffentlichung aktivieren/deaktivieren.' : lang === 'nl' ? 'Schakel statuspublicatie in/uit.' : 'Enable/disable status publishing.'}</td></tr>
-                  <tr><td><code>set mqtt.packets &lt;on|off&gt;</code></td><td>{lang === 'de' ? 'Paket-Uplinking aktivieren/deaktivieren.' : lang === 'nl' ? 'Schakel pakket-uplinking in/uit.' : 'Enable/disable packet uplinking.'}</td></tr>
-                  <tr><td><code>set mqtt.raw &lt;on|off&gt;</code></td><td>{lang === 'de' ? 'Raw-Frame-Uplinking aktivieren/deaktivieren.' : lang === 'nl' ? 'Schakel raw frame-uplinking in/uit.' : 'Enable/disable raw frame uplinking.'}</td></tr>
-                  <tr><td><code>set mqtt.rx &lt;on|off&gt;</code></td><td>{lang === 'de' ? 'Empfangene (RX) Pakete per Uplink senden.' : lang === 'nl' ? 'Uplink ontvangen (RX) pakketten.' : 'Uplink received (RX) packets.'}</td></tr>
-                  <tr><td><code>set mqtt.tx &lt;on|off|advert&gt;</code></td><td>{lang === 'de' ? 'Gesendete (TX) Pakete per Uplink senden.' : lang === 'nl' ? 'Uplink verzonden (TX) pakketten.' : 'Uplink transmitted (TX) packets.'}</td></tr>
-                  <tr><td><code>set mqtt.interval &lt;minutes&gt;</code></td><td>{lang === 'de' ? 'Intervall der Statusveröffentlichung (1–60 min).' : lang === 'nl' ? 'Status publicatie-interval (1–60 min).' : 'Status publish interval (1–60 min).'}</td></tr>
-                </tbody>
-              </table>
-
-              <p className="help-section-title">{lang === 'de' ? 'Pro Slot' : lang === 'nl' ? 'Per slot' : 'Per slot'}</p>
-              <table className="help-cmd-table">
-                <tbody>
-                  <tr><td><code>set mqtt&lt;N&gt;.preset &lt;name&gt;</code></td><td>{lang === 'de' ? 'Wählt das preset für Slot N.' : lang === 'nl' ? 'Kiest de preset voor slot N.' : 'Selects the preset for slot N.'}</td></tr>
-                  <tr><td><code>set mqtt&lt;N&gt;.token &lt;token&gt;</code></td><td>{lang === 'de' ? 'Token pro Slot (z. B. MeshRank).' : lang === 'nl' ? 'Per-slot token (bijv. MeshRank).' : 'Per-slot token (e.g. MeshRank).'}</td></tr>
-                  <tr><td><code>get mqtt.presets</code></td><td>{lang === 'de' ? 'Listet alle verfügbaren presets auf.' : lang === 'nl' ? 'Toont alle beschikbare presets.' : 'Lists all available presets.'}</td></tr>
-                </tbody>
-              </table>
-
-              <p className="help-section-title">{lang === 'de' ? 'Benutzerdefinierter Slot (preset: custom)' : lang === 'nl' ? 'Aangepast slot (preset: custom)' : 'Custom slot (preset: custom)'}</p>
-              <table className="help-cmd-table">
-                <tbody>
-                  <tr><td><code>set mqtt&lt;N&gt;.server &lt;url&gt;</code></td><td>{lang === 'de' ? 'Broker-URL.' : lang === 'nl' ? 'Broker-URL.' : 'Broker URL.'}</td></tr>
-                  <tr><td><code>set mqtt&lt;N&gt;.port &lt;port&gt;</code></td><td>{lang === 'de' ? 'Broker-Port (1–65535).' : lang === 'nl' ? 'Broker-poort (1–65535).' : 'Broker port (1–65535).'}</td></tr>
-                  <tr><td><code>set mqtt&lt;N&gt;.audience &lt;host&gt;</code></td><td>{lang === 'de' ? 'JWT-Audience (Ed25519-Authentifizierung). Leeren → Benutzer/Passwort.' : lang === 'nl' ? 'JWT-audience (Ed25519-authenticatie). Leegmaken → gebruiker/wachtwoord.' : 'JWT audience (Ed25519 auth). Clear to revert to user/pass.'}</td></tr>
-                  <tr><td><code>set mqtt&lt;N&gt;.username &lt;user&gt;</code></td><td>{lang === 'de' ? 'Benutzername (Benutzer/Passwort).' : lang === 'nl' ? 'Gebruikersnaam (gebruiker/wachtwoord).' : 'Username (user/pass auth).'}</td></tr>
-                  <tr><td><code>set mqtt&lt;N&gt;.password &lt;pass&gt;</code></td><td>{lang === 'de' ? 'Passwort (Benutzer/Passwort).' : lang === 'nl' ? 'Wachtwoord (gebruiker/wachtwoord).' : 'Password (user/pass auth).'}</td></tr>
-                  <tr><td><code>set mqtt&lt;N&gt;.topic &lt;template&gt;</code></td><td>{lang === 'de' ? 'Benutzerdefiniertes Topic-Template. Platzhalter: {iata} {device} {token} {type}.' : lang === 'nl' ? 'Aangepast topic-template. Placeholders: {iata} {device} {token} {type}.' : 'Custom topic template. Placeholders: {iata} {device} {token} {type}.'}</td></tr>
-                </tbody>
-              </table>
-
-              <p className="help-section-title">WiFi</p>
-              <table className="help-cmd-table">
-                <tbody>
-                  <tr><td><code>set wifi.ssid &lt;ssid&gt;</code></td><td>{lang === 'de' ? 'WiFi-Netzwerkname.' : lang === 'nl' ? 'WiFi-netwerknaam.' : 'WiFi network name.'}</td></tr>
-                  <tr><td><code>set wifi.pwd &lt;password&gt;</code></td><td>{lang === 'de' ? 'WiFi-Passwort.' : lang === 'nl' ? 'WiFi-wachtwoord.' : 'WiFi password.'}</td></tr>
-                  <tr><td><code>set wifi.powersave &lt;none|min|max&gt;</code></td><td>{lang === 'de' ? 'WiFi-Energiesparmodus.' : lang === 'nl' ? 'WiFi energiebesparing.' : 'WiFi power saving mode.'}</td></tr>
-                  <tr><td><code>set wifi.ipv6 &lt;on|off&gt;</code></td><td>{lang === 'de' ? 'WiFi-IPv6: MQTT verbindet zuerst über IPv6, Rückfall auf IPv4 (Standard on).' : lang === 'nl' ? 'WiFi IPv6: MQTT verbindt eerst via IPv6, terugval op IPv4 (standaard on).' : 'WiFi IPv6: MQTT connects IPv6-first with IPv4 fallback (default on).'}</td></tr>
-                </tbody>
-              </table>
-
-              <p className="help-section-title">{lang === 'de' ? 'Betrieb' : lang === 'nl' ? 'Operationeel' : 'Operational'}</p>
-              <table className="help-cmd-table">
-                <tbody>
-                  <tr><td><code>reboot</code></td><td>{lang === 'de' ? 'Startet den Knoten neu, um Einstellungen zu übernehmen.' : lang === 'nl' ? 'Herstart de node om instellingen toe te passen.' : 'Reboot the node to apply settings.'}</td></tr>
-                </tbody>
-              </table>
-            </div>
+              <HelpCmdTables groups={HELP_GROUPS} lang={lang} />
+</div>
           </div>
         </div>
       )}
 
-      <Toast toasts={toasts} />
     </>
   )
 }

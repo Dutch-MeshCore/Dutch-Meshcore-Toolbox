@@ -4,6 +4,8 @@ on:
   schedule:
     - cron: '0 4 * * *'   # daily at 04:00 UTC
   workflow_dispatch:        # manual trigger from Actions tab
+  repository_dispatch:      # sent by the firmware release workflow, once it does
+    types: [dmc-firmware-released]
 
 permissions:
   contents: write
@@ -16,14 +18,19 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '24'
 
+      # Exits 1 when any source failed, so the run goes red. A list that would lose a maker
+      # group, or most of its boards, is not written: the file in the repo stays as it was.
       - name: Build firmware list
+        id: build
         run: node scripts/update-firmware-list.js
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+      # Also after a failed build: the list whose sources did answer is still committed.
       - name: Commit if changed
+        if: ${{ !cancelled() && (steps.build.outcome == 'success' || steps.build.outcome == 'failure') }}
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"

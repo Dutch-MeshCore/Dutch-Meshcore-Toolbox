@@ -198,7 +198,7 @@ describe('meshcomod companion variant', () => {
   })
 
   it('leaves out the settings meshcomod answers unsupported', () => {
-    for (const cmd of ['get cad', 'set int.thresh ', 'set txdelay ', 'set tz.offset ']) {
+    for (const cmd of ['get int.thresh', 'set int.thresh ', 'set txdelay ', 'set tz.offset ']) {
       expect(byCmd(cmd), cmd).toBeUndefined()
     }
   })

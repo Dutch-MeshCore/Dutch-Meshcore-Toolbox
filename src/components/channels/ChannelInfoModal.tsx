@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useLang } from '../../hooks/useLang'
 import type { Channel } from '../../types'
 import { copyText } from '../../utils/clipboard'
 import { fmtDate } from '../../utils/formatDate'
@@ -9,6 +10,7 @@ interface Props {
 }
 
 export default function ChannelInfoModal({ channel: c, onClose }: Props) {
+  const { t } = useLang()
   const [copiedKey, setCopiedKey] = useState(false)
 
   async function handleCopyKey() {
@@ -25,16 +27,15 @@ export default function ChannelInfoModal({ channel: c, onClose }: Props) {
             <h2>{c.channel}</h2>
             {c._key && (
               <div
-                className="channel-sub"
-                title="Click to copy hex key"
+                className="channel-sub pointer"
+                title={t('hint_copy_hex_key')}
                 onClick={handleCopyKey}
-                style={{ cursor: 'pointer' }}
               >
                 {copiedKey ? '✓ Copied' : c._key}
               </div>
             )}
           </div>
-          <button className="modal-close" onClick={onClose} aria-label="Close">✕</button>
+          <button className="modal-close" onClick={onClose} aria-label={t('close')}>✕</button>
         </div>
 
         <div className="modal-body">
@@ -91,7 +92,7 @@ export default function ChannelInfoModal({ channel: c, onClose }: Props) {
           {c.last_message && (
             <div className="info-row info-row--block">
               <span className="info-label">Last message</span>
-              <span className="info-value" style={{ whiteSpace: 'pre-wrap' }}>{c.last_message}</span>
+              <span className="info-value pre-wrap">{c.last_message}</span>
             </div>
           )}
 

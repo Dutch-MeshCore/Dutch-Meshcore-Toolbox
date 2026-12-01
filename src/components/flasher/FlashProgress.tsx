@@ -40,10 +40,10 @@ export default function FlashProgress({
 
       {error ? (
         <div className="panel">
-          <h3 style={{ color: 'var(--red)' }}>{t('flasher_error_title')}</h3>
-          <p style={{ color: 'var(--muted)', fontSize: '.9rem' }}>{error}</p>
+          <h3 className="text-danger">{t('flasher_error_title')}</h3>
+          <p className="text-muted fs-90">{error}</p>
           <div className="action-bar">
-            <button className="btn btn-accent" onClick={onRetry}>{t('flasher_retry')}</button>
+            <button className="btn btn-primary" onClick={onRetry}>{t('flasher_retry')}</button>
             <button className="btn" onClick={onClose}>{t('flasher_close')}</button>
           </div>
         </div>
@@ -52,14 +52,14 @@ export default function FlashProgress({
           {percent < 100 ? (
             <>
               <h3>⏳ {t('flasher_flashing')}</h3>
-              <p style={{ color: 'var(--muted)', fontSize: '.85rem' }}>{t('flasher_dont_disconnect')}</p>
+              <p className="hint-text">{t('flasher_dont_disconnect')}</p>
             </>
           ) : (
             <>
-              <h3 style={{ color: 'var(--green)' }}>✓ {t('flasher_done')}</h3>
-              <div className="action-bar" style={{ marginTop: '.75rem' }}>
+              <h3 className="text-success">✓ {t('flasher_done')}</h3>
+              <div className="action-bar mt-75">
                 {isRepeaterRole && (
-                  <button className="btn btn-accent" onClick={onConfigureUsb}>
+                  <button className="btn btn-primary" onClick={onConfigureUsb}>
                     🔧 {t('flasher_configure_usb')}
                   </button>
                 )}

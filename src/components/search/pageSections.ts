@@ -1,0 +1,19 @@
+// The sections of the long pages, for the search: each page exports the list it renders its
+// headings from, so the search cannot name a section the page does not have.
+import type { Lang } from '../../i18n'
+import type { PageSection } from '../../lib/siteSearch'
+import { pageSections as gettingStarted } from '../../pages/GettingStartedPage'
+import { pageSections as filterGuide } from '../../pages/FilterGuidePage'
+import { pageSections as mqttCli } from '../../pages/MqttCliPage'
+import { pageSections as mctoMqtt } from '../../pages/MctoMqttPage'
+
+const SOURCES: Record<string, (lang: Lang) => PageSection[]> = {
+  '/getting-started': gettingStarted,
+  '/filter-guide': filterGuide,
+  '/mqtt-cli': mqttCli,
+  '/mcmqtt-toml': mctoMqtt,
+}
+
+export function sectionsOf(route: string, lang: Lang): PageSection[] {
+  return SOURCES[route]?.(lang) ?? []
+}

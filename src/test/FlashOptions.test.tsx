@@ -39,6 +39,36 @@ describe('FlashOptions', () => {
     expect(screen.getByText('v1.1')).toBeInTheDocument()
   })
 
+  // "Full flash" overwrites everything, so it must never be the choice nobody made.
+  it('preselects nothing when a full flash is one of several choices', () => {
+    render(wrap(
+      <FlashOptions device={device} firmware={firmware} config={config as FlasherConfig} supported={true} onFlash={vi.fn()} onBack={vi.fn()} />
+    ))
+    expect(screen.getByRole('combobox')).toHaveValue('')
+    expect(screen.getByText(/flash!/i).closest('button')).toBeDisabled()
+    expect(screen.queryByRole('link', { name: /download/i })).toBeNull()
+    fireEvent.change(screen.getByRole('combobox'), { target: { value: 'v1.1' } })
+    expect(screen.getByText(/flash!/i).closest('button')).toBeEnabled()
+  })
+
+  it('still preselects the newest version when no choice can overwrite the device', () => {
+    const nrf: DeviceFirmware = { role: 'repeater', version: {
+      'v1.1': { files: [{ type: 'nrf-dfu-zip', name: 'a.zip', title: 'x' }] },
+      'v1.2': { files: [{ type: 'nrf-dfu-zip', name: 'b.zip', title: 'x' }] },
+    } }
+    render(wrap(
+      <FlashOptions device={{ ...device, type: 'nrf52' }} firmware={nrf} config={config as FlasherConfig} supported={true} onFlash={vi.fn()} onBack={vi.fn()} />
+    ))
+    expect(screen.getByRole('combobox')).toHaveValue('v1.2')
+  })
+
+  it.each([[undefined, 0], ['erase.zip', 1]])('offers the nRF52 eraser only for a device that has one (%s)', (erase, n) => {
+    render(wrap(
+      <FlashOptions device={{ ...device, type: 'nrf52', erase }} firmware={firmware} config={config as FlasherConfig} supported={true} onFlash={vi.fn()} onBack={vi.fn()} />
+    ))
+    expect(screen.queryAllByText(/erase/i).filter(e => e.tagName === 'BUTTON')).toHaveLength(n)
+  })
+
   it('shows erase checkbox for esp32', () => {
     render(wrap(
       <FlashOptions
@@ -57,6 +87,7 @@ describe('FlashOptions', () => {
         supported={true} onFlash={onFlash} onBack={vi.fn()}
       />
     ))
+    fireEvent.change(screen.getByRole('combobox'), { target: { value: 'v1.2' } })
     // Flash button now opens the confirm/backup modal instead of flashing directly.
     fireEvent.click(screen.getByText(/flash!/i))
     expect(onFlash).not.toHaveBeenCalled()
@@ -108,7 +139,7 @@ describe('FlashOptions', () => {
         supported={false} onFlash={vi.fn()} onBack={vi.fn()}
       />
     ))
-    // Default version is the newest (v1.2 -> a.bin / "Combined bin").
+    fireEvent.change(screen.getByRole('combobox'), { target: { value: 'v1.2' } })
     const link = screen.getByRole('link', { name: /download/i })
     expect(link).toHaveAttribute('href', 'https://flasher.dutchmeshcore.nl/firmware/a.bin')
     expect(link).toHaveAttribute('download')

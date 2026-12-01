@@ -1,4 +1,5 @@
 import { useState, useMemo, useCallback } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import type { Channel, FilterState, SortField, SortDir } from '../types'
 import { isDutch } from '../utils/analyzerChannels'
 
@@ -34,21 +35,44 @@ function sortChannels(arr: Channel[], sortBy: SortField, sortDir: SortDir): Chan
   })
 }
 
-const EMPTY_FILTERS: FilterState = {
-  search: '', region: '', scope: '', country: '',
-  onlyScoped: false, minMessages: 0,
+/** The URL query name of each filter. */
+const QUERY_KEYS: Record<keyof FilterState, string> = {
+  search: 'q', region: 'region', scope: 'scope', country: 'country', onlyScoped: 'scoped', minMessages: 'min',
 }
 
 export function useChannelView(allChannels: Channel[]) {
-  const [filters, setFiltersRaw] = useState<FilterState>(EMPTY_FILTERS)
+  // The filters live in the URL (#/channel-browser?q=amsterdam&region=NH&scoped=1), so a filtered view can be
+  // shared and survives a reload. A filter that is off is not written.
+  const [params, setParams] = useSearchParams()
+  const filters = useMemo<FilterState>(() => ({
+    search: params.get('q') ?? '',
+    region: params.get('region') ?? '',
+    scope: params.get('scope') ?? '',
+    country: params.get('country') ?? '',
+    onlyScoped: params.get('scoped') === '1',
+    minMessages: Math.max(0, parseInt(params.get('min') ?? '', 10) || 0),
+  }), [params])
   const [sortBy, setSortByRaw]   = useState<SortField>(() => (localStorage.getItem(LS_SORT) as SortField) || 'nl_activity')
   const [sortDir, setSortDirRaw] = useState<SortDir>(() => (localStorage.getItem(LS_SORTDIR) as SortDir) || 'asc')
 
   const setFilter = useCallback(<K extends keyof FilterState>(key: K, val: FilterState[K]) => {
-    setFiltersRaw(f => ({ ...f, [key]: val }))
-  }, [])
+    setParams(prev => {
+      const next = new URLSearchParams(prev)
+      const name = QUERY_KEYS[key]
+      const text = typeof val === 'boolean' ? (val ? '1' : '') : String(val === 0 ? '' : val)
+      if (text === '') next.delete(name)
+      else next.set(name, text)
+      return next
+    }, { replace: true })
+  }, [setParams])
 
-  const clearFilters = useCallback(() => setFiltersRaw(EMPTY_FILTERS), [])
+  const clearFilters = useCallback(() => {
+    setParams(prev => {
+      const next = new URLSearchParams(prev)
+      for (const name of Object.values(QUERY_KEYS)) next.delete(name)
+      return next
+    }, { replace: true })
+  }, [setParams])
 
   const setSort = useCallback((field: SortField) => {
     setSortByRaw(prev => {
@@ -63,7 +87,7 @@ export function useChannelView(allChannels: Channel[]) {
     })
   }, [sortBy])
 
-  const isFiltered = Object.values(filters).some(v => v !== '' && v !== false)
+  const isFiltered = Object.values(filters).some(v => v !== '' && v !== false && v !== 0)
 
   const filtered = useMemo(() => {
     const { search, region, scope, country, onlyScoped, minMessages } = filters

@@ -18,15 +18,15 @@ export default function FlashConfirmModal({ observerAppUpdate, onCancel, onProce
 
   return (
     <div className="modal-overlay open" onClick={e => { if (e.target === e.currentTarget) onCancel() }}>
-      <div className="modal" role="dialog" aria-modal="true" aria-label={t('flash_confirm_title')} style={{ maxWidth: 560 }}>
+      <div className="modal modal-560" role="dialog" aria-modal="true" aria-label={t('flash_confirm_title')}>
         <div className="modal-head">
           <strong>💾 {t('flash_confirm_title')}</strong>
           <button className="modal-close" onClick={onCancel} aria-label={t('flash_confirm_cancel')}>✕</button>
         </div>
         <div className="modal-body">
-          <p style={{ margin: '0 0 .75rem' }}>{t('flash_confirm_backup')}</p>
+          <p className="m-0-75">{t('flash_confirm_backup')}</p>
           {observerAppUpdate && (
-            <div className="info-banner warn" style={{ margin: '0 0 .75rem' }}>
+            <div className="note warn m-0-75">
               {t('flash_confirm_observer_merged')}
             </div>
           )}
@@ -36,7 +36,7 @@ export default function FlashConfirmModal({ observerAppUpdate, onCancel, onProce
         </div>
         <div className="modal-foot">
           <button className="btn" onClick={onCancel}>{t('flash_confirm_cancel')}</button>
-          <button className="btn btn-accent" onClick={onProceed}>⚡ {t('flash_confirm_proceed')}</button>
+          <button className="btn btn-primary" onClick={onProceed}>⚡ {t('flash_confirm_proceed')}</button>
         </div>
       </div>
     </div>

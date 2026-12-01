@@ -1,3 +1,6 @@
+/* Flasher, repeater setup and the other "device" pages. Colours come from the shell tokens through the
+   compatibility block in globals.css; see the note at the top of that file. */
+
 /* ── Shared page shell ──────────────────────────────────────────────────────── */
 .device-page {
   max-width: 860px;
@@ -7,9 +10,15 @@
 
 .device-page-header {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: .75rem;
   margin-bottom: 1.5rem;
+}
+
+/* The action buttons next to the title wrap under it on a phone instead of running off the page. */
+.device-page-header > div {
+  flex-wrap: wrap;
 }
 
 .device-page-header h1 {
@@ -77,12 +86,6 @@
 }
 
 /* Changelog page */
-.changelog-tabs {
-  display: flex;
-  gap: .5rem;
-  margin-bottom: 1rem;
-  flex-wrap: wrap;
-}
 .changelog-list {
   margin: .25rem 0 0;
   padding-left: 1.25rem;
@@ -113,7 +116,7 @@
   margin-top: .5rem;
 }
 .wiki-control-label:first-child { margin-top: 0; }
-.wiki-variant-tabs, .wiki-device-chips {
+.wiki-device-chips {
   display: flex;
   flex-wrap: wrap;
   gap: .4rem;
@@ -142,7 +145,7 @@
   padding: .45rem .65rem;
   margin-top: .25rem;
 }
-.wiki-search:focus { outline: none; border-color: var(--accent); }
+.wiki-search:focus { border-color: var(--accent); }
 .wiki-empty {
   color: var(--muted);
   font-size: .9rem;
@@ -175,9 +178,9 @@
   font-size: .7rem;
   padding: .05rem .4rem;
   border-radius: calc(var(--r) / 2);
-  background: rgba(var(--accent-rgb), .12);
-  color: var(--accent);
-  border: 1px solid rgba(var(--accent-rgb), .28);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  color: var(--accent-light);
+  border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
 }
 
 /* Chip toggle (device-type selector) */
@@ -249,7 +252,6 @@
 .field-group input:focus,
 .field-group select:focus,
 .field-group textarea:focus {
-  outline: none;
   border-color: var(--accent);
 }
 
@@ -303,7 +305,7 @@
   padding: .45rem .65rem .45rem 2.2rem;
 }
 
-.device-search input:focus { outline: none; border-color: var(--accent); }
+.device-search input:focus { border-color: var(--accent); }
 
 .device-search-icon {
   position: absolute;
@@ -364,7 +366,7 @@
   font-size: .68rem;
   font-weight: 700;
   line-height: 1;
-  color: var(--accent);
+  color: var(--accent-light);
   border: 1px solid var(--accent);
   border-radius: 50%;
   opacity: .75;
@@ -375,7 +377,6 @@
 .device-group-help:hover,
 .device-group-help:focus-visible {
   opacity: 1;
-  outline: none;
   background: color-mix(in srgb, var(--accent) 15%, transparent);
 }
 
@@ -388,7 +389,7 @@
 .device-group-link {
   font-size: .7rem;
   font-weight: 500;
-  color: var(--accent);
+  color: var(--accent-light);
   padding: .1rem .35rem;
   border: 1px solid var(--accent);
   border-radius: calc(var(--r) / 2);
@@ -409,7 +410,7 @@
   border: 1px solid var(--accent);
   border-radius: calc(var(--r) / 2);
   background: transparent;
-  color: var(--accent);
+  color: var(--accent-light);
   opacity: .75;
   cursor: pointer;
   margin-left: .35rem;
@@ -465,7 +466,7 @@
   background: var(--surf2);
   border: 1px solid var(--border);
   border-radius: var(--r);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, .35);
+  box-shadow: var(--menu-shadow);
   pointer-events: none;
 }
 .device-preview img {
@@ -509,12 +510,12 @@
 
 /* ── Flash progress ──────────────────────────────────────────────────────────── */
 .flash-log {
-  background: #080a0d;
+  background: var(--code-bg);
   border: 1px solid var(--border);
   border-radius: var(--r);
   font-family: var(--font-mono);
   font-size: .8rem;
-  color: #c9d1d9;
+  color: var(--body-text);
   padding: .75rem;
   max-height: 280px;
   overflow-y: auto;
@@ -563,8 +564,8 @@
   padding: .75rem 1rem;
   font-family: var(--font-mono);
   font-size: .83rem;
-  color: #c9d1d9;
-  background: #080a0d;
+  color: var(--body-text);
+  background: var(--code-bg);
   white-space: pre-wrap;
   word-break: break-all;
 }
@@ -575,19 +576,18 @@
   gap: .4rem;
   padding: .5rem 1rem;
   border-top: 1px solid var(--border);
-  background: #0d1117;
+  background: var(--surface-2);
 }
 
-.serial-prompt { color: #7cb3ff; font-family: var(--font-mono); flex-shrink: 0; }
+.serial-prompt { color: var(--accent-light); font-family: var(--font-mono); flex-shrink: 0; }
 
 .serial-input {
   flex: 1;
   background: transparent;
   border: none;
-  color: #7cb3ff;
+  color: var(--accent-light);
   font-family: var(--font-mono);
   font-size: .83rem;
-  outline: none;
 }
 
 /* ── Modal overlay (dialogs) ─────────────────────────────────────────────────── */
@@ -595,7 +595,7 @@
   position: fixed;
   inset: 0;
   z-index: 300;
-  background: rgba(0,0,0,.65);
+  background: color-mix(in srgb, var(--bg) 78%, transparent);
   backdrop-filter: blur(6px);
   display: flex;
   align-items: center;
@@ -611,7 +611,7 @@
   max-width: 600px;
   max-height: 90vh;
   overflow-y: auto;
-  box-shadow: var(--panel-shadow);
+  box-shadow: var(--menu-shadow);
 }
 
 .modal-head {
@@ -659,49 +659,30 @@
 
 .check-row input[type="checkbox"] { cursor: pointer; }
 
-/* ── Info / warning banners ──────────────────────────────────────────────────── */
-.info-banner {
-  display: flex;
-  align-items: center;
-  gap: .5rem;
-  padding: .6rem .85rem;
-  border-radius: var(--r);
-  font-size: .85rem;
-  margin-bottom: .75rem;
-  border: 1px solid;
+/* A checkbox or radio inside a field group is not a text field: the field sizing above (full width,
+   a minimum width, text padding) stretched it and pushed its label off a narrow screen. */
+.field-group input[type="checkbox"],
+.field-group input[type="radio"] {
+  width: auto;
+  min-width: 0;
+  padding: 0;
+  flex: 0 0 auto;
 }
 
-.info-banner.warn {
-  background: rgba(245,197,66,.08);
-  border-color: rgba(245,197,66,.3);
-  color: var(--yellow);
-}
-
-.info-banner.error {
-  background: var(--danger-bg);
-  border-color: var(--danger-border);
-  color: var(--red);
-}
-
-.info-banner.info {
-  background: rgba(var(--accent-rgb),.08);
-  border-color: rgba(var(--accent-rgb),.25);
-  color: var(--text);
-}
 
 /* ── Busy overlay ────────────────────────────────────────────────────────────── */
 .busy-overlay {
   position: fixed;
   inset: 0;
   z-index: 500;
-  background: rgba(0,0,0,.55);
+  background: color-mix(in srgb, var(--bg) 78%, transparent);
   backdrop-filter: blur(4px);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 1rem;
-  color: #fff;
+  color: var(--text);
 }
 
 .connect-screen {
@@ -716,162 +697,4 @@
 .connect-screen h2 {
   font-size: 1.2rem;
   color: var(--heading-color);
-}
-
-/* ── Windows 95 device pages ─────────────────────────────────────────────── */
-[data-theme="win95"] .device-page {
-  padding-top: 12px;
-  font-family: 'Tahoma', 'MS Sans Serif', Arial, sans-serif;
-}
-
-[data-theme="win95"] .device-page-header h1,
-[data-theme="win95"] .connect-screen h2,
-[data-theme="win95"] .panel-legend,
-[data-theme="win95"] .field-group label {
-  color: #000000;
-  letter-spacing: 0;
-  text-transform: none;
-}
-
-[data-theme="win95"] .panel,
-[data-theme="win95"] .device-group-header,
-[data-theme="win95"] .device-list,
-[data-theme="win95"] .role-list,
-[data-theme="win95"] .modal,
-[data-theme="win95"] .serial-overlay-header {
-  background: #c0c0c0;
-  border: 2px solid;
-  border-color: #ffffff #555555 #555555 #ffffff;
-  border-radius: 0;
-  box-shadow: none;
-}
-
-[data-theme="win95"] .field-group input,
-[data-theme="win95"] .field-group select,
-[data-theme="win95"] .field-group textarea,
-[data-theme="win95"] .device-search input {
-  background: #ffffff;
-  border: 2px solid;
-  border-color: #555555 #ffffff #ffffff #555555;
-  border-radius: 0;
-  box-shadow: none;
-  color: #000000;
-  font-family: 'Tahoma', 'MS Sans Serif', Arial, sans-serif;
-  font-size: 11px;
-  min-height: 22px;
-}
-
-[data-theme="win95"] .field-group input:focus,
-[data-theme="win95"] .field-group select:focus,
-[data-theme="win95"] .field-group textarea:focus,
-[data-theme="win95"] .device-search input:focus {
-  outline: 1px dotted #000000;
-  outline-offset: -4px;
-  border-color: #555555 #ffffff #ffffff #555555;
-}
-
-[data-theme="win95"] .device-list,
-[data-theme="win95"] .role-list {
-  background: #ffffff;
-  border-color: #555555 #ffffff #ffffff #555555;
-}
-
-[data-theme="win95"] .device-list li + li,
-[data-theme="win95"] .role-list li + li {
-  border-top-color: #dfdfdf;
-}
-
-[data-theme="win95"] .device-list-btn,
-[data-theme="win95"] .role-btn {
-  background: #ffffff;
-  color: #000000;
-  font-family: 'Tahoma', 'MS Sans Serif', Arial, sans-serif;
-  font-size: 11px;
-}
-
-[data-theme="win95"] .device-list-btn:hover,
-[data-theme="win95"] .role-btn:hover {
-  background: #000080;
-  color: #ffffff;
-}
-
-[data-theme="win95"] .role-btn:hover .role-desc {
-  color: #ffffff;
-}
-
-[data-theme="win95"] .role-btn .role-desc,
-[data-theme="win95"] .byte-counter,
-[data-theme="win95"] .device-page-footer,
-[data-theme="win95"] .device-page-footer a {
-  color: #444444;
-}
-
-[data-theme="win95"] .flash-log,
-[data-theme="win95"] .serial-console {
-  background: #000000;
-  border: 2px solid;
-  border-color: #555555 #ffffff #ffffff #555555;
-  border-radius: 0;
-  color: #c0c0c0;
-}
-
-[data-theme="win95"] .flash-progress-bar {
-  height: 18px;
-  background: #ffffff;
-  border: 2px solid;
-  border-color: #555555 #ffffff #ffffff #555555;
-  border-radius: 0;
-  padding: 2px;
-}
-
-[data-theme="win95"] .flash-progress-bar-fill {
-  background: #000080;
-  border-radius: 0;
-}
-
-[data-theme="win95"] .serial-input-row {
-  background: #c0c0c0;
-  border-top: 2px solid #808080;
-}
-
-[data-theme="win95"] .serial-prompt,
-[data-theme="win95"] .serial-input {
-  color: #000080;
-}
-
-[data-theme="win95"] .modal-overlay,
-[data-theme="win95"] .busy-overlay {
-  background: rgba(0, 0, 128, .25);
-  backdrop-filter: none;
-}
-
-[data-theme="win95"] .modal-head {
-  background: linear-gradient(to right, #000080 0%, #1084d0 100%);
-  border: 0;
-  margin: 2px;
-  padding: 3px 4px 3px 6px;
-  min-height: 20px;
-}
-
-[data-theme="win95"] .modal-head h2 {
-  color: #ffffff;
-  font-size: 11px;
-  font-weight: bold;
-}
-
-[data-theme="win95"] .modal-body,
-[data-theme="win95"] .modal-foot {
-  background: #c0c0c0;
-}
-
-[data-theme="win95"] #usb-config-map {
-  border: 2px solid;
-  border-color: #555555 #ffffff #ffffff #555555;
-  border-radius: 0;
-}
-
-[data-theme="win95"] .check-row input[type="checkbox"] {
-  width: 13px;
-  height: 13px;
-  accent-color: #000080;
 }

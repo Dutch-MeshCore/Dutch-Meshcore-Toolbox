@@ -1,0 +1,3 @@
+# src/shell is a hash-locked copy of EU-Meshcore-Analyzer/Branding shell/ (see src/shell/shell.lock.json).
+# Keep its line endings as committed, or the drift check fails on a checkout with autocrlf.
+src/shell/** text eol=lf

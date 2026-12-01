@@ -55,7 +55,7 @@ export default function RegionSettingsForm({ value, onChange, onSendCommand }: P
   // remount the input and steal focus.
   function renderNode(node: RegionNode, depth: number, isRoot: boolean, path: string) {
     return (
-      <div key={path} style={{ marginLeft: depth ? 18 : 0 }}>
+      <div key={path} className={depth ? 'region-indent' : undefined}>
         <div className="region-row">
           {isRoot ? (
             <span className="region-wildcard">*</span>
@@ -63,7 +63,7 @@ export default function RegionSettingsForm({ value, onChange, onSendCommand }: P
             <input
               className="region-name-input"
               value={node.name}
-              aria-label="region name"
+              aria-label={t('region_name_aria')}
               onChange={e => setTree(mutateTree(value.tree, node, n => { n.name = e.target.value }))}
             />
           )}
@@ -119,7 +119,7 @@ export default function RegionSettingsForm({ value, onChange, onSendCommand }: P
       <div className="panel-legend">{t('region_tree')}</div>
       <div className="region-tree">{renderNode(value.tree, 0, true, 'root')}</div>
 
-      <div className="panel-legend" style={{ marginTop: '.75rem' }}>{t('region_neighbors')}</div>
+      <div className="panel-legend mt-75">{t('region_neighbors')}</div>
       <div className="action-bar">
         <button className="btn" type="button" disabled={busy} onClick={() => runNeighborCmd('discover.neighbors')}>
           {t('region_discover_neighbors')}
@@ -134,7 +134,7 @@ export default function RegionSettingsForm({ value, onChange, onSendCommand }: P
       <div className="region-hint">{t('region_scopes_hint')}</div>
       {discoverMsg && <div className="region-discover-msg">→ {discoverMsg}</div>}
       {neighbors.length > 0 && (
-        <table className="region-neighbors-table" style={{ marginTop: '.4rem' }}>
+        <table className="region-neighbors-table mt-4">
           <thead><tr><th>pubkey</th><th>SNR (dB)</th><th>age (s)</th></tr></thead>
           <tbody>
             {neighbors.map(n => (

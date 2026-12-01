@@ -1,6 +1,5 @@
 import { useEffect, useReducer, useRef, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
-import Navbar from '../components/layout/Navbar'
 import DeviceList from '../components/flasher/DeviceList'
 import RoleSelector from '../components/flasher/RoleSelector'
 import FlashOptions from '../components/flasher/FlashOptions'
@@ -9,6 +8,9 @@ import SerialConsole from '../components/flasher/SerialConsole'
 import { useFlasher } from '../hooks/useFlasher'
 import { useSerialConsole } from '../hooks/useSerialConsole'
 import { useLang } from '../hooks/useLang'
+import PageHead from '../components/page/PageHead'
+import PageLayout from '../components/page/PageLayout'
+import { formatDate } from '../components/page/Freshness'
 import type { FlasherConfig, FlasherDevice, DeviceFirmware, FlasherStep } from '../types'
 import { fetchDmcConfig } from '../utils/dutchFlasherConfig'
 import { fetchAllCommunityConfigs, mergeFlasherConfigs } from '../utils/communityFirmwareConfigs'
@@ -52,7 +54,7 @@ function reducer(state: State, action: Action): State {
 }
 
 export default function FlasherPage() {
-  const { t } = useLang()
+  const { t, lang } = useLang()
   const navigate = useNavigate()
   const location = useLocation()
   const openedConsoleFromQuery = useRef(false)
@@ -61,6 +63,7 @@ export default function FlasherPage() {
   const [config, setConfig] = useState<FlasherConfig | null>(null)
   const [configError, setConfigError] = useState(false)
   const [configLoading, setConfigLoading] = useState(true)
+  const [generated, setGenerated] = useState<string | null>(null)
 
   const flasher = useFlasher()
   const console_ = useSerialConsole()
@@ -90,6 +93,9 @@ export default function FlasherPage() {
         } else {
           const configs: FlasherConfig[] = [dmcResult.value]
           if (communityResult.status === 'fulfilled') configs.push(communityResult.value)
+          // The date of the lists the page was built from: the older of the two.
+          const dates = configs.map(cfg => cfg.generated).filter((d): d is string => !!d).sort()
+          setGenerated(dates[0] ?? null)
           setConfig(mergeFlasherConfigs(configs))
         }
         setConfigLoading(false)
@@ -116,30 +122,29 @@ export default function FlasherPage() {
 
   return (
     <>
-      <Navbar />
-      <main className="device-page">
-        <div className="device-page-header">
-          <h1>⚡ {t('flasher_title')}</h1>
-          {config && (
-            <div style={{ marginLeft: 'auto', display: 'flex', gap: '.5rem' }}>
-              <button className="btn" onClick={() => console_.open()} title={t('flasher_console')}>
-                🖥 {t('flasher_console')}
-              </button>
-              <button className="btn" onClick={() => navigate('/usb-config')} title={t('flasher_repeater_setup')}>
-                🔧 {t('flasher_repeater_setup')}
-              </button>
-            </div>
+      <PageLayout>
+        <PageHead
+          lead={t('lead_flasher')}
+          actions={config && (
+            <>
+              <button className="btn" onClick={() => console_.open()}>{t('flasher_console')}</button>
+              <button className="btn" onClick={() => navigate('/usb-config')}>{t('flasher_repeater_setup')}</button>
+            </>
           )}
-        </div>
+        />
 
-        {!flasher.supported && (
-          <div className="info-banner warn">{t('flasher_unsupported')}</div>
+        {config && generated && (
+          <p className="freshness">{t('fw_generated').replace('{date}', formatDate(generated, lang))}</p>
         )}
 
-        {configLoading && <p style={{ color: 'var(--muted)' }}>Loading…</p>}
+        {!flasher.supported && (
+          <div className="note warn">{t('flasher_unsupported')}</div>
+        )}
+
+        {configLoading && <p className="muted">{t('loading')}</p>}
 
         {configError && (
-          <div className="info-banner error">
+          <div className="note warn">
             {t('flasher_config_error')}{' '}
             <button className="btn" onClick={retryConfig}>
               {t('flasher_config_retry')}
@@ -194,13 +199,13 @@ export default function FlasherPage() {
           />
         )}
 
-        <footer className="device-page-footer">
+        <p className="device-page-footer">
           {t('flasher_source')}{' '}
           <a href="https://github.com/meshcore-dev/flasher.meshcore.io" target="_blank" rel="noopener noreferrer">
             flasher.meshcore.io
           </a>
-        </footer>
-      </main>
+        </p>
+      </PageLayout>
 
       {console_.open_ && (
         <SerialConsole

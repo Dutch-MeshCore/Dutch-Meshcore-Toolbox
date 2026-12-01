@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import { useLang } from '../../hooks/useLang'
 import type { Channel } from '../../types'
 import { copyText } from '../../utils/clipboard'
 import { fmtDate, relativeTime } from '../../utils/formatDate'
@@ -16,6 +17,7 @@ interface Props {
 }
 
 export default function ChannelRow({ channel: c, selected, onToggleSelect, onCopy, onEdit: _onEdit, onInfo, readOnlyActions = false }: Props) {
+  const { t } = useLang()
   const [copiedName, setCopiedName] = useState(false)
   const [copiedKey,  setCopiedKey]  = useState(false)
   const [channelHash, setChannelHash] = useState<string>('…')
@@ -28,12 +30,12 @@ export default function ChannelRow({ channel: c, selected, onToggleSelect, onCop
   async function handleCopyName() {
     const name = c.channel.replace(/^#/, '')
     const ok = await copyText(name)
-    if (ok) { onCopy(`Copied ${name}`); setCopiedName(true); setTimeout(() => setCopiedName(false), 1500) }
+    if (ok) { onCopy(t('copied_name').replace('{name}', name)); setCopiedName(true); setTimeout(() => setCopiedName(false), 1500) }
   }
 
   async function handleCopyKey() {
     const ok = await copyText(c._key)
-    if (ok) { onCopy('Copied key'); setCopiedKey(true); setTimeout(() => setCopiedKey(false), 1500) }
+    if (ok) { onCopy(t('copied_key')); setCopiedKey(true); setTimeout(() => setCopiedKey(false), 1500) }
   }
 
   return (
@@ -49,7 +51,7 @@ export default function ChannelRow({ channel: c, selected, onToggleSelect, onCop
       <td>
         <span
           className="lt-name"
-          title="Click to copy channel name"
+          title={t('hint_copy_channel_name')}
           onClick={handleCopyName}
           style={selected ? { color: 'var(--accent)' } : undefined}
         >
@@ -59,7 +61,7 @@ export default function ChannelRow({ channel: c, selected, onToggleSelect, onCop
       <td>
         <span
           className="lt-key"
-          title="Click to copy hex key"
+          title={t('hint_copy_hex_key')}
           onClick={handleCopyKey}
         >
           {copiedKey ? '✓' : c._key.slice(0, 8) + '…'}
@@ -81,7 +83,7 @@ export default function ChannelRow({ channel: c, selected, onToggleSelect, onCop
             <button
               className={`act${copiedName ? ' copied' : ''}`}
               onClick={handleCopyName}
-              title="Copy name"
+              title={t('copy_name')}
             >
               {copiedName ? '✓' : '⎘'}
             </button>
@@ -90,12 +92,12 @@ export default function ChannelRow({ channel: c, selected, onToggleSelect, onCop
             <button
               className={`act${copiedKey ? ' copied' : ''}`}
               onClick={handleCopyKey}
-              title="Copy key"
+              title={t('copy_key')}
             >
               {copiedKey ? '✓' : '🔑'}
             </button>
           )}
-          <button className="act" onClick={() => onInfo(c)} title="View details">ℹ</button>
+          <button className="act" onClick={() => onInfo(c)} title={t('view_details')}>ℹ</button>
         </div>
       </td>
     </tr>

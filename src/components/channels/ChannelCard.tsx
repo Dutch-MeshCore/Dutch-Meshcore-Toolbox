@@ -23,12 +23,12 @@ export default function ChannelCard({ channel: c, selected, onToggleSelect, onCo
   async function handleCopyName() {
     const name = c.channel.replace(/^#/, '')
     const ok = await copyText(name)
-    if (ok) { onCopy(`Copied ${name}`); setCopiedName(true); setTimeout(() => setCopiedName(false), 1500) }
+    if (ok) { onCopy(t('copied_name').replace('{name}', name)); setCopiedName(true); setTimeout(() => setCopiedName(false), 1500) }
   }
 
   async function handleCopyKey() {
     const ok = await copyText(c._key)
-    if (ok) { onCopy(`Copied key`); setCopiedKey(true); setTimeout(() => setCopiedKey(false), 1500) }
+    if (ok) { onCopy(t('copied_key')); setCopiedKey(true); setTimeout(() => setCopiedKey(false), 1500) }
   }
 
   const cardClass = [

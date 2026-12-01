@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { useLang } from '../../hooks/useLang'
 import { createPortal } from 'react-dom'
 import type { HelpContent } from '../config/panelHelpContent'
 
@@ -12,6 +13,7 @@ interface Props {
 // (the Flasher group header is a <button>). React still bubbles portal events to the
 // owner, so clicks are stopped here to keep them from toggling that owner.
 export default function HelpDialog({ content, onClose }: Props) {
+  const { t } = useLang()
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose() }
     window.addEventListener('keydown', onKey)
@@ -32,7 +34,7 @@ export default function HelpDialog({ content, onClose }: Props) {
       <div className="help-dialog">
         <div className="help-dialog-head">
           <h3>{content.title}</h3>
-          <button className="help-close-btn" onClick={onClose} aria-label="Close" autoFocus>×</button>
+          <button className="help-close-btn" onClick={onClose} aria-label={t('close')} autoFocus>×</button>
         </div>
         <div className="help-body">
           <p>{content.intro}</p>

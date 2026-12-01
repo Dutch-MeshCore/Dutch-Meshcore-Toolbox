@@ -1,25 +1,15 @@
-import { useState, useLayoutEffect } from 'react'
+import { useSyncExternalStore } from 'react'
+import { getApplied, getMode, onPrefs, setMode, type Applied, type Mode } from '../shell/preferences'
 
-export type Theme = 'dark' | 'light' | 'win95' | 'minimalistic'
-const LS_THEME = 'meshcore-theme'
+/** The colour mode choice: follow the system, dark or light. */
+export type Theme = Mode
 
-export function useTheme() {
-  const [theme, setThemeState] = useState<Theme>(
-    () => (localStorage.getItem(LS_THEME) as Theme) || 'dark'
-  )
-
-  useLayoutEffect(() => {
-    if (theme === 'dark') {
-      document.documentElement.removeAttribute('data-theme')
-    } else {
-      document.documentElement.setAttribute('data-theme', theme)
-    }
-    localStorage.setItem(LS_THEME, theme)
-  }, [theme])
-
-  function setTheme(t: Theme) {
-    setThemeState(t)
-  }
-
-  return { theme, setTheme }
+/**
+ * The shared shell's colour mode. `theme` is the choice, `applied` the theme in use after "system"
+ * is resolved. The choice lives in the dmc-mode cookie (src/shell/prefs.js), shared with the sister sites.
+ */
+export function useTheme(): { theme: Theme; applied: Applied; setTheme: (t: Theme) => void } {
+  const theme = useSyncExternalStore(onPrefs, getMode)
+  const applied = useSyncExternalStore(onPrefs, getApplied)
+  return { theme, applied, setTheme: setMode }
 }

@@ -61,7 +61,7 @@ export default function StatsInsights({ channels }: Props) {
       </div>
 
       <div className="info-panel-body insights-body">
-        <div className="info-box insights-box">
+        <div className="note insights-box">
           <h4>{t('insights_top10')}</h4>
           {top5.length === 0
             ? <p className="insights-empty">{t('insights_no_msg')}</p>
@@ -77,7 +77,7 @@ export default function StatsInsights({ channels }: Props) {
           }
         </div>
 
-        <div className="info-box insights-box">
+        <div className="note insights-box">
           <h4>{t('insights_countries')}</h4>
           {byCountry.length === 0
             ? <p className="insights-empty">{t('insights_no_seen')}</p>
@@ -92,7 +92,7 @@ export default function StatsInsights({ channels }: Props) {
           }
         </div>
 
-        <div className="info-box insights-box">
+        <div className="note insights-box">
           <h4>{t('insights_updated')}</h4>
           {lastUpdated.length === 0
             ? <p className="insights-empty">{t('insights_no_seen')}</p>

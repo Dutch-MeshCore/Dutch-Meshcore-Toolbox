@@ -5,12 +5,12 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "server": "node server.js",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "test": "vitest",
     "test:run": "vitest run",
     "coverage": "vitest run --coverage",
+    "check:shell": "node src/shell/check-shell-drift.mjs --self src/shell",
     "update-firmware": "node scripts/update-firmware-list.js"
   },
   "dependencies": {

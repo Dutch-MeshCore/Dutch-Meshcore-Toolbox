@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback, useMemo } from 'react'
 import type { Channel, ChannelMeta } from '../types'
+import { loadChannelFeed, type ChannelSource } from '../utils/channelFeed'
 
 type LocalEdits = Record<string, Partial<ChannelMeta> | null>
 
@@ -27,29 +28,23 @@ export function useChannelData(serverMode: boolean, localEdits: LocalEdits) {
   const [metaMap, setMetaMap] = useState<Record<string, ChannelMeta>>({})
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
+  // 'sample' means the page shows the committed snapshot, not live data (see channelFeed.ts).
+  const [source, setSource] = useState<ChannelSource | null>(null)
+  const [sampleDate, setSampleDate] = useState<string | null>(null)
 
   useEffect(() => {
     let cancelled = false
-    async function fetchChannels(): Promise<ChannelMeta[]> {
-      // Primary: the same-origin proxy (Cloudflare Function in prod, Vite
-      // middleware in dev). Fallback: a committed sample so the page still
-      // renders offline or if the analyzer is unreachable.
-      try {
-        const res = await fetch('/channels-data')
-        if (!res.ok) throw new Error(`channels-data: ${res.status}`)
-        return await res.json()
-      } catch {
-        const res = await fetch('./data/channels-sample.json')
-        if (!res.ok) throw new Error(`channels-sample.json: ${res.status}`)
-        return await res.json()
-      }
-    }
     async function load() {
       try {
-        const arr = await fetchChannels()
+        const feed = await loadChannelFeed()
         const newMeta: Record<string, ChannelMeta> = {}
-        for (const c of arr) newMeta[c.channel] = c
-        if (!cancelled) { setMetaMap(newMeta); setLoading(false) }
+        for (const c of feed.channels) newMeta[c.channel] = c
+        if (!cancelled) {
+          setMetaMap(newMeta)
+          setSource(feed.source)
+          setSampleDate(feed.sampleDate)
+          setLoading(false)
+        }
       } catch (e) {
         if (!cancelled) { setError((e as Error).message); setLoading(false) }
       }
@@ -67,5 +62,5 @@ export function useChannelData(serverMode: boolean, localEdits: LocalEdits) {
     setMetaMap(updatedMeta)
   }, [])
 
-  return { allChannels, metaMap, loading, error, rebuildMeta }
+  return { allChannels, metaMap, loading, error, source, sampleDate, rebuildMeta }
 }

@@ -1,6 +1,10 @@
 #!/usr/bin/env node
 /**
- * Builds public/community-firmware.json from community MeshCore fork releases.
+ * Builds public/community-firmware.json and public/dmc-firmware.json from GitHub releases.
+ *
+ * A list is only written when every maker group of the current file is still there with at
+ * least half of its boards.
+ * The exit code is 1 when any source failed, so the workflow run goes red.
  *
  * Run locally:   node scripts/update-firmware-list.js
  * With token:    GITHUB_TOKEN=ghp_xxx node scripts/update-firmware-list.js
@@ -205,17 +209,29 @@ function extOf(name) {
 export function repeaterVersion(tag, prefix, assetName, separator = '_repeater-') {
   const fromTag = tag.replace(prefix, '').replace(/^v/, '')
   if (/^\d+\.\d+\.\d+/.test(fromTag) || !/(?:^|[-_])dev$/i.test(fromTag)) return fromTag
-  const sepIdx = assetName.indexOf(separator)
+  const sepIdx = separatorIndex(assetName, separator)
   const tail = sepIdx < 0 ? '' : assetName.slice(sepIdx + separator.length)
-  const semver = (tail.match(/^v?(\d+\.\d+\.\d+)/) || [])[1]
+  const semver = (tail.match(/^v?(\d+\.\d+\.\d+(?:\.\d+)?)/) || [])[1]
   return semver ? `${semver}-dev` : fromTag
+}
+
+// Where the role separator starts. Case-insensitive: a few envs spell it `_Repeater`
+// (Ebyte EoRa-S3, ThinkNode M2 / M5).
+function separatorIndex(name, separator) {
+  return name.toLowerCase().indexOf(separator)
+}
+
+// Version in a DMC release tag: `dmc-repeater-mqtt-v1.18.0.1` → `1.18.0.1`,
+// `dmc-room-server-mqtt-v1.16.0-dev` → `1.16.0-dev`, `observer-mqtt-dev` → ''.
+export function dmcTagVersion(tag) {
+  return ((tag.match(/v?\d+\.\d+\.\d+(?:\.\d+)?(?:-[\w.]+)?/) || [])[0] || '').replace(/^v/, '')
 }
 
 function parseReleaseAsset(name, url, roleDefs) {
   const ext = extOf(name)
   if (!ext) return null
   for (const rd of roleDefs) {
-    const sepIdx = name.indexOf(rd.separator)
+    const sepIdx = separatorIndex(name, rd.separator)
     if (sepIdx < 0) continue
     const deviceKey = name.slice(0, sepIdx)
     let rest = name.slice(sepIdx + rd.separator.length)
@@ -258,13 +274,25 @@ function parseDmcAsset(name, url) {
     const rest = name.slice(sepIdx + rd.separator.length)
     const isMerged = rest.endsWith('-merged.bin')
     const versionFull = isMerged ? rest.slice(0, -'-merged.bin'.length) : rest.slice(0, -'.bin'.length)
-    const versionKey = versionFull.match(/^(v?\d+\.\d+\.\d+)/)?.[1] ?? versionFull
+    const versionKey = versionFull.match(/^(v?\d+\.\d+\.\d+(?:\.\d+)?)/)?.[1] ?? versionFull
     return { deviceKey, role: rd.role, versionKey, isMerged, ext: 'bin', url }
   }
   return null
 }
 
 // ─── Config builder ───────────────────────────────────────────────────────────
+
+// A rolling release can hold two builds of one file while (or after) it is rebuilt. Of
+// files that would fill the same slot, the one uploaded last wins.
+function newestFiles(files) {
+  const slots = new Map()
+  for (const f of files) {
+    const slot = `${f.deviceKey}/${f.role}/${f.versionKey}/${f.ext}/${f.isMerged}`
+    const prev = slots.get(slot)
+    if (!prev || (f.created ?? '') >= (prev.created ?? '')) slots.set(slot, f)
+  }
+  return [...slots.values()]
+}
 
 function buildConfig(files, makerKey, makerMeta, compareVersions = (a, b) => b.localeCompare(a)) {
   const esp32Map = new Map()
@@ -377,37 +405,56 @@ function mergeConfigs(configs) {
 
 // ─── GitHub fetchers ──────────────────────────────────────────────────────────
 
-async function fetchReleaseAssets(owner, repo) {
-  const url = `https://api.github.com/repos/${owner}/${repo}/releases?per_page=20`
-  console.log(`  GET ${url}`)
-  const resp = await fetch(url, { headers: GH_HEADERS })
-  if (!resp.ok) {
-    console.warn(`  ⚠ ${owner}/${repo} releases: HTTP ${resp.status}`)
-    return []
-  }
-  const releases = await resp.json()
-  console.log(`  → ${releases.length} releases, ${releases.reduce((n, r) => n + r.assets.length, 0)} assets`)
-  return releases.flatMap(r => r.assets)
+// A rolling release (`dmc-repeater-dev`, `observer-mqtt-dev`, ...) is rebuilt in place: every
+// firmware build replaces its files under new names, so a listed link is dead within hours.
+// Not listed until the firmware release workflow triggers this script (repository_dispatch
+// `dmc-firmware-released`, see update-firmware-list.yml); then drop this filter.
+const ROLLING_TAG = /^(?:dmc-[a-z-]+|observer-mqtt)-dev$/
+
+export function listableReleases(releases) {
+  return releases.filter(r => !ROLLING_TAG.test(r.tag_name ?? ''))
 }
 
-async function fetchReleases(owner, repo) {
-  const url = `https://api.github.com/repos/${owner}/${repo}/releases?per_page=100`
-  console.log(`  GET ${url}`)
-  const resp = await fetch(url, { headers: GH_HEADERS })
-  if (!resp.ok) {
-    console.warn(`  ⚠ ${owner}/${repo} releases: HTTP ${resp.status}`)
-    return []
+const PAGE_SIZE = 100
+
+// Every release of a repo, following pagination. A failed page throws: a partial list
+// would silently drop firmware.
+export async function fetchAllReleases(owner, repo, fetchImpl = fetch) {
+  const releases = []
+  for (let page = 1; ; page++) {
+    const url = `https://api.github.com/repos/${owner}/${repo}/releases?per_page=${PAGE_SIZE}&page=${page}`
+    console.log(`  GET ${url}`)
+    const resp = await fetchImpl(url, { headers: GH_HEADERS })
+    if (!resp.ok) throw new Error(`${owner}/${repo} releases page ${page}: HTTP ${resp.status}`)
+    const batch = await resp.json()
+    if (!Array.isArray(batch)) throw new Error(`${owner}/${repo} releases page ${page}: not a list`)
+    releases.push(...batch)
+    if (batch.length < PAGE_SIZE) break
   }
-  const releases = await resp.json()
-  console.log(`  → ${releases.length} releases`)
+  console.log(`  → ${releases.length} releases, ${releases.reduce((n, r) => n + r.assets.length, 0)} assets`)
   return releases
 }
 
 // ─── Per-source builders ──────────────────────────────────────────────────────
 
-async function buildMeshcoreDevConfig() {
-  console.log('meshcore-dev/MeshCore')
-  const assets = await fetchReleaseAssets('meshcore-dev', 'MeshCore')
+// How many official versions to list. Upstream publishes three releases per version
+// (companion, repeater, room server); listing all of them since v1.0 would make the JSON
+// several times larger for versions nobody should flash.
+const OFFICIAL_VERSIONS = 7
+const OFFICIAL_TAG = /^(?:companion|repeater|room-server)-v(\d+(?:\.\d+)+)$/
+
+// All releases of the newest `keep` official versions, so a version is never cut off
+// halfway (as a fixed page size did).
+export function newestOfficialReleases(releases, keep = OFFICIAL_VERSIONS) {
+  const versionOf = r => (r.draft || typeof r.tag_name !== 'string' ? undefined : r.tag_name.match(OFFICIAL_TAG)?.[1])
+  const versions = [...new Set(releases.map(versionOf).filter(Boolean))]
+    .sort((a, b) => b.localeCompare(a, undefined, { numeric: true }))
+    .slice(0, keep)
+  return releases.filter(r => versions.includes(versionOf(r)))
+}
+
+export function meshcoreDevConfigFromReleases(releases) {
+  const assets = newestOfficialReleases(releases).flatMap(r => r.assets)
   const files = assets.flatMap(a => {
     const p = parseReleaseAsset(a.name, a.browser_download_url, MESHCORE_DEV_ROLES)
     return p ? [p] : []
@@ -417,6 +464,11 @@ async function buildMeshcoreDevConfig() {
     repo: 'https://github.com/meshcore-dev/MeshCore',
     website: 'https://meshcore.io',
   })
+}
+
+async function buildMeshcoreDevConfig() {
+  console.log('meshcore-dev/MeshCore')
+  return meshcoreDevConfigFromReleases(await fetchAllReleases('meshcore-dev', 'MeshCore'))
 }
 
 // meshcomod companion firmware – `companion-vX.Y.Z.W` GitHub Releases on the
@@ -457,21 +509,20 @@ export function meshcomodConfigFromReleases(releases) {
 
 async function buildMeshcomodConfig() {
   console.log('Elektr0Vodka/meshcomod (companion releases)')
-  return meshcomodConfigFromReleases(await fetchReleases('Elektr0Vodka', 'meshcomod'))
+  return meshcomodConfigFromReleases(await fetchAllReleases('Elektr0Vodka', 'meshcomod'))
 }
 
 // MQTT observer firmware – GitHub Releases on the fork whose tag contains `mqtt`
 // (e.g. `repeater-mqtt-*`, `dmc-room-server-mqtt-*`). The `dmc-repeater-*` (non-MQTT)
 // releases are excluded by the tag filter. Asset filenames carry the version, so the
 // existing `_repeater_observer_mqtt-` / `_room_server_observer_mqtt-` parser is reused.
-async function buildDmcFirmwareConfig() {
-  console.log('Dutch-MeshCore/MeshCore (mqtt releases)')
-  const releases = (await fetchReleases('Dutch-MeshCore', 'MeshCore'))
-    .filter(r => typeof r.tag_name === 'string' && /mqtt/i.test(r.tag_name))
+export function dmcMqttConfigFromReleases(allReleases) {
+  const releases = allReleases
+    .filter(r => typeof r.tag_name === 'string' && /mqtt/i.test(r.tag_name) && !r.draft)
   const files = releases.flatMap(rel => {
     // Some assets (e.g. room-server) carry only `dev-<hash>` in the filename, so take
     // the canonical version from the release tag (sans `v` to match the repeater list).
-    const tagVer = ((rel.tag_name.match(/v?\d+\.\d+\.\d+(?:-[\w.]+)?/) || [])[0] || '').replace(/^v/, '')
+    const tagVer = dmcTagVersion(rel.tag_name)
     // Rolling dev channel (e.g. `observer-mqtt-dev`): the tag has no semver, so the
     // version comes from the filename. Append `-dev` so these builds are labelled
     // `1.17.1-dev` and never collide with the stable `1.17.1` MQTT builds.
@@ -480,63 +531,64 @@ async function buildDmcFirmwareConfig() {
       const p = parseDmcAsset(a.name, a.browser_download_url)
       if (!p) return []
       const versionKey = tagVer || (devChannel ? `${p.versionKey.replace(/^v/, '')}-dev` : p.versionKey)
-      return [{ ...p, versionKey }]
+      return [{ ...p, versionKey, created: a.created_at }]
     })
   })
   console.log(`  → ${releases.length} mqtt releases, ${files.length} firmware files`)
-  return buildConfig(files, 'dutchmeshcore', DMC_MQTT_MAKER_META)
+  return buildConfig(newestFiles(files), 'dutchmeshcore', DMC_MQTT_MAKER_META)
 }
 
 // Non-MQTT repeater firmware – GitHub Releases tagged `dmc-repeater-*` on the fork.
 // Filenames carry no semver, so the version comes from the release tag. Rendered as
 // its own maker group (separate from the MQTT firmware).
-async function buildDmcRepeaterConfig() {
-  console.log('Dutch-MeshCore/MeshCore (dmc-repeater releases)')
-  const releases = (await fetchReleases('Dutch-MeshCore', 'MeshCore'))
+export function dmcRepeaterConfigFromReleases(allReleases) {
+  const releases = allReleases
     // `dmc-repeater-packetlog-*` shares the `dmc-repeater-` prefix but is its own
     // maker group (see buildDmcPacketlogConfig), so exclude it here.
     .filter(r => typeof r.tag_name === 'string'
       && r.tag_name.startsWith('dmc-repeater-')
-      && !r.tag_name.startsWith('dmc-repeater-packetlog-'))
+      && !r.tag_name.startsWith('dmc-repeater-packetlog-')
+      // `dmc-repeater-mqtt-*` shares the prefix too (see dmcMqttConfigFromReleases).
+      && !r.tag_name.startsWith('dmc-repeater-mqtt-')
+      && !r.draft)
 
   const files = releases.flatMap(rel => {
     return (rel.assets ?? []).flatMap(a => {
       const ext = extOf(a.name)
       if (!ext) return []
-      const sepIdx = a.name.indexOf('_repeater-')
+      const sepIdx = separatorIndex(a.name, '_repeater-')
       if (sepIdx < 0) return []
       const versionKey = repeaterVersion(rel.tag_name, 'dmc-repeater-', a.name)
       const deviceKey = a.name.slice(0, sepIdx)
       const isMerged = a.name.endsWith('-merged.' + ext)
-      return [{ deviceKey, role: 'dutchmeshcore_repeater', versionKey, isMerged, ext, url: a.browser_download_url }]
+      return [{ deviceKey, role: 'dutchmeshcore_repeater', versionKey, isMerged, ext, url: a.browser_download_url, created: a.created_at }]
     })
   })
   console.log(`  → ${releases.length} dmc-repeater releases, ${files.length} firmware files`)
-  return buildConfig(files, 'dutchmeshcore_repeater', DMC_REPEATER_MAKER_META)
+  return buildConfig(newestFiles(files), 'dutchmeshcore_repeater', DMC_REPEATER_MAKER_META)
 }
 
 // PacketLog repeater firmware – GitHub Releases tagged `dmc-repeater-packetlog-*` on
 // the fork. Same asset shape as the plain repeater firmware (`{Device}_repeater-…`),
 // but built with MESH_PACKET_LOGGING enabled and shown as its own maker group.
-async function buildDmcPacketlogConfig() {
-  console.log('Dutch-MeshCore/MeshCore (dmc-repeater-packetlog releases)')
-  const releases = (await fetchReleases('Dutch-MeshCore', 'MeshCore'))
-    .filter(r => typeof r.tag_name === 'string' && r.tag_name.startsWith('dmc-repeater-packetlog-'))
+export function dmcPacketlogConfigFromReleases(allReleases) {
+  const releases = allReleases
+    .filter(r => typeof r.tag_name === 'string' && r.tag_name.startsWith('dmc-repeater-packetlog-') && !r.draft)
 
   const files = releases.flatMap(rel => {
     return (rel.assets ?? []).flatMap(a => {
       const ext = extOf(a.name)
       if (!ext) return []
-      const sepIdx = a.name.indexOf('_repeater-')
+      const sepIdx = separatorIndex(a.name, '_repeater-')
       if (sepIdx < 0) return []
       const versionKey = repeaterVersion(rel.tag_name, 'dmc-repeater-packetlog-', a.name)
       const deviceKey = a.name.slice(0, sepIdx)
       const isMerged = a.name.endsWith('-merged.' + ext)
-      return [{ deviceKey, role: 'dutchmeshcore_packetlog', versionKey, isMerged, ext, url: a.browser_download_url }]
+      return [{ deviceKey, role: 'dutchmeshcore_packetlog', versionKey, isMerged, ext, url: a.browser_download_url, created: a.created_at }]
     })
   })
   console.log(`  → ${releases.length} dmc-repeater-packetlog releases, ${files.length} firmware files`)
-  return buildConfig(files, 'dutchmeshcore_packetlog', DMC_PACKETLOG_MAKER_META)
+  return buildConfig(newestFiles(files), 'dutchmeshcore_packetlog', DMC_PACKETLOG_MAKER_META)
 }
 
 // DMC companion firmware with the receive filter – GitHub Releases tagged
@@ -552,10 +604,11 @@ export function dmcCompanionConfigFromReleases(releases) {
   const files = picked.flatMap(rel => (rel.assets ?? []).flatMap(a => {
     const ext = extOf(a.name)
     if (!ext) return []
-    const rd = DMC_COMPANION_ROLES.find(r => a.name.includes(r.separator))
+    const rd = DMC_COMPANION_ROLES.find(r => separatorIndex(a.name, r.separator) >= 0)
     if (!rd) return []
     return [{
-      deviceKey:  a.name.slice(0, a.name.indexOf(rd.separator)),
+      created:    a.created_at,
+      deviceKey:  a.name.slice(0, separatorIndex(a.name, rd.separator)),
       role:       rd.role,
       versionKey: repeaterVersion(rel.tag_name, 'dmc-companion-', a.name, rd.separator),
       isMerged:   a.name.endsWith('-merged.' + ext),
@@ -569,12 +622,7 @@ export function dmcCompanionConfigFromReleases(releases) {
   const hasImage = new Set(files.filter(f => f.ext !== 'bin').map(imageKey))
   const kept = files.filter(f => f.ext !== 'bin' || !hasImage.has(imageKey(f)))
   console.log(`  → ${picked.length} dmc-companion releases, ${kept.length} firmware files`)
-  return buildConfig(kept, 'dutchmeshcore_companion', DMC_COMPANION_MAKER_META)
-}
-
-async function buildDmcCompanionConfig() {
-  console.log('Dutch-MeshCore/MeshCore (dmc-companion releases)')
-  return dmcCompanionConfigFromReleases(await fetchReleases('Dutch-MeshCore', 'MeshCore'))
+  return buildConfig(newestFiles(kept), 'dutchmeshcore_companion', DMC_COMPANION_MAKER_META)
 }
 
 // DMC Wi-Fi companion + MQTT observer – GitHub Releases tagged
@@ -588,9 +636,10 @@ export function dmcCompObsConfigFromReleases(releases) {
   const rd = DMC_COMP_OBS_ROLE
   const files = picked.flatMap(rel => (rel.assets ?? []).flatMap(a => {
     const ext = extOf(a.name)
-    if (!ext || !a.name.includes(rd.separator)) return []
+    if (!ext || separatorIndex(a.name, rd.separator) < 0) return []
     return [{
-      deviceKey:  a.name.slice(0, a.name.indexOf(rd.separator)),
+      created:    a.created_at,
+      deviceKey:  a.name.slice(0, separatorIndex(a.name, rd.separator)),
       role:       rd.role,
       versionKey: repeaterVersion(rel.tag_name, prefix, a.name, rd.separator),
       isMerged:   a.name.endsWith('-merged.' + ext),
@@ -599,87 +648,112 @@ export function dmcCompObsConfigFromReleases(releases) {
     }]
   }))
   console.log(`  → ${picked.length} dmc-companion-observer releases, ${files.length} firmware files`)
-  return buildConfig(files, 'dutchmeshcore_comp_obs', DMC_COMP_OBS_MAKER_META)
-}
-
-async function buildDmcCompObsConfig() {
-  console.log('Dutch-MeshCore/MeshCore (dmc-companion-observer releases)')
-  return dmcCompObsConfigFromReleases(await fetchReleases('Dutch-MeshCore', 'MeshCore'))
+  return buildConfig(newestFiles(files), 'dutchmeshcore_comp_obs', DMC_COMP_OBS_MAKER_META)
 }
 
 // ─── Main ─────────────────────────────────────────────────────────────────────
 
+// A maker must keep at least this share of its boards. Releases add a few boards at a time
+// and rarely drop one, so a bigger loss means the source answered only part of its list.
+const MIN_BOARDS_KEPT = 0.5
+
+/** Boards per maker group. */
+function boardCounts(config) {
+  const counts = new Map()
+  for (const { maker } of config?.device ?? []) counts.set(maker, (counts.get(maker) ?? 0) + 1)
+  return counts
+}
+
+/**
+ * Build one list from its sources and write it, unless a maker group of the previous file
+ * would disappear or lose most of its boards. Every failed or empty source ends up in
+ * `errors`.
+ *
+ * To drop a maker, or most of its boards, on purpose: change its source here and delete
+ * those devices from the JSON, so the previous file no longer has them.
+ */
+export async function updateList({ name, sources, previous, write }) {
+  const errors = []
+  const results = await Promise.allSettled(sources.map(async s => s.build()))
+  const configs = []
+  results.forEach((res, i) => {
+    const { maker } = sources[i]
+    if (res.status === 'rejected') errors.push(`${name}: ${maker} failed: ${res.reason?.message ?? res.reason}`)
+    else if (!res.value.device.length) errors.push(`${name}: ${maker} has no devices`)
+    else configs.push(res.value)
+  })
+
+  const merged = mergeConfigs(configs)
+  const have = boardCounts(merged)
+  const had = [...boardCounts(previous)]
+  const lost = had.filter(([m]) => !have.has(m)).map(([m]) => m)
+  const shrunk = had
+    .filter(([m, n]) => have.has(m) && have.get(m) < n * MIN_BOARDS_KEPT)
+    .map(([m, n]) => `${m} ${n} to ${have.get(m)}`)
+  if (lost.length) errors.push(`${name}: not written, it would lose ${lost.join(', ')}`)
+  if (shrunk.length) errors.push(`${name}: not written, too few boards left: ${shrunk.join(', ')}`)
+  if (lost.length || shrunk.length || !merged.device.length) return { written: false, errors }
+
+  write({ generated: new Date().toISOString(), ...merged })
+  console.log(`✓ ${name}: ${have.size} makers, ${merged.device.length} devices`)
+  return { written: true, errors }
+}
+
+// The list as it is now. A missing file is a first run; an unreadable one is an error.
+function readList(path) {
+  let text
+  try {
+    text = readFileSync(path, 'utf8')
+  } catch (err) {
+    if (err.code === 'ENOENT') return null
+    throw err
+  }
+  return JSON.parse(text)
+}
+
+function writeList(path) {
+  return data => {
+    mkdirSync(dirname(path), { recursive: true })
+    writeFileSync(path, JSON.stringify(data, null, 2))
+  }
+}
+
 async function main() {
-  console.log('Building community firmware list…')
+  console.log('Building firmware lists…')
   if (!GH_TOKEN) {
     console.warn('GITHUB_TOKEN not set – using unauthenticated API (60 req/hr limit)\n')
   }
 
-  const results = await Promise.allSettled([
-    buildMeshcoreDevConfig(),
-    buildMeshcomodConfig(),
-  ])
+  const community = await updateList({
+    name: 'community-firmware.json',
+    sources: [
+      { maker: 'meshcore_dev', build: buildMeshcoreDevConfig },
+      { maker: 'meshcomod',    build: buildMeshcomodConfig },
+    ],
+    previous: readList(OUT),
+    write: writeList(OUT),
+  })
 
-  const configs = []
-  for (const result of results) {
-    if (result.status === 'fulfilled') {
-      if (result.value.device.length > 0) configs.push(result.value)
-    } else {
-      console.error('Source failed:', result.reason)
-    }
-  }
+  // All five DMC groups come from one repo, so its releases are fetched once.
+  console.log('Dutch-MeshCore/MeshCore')
+  const dmcReleases = fetchAllReleases('Dutch-MeshCore', 'MeshCore').then(listableReleases)
+  const fromDmc = build => async () => build(await dmcReleases)
+  const dmc = await updateList({
+    name: 'dmc-firmware.json',
+    sources: [
+      { maker: 'dutchmeshcore_repeater',  build: fromDmc(dmcRepeaterConfigFromReleases) },
+      { maker: 'dutchmeshcore_packetlog', build: fromDmc(dmcPacketlogConfigFromReleases) },
+      { maker: 'dutchmeshcore',           build: fromDmc(dmcMqttConfigFromReleases) },
+      { maker: 'dutchmeshcore_companion', build: fromDmc(dmcCompanionConfigFromReleases) },
+      { maker: 'dutchmeshcore_comp_obs',  build: fromDmc(dmcCompObsConfigFromReleases) },
+    ],
+    previous: readList(DMC_OUT),
+    write: writeList(DMC_OUT),
+  })
 
-  if (!configs.length) {
-    console.error('All sources failed – nothing to write.')
-    process.exit(1)
-  }
-
-  const merged = mergeConfigs(configs)
-  const output = { generated: new Date().toISOString(), ...merged }
-
-  mkdirSync(dirname(OUT), { recursive: true })
-  writeFileSync(OUT, JSON.stringify(output, null, 2))
-
-  const deviceCount = merged.device.length
-  const makerCount  = Object.keys(merged.maker).length
-  console.log(`\n✓ Wrote ${OUT}`)
-  console.log(`  ${makerCount} makers, ${deviceCount} devices`)
-
-  // ── DMC firmware (MQTT + non-MQTT repeater) ───────────────────────────────
-  console.log('\nBuilding DutchMeshCore firmware list…')
-  try {
-    const [mqttRes, repeaterRes, packetlogRes, companionRes, compObsRes] = await Promise.allSettled([
-      buildDmcFirmwareConfig(),
-      buildDmcRepeaterConfig(),
-      buildDmcPacketlogConfig(),
-      buildDmcCompanionConfig(),
-      buildDmcCompObsConfig(),
-    ])
-    const emptyConfig = { staticPath: '', role: {}, notice: {}, maker: {}, device: [] }
-    const dmcMqtt      = mqttRes.status === 'fulfilled' ? mqttRes.value : emptyConfig
-    const dmcRepeater  = repeaterRes.status === 'fulfilled' ? repeaterRes.value : emptyConfig
-    const dmcPacketlog = packetlogRes.status === 'fulfilled' ? packetlogRes.value : emptyConfig
-    const dmcCompanion = companionRes.status === 'fulfilled' ? companionRes.value : emptyConfig
-    const dmcCompObs   = compObsRes.status === 'fulfilled' ? compObsRes.value : emptyConfig
-    if (compObsRes.status === 'rejected')   console.error('DMC companion observer build failed:', compObsRes.reason)
-    if (mqttRes.status === 'rejected')      console.error('DMC MQTT build failed:', mqttRes.reason)
-    if (repeaterRes.status === 'rejected')  console.error('DMC repeater build failed:', repeaterRes.reason)
-    if (packetlogRes.status === 'rejected') console.error('DMC packetlog build failed:', packetlogRes.reason)
-    if (companionRes.status === 'rejected') console.error('DMC companion build failed:', companionRes.reason)
-
-    // Five maker groups (repeater, PacketLog, MQTT, companion, companion observer) in one config.
-    const dmcConfig = mergeConfigs([dmcRepeater, dmcPacketlog, dmcMqtt, dmcCompanion, dmcCompObs])
-    if (dmcConfig.device.length) {
-      const dmcOutput = { generated: new Date().toISOString(), ...dmcConfig }
-      writeFileSync(DMC_OUT, JSON.stringify(dmcOutput, null, 2))
-      console.log(`✓ Wrote ${DMC_OUT}`)
-      console.log(`  ${dmcConfig.device.length} devices`)
-    } else {
-      console.warn('DMC: no devices parsed – skipping write')
-    }
-  } catch (err) {
-    console.error('DMC build failed:', err.message)
-  }
+  const errors = [...community.errors, ...dmc.errors]
+  for (const e of errors) console.error(process.env.GITHUB_ACTIONS ? `::error::${e}` : `✗ ${e}`)
+  if (errors.length) process.exitCode = 1
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

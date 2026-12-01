@@ -6,7 +6,9 @@ import { useSelection } from "../hooks/useSelection";
 import { useToast } from "../hooks/useToast";
 import { usePagination } from "../hooks/usePagination";
 import { useLang } from "../hooks/useLang";
-import Navbar from "../components/layout/Navbar";
+import PageHead from "../components/page/PageHead";
+import PageLayout from "../components/page/PageLayout";
+import { formatDate } from "../components/page/Freshness";
 import StatsInsights from "../components/layout/StatsInsights";
 import FilterControls from "../components/layout/FilterControls";
 import ResultsBar from "../components/layout/ResultsBar";
@@ -26,8 +28,8 @@ const LS_VIEW = "meshcore-view";
 const NO_LOCAL_EDITS = {};
 
 export default function IndexPage() {
-  const { t } = useLang();
-  const { allChannels, loading, error } = useChannelData(false, NO_LOCAL_EDITS);
+  const { t, lang } = useLang();
+  const { allChannels, loading, error, source, sampleDate } = useChannelData(false, NO_LOCAL_EDITS);
   const {
     filtered,
     filters,
@@ -71,18 +73,23 @@ export default function IndexPage() {
     return filtered.filter((c) => selection.has(c.channel));
   }
 
-  if (loading) return <div className="loading">{t('loading')}</div>;
-  if (error) return <div className="loading">Error: {error}</div>;
+  const head = <PageHead lead={t('index_sub')} />;
+  if (loading) return <PageLayout wide>{head}<div className="loading">{t('loading')}</div></PageLayout>;
+  if (error) return <PageLayout wide>{head}<div className="loading">{t('error_label')}: {error}</div></PageLayout>;
 
   return (
     <>
-      <Navbar />
 
-      <div className="page">
-        <div className="header">
-          <h1>{t('index_title')}</h1>
-          <p>{t('index_sub')}</p>
-        </div>
+      <PageLayout wide>
+        {head}
+
+        {source === 'sample' && (
+          <div className="note warn sample-note" role="note">
+            {sampleDate
+              ? t('channels_sample').replace('{date}', formatDate(sampleDate, lang))
+              : t('channels_sample_undated')}
+          </div>
+        )}
 
         <details className="info-panel" open>
           <summary>
@@ -90,8 +97,8 @@ export default function IndexPage() {
             <span className="arrow">▼</span>
           </summary>
           <div className="info-panel-body">
-            <div className="info-box">
-              <h4 style={{ color: "#93c5fd" }}>{t('info_project_title')}</h4>
+            <div className="note">
+              <h4 className="text-accent">{t('info_project_title')}</h4>
               <p>{t('info_project_body')}</p>
             </div>
           </div>
@@ -145,7 +152,7 @@ export default function IndexPage() {
               <table className="list-table">
                 <thead>
                   <tr>
-                    <th style={{ width: 24 }} />
+                    <th className="w-24" />
                     <th
                       className={`sortable${sortBy === "alpha" ? ` sort-${sortDir}` : ""}`}
                       onClick={() => setSort("alpha")}
@@ -153,7 +160,7 @@ export default function IndexPage() {
                       {t('th_channel')}
                     </th>
                     <th>{t('th_key')}</th>
-                    <th title="First byte of SHA-256(key)">
+                    <th title={t('th_hash_hint')}>
                       {t('th_hash')}
                     </th>
                     <th
@@ -209,17 +216,7 @@ export default function IndexPage() {
           </>
         )}
 
-        <footer className="site-footer">
-          <a
-            href="https://github.com/Dutch-MeshCore/Dutch-Meshcore-Toolbox"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            DutchMeshCore Toolbox
-          </a>{" "}
-          &mdash; {t('footer')}
-        </footer>
-      </div>
+      </PageLayout>
 
       <SelectionBar
         selectionSize={selection.size}
@@ -244,7 +241,7 @@ export default function IndexPage() {
         id="scrollTopBtn"
         className={showScrollTop ? "show" : ""}
         onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-        title="Back to top"
+        title={t('back_to_top')}
       >
         ↑
       </button>

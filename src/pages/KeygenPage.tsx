@@ -1,6 +1,8 @@
 import { useState } from 'react'
-import Navbar from '../components/layout/Navbar'
 import { useLang } from '../hooks/useLang'
+import PageHead from '../components/page/PageHead'
+import PageLayout from '../components/page/PageLayout'
+import CopyButton from '../components/page/CopyButton'
 import { useKeygen } from '../hooks/useKeygen'
 
 function formatNumber(n: number): string {
@@ -20,11 +22,11 @@ function expectedAttempts(len: number): string {
 }
 
 function difficultyInfo(len: number): { label: string; color: string } {
-  if (len <= 2) return { label: 'Instant',   color: '#4ade80' }
-  if (len <= 4) return { label: 'Fast',       color: '#a3e635' }
-  if (len <= 5) return { label: 'Moderate',   color: '#facc15' }
-  if (len <= 6) return { label: 'Slow',       color: '#fb923c' }
-  return         { label: 'Very slow',  color: '#f87171' }
+  if (len <= 2) return { label: 'Instant',   color: 'var(--success)' }
+  if (len <= 4) return { label: 'Fast',       color: 'var(--success)' }
+  if (len <= 5) return { label: 'Moderate',   color: 'var(--warning)' }
+  if (len <= 6) return { label: 'Slow',       color: 'var(--warning)' }
+  return         { label: 'Very slow',  color: 'var(--danger-text)' }
 }
 
 function downloadJson(publicKey: string, privateKey: string) {
@@ -46,7 +48,6 @@ export default function KeygenPage() {
 
   const [prefix,      setPrefix]      = useState('')
   const [useGpu,      setUseGpu]      = useState(false)
-  const [copied,      setCopied]      = useState<string | null>(null)
   const [showModal,   setShowModal]   = useState(false)
   const [openFaq,     setOpenFaq]     = useState<number | null>(null)
 
@@ -61,12 +62,6 @@ export default function KeygenPage() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
     if (isValid) start(prefix, useGpu)
-  }
-
-  const copyToClipboard = async (text: string, key: string) => {
-    await navigator.clipboard.writeText(text)
-    setCopied(key)
-    setTimeout(() => setCopied(null), 2000)
   }
 
   const progressPct = state.attempts > 0 && prefixLen > 0
@@ -84,19 +79,10 @@ export default function KeygenPage() {
 
   return (
     <>
-      <Navbar />
-      <main className="page home-page keygen-page">
-        <section className="hero">
-          <img
-            className="hero-logo"
-            src="https://avatars.githubusercontent.com/u/279831159?s=400&u=f8b17fbf4860043026f3b7bb5233968cfd98aec9&v=4"
-            alt="DutchMeshCore logo"
-          />
-          <h1>DutchMeshCore <em>{t('keygen_title')}</em></h1>
-          <p>{t('keygen_subtitle')}</p>
-        </section>
+      <PageLayout className="keygen-page">
+        <PageHead lead={t('keygen_subtitle')} />
 
-        <div className="info-box keygen-info-box">
+        <div className="note keygen-note">
           <h4>{t('keygen_info_title')}</h4>
           <p>{t('keygen_info_body')}</p>
         </div>
@@ -150,7 +136,7 @@ export default function KeygenPage() {
 
             {/* Buttons */}
             <div className="keygen-buttons">
-              <button type="submit" className="btn btn-accent" disabled={!isValid || isRunning}>
+              <button type="submit" className="btn btn-primary" disabled={!isValid || isRunning}>
                 {t('keygen_generate')}
               </button>
               <button type="button" className="btn" onClick={stop} disabled={!isRunning}>
@@ -163,7 +149,7 @@ export default function KeygenPage() {
           {isRunning && (
             <div className="keygen-progress">
               {state.statusText ? (
-                <p className="keygen-hint" style={{ fontStyle: 'italic' }}>{state.statusText}</p>
+                <p className="keygen-hint italic">{state.statusText}</p>
               ) : (
                 <>
                   <div className="keygen-progress-bar">
@@ -185,7 +171,7 @@ export default function KeygenPage() {
           )}
 
           {state.status === 'error' && (
-            <div className="info-box danger">
+            <div className="note warn">
               <strong>{t('keygen_error')}</strong>
               <p>{state.error}</p>
             </div>
@@ -206,9 +192,7 @@ export default function KeygenPage() {
                 <label>{t('keygen_pubkey')}</label>
                 <div className="keygen-key-row">
                   <code className="keygen-key">{state.result.publicKey}</code>
-                  <button className="btn keygen-copy-btn" onClick={() => copyToClipboard(state.result!.publicKey, 'pub')}>
-                    {copied === 'pub' ? t('keygen_copied') : t('keygen_copy')}
-                  </button>
+                  <CopyButton className="keygen-copy-btn" text={state.result.publicKey} />
                 </div>
               </div>
 
@@ -216,16 +200,14 @@ export default function KeygenPage() {
                 <label>{t('keygen_privkey')}</label>
                 <div className="keygen-key-row">
                   <code className="keygen-key keygen-key-private">{state.result.privateKey}</code>
-                  <button className="btn keygen-copy-btn" onClick={() => copyToClipboard(state.result!.privateKey, 'priv')}>
-                    {copied === 'priv' ? t('keygen_copied') : t('keygen_copy')}
-                  </button>
+                  <CopyButton className="keygen-copy-btn" text={state.result.privateKey} />
                 </div>
               </div>
 
               <p className="keygen-validation">✓ {t('keygen_validation')}</p>
 
               <div className="keygen-result-actions">
-                <button className="btn btn-accent" onClick={() => downloadJson(state.result!.publicKey, state.result!.privateKey)}>
+                <button className="btn btn-primary" onClick={() => downloadJson(state.result!.publicKey, state.result!.privateKey)}>
                   {t('keygen_download')}
                 </button>
                 <button className="btn" onClick={() => setShowModal(true)}>
@@ -236,7 +218,7 @@ export default function KeygenPage() {
                 </button>
               </div>
 
-              <div className="info-box warn" style={{ marginTop: '16px' }}>
+              <div className="note warn mt-100">
                 <strong>{t('keygen_privkey_warn_title')}</strong>
                 <p>{t('keygen_privkey_warn_body')}</p>
               </div>
@@ -289,11 +271,7 @@ export default function KeygenPage() {
           ))}
         </section>
 
-        <footer className="site-footer">
-          <a href="https://github.com/Dutch-MeshCore" target="_blank" rel="noopener noreferrer">Dutch-MeshCore</a>
-          {' '}– {t('footer')}
-        </footer>
-      </main>
+      </PageLayout>
 
       {/* Import instructions modal */}
       {showModal && (
@@ -301,7 +279,7 @@ export default function KeygenPage() {
           <div className="keygen-modal" onClick={e => e.stopPropagation()}>
             <div className="keygen-modal-head">
               <h3>📋 {t('modal_title')}</h3>
-              <button className="keygen-modal-close" onClick={() => setShowModal(false)} aria-label="Close">×</button>
+              <button className="keygen-modal-close" onClick={() => setShowModal(false)} aria-label={t('close')}>×</button>
             </div>
             <div className="keygen-modal-body">
               <div className="keygen-import-section">

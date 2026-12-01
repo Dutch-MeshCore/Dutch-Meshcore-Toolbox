@@ -44,19 +44,19 @@ export default function VanityKeyDialog({
                 <input
                   value={prefix}
                   maxLength={6}
-                  placeholder="e.g. ab"
+                  placeholder={t('hint_example_prefix')}
                   onChange={e => onPrefixChange(e.target.value)}
                 />
               </div>
               {reserved && (
-                <div className="info-banner warn">{t('vanity_reserved_warn')}</div>
+                <div className="note warn">{t('vanity_reserved_warn')}</div>
               )}
               {prefix.length > 0 && (
-                <table style={{ width: '100%', fontSize: '.85rem', borderCollapse: 'collapse', marginBottom: '.75rem' }}>
+                <table className="kv-table mb-75">
                   <tbody>
-                    <tr><td style={{ color: 'var(--muted)', padding: '.2rem .5rem' }}>{t('vanity_prefix_col')}</td><td><code>{prefix.toLowerCase()}…</code></td></tr>
-                    <tr><td style={{ color: 'var(--muted)', padding: '.2rem .5rem' }}>{t('vanity_attempts_col')}</td><td>{Math.pow(16, prefix.length).toLocaleString()}</td></tr>
-                    <tr><td style={{ color: 'var(--muted)', padding: '.2rem .5rem' }}>{t('vanity_time_col')}</td><td>{estimatedTime}</td></tr>
+                    <tr><td className="kv-label">{t('vanity_prefix_col')}</td><td><code>{prefix.toLowerCase()}…</code></td></tr>
+                    <tr><td className="kv-label">{t('vanity_attempts_col')}</td><td>{Math.pow(16, prefix.length).toLocaleString()}</td></tr>
+                    <tr><td className="kv-label">{t('vanity_time_col')}</td><td>{estimatedTime}</td></tr>
                   </tbody>
                 </table>
               )}
@@ -65,13 +65,13 @@ export default function VanityKeyDialog({
 
           {phase === 'generating' && (
             <>
-              <p style={{ fontSize: '.9rem' }}>{t('vanity_searching')} <code>{prefix.toLowerCase()}…</code></p>
+              <p className="fs-90">{t('vanity_searching')} <code>{prefix.toLowerCase()}…</code></p>
               <div className="flash-progress-bar"><div className="flash-progress-bar-fill" style={{ width: `${progress}%` }} /></div>
-              <table style={{ width: '100%', fontSize: '.85rem', borderCollapse: 'collapse' }}>
+              <table className="kv-table">
                 <tbody>
-                  <tr><td style={{ color: 'var(--muted)', padding: '.2rem .5rem' }}>{t('vanity_attempts')}</td><td>{attempts.toLocaleString()}</td></tr>
-                  <tr><td style={{ color: 'var(--muted)', padding: '.2rem .5rem' }}>{t('vanity_elapsed')}</td><td>{elapsed}</td></tr>
-                  <tr><td style={{ color: 'var(--muted)', padding: '.2rem .5rem' }}>{t('vanity_speed')}</td><td>{keysPerSec} {t('vanity_keys_sec')}</td></tr>
+                  <tr><td className="kv-label">{t('vanity_attempts')}</td><td>{attempts.toLocaleString()}</td></tr>
+                  <tr><td className="kv-label">{t('vanity_elapsed')}</td><td>{elapsed}</td></tr>
+                  <tr><td className="kv-label">{t('vanity_speed')}</td><td>{keysPerSec} {t('vanity_keys_sec')}</td></tr>
                 </tbody>
               </table>
             </>
@@ -79,7 +79,7 @@ export default function VanityKeyDialog({
 
           {phase === 'result' && (
             <>
-              <div className="info-banner info">✓ {t('vanity_found')} {attempts.toLocaleString()} {t('vanity_found2')} ({elapsed})</div>
+              <div className="note">✓ {t('vanity_found')} {attempts.toLocaleString()} {t('vanity_found2')} ({elapsed})</div>
               <div className="field-group">
                 <label>{t('vanity_pubkey')}</label>
                 <input value={resultPubKey} readOnly />
@@ -88,7 +88,7 @@ export default function VanityKeyDialog({
                 <label>{t('vanity_privkey')}</label>
                 <input type="password" value={resultPrvKey} readOnly />
               </div>
-              <div className="info-banner warn">{t('vanity_apply_warn')}</div>
+              <div className="note warn">{t('vanity_apply_warn')}</div>
             </>
           )}
         </div>
@@ -96,7 +96,7 @@ export default function VanityKeyDialog({
         <div className="modal-foot">
           <button className="btn" onClick={onCancel}>{t('vanity_cancel')}</button>
           {phase === 'input' && (
-            <button className="btn btn-accent" onClick={onGenerate} disabled={!prefix || reserved}>
+            <button className="btn btn-primary" onClick={onGenerate} disabled={!prefix || reserved}>
               {t('vanity_generate')}
             </button>
           )}
@@ -104,7 +104,7 @@ export default function VanityKeyDialog({
             <button className="btn" onClick={onCancel}>{t('vanity_stop')}</button>
           )}
           {phase === 'result' && (
-            <button className="btn btn-accent" onClick={() => onApply(resultPubKey, resultPrvKey)}>
+            <button className="btn btn-primary" onClick={() => onApply(resultPubKey, resultPrvKey)}>
               {t('vanity_use_key')}
             </button>
           )}

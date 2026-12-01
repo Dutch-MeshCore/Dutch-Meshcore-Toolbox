@@ -1,7 +1,11 @@
-import { useMemo, useState } from 'react'
-import Navbar from '../components/layout/Navbar'
+import { useMemo } from 'react'
 import { useLang } from '../hooks/useLang'
-import { copyText } from '../utils/clipboard'
+import PageHead from '../components/page/PageHead'
+import PageLayout from '../components/page/PageLayout'
+import { useQueryParam } from '../hooks/useQueryParam'
+import CopyButton from '../components/page/CopyButton'
+import SectionHeading from '../components/page/SectionHeading'
+import OnThisPage from '../components/page/OnThisPage'
 import {
   FIRMWARE_VARIANTS, FW_DEVICE_TYPES, FW_CATEGORIES,
   FW_CATEGORY_LABEL_KEYS, FW_NOTE_LABEL_KEYS,
@@ -9,17 +13,18 @@ import {
   type DeviceTypeKey, type CliCommand, type CategoryKey,
 } from '../lib/cli/firmwareRegistry'
 
-const VARIANT_ORDER = ['meshcore', 'dmc-repeater', 'dmc-mqtt', 'dmc-comp-obs', 'meshcomod']
+const VARIANT_ORDER = ['meshcore', 'dmc-repeater', 'dmc-mqtt', 'dmc-companion', 'dmc-comp-obs', 'meshcomod']
 
 export default function CliWikiPage() {
   const { t, lang } = useLang()
-  const [variantId, setVariantId] = useState('meshcore')
+  // The view is in the URL (#/cli-wiki?variant=dmc-mqtt&type=repeater&q=region), so it can be shared and survives a reload.
+  const [variantParam, setVariantId] = useQueryParam('variant', 'meshcore')
+  const variantId = VARIANT_ORDER.includes(variantParam) ? variantParam : 'meshcore'
   const variant = FIRMWARE_VARIANTS[variantId]
-  const [deviceType, setDeviceType] = useState<DeviceTypeKey>(variant.deviceTypes[0])
-  const [query, setQuery] = useState('')
-  const [copied, setCopied] = useState<string | null>(null)
+  const [typeParam, setDeviceType] = useQueryParam('type', '')
+  const [query, setQuery] = useQueryParam('q', '')
 
-  const activeDeviceType = variant.deviceTypes.includes(deviceType) ? deviceType : variant.deviceTypes[0]
+  const activeDeviceType = (variant.deviceTypes as string[]).includes(typeParam) ? (typeParam as DeviceTypeKey) : variant.deviceTypes[0]
 
   const commands = useMemo(() => {
     const ctx = getCommandsForContext(variantId, FW_DEVICE_TYPES[activeDeviceType].id)
@@ -37,31 +42,20 @@ export default function CliWikiPage() {
     )
   }, [commands])
 
-  async function copyCmd(cmd: string) {
-    if (await copyText(cmd.trim())) {
-      setCopied(cmd)
-      window.setTimeout(() => setCopied(null), 1500)
-    }
-  }
-
   return (
     <>
-      <Navbar />
-      <main className="page cli-wiki-page">
-        <div className="device-page-header">
-          <h1>📖 {t('wiki_title')}</h1>
-          <p>{t('wiki_intro')}</p>
-        </div>
+      <PageLayout className="cli-wiki-page">
+        <PageHead lead={t('wiki_intro')} />
+        <OnThisPage sections={byCategory.map(([cat]) => ({ id: `cat-${cat}`, title: t(FW_CATEGORY_LABEL_KEYS[cat]) }))} />
 
         <div className="wiki-controls">
           <label className="wiki-control-label">{t('wiki_variant')}</label>
-          <div className="wiki-variant-tabs" role="tablist">
+          <div className="tabs" role="tablist">
             {VARIANT_ORDER.map(id => (
               <button
                 key={id}
                 role="tab"
                 aria-selected={variantId === id}
-                className={`btn${variantId === id ? ' btn-accent' : ''}`}
                 title={t(FIRMWARE_VARIANTS[id].shortDescKey)}
                 onClick={() => setVariantId(id)}
               >
@@ -111,7 +105,7 @@ export default function CliWikiPage() {
         ) : (
           byCategory.map(([cat, cmds]) => (
             <div className="panel wiki-category" key={cat}>
-              <div className="panel-legend">{t(FW_CATEGORY_LABEL_KEYS[cat])}</div>
+              <SectionHeading id={`cat-${cat}`} className="panel-legend">{t(FW_CATEGORY_LABEL_KEYS[cat])}</SectionHeading>
               <ul className="wiki-cmd-list">
                 {cmds.map(c => (
                   <li className="wiki-cmd" key={c.cmd}>
@@ -119,19 +113,14 @@ export default function CliWikiPage() {
                     {c.sinceVersion && <span className="wiki-badge">{c.sinceVersion}</span>}
                     {c.note && <span className="wiki-note-tag">{t(FW_NOTE_LABEL_KEYS[c.note])}</span>}
                     <span className="wiki-cmd-desc">{localizedDesc(c, lang)}</span>
-                    <button
-                      className={`btn btn-sm btn-copy${copied === c.cmd ? ' copied' : ''}`}
-                      onClick={() => copyCmd(c.cmd)}
-                    >
-                      {copied === c.cmd ? t('wiki_copied') : t('wiki_copy')}
-                    </button>
+                    <CopyButton text={c.cmd.trim()} />
                   </li>
                 ))}
               </ul>
             </div>
           ))
         )}
-      </main>
+      </PageLayout>
     </>
   )
 }

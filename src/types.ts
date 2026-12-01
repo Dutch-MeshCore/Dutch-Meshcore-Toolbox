@@ -104,6 +104,8 @@ export interface FlasherMakerDef {
 }
 
 export interface FlasherConfig {
+  /** ISO time the firmware list was generated (scripts/update-firmware-list.js); absent for a list built live from GitHub. */
+  generated?: string
   staticPath: string
   role: Record<string, FlasherRoleDef>
   notice: Record<string, string>

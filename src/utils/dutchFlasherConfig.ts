@@ -80,25 +80,60 @@ const DMC_COMP_OBS_MAKER_META = {
 
 /** Human-readable labels for each device key found in the filenames. */
 const DEVICE_LABELS: Record<string, string> = {
-  Heltec_T190:                'Heltec T190',
-  Heltec_t114:                'Heltec T114',
-  Heltec_WSL3:                'Heltec WSL3',
-  Heltec_v3:                  'Heltec V3',
-  Heltec_v4:                  'Heltec V4',
-  heltec_v4:                  'Heltec V4',
-  heltec_v4_expansionkit:     'Heltec V4 Expansion Kit',
-  'LilyGo_T-Echo':            'LilyGo T-Echo',
-  LilyGo_T3S3_sx1262:         'LilyGo T3S3 SX1262',
-  LilyGo_TLora_V2_1_1_6:     'LilyGo T-LoRa V2.1.1.6',
-  RAK_3112:                   'RAK3112',
-  RAK_4631:                   'RAK4631',
-  SenseCap_Solar:             'SenseCAP Solar',
-  Station_G2:                 'Station G2',
-  T_Beam_S3_Supreme_SX1262:   'T-Beam S3 Supreme SX1262',
-  Tbeam_SX1262:               'T-Beam SX1262',
-  Tbeam_SX1276:               'T-Beam SX1276',
-  Waveshare_S3_LR1121:        'Waveshare S3 LR1121',
-  Xiao_S3_WIO:                'Xiao S3 WIO',
+  'Ebyte_EoRa-S3':              'Ebyte EoRa-S3',
+  GAT562_30S_Mesh_Kit:          'GAT562 30S Mesh Kit',
+  GAT562_Mesh_EVB_Pro:          'GAT562 Mesh EVB Pro',
+  GAT562_Mesh_Tracker_Pro:      'GAT562 Mesh Tracker Pro',
+  GAT562_Mesh_Watch13:          'GAT562 Mesh Watch 13',
+  Generic_E22_sx1262:           'Generic E22 SX1262',
+  Generic_E22_sx1268:           'Generic E22 SX1268',
+  Heltec_ct62:                  'Heltec CT62',
+  Heltec_E213:                  'Heltec E213',
+  Heltec_E290:                  'Heltec E290',
+  Heltec_mesh_solar:            'Heltec Mesh Solar',
+  Heltec_T190:                  'Heltec T190',
+  Heltec_t096:                  'Heltec T096',
+  Heltec_t1:                    'Heltec T1',
+  Heltec_t114:                  'Heltec T114',
+  Heltec_t114_without_display:  'Heltec T114 (No Display)',
+  heltec_tracker_v2:            'Heltec Tracker V2',
+  Heltec_v2:                    'Heltec V2',
+  Heltec_v3:                    'Heltec V3',
+  heltec_v3:                    'Heltec V3',
+  heltec_v4:                    'Heltec V4',
+  Heltec_v4:                    'Heltec V4',
+  heltec_v4_expansionkit:       'Heltec V4 Expansion Kit',
+  heltec_v4_r8:                 'Heltec V4 R8',
+  heltec_v4_r8_tft:             'Heltec V4 R8 TFT',
+  heltec_v4_tft:                'Heltec V4 TFT',
+  Heltec_WSL3:                  'Heltec WSL3',
+  Heltec_Wireless_Paper:        'Heltec Wireless Paper',
+  Heltec_Wireless_Tracker:      'Heltec Wireless Tracker',
+  ikoka_handheld_nrf_e22_30dbm: 'iKoka Handheld NRF E22 30dBm',
+  ikoka_nano_nrf_22dbm:         'iKoka Nano NRF 22dBm',
+  ikoka_nano_nrf_30dbm:         'iKoka Nano NRF 30dBm',
+  ikoka_nano_nrf_33dbm:         'iKoka Nano NRF 33dBm',
+  ikoka_stick_nrf_22dbm:        'iKoka Stick NRF 22dBm',
+  ikoka_stick_nrf_30dbm:        'iKoka Stick NRF 30dBm',
+  ikoka_stick_nrf_33dbm:        'iKoka Stick NRF 33dBm',
+  KeepteenLT1:                  'Keepteen LT1',
+  'LilyGo_T-Echo':              'LilyGo T-Echo',
+  'LilyGo_T-Echo-Lite':         'LilyGo T-Echo Lite',
+  LilyGo_TBeam_1W:              'LilyGo T-Beam 1W',
+  LilyGo_TDeck:                 'LilyGo T-Deck',
+  LilyGo_TETH_Elite_sx1262:     'LilyGo T-ETH Elite SX1262',
+  LilyGo_T3S3_sx1262:           'LilyGo T3S3 SX1262',
+  LilyGo_TLora_V2_1_1_6:       'LilyGo T-LoRa V2.1.1.6',
+  RAK_3112:                     'RAK3112',
+  RAK_4631:                     'RAK4631',
+  SenseCap_Solar:               'SenseCAP Solar',
+  Station_G2:                   'Station G2',
+  T_Beam_S3_Supreme_SX1262:    'T-Beam S3 Supreme SX1262',
+  Tbeam_SX1262:                 'T-Beam SX1262',
+  Tbeam_SX1276:                 'T-Beam SX1276',
+  ThinkNode_M7:                 'ThinkNode M7',
+  Waveshare_S3_LR1121:          'Waveshare S3 LR1121',
+  Xiao_S3_WIO:                  'Xiao S3 WIO',
 }
 
 const ROLE_DEFS = [
@@ -175,7 +210,7 @@ function parseFirmwareName(name: string) {
     const versionFull = isMerged
       ? rest.slice(0, -'-merged.bin'.length)
       : rest.slice(0, -'.bin'.length)
-    const versionKey = versionFull.match(/^(v?\d+\.\d+\.\d+)/)?.[1] ?? versionFull
+    const versionKey = versionFull.match(/^(v?\d+\.\d+\.\d+(?:\.\d+)?)/)?.[1] ?? versionFull
 
     return { deviceKey, role: roleDef.role, versionKey, isMerged }
   }
@@ -377,6 +412,12 @@ function extOf(name: string): 'bin' | 'uf2' | 'zip' | null {
   return null
 }
 
+/** Where the role separator starts. Case-insensitive: a few envs spell it `_Repeater`
+ *  (Ebyte EoRa-S3, ThinkNode M2 / M5). */
+function separatorIndex(assetName: string, separator: string): number {
+  return assetName.toLowerCase().indexOf(separator)
+}
+
 /**
  * Derive the display version from a release tag: dmc-repeater-v1.16.0-dev → 1.16.0-dev.
  * A rolling dev tag (`dmc-repeater-dev`, `dmc-repeater-packetlog-dev`, `dmc-companion-dev`)
@@ -387,9 +428,9 @@ function extOf(name: string): 'bin' | 'uf2' | 'zip' | null {
 function repeaterVersion(tag: string, prefix: string, assetName: string, separator: string): string {
   const fromTag = tag.replace(prefix, '').replace(/^v/, '')
   if (/^\d+\.\d+\.\d+/.test(fromTag) || !/(?:^|[-_])dev$/i.test(fromTag)) return fromTag
-  const sepIdx = assetName.indexOf(separator)
+  const sepIdx = separatorIndex(assetName, separator)
   const tail = sepIdx < 0 ? '' : assetName.slice(sepIdx + separator.length)
-  const semver = tail.match(/^v?(\d+\.\d+\.\d+)/)?.[1]
+  const semver = tail.match(/^v?(\d+\.\d+\.\d+(?:\.\d+)?)/)?.[1]
   return semver ? `${semver}-dev` : fromTag
 }
 
@@ -407,10 +448,10 @@ function buildReleaseGroupConfig(releases: GHRelease[], opts: ReleaseGroupOpts):
     for (const asset of release.assets) {
       const ext = extOf(asset.name)
       if (!ext) continue
-      const roleDef = opts.roles.find(r => asset.name.includes(r.separator))
+      const roleDef = opts.roles.find(r => separatorIndex(asset.name, r.separator) >= 0)
       if (!roleDef) continue
       parsed.push({
-        deviceKey:  asset.name.slice(0, asset.name.indexOf(roleDef.separator)),
+        deviceKey:  asset.name.slice(0, separatorIndex(asset.name, roleDef.separator)),
         role:       roleDef.role,
         versionKey: repeaterVersion(release.tag_name, opts.tagPrefix, asset.name, roleDef.separator),
         ext,
@@ -604,7 +645,7 @@ export async function fetchDmcConfig(): Promise<FlasherConfig> {
   // config; `dmc-repeater-*` releases feed the non-MQTT repeater config; and the
   // `dmc-repeater-packetlog-*` subset feeds the PacketLog config; `dmc-companion-*`
   // releases feed the companion (receive filter) config.
-  const releases = await fetchMeshcoreReleases()
+  const releases = listableReleases(await fetchMeshcoreReleases())
 
   const mqttFiles: GHFile[] = releases
     .filter(r => /mqtt/i.test(r.tag_name))
@@ -632,10 +673,19 @@ export async function fetchDmcConfig(): Promise<FlasherConfig> {
 }
 
 /** Extract a semver-ish version from a release tag, e.g. `repeater-mqtt-v1.16.0`
- *  -> `1.16.0`, `dmc-room-server-mqtt-v1.16.0-dev` -> `1.16.0-dev`. The `v` is
- *  stripped to match the repeater list's label style. */
-function dmcTagVersion(tag: string): string | undefined {
-  return tag.match(/v?\d+\.\d+\.\d+(?:-[\w.]+)?/)?.[0]?.replace(/^v/, '')
+ *  -> `1.16.0`, `dmc-repeater-mqtt-v1.18.0.1` -> `1.18.0.1`,
+ *  `dmc-room-server-mqtt-v1.16.0-dev` -> `1.16.0-dev`. The `v` is stripped to match
+ *  the repeater list's label style. */
+export function dmcTagVersion(tag: string): string | undefined {
+  return tag.match(/v?\d+\.\d+\.\d+(?:\.\d+)?(?:-[\w.]+)?/)?.[0]?.replace(/^v/, '')
+}
+
+// Rolling dev releases replace their files with every firmware build, so their links do not
+// last. Mirrors listableReleases() in update-firmware-list.js.
+const ROLLING_TAG = /^(?:dmc-[a-z-]+|observer-mqtt)-dev$/
+
+export function listableReleases<T extends { tag_name: string }>(releases: T[]): T[] {
+  return releases.filter(r => !ROLLING_TAG.test(r.tag_name))
 }
 
 async function fetchMeshcoreReleases(): Promise<GHRelease[]> {

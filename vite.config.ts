@@ -7,6 +7,27 @@ export default defineConfig({
   plugins: [
     react(),
     {
+      // The shared shell's prefs.js must run synchronously in <head>, before any stylesheet, so the
+      // colour mode and <html lang> are set before first paint. A classic <script src> is not bundled
+      // by Vite, so the vendored file (src/shell/prefs.js, hash-locked) is inlined at the marker in
+      // index.html instead: one copy, same behaviour in dev and in the build.
+      name: 'inline-shell-prefs',
+      transformIndexHtml: {
+        order: 'post',
+        handler(html) {
+          const marker = /<!-- shell:prefs[^>]*-->/
+          const source = fs.readFileSync(path.join(__dirname, 'src/shell/prefs.js'), 'utf8')
+          if (!marker.test(html)) throw new Error('index.html: the "shell:prefs" marker is missing')
+          if (source.includes('</script')) throw new Error('src/shell/prefs.js cannot be inlined: it contains </script')
+          // Until the stylesheet arrives the page is the browser's own canvas: pin it to the chosen mode,
+          // so a reload in light mode on a dark system (or the other way round) does not flash.
+          // main.tsx removes the inline value once tokens.css has taken over.
+          const pin = "document.documentElement.style.colorScheme=document.documentElement.getAttribute('data-theme')==='industrial-light'?'light':'dark';"
+          return html.replace(marker, () => `<script>${source}\n${pin}</script>`)
+        },
+      },
+    },
+    {
       // Serve docs/data/ at /data/ during dev
       name: 'serve-docs-data',
       configureServer(server) {
@@ -19,7 +40,9 @@ export default defineConfig({
             try {
               const { mapAnalyzerResponse } = await server.ssrLoadModule('/src/utils/analyzerChannels.ts')
               const upstream = await fetch('https://meshcore-analyzer.eu/api/channels', {
-                headers: { Accept: 'application/json' },
+                // The analyzer answers 403 to a request without a User-Agent and to Node's default one
+                // (checked 2026-12-01); a named client gets 200.
+                headers: { Accept: 'application/json', 'User-Agent': 'Dutch-Meshcore-Toolbox-dev' },
               })
               if (!upstream.ok) throw new Error(`upstream HTTP ${upstream.status}`)
               const channels = mapAnalyzerResponse(await upstream.json())
@@ -113,18 +136,6 @@ export default defineConfig({
         entryFileNames: 'assets/[name]-[hash].js',
         chunkFileNames: 'assets/[name]-[hash].js',
         assetFileNames: 'assets/[name]-[hash][extname]',
-      },
-    },
-  },
-  server: {
-    proxy: {
-      '/api': {
-        target: 'http://localhost:8080',
-        // Silence "ECONNREFUSED" noise when the local server isn't running.
-        // The client already handles the failure gracefully via the AbortSignal timeout.
-        configure(proxy) {
-          proxy.on('error', () => { /* server not running — expected */ })
-        },
       },
     },
   },

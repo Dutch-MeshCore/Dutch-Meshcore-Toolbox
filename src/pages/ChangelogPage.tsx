@@ -1,6 +1,10 @@
-import { useState, type ReactNode } from 'react'
-import Navbar from '../components/layout/Navbar'
+import type { ReactNode } from 'react'
 import { useLang } from '../hooks/useLang'
+import PageHead from '../components/page/PageHead'
+import PageLayout from '../components/page/PageLayout'
+import SectionHeading from '../components/page/SectionHeading'
+import OnThisPage from '../components/page/OnThisPage'
+import { useQueryParam } from '../hooks/useQueryParam'
 
 // Firmware docs live in the MeshCore repo. This points at the published observer
 // branch; update the ref here if/when dmc-observer-dev is renamed.
@@ -64,7 +68,9 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
         title: 'All DMC branches',
         items: [
           <>Pre-release of all six DMC sets: Repeater, PacketLog Repeater, MQTT Repeater, MQTT Room Server, Companion Filter and Companion Observer. LilyGo T3 STM32 boards are left out: the firmware no longer fits.</>,
+          <>Boards: Repeater and PacketLog 102 each, MQTT Repeater and MQTT Room Server 35 each, Companion Filter 114, Companion Observer 5. It contains the dev-channel changes listed below.</>,
           <>Merged upstream MeshCore <code>dev</code>: the screen code of companions, repeaters and room servers was reorganised, repeaters can push sensor telemetry, and RAK boards sync the clock from an I2C GPS.</>,
+          <>Releases: <Doc href="https://github.com/Dutch-MeshCore/MeshCore/releases/tag/dmc-repeater-v1.18.0.1">Repeater</Doc> · <Doc href="https://github.com/Dutch-MeshCore/MeshCore/releases/tag/dmc-repeater-packetlog-v1.18.0.1">PacketLog</Doc> · <Doc href="https://github.com/Dutch-MeshCore/MeshCore/releases/tag/dmc-repeater-mqtt-v1.18.0.1">Repeater MQTT</Doc> · <Doc href="https://github.com/Dutch-MeshCore/MeshCore/releases/tag/dmc-room-server-mqtt-v1.18.0.1">Room Server MQTT</Doc> · <Doc href="https://github.com/Dutch-MeshCore/MeshCore/releases/tag/dmc-companion-v1.18.0.1">Companion Filter</Doc> · <Doc href="https://github.com/Dutch-MeshCore/MeshCore/releases/tag/dmc-companion-observer-v1.18.0.1">Companion Observer</Doc>.</>,
         ],
       },
       {
@@ -191,7 +197,7 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
         date: '2026-08-14',
         title: 'MQTT Observer',
         items: [
-          <>Merged upstream MeshCore <strong>v1.17.1</strong> into the observer branch, so nodes now report <code>v1.17.1</code> as their version (previously only the commit hash told you a build was the latest). <Doc href={DOCS.branch}>Branch: dmc-observer-dev-1-17</Doc>.</>,
+          <>Merged upstream MeshCore <strong>v1.17.1</strong> into the observer branch, so nodes now report <code>v1.17.1</code> as their version (previously only the commit hash told you a build was the latest). <Doc href={DOCS.branch}>Branch: dmc-observer-dev</Doc>.</>,
           <><strong>Scoped-reply routing fix</strong>: replies are no longer dropped when <code>flood.max.unscoped</code> is low.</>,
           <>New <code>radio.fem.txgain on|off</code> command, and a fix so <code>radio.fem.rxgain</code> persists, for boards with a controllable FEM PA (Station G3). The toolbox USB Setup already manages both.</>,
           <>Other upstream fixes merged: nRF52 radio entropy combined with the CC310 hardware RNG, plus pin fixes for Heltec T1, Heltec MeshPocket, and LilyGo T-Echo Lite.</>,
@@ -202,7 +208,7 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
         date: '2026-08-12',
         title: 'MQTT Observer',
         items: [
-          <>Rebuilt cleanly on upstream MeshCore <strong>v1.17.0</strong> as a merge of the observer firmware and the DutchMeshCore fork (branding, boards, CI). <Doc href={DOCS.branch}>Branch: dmc-observer-dev-1-17</Doc>.</>,
+          <>Rebuilt cleanly on upstream MeshCore <strong>v1.17.0</strong> as a merge of the observer firmware and the DutchMeshCore fork (branding, boards, CI). <Doc href={DOCS.branch}>Branch: dmc-observer-dev</Doc>.</>,
           <>MQTT observer bridge: up to 6 broker slots, 35 built-in broker presets, and status / packets / raw / TX / RX publishing. <Doc href={DOCS.mqttImpl}>MQTT implementation guide</Doc>.</>,
           <><strong>Per-broker packet filter</strong>: a per-slot allowlist of MeshCore payload types (<code>set mqttN.filter all|none|list</code>), so each broker can receive a different packet mix. <Doc href={DOCS.brokerFilter}>Per-broker filter reference</Doc>.</>,
           <><strong>Neighbour discovery</strong>: publish the zero-hop neighbour table (SNR, last-heard age, region scopes) to the <code>neighbors</code> topic, one-shot (<code>discover.scopes</code>) or periodically (<code>mqtt.neighbors</code>). <Doc href={DOCS.neighbours}>Neighbour discovery reference</Doc>.</>,
@@ -216,6 +222,19 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
       },
     ],
     toolbox: [
+      {
+        version: 'Toolbox: new look and easier to find things',
+        date: '2026-12-01',
+        items: [
+          <>New look, shared with meshcore-info.eu: one header with menus, dark and light mode, and a footer.</>,
+          <>Every page starts the same way: the section, the title and one line on what the page does. Titles match the menu.</>,
+          <>The home page shows every tool as a card, by task. Press / or Ctrl+K to search pages, sections and CLI commands.</>,
+          <>Long pages have a "#" link at each section and an "On this page" list. A link such as <code>#/filter-guide#dry-run</code> opens at that section.</>,
+          <>The CLI wiki, the changelog tab and the channel browser filters are in the address, so you can share a view.</>,
+          <>Every command block has a Copy button.</>,
+          <>Pages say when their facts were last checked. The flasher shows the date of the firmware lists, and the channel browser says when it shows sample data.</>,
+        ],
+      },
       {
         version: 'Filter: hash-only channels & key matching',
         date: '2026-12-01',
@@ -231,7 +250,7 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
         version: 'Flasher & CLI Wiki: Companion Observer',
         date: '2026-11-23',
         items: [
-          <><strong>Flasher</strong>: new group <strong>DutchMeshCore Companion Observer Firmware</strong> for the <code>dmc-companion-observer-*</code> releases, with App update and Full flash per board. It stays empty until the first release is built. The companion filter group no longer picks up these releases.</>,
+          <><strong>Flasher</strong>: new group <strong>DutchMeshCore Companion Observer Firmware</strong> for the <code>dmc-companion-observer-*</code> releases, with App update and Full flash per board. The companion filter group no longer picks up these releases.</>,
           <><strong>CLI Wiki</strong>: new variant <strong>DutchMeshCore – Companion Observer</strong>: the companion CLI, the observer's MQTT and WiFi settings and the receive filter, without the OTA, SNMP, alert and neighbour commands it does not have.</>,
           <><strong>CLI Wiki</strong>: added the new observer commands <code>mqtt.selfheal</code>, <code>mqtt.breaker.interval</code>, <code>get mqtt.stacks</code>, <code>get crash</code> / <code>clear crash</code>, <code>mqtt.neighbors auto</code> and per-slot <code>mqttN.neighbors</code>, plus <code>wifi.txpower</code> and per-slot <code>mqttN.iata</code>.</>,
           <><strong>USB Setup</strong>: a <strong>WiFi IPv6</strong> checkbox in the WiFi settings, shown only when the observer answers <code>get wifi.ipv6</code>; backups carry the setting. The CLI Wiki lists <code>wifi.ipv6</code>.</>,
@@ -363,7 +382,9 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
         title: 'Alle DMC-branches',
         items: [
           <>Pre-release van alle zes DMC-sets: Repeater, PacketLog-repeater, MQTT-repeater, MQTT-room-server, companion-filter en Companion Observer. LilyGo T3 STM32-borden zitten er niet bij: de firmware past niet meer.</>,
+          <>Boards: Repeater en PacketLog elk 102, MQTT-repeater en MQTT-room-server elk 35, companion-filter 114, Companion Observer 5. De wijzigingen uit het dev-kanaal hieronder zitten erin.</>,
           <>Upstream MeshCore <code>dev</code> samengevoegd: de schermcode van companions, repeaters en room-servers is opnieuw ingedeeld, repeaters kunnen sensortelemetrie versturen en RAK-borden zetten de klok gelijk met een I2C-GPS.</>,
+          <>Releases: <Doc href="https://github.com/Dutch-MeshCore/MeshCore/releases/tag/dmc-repeater-v1.18.0.1">Repeater</Doc> · <Doc href="https://github.com/Dutch-MeshCore/MeshCore/releases/tag/dmc-repeater-packetlog-v1.18.0.1">PacketLog</Doc> · <Doc href="https://github.com/Dutch-MeshCore/MeshCore/releases/tag/dmc-repeater-mqtt-v1.18.0.1">Repeater MQTT</Doc> · <Doc href="https://github.com/Dutch-MeshCore/MeshCore/releases/tag/dmc-room-server-mqtt-v1.18.0.1">Room Server MQTT</Doc> · <Doc href="https://github.com/Dutch-MeshCore/MeshCore/releases/tag/dmc-companion-v1.18.0.1">Companion Filter</Doc> · <Doc href="https://github.com/Dutch-MeshCore/MeshCore/releases/tag/dmc-companion-observer-v1.18.0.1">Companion Observer</Doc>.</>,
         ],
       },
       {
@@ -490,7 +511,7 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
         date: '2026-08-14',
         title: 'MQTT Observer',
         items: [
-          <>Upstream MeshCore <strong>v1.17.1</strong> samengevoegd in de observer-branch, zodat nodes nu <code>v1.17.1</code> als versie melden (voorheen kon je alleen aan de commit-hash zien dat een build de nieuwste was). <Doc href={DOCS.branch}>Branch: dmc-observer-dev-1-17</Doc>.</>,
+          <>Upstream MeshCore <strong>v1.17.1</strong> samengevoegd in de observer-branch, zodat nodes nu <code>v1.17.1</code> als versie melden (voorheen kon je alleen aan de commit-hash zien dat een build de nieuwste was). <Doc href={DOCS.branch}>Branch: dmc-observer-dev</Doc>.</>,
           <><strong>Fix voor scoped-reply-routing</strong>: antwoorden worden niet meer verworpen wanneer <code>flood.max.unscoped</code> laag is.</>,
           <>Nieuw commando <code>radio.fem.txgain on|off</code>, en een fix zodat <code>radio.fem.rxgain</code> bewaard blijft, voor boards met een regelbare FEM-PA (Station G3). De toolbox USB-instellingen beheren beide al.</>,
           <>Overige upstream-fixes samengevoegd: nRF52-radio-entropie gecombineerd met de CC310-hardware-RNG, plus pin-fixes voor Heltec T1, Heltec MeshPocket en LilyGo T-Echo Lite.</>,
@@ -501,7 +522,7 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
         date: '2026-08-12',
         title: 'MQTT Observer',
         items: [
-          <>Opnieuw opgebouwd op upstream MeshCore <strong>v1.17.0</strong> als samenvoeging van de observer-firmware en de DutchMeshCore-fork (branding, boards, CI). <Doc href={DOCS.branch}>Branch: dmc-observer-dev-1-17</Doc>.</>,
+          <>Opnieuw opgebouwd op upstream MeshCore <strong>v1.17.0</strong> als samenvoeging van de observer-firmware en de DutchMeshCore-fork (branding, boards, CI). <Doc href={DOCS.branch}>Branch: dmc-observer-dev</Doc>.</>,
           <>MQTT observer-bridge: tot 6 broker-slots, 35 ingebouwde broker-presets en publiceren van status / packets / raw / TX / RX. <Doc href={DOCS.mqttImpl}>MQTT-implementatiegids</Doc>.</>,
           <><strong>Packetfilter per broker</strong>: een allowlist per slot van MeshCore-payloadtypes (<code>set mqttN.filter all|none|list</code>), zodat elke broker een andere packetmix kan ontvangen. <Doc href={DOCS.brokerFilter}>Referentie packetfilter per broker</Doc>.</>,
           <><strong>Buurontdekking</strong>: publiceer de zero-hop buurtabel (SNR, laatst gehoord, regio-scopes) naar het <code>neighbors</code>-topic, eenmalig (<code>discover.scopes</code>) of periodiek (<code>mqtt.neighbors</code>). <Doc href={DOCS.neighbours}>Referentie buurontdekking</Doc>.</>,
@@ -515,6 +536,19 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
       },
     ],
     toolbox: [
+      {
+        version: 'Toolbox: nieuwe look en makkelijker vinden',
+        date: '2026-12-01',
+        items: [
+          <>Nieuwe look, gedeeld met meshcore-info.eu: één kop met menu's, donkere en lichte weergave en een voettekst.</>,
+          <>Elke pagina begint hetzelfde: het onderdeel, de titel en één regel over wat de pagina doet. Titels komen overeen met het menu.</>,
+          <>De startpagina toont elke tool als kaart, per taak. Druk op / of Ctrl+K om pagina's, onderdelen en CLI-commando's te zoeken.</>,
+          <>Lange pagina's hebben bij elk onderdeel een "#"-link en een lijst "Op deze pagina". Een link als <code>#/filter-guide#dry-run</code> opent bij dat onderdeel.</>,
+          <>De CLI-wiki, het changelog-tabblad en de filters van de kanalenbrowser staan in het adres, zodat je een weergave kunt delen.</>,
+          <>Elk commandoblok heeft een Kopieer-knop.</>,
+          <>Pagina's zeggen wanneer hun gegevens voor het laatst zijn gecontroleerd. De flasher toont de datum van de firmwarelijsten en de kanalenbrowser meldt het als hij voorbeeldgegevens toont.</>,
+        ],
+      },
       {
         version: 'Filter: kanalen op alleen hash & herkenning op sleutel',
         date: '2026-12-01',
@@ -530,7 +564,7 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
         version: 'Flasher & CLI Wiki: Companion Observer',
         date: '2026-11-23',
         items: [
-          <><strong>Flasher</strong>: nieuwe groep <strong>DutchMeshCore Companion Observer Firmware</strong> voor de <code>dmc-companion-observer-*</code>-releases, met App-update en volledige flash per bord. De groep blijft leeg tot de eerste release gebouwd is. De companion-filtergroep pakt deze releases niet meer op.</>,
+          <><strong>Flasher</strong>: nieuwe groep <strong>DutchMeshCore Companion Observer Firmware</strong> voor de <code>dmc-companion-observer-*</code>-releases, met App-update en volledige flash per bord. De companion-filtergroep pakt deze releases niet meer op.</>,
           <><strong>CLI Wiki</strong>: nieuwe variant <strong>DutchMeshCore – Companion Observer</strong>: de companion-CLI, de MQTT- en wifi-instellingen van de observer en het ontvangstfilter, zonder de OTA-, SNMP-, meldings- en buuropdrachten die hij niet heeft.</>,
           <><strong>CLI Wiki</strong>: de nieuwe observer-opdrachten toegevoegd: <code>mqtt.selfheal</code>, <code>mqtt.breaker.interval</code>, <code>get mqtt.stacks</code>, <code>get crash</code> / <code>clear crash</code>, <code>mqtt.neighbors auto</code> en <code>mqttN.neighbors</code> per slot, plus <code>wifi.txpower</code> en <code>mqttN.iata</code> per slot.</>,
           <><strong>USB Setup</strong>: een vinkje <strong>WiFi IPv6</strong> bij de wifi-instellingen, alleen zichtbaar als de observer op <code>get wifi.ipv6</code> antwoordt; back-ups nemen de instelling mee. De CLI Wiki noemt <code>wifi.ipv6</code>.</>,
@@ -662,7 +696,9 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
         title: 'Alle DMC-Branches',
         items: [
           <>Pre-Release aller sechs DMC-Sets: Repeater, PacketLog-Repeater, MQTT-Repeater, MQTT-Room-Server, Companion-Filter und Companion Observer. LilyGo-T3-STM32-Boards sind nicht dabei: die Firmware passt nicht mehr.</>,
+          <>Boards: Repeater und PacketLog je 102, MQTT-Repeater und MQTT-Room-Server je 35, Companion-Filter 114, Companion Observer 5. Die unten aufgeführten Änderungen des Dev-Kanals sind enthalten.</>,
           <>Upstream MeshCore <code>dev</code> zusammengeführt: der Anzeige-Code von Companions, Repeatern und Room-Servern wurde neu geordnet, Repeater können Sensor-Telemetrie senden, und RAK-Boards stellen die Uhr über ein I2C-GPS.</>,
+          <>Releases: <Doc href="https://github.com/Dutch-MeshCore/MeshCore/releases/tag/dmc-repeater-v1.18.0.1">Repeater</Doc> · <Doc href="https://github.com/Dutch-MeshCore/MeshCore/releases/tag/dmc-repeater-packetlog-v1.18.0.1">PacketLog</Doc> · <Doc href="https://github.com/Dutch-MeshCore/MeshCore/releases/tag/dmc-repeater-mqtt-v1.18.0.1">Repeater MQTT</Doc> · <Doc href="https://github.com/Dutch-MeshCore/MeshCore/releases/tag/dmc-room-server-mqtt-v1.18.0.1">Room Server MQTT</Doc> · <Doc href="https://github.com/Dutch-MeshCore/MeshCore/releases/tag/dmc-companion-v1.18.0.1">Companion Filter</Doc> · <Doc href="https://github.com/Dutch-MeshCore/MeshCore/releases/tag/dmc-companion-observer-v1.18.0.1">Companion Observer</Doc>.</>,
         ],
       },
       {
@@ -789,7 +825,7 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
         date: '2026-08-14',
         title: 'MQTT Observer',
         items: [
-          <>Upstream-MeshCore <strong>v1.17.1</strong> in den observer-Branch zusammengeführt, sodass Knoten nun <code>v1.17.1</code> als Version melden (zuvor konnte man nur am Commit-Hash erkennen, dass ein Build der neueste war). <Doc href={DOCS.branch}>Branch: dmc-observer-dev-1-17</Doc>.</>,
+          <>Upstream-MeshCore <strong>v1.17.1</strong> in den observer-Branch zusammengeführt, sodass Knoten nun <code>v1.17.1</code> als Version melden (zuvor konnte man nur am Commit-Hash erkennen, dass ein Build der neueste war). <Doc href={DOCS.branch}>Branch: dmc-observer-dev</Doc>.</>,
           <><strong>Fix für Scoped-Reply-Routing</strong>: Antworten werden nicht mehr verworfen, wenn <code>flood.max.unscoped</code> niedrig ist.</>,
           <>Neuer Befehl <code>radio.fem.txgain on|off</code> und ein Fix, damit <code>radio.fem.rxgain</code> erhalten bleibt, für Boards mit einer steuerbaren FEM-PA (Station G3). Das Toolbox-USB-Setup verwaltet bereits beides.</>,
           <>Weitere Upstream-Fixes zusammengeführt: nRF52-Radio-Entropie kombiniert mit dem CC310-Hardware-RNG, dazu Pin-Fixes für Heltec T1, Heltec MeshPocket und LilyGo T-Echo Lite.</>,
@@ -800,7 +836,7 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
         date: '2026-08-12',
         title: 'MQTT Observer',
         items: [
-          <>Sauber auf Upstream-MeshCore <strong>v1.17.0</strong> neu aufgebaut als Zusammenführung der observer-Firmware und des DutchMeshCore-Forks (Branding, Boards, CI). <Doc href={DOCS.branch}>Branch: dmc-observer-dev-1-17</Doc>.</>,
+          <>Sauber auf Upstream-MeshCore <strong>v1.17.0</strong> neu aufgebaut als Zusammenführung der observer-Firmware und des DutchMeshCore-Forks (Branding, Boards, CI). <Doc href={DOCS.branch}>Branch: dmc-observer-dev</Doc>.</>,
           <>MQTT-observer-bridge: bis zu 6 Broker-Slots, 35 integrierte Broker-Presets und Veröffentlichung von status / packets / raw / TX / RX. <Doc href={DOCS.mqttImpl}>MQTT-Implementierungsleitfaden</Doc>.</>,
           <><strong>Paketfilter pro Broker</strong>: eine Allowlist pro Slot für MeshCore-Payload-Typen (<code>set mqttN.filter all|none|list</code>), sodass jeder Broker eine andere Paketmischung empfangen kann. <Doc href={DOCS.brokerFilter}>Referenz Filter pro Broker</Doc>.</>,
           <><strong>Nachbar-Erkennung</strong>: Veröffentliche die Zero-Hop-Nachbartabelle (SNR, Alter des letzten Empfangs, Region-Scopes) im <code>neighbors</code>-Topic, einmalig (<code>discover.scopes</code>) oder periodisch (<code>mqtt.neighbors</code>). <Doc href={DOCS.neighbours}>Referenz Nachbar-Erkennung</Doc>.</>,
@@ -814,6 +850,19 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
       },
     ],
     toolbox: [
+      {
+        version: 'Toolbox: neues Design und leichter zu finden',
+        date: '2026-12-01',
+        items: [
+          <>Neues Design, gemeinsam mit meshcore-info.eu: ein Header mit Menüs, dunkler und heller Modus und eine Fußzeile.</>,
+          <>Jede Seite beginnt gleich: der Bereich, der Titel und eine Zeile dazu, was die Seite tut. Die Titel entsprechen dem Menü.</>,
+          <>Die Startseite zeigt jedes Tool als Karte, nach Aufgabe. Mit / oder Strg+K suchst du Seiten, Abschnitte und CLI-Befehle.</>,
+          <>Lange Seiten haben an jedem Abschnitt einen „#“-Link und eine Liste „Auf dieser Seite“. Ein Link wie <code>#/filter-guide#dry-run</code> öffnet direkt diesen Abschnitt.</>,
+          <>Das CLI-Wiki, der Changelog-Tab und die Filter des Kanal-Browsers stehen in der Adresse, damit du eine Ansicht teilen kannst.</>,
+          <>Jeder Befehlsblock hat eine Kopieren-Schaltfläche.</>,
+          <>Seiten sagen, wann ihre Angaben zuletzt geprüft wurden. Der Flasher zeigt das Datum der Firmware-Listen, und der Kanal-Browser meldet es, wenn er Beispieldaten zeigt.</>,
+        ],
+      },
       {
         version: 'Filter: Kanäle nur per Hash & Erkennung am Schlüssel',
         date: '2026-12-01',
@@ -829,7 +878,7 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
         version: 'Flasher & CLI Wiki: Companion Observer',
         date: '2026-11-23',
         items: [
-          <><strong>Flasher</strong>: neue Gruppe <strong>DutchMeshCore Companion Observer Firmware</strong> für die <code>dmc-companion-observer-*</code>-Releases, mit App-Update und vollständigem Flash pro Board. Sie bleibt leer, bis das erste Release gebaut ist. Die Companion-Filter-Gruppe übernimmt diese Releases nicht mehr.</>,
+          <><strong>Flasher</strong>: neue Gruppe <strong>DutchMeshCore Companion Observer Firmware</strong> für die <code>dmc-companion-observer-*</code>-Releases, mit App-Update und vollständigem Flash pro Board. Die Companion-Filter-Gruppe übernimmt diese Releases nicht mehr.</>,
           <><strong>CLI Wiki</strong>: neue Variante <strong>DutchMeshCore – Companion Observer</strong>: die Companion-CLI, die MQTT- und WLAN-Einstellungen des Observers und der Empfangsfilter, ohne die OTA-, SNMP-, Melde- und Nachbarbefehle, die er nicht hat.</>,
           <><strong>CLI Wiki</strong>: die neuen Observer-Befehle ergänzt: <code>mqtt.selfheal</code>, <code>mqtt.breaker.interval</code>, <code>get mqtt.stacks</code>, <code>get crash</code> / <code>clear crash</code>, <code>mqtt.neighbors auto</code> und <code>mqttN.neighbors</code> pro Slot, dazu <code>wifi.txpower</code> und <code>mqttN.iata</code> pro Slot.</>,
           <><strong>USB Setup</strong>: ein Kästchen <strong>WiFi IPv6</strong> bei den WLAN-Einstellungen, nur sichtbar, wenn der Observer auf <code>get wifi.ipv6</code> antwortet; Backups enthalten die Einstellung. Das CLI Wiki listet <code>wifi.ipv6</code>.</>,
@@ -930,20 +979,34 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
   },
 }
 
-function ChangeList({ entries }: { entries: Entry[] }) {
-  // Newest first by date; the sort is stable, so same-day entries keep their order.
-  const sorted = [...entries].sort((a, b) => b.date.localeCompare(a.date))
+/**
+ * Newest first by date; the sort is stable, so same-day entries keep their order. Each entry gets an id
+ * that does not depend on the language: the tab, the date and, for a second entry of the same day, its number
+ * ("fw-2026-11-22-2"), so a link to one entry survives a change of language.
+ */
+function withIds(entries: Entry[], prefix: string) {
+  const perDay = new Map<string, number>()
+  return [...entries].sort((a, b) => b.date.localeCompare(a.date)).map(e => {
+    const n = (perDay.get(e.date) ?? 0) + 1
+    perDay.set(e.date, n)
+    return { entry: e, id: `${prefix}-${e.date}${n > 1 ? `-${n}` : ''}` }
+  })
+}
+
+function ChangeList({ entries, prefix }: { entries: Entry[]; prefix: string }) {
+  const sorted = withIds(entries, prefix)
   return (
     <>
-      {sorted.map(e => (
+      <OnThisPage sections={sorted.map(({ entry: e, id }) => ({ id, title: `${e.version}${e.title ? ` · ${e.title}` : ''} · ${e.date}` }))} />
+      {sorted.map(({ entry: e, id }) => (
         // version alone repeats (every dev entry is "v1.18.0 · dev"); duplicate keys made
         // React leave stale panels behind when the tab switched lists.
         <div className="panel" key={`${e.date}|${e.version}|${e.title ?? ''}`}>
-          <div className="panel-legend">
+          <SectionHeading id={id} className="panel-legend">
             {e.version}
             {e.title ? ` · ${e.title}` : ''}
             <span className="changelog-date"> · {e.date}</span>
-          </div>
+          </SectionHeading>
           <ul className="changelog-list">
             {e.items.map((it, i) => <li key={i}>{it}</li>)}
           </ul>
@@ -955,22 +1018,20 @@ function ChangeList({ entries }: { entries: Entry[] }) {
 
 export default function ChangelogPage() {
   const { t, lang } = useLang()
-  const [tab, setTab] = useState<'firmware' | 'toolbox'>('firmware')
+  // The tab is in the URL (#/changelog?tab=toolbox), so a link opens the right list.
+  const [tabParam, setTab] = useQueryParam('tab', 'firmware')
+  const tab: 'firmware' | 'toolbox' = tabParam === 'toolbox' ? 'toolbox' : 'firmware'
   const c = content[lang as LangKey] ?? content.en
 
   return (
     <>
-      <Navbar />
-      <main className="page changelog-page">
-        <div className="device-page-header">
-          <h1>📜 {t('changelog_title')}</h1>
-        </div>
+      <PageLayout className="changelog-page">
+        <PageHead lead={t('lead_changelog')} />
 
-        <div className="changelog-tabs" role="tablist">
+        <div className="tabs" role="tablist">
           <button
             role="tab"
             aria-selected={tab === 'firmware'}
-            className={`btn${tab === 'firmware' ? ' btn-accent' : ''}`}
             onClick={() => setTab('firmware')}
           >
             {t('changelog_tab_firmware')}
@@ -978,15 +1039,14 @@ export default function ChangelogPage() {
           <button
             role="tab"
             aria-selected={tab === 'toolbox'}
-            className={`btn${tab === 'toolbox' ? ' btn-accent' : ''}`}
             onClick={() => setTab('toolbox')}
           >
             {t('changelog_tab_toolbox')}
           </button>
         </div>
 
-        <ChangeList key={tab} entries={tab === 'firmware' ? c.firmware : c.toolbox} />
-      </main>
+        <ChangeList key={tab} prefix={tab === 'firmware' ? 'fw' : 'tb'} entries={tab === 'firmware' ? c.firmware : c.toolbox} />
+      </PageLayout>
     </>
   )
 }

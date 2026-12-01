@@ -97,9 +97,9 @@ export default function RegionShareControls({ value, onImport, onToast }: Props)
       <div className="filter-share-actions">
         <button type="button" className="btn btn-sm" onClick={copyToClipboard}>⎘ {c.copy}</button>
         <button type="button" className="btn btn-sm" onClick={download}>⬇ {c.download}</button>
-        <label className="btn btn-sm" style={{ cursor: 'pointer' }}>
+        <label className="btn btn-sm pointer">
           ⬆ {c.importFile}
-          <input type="file" accept=".json,application/json" style={{ display: 'none' }} onChange={importFile} />
+          <input type="file" accept=".json,application/json" className="d-none" onChange={importFile} />
         </label>
       </div>
       <div className="filter-share-paste">

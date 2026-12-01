@@ -26,7 +26,11 @@ export default function FlashOptions({
 }: Props) {
   const { t } = useLang()
   const versions = sortVersionsDesc(Object.keys(firmware.version ?? {}))
-  const [version, setVersion] = useState(versions[0] ?? '')
+  // A "Full flash" overwrites everything on the device, so when it is one of several choices
+  // the user has to make that choice: nothing is preselected.
+  const mustChoose = versions.length > 1 &&
+    versions.some(v => firmware.version[v].files.some(f => f.type === 'flash-wipe'))
+  const [version, setVersion] = useState(mustChoose ? '' : versions[0] ?? '')
   const [wipe, setWipe] = useState(false)
   const [confirmOpen, setConfirmOpen] = useState(false)
 
@@ -55,18 +59,20 @@ export default function FlashOptions({
 
       <div className="panel">
         <div className="panel-legend">{title}{subTitle ? ` - ${subTitle}` : ''}</div>
-        {tooltip && <p style={{ fontSize: '.85rem', color: 'var(--muted)', margin: '0 0 .75rem' }}>{tooltip}</p>}
-        {notice && <div className="info-banner warn" dangerouslySetInnerHTML={{ __html: notice }} />}
+        {tooltip && <p className="hint-text m-0-75">{tooltip}</p>}
+        {notice && <div className="note warn" dangerouslySetInnerHTML={{ __html: notice }} />}
 
         <div className="field-group">
           <label>{t('flasher_version')}</label>
           <select value={version} onChange={e => setVersion(e.target.value)}>
+            {mustChoose && <option value="" disabled>{t('flasher_choose_version')}</option>}
             {versions.map(v => <option key={v} value={v}>{v}</option>)}
           </select>
+          {mustChoose && !version && <span className="field-hint">{t('flasher_choose_version_hint')}</span>}
         </div>
 
         {notes && (
-          <div style={{ fontSize: '.8rem', color: 'var(--muted)', whiteSpace: 'pre-wrap', margin: '.5rem 0' }}>
+          <div className="hint-text pre-wrap my-5">
             <strong>{t('flasher_changelog')}</strong><br />
             <span dangerouslySetInnerHTML={{ __html: notes }} />
           </div>
@@ -79,7 +85,7 @@ export default function FlashOptions({
             <input type="checkbox" checked={wipe} onChange={e => setWipe(e.target.checked)} />
             {t('flasher_erase')}
           </label>
-          {wipe && <div className="info-banner warn">{t('flasher_erase_warn')}</div>}
+          {wipe && <div className="note warn">{t('flasher_erase_warn')}</div>}
         </div>
       )}
 
@@ -89,20 +95,20 @@ export default function FlashOptions({
             <button className="btn" onClick={onDfuMode} disabled={!supported}>
               {dfuComplete ? `✓ ${t('flasher_dfu_active')}` : t('flasher_dfu_enter')}
             </button>
-            <button className="btn" onClick={onNrfErase} disabled={!supported || nrfEraserFlashing || nrfEraserPercent > 0}>
+            {device.erase && <button className="btn" onClick={onNrfErase} disabled={!supported || nrfEraserFlashing || nrfEraserPercent > 0}>
               {nrfEraserPercent === 100 ? `✓ ${t('flasher_nrf_erased')}`
                 : nrfEraserFlashing ? `${t('flasher_nrf_erasing')} ${nrfEraserPercent}%`
                 : t('flasher_nrf_erase')}
-            </button>
+            </button>}
           </div>
         </div>
       )}
 
       <div className="action-bar">
         <button
-          className="btn btn-accent"
+          className="btn btn-primary"
           onClick={() => setConfirmOpen(true)}
-          disabled={!supported || nrfEraserFlashing}
+          disabled={!supported || nrfEraserFlashing || !version}
           title={supported ? t('flasher_flash_tooltip') : t('flasher_unsupported')}
         >
           ⚡ {t('flasher_flash_btn')}

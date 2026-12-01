@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useLang } from '../../hooks/useLang'
 import type { SerialDeviceInfo, DeviceVars, RadioPreset } from '../../types'
-import { utf8ByteLength, nameMaxBytes, ownerInfoBytes, afToDutyCycle, dutyCycleToAf, matchPreset, parseFirmwareVersion, versionAtLeast } from '../../utils/configUtils'
+import { utf8ByteLength, nameMaxBytes, ownerInfoBytes, OWNER_INFO_MAX_BYTES, afToDutyCycle, dutyCycleToAf, matchPreset, parseFirmwareVersion, versionAtLeast } from '../../utils/configUtils'
 import VanityKeyDialog from './VanityKeyDialog'
 import ConsoleDialog from './ConsoleDialog'
 import MapDialog from './MapDialog'
@@ -100,12 +100,12 @@ export default function ConfigForm({
       )}
       {companion && <p className="field-hint">{t('config_companion_hint')}</p>}
 
-      <div className="action-bar" style={{ marginTop: '.5rem' }}>
+      <div className="action-bar mt-5">
         <button className="btn" onClick={() => setConsoleOpen(true)}>🖥 {t('config_console')}</button>
         <button className="btn" onClick={onExport}>⬆ {t('config_export')}</button>
-        <label className="btn" style={{ cursor: 'pointer' }}>
+        <label className="btn pointer">
           ⬇ {t('config_import')}
-          <input type="file" accept=".json" style={{ display: 'none' }} onChange={e => {
+          <input type="file" accept=".json" className="d-none" onChange={e => {
             const f = e.target.files?.[0]
             if (!f) return
             const reader = new FileReader()
@@ -199,12 +199,13 @@ export default function ConfigForm({
         Allow read-only access
       </label>
 
-      <div className="field-group" style={{ marginTop: '.5rem' }}>
+      <div className="field-group mt-5">
         <label>Guest password</label>
         <input
           value={vars['guest.password']}
+          maxLength={15}
           onChange={e => patchVars({ 'guest.password': e.target.value })}
-          placeholder="leave blank to disable"
+          placeholder={t('hint_blank_disable')}
         />
       </div>
 
@@ -213,8 +214,9 @@ export default function ConfigForm({
         <input
           type="password"
           value={device.password}
+          maxLength={15}
           onChange={e => onUpdate({ password: e.target.value })}
-          placeholder="leave blank to keep current"
+          placeholder={t('hint_blank_keep')}
         />
       </div>
     </div>
@@ -303,7 +305,7 @@ export default function ConfigForm({
         <div className="field-group">
           <label>Spreading Factor</label>
           <input
-            type="number" min={6} max={12}
+            type="number" min={5} max={12}
             value={vars.radio.sf}
             onChange={e => patchVars({ radio: { ...vars.radio, sf: e.target.value } })}
           />
@@ -345,17 +347,17 @@ export default function ConfigForm({
 
       <div className="field-row">
         <div className="field-group">
-          <label>Advert interval (min)</label>
+          <label>Advert interval (60-240 min, 0 = off)</label>
           <input
-            type="number" min={0}
+            type="number" min={0} max={240}
             value={vars['advert.interval']}
             onChange={e => patchVars({ 'advert.interval': Number(e.target.value) })}
           />
         </div>
         <div className="field-group">
-          <label>Flood advert interval (H)</label>
+          <label>Flood advert interval (3-168 h, 0 = off)</label>
           <input
-            type="number" min={0}
+            type="number" min={0} max={168}
             value={vars['flood.advert.interval']}
             onChange={e => patchVars({ 'flood.advert.interval': Number(e.target.value) })}
           />
@@ -365,7 +367,7 @@ export default function ConfigForm({
       <div className="field-group">
         <label>Flood max (hops)</label>
         <input
-          type="number" min={0}
+          type="number" min={0} max={64}
           value={vars['flood.max']}
           onChange={e => patchVars({ 'flood.max': Number(e.target.value) })}
         />
@@ -391,15 +393,15 @@ export default function ConfigForm({
           onChange={e => patchVars({ 'owner.info': e.target.value })}
           placeholder="e.g. John Doe|City"
         />
-        <div className={`byte-counter${ownerBytes > 64 ? ' over' : ''}`}>
-          {ownerBytes}/64 bytes
+        <div className={`byte-counter${ownerBytes > OWNER_INFO_MAX_BYTES ? ' over' : ''}`}>
+          {ownerBytes}/{OWNER_INFO_MAX_BYTES} bytes
         </div>
       </div>
 
-      <div className="field-group" style={{ marginTop: '.5rem' }}>
+      <div className="field-group mt-5">
         <label>Public key</label>
-        <div style={{ display: 'flex', gap: '.5rem' }}>
-          <input value={device.pubKey} readOnly style={{ flex: 1 }} />
+        <div className="flex-row-5">
+          <input value={device.pubKey} readOnly className="flex-1" />
           <button className="btn" onClick={() => setVanityOpen(true)}>✨ Vanity</button>
         </div>
       </div>
@@ -417,13 +419,13 @@ export default function ConfigForm({
       <div className="field-row">
         {has('rxdelay') && (
           <div className="field-group">
-            <label>RX delay (s)</label>
+            <label>RX delay factor (0-20)</label>
             <input type="number" step="0.1" value={vars.rxdelay} onChange={e => patchVars({ rxdelay: parseFloat(e.target.value) || 0 })} />
           </div>
         )}
         {has('txdelay') && (
           <div className="field-group">
-            <label>TX delay (s)</label>
+            <label>TX delay factor (0-2)</label>
             <input type="number" step="0.1" value={vars.txdelay} onChange={e => patchVars({ txdelay: parseFloat(e.target.value) || 0 })} />
           </div>
         )}
@@ -432,7 +434,7 @@ export default function ConfigForm({
       <div className="field-row">
         {has('direct.txdelay') && (
           <div className="field-group">
-            <label>Direct TX delay (s)</label>
+            <label>Direct TX delay factor (0-2)</label>
             <input type="number" step="0.1" value={vars['direct.txdelay']} onChange={e => patchVars({ 'direct.txdelay': parseFloat(e.target.value) || 0 })} />
           </div>
         )}
@@ -475,7 +477,8 @@ export default function ConfigForm({
             <label>Loop detect</label>
             <select value={vars['loop.detect']} onChange={e => patchVars({ 'loop.detect': e.target.value })}>
               <option value="off">Off</option>
-              <option value="on">On</option>
+              <option value="minimal">Minimal</option>
+              <option value="moderate">Moderate</option>
               <option value="strict">Strict</option>
             </select>
           </div>
@@ -512,7 +515,7 @@ export default function ConfigForm({
       )}
 
       {has('adc.multiplier') && (
-        <div className="field-group" style={{ marginTop: '.5rem' }}>
+        <div className="field-group mt-5">
           <label>ADC multiplier (battery calibration; 0 = board default)</label>
           <input type="number" step="0.001" min={0} value={vars['adc.multiplier']} onChange={e => patchVars({ 'adc.multiplier': parseFloat(e.target.value) || 0 })} />
         </div>
@@ -535,7 +538,7 @@ export default function ConfigForm({
         features={device.filterFeatures}
       />
       <button
-        className="btn" style={{ marginTop: '.6rem' }}
+        className="btn mt-6"
         onClick={async () => {
           await onSendCommand('filter reset')
           onUpdate({ filter: defaultFilterSettings(), filterDevice: defaultFilterSettings() })
@@ -549,7 +552,7 @@ export default function ConfigForm({
   return (
     <div>
       {busy && (
-        <div className="info-banner info" style={{ marginBottom: '.75rem' }}>
+        <div className="note mb-75">
           ⏳ {busy}
         </div>
       )}
@@ -563,7 +566,7 @@ export default function ConfigForm({
       {!companion && OwnerSection}
 
       {device.filter && (
-        <button className="btn" onClick={() => setShowDmc(v => !v)} style={{ marginBottom: '.75rem' }}>
+        <button className="btn mb-75" onClick={() => setShowDmc(v => !v)}>
           {showDmc ? '▲' : '▼'} {t(companion ? 'config_show_cfilter' : 'config_show_dmc')}
         </button>
       )}
@@ -571,7 +574,7 @@ export default function ConfigForm({
 
       {/* Vanilla region tree: base repeater feature, shown for any region-capable device. */}
       {device.region && (
-        <button className="btn" onClick={() => setShowRegion(v => !v)} style={{ marginBottom: '.75rem' }}>
+        <button className="btn mb-75" onClick={() => setShowRegion(v => !v)}>
           {showRegion ? '▲' : '▼'} {t('config_show_region')}
         </button>
       )}
@@ -591,7 +594,7 @@ export default function ConfigForm({
 
       {/* Duty-cycle region gating (dc.gate): DMC firmware that answers `get dc.gate` with on/off. */}
       {device.region && device.dcGateSupported && (
-        <button className="btn" onClick={() => setShowRegionGating(v => !v)} style={{ marginBottom: '.75rem' }}>
+        <button className="btn mb-75" onClick={() => setShowRegionGating(v => !v)}>
           {showRegionGating ? '▲' : '▼'} {t('config_show_region_gating')}
         </button>
       )}
@@ -611,8 +614,7 @@ export default function ConfigForm({
 
       {device.mqttCapable && (
         <button
-          className="btn"
-          style={{ marginBottom: '.75rem' }}
+          className="btn mb-75"
           onClick={async () => {
             const next = !showMqtt
             setShowMqtt(next)
@@ -638,7 +640,7 @@ export default function ConfigForm({
         </div>
       )}
 
-      <button className="btn" onClick={onToggleAdvanced} style={{ marginBottom: '.75rem' }}>
+      <button className="btn mb-75" onClick={onToggleAdvanced}>
         {showAdvanced ? '▲' : '▼'} {t('config_show_advanced')}
       </button>
 
@@ -657,8 +659,8 @@ export default function ConfigForm({
         </div>
       )}
 
-      <div className="action-bar" style={{ marginTop: '1rem' }}>
-        <button className="btn btn-accent" onClick={onSave}>💾 {t('config_save')}</button>
+      <div className="action-bar mt-100">
+        <button className="btn btn-primary" onClick={onSave}>💾 {t('config_save')}</button>
       </div>
 
       {/* Dialogs */}

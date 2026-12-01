@@ -1,10 +1,13 @@
 import { Link } from 'react-router-dom'
-import Navbar from '../components/layout/Navbar'
 import { useLang } from '../hooks/useLang'
+import PageHead from '../components/page/PageHead'
+import PageLayout from '../components/page/PageLayout'
+import SectionHeading from '../components/page/SectionHeading'
+import OnThisPage, { type PageSection } from '../components/page/OnThisPage'
+import type { Lang } from '../i18n'
 
 const copy = {
   en: {
-    title: 'Coming from official MeshCore?',
     intro: 'DutchMeshCore (DMC) firmware is a fork of the official meshcore.io firmware, tuned for the Dutch network. This guide explains what it adds and how to switch.',
     s1h: 'What is DutchMeshCore firmware?',
     s1: 'DMC firmware takes official MeshCore and adds features the Dutch network relies on – packet filtering, MQTT observer reporting, and NL broker presets – while staying compatible with the wider MeshCore mesh.',
@@ -27,7 +30,6 @@ const copy = {
     goFilter: 'Filter CLI', goWiki: 'CLI Wiki', goHome: 'Radio settings',
   },
   nl: {
-    title: 'Kom je van de officiële MeshCore?',
     intro: 'DutchMeshCore (DMC)-firmware is een fork van de officiële meshcore.io-firmware, afgestemd op het Nederlandse netwerk. Deze gids legt uit wat het toevoegt en hoe je overstapt.',
     s1h: 'Wat is DutchMeshCore-firmware?',
     s1: 'DMC-firmware neemt de officiële MeshCore en voegt functies toe waar het Nederlandse netwerk op leunt – packetfiltering, MQTT-observer-rapportage en NL-brokerpresets – en blijft compatibel met het bredere MeshCore-mesh.',
@@ -50,7 +52,6 @@ const copy = {
     goFilter: 'Filter CLI', goWiki: 'CLI-wiki', goHome: 'Radio-instellingen',
   },
   de: {
-    title: 'Kommst du von offiziellem MeshCore?',
     intro: 'DutchMeshCore (DMC)-Firmware ist ein Fork der offiziellen meshcore.io-Firmware, abgestimmt auf das niederländische Netz. Diese Anleitung erklärt, was sie hinzufügt und wie du umsteigst.',
     s1h: 'Was ist DutchMeshCore-Firmware?',
     s1: 'DMC-Firmware nimmt das offizielle MeshCore und ergänzt Funktionen, auf die sich das niederländische Netz stützt – Paketfilter, MQTT-Observer-Berichte und NL-Broker-Presets – und bleibt dabei mit dem breiteren MeshCore-Mesh kompatibel.',
@@ -74,22 +75,27 @@ const copy = {
   },
 } as const
 
+/** The sections of the page: language-independent ids, titles in the chosen language (also used by the search). */
+const SECTION_KEYS = [['what', 's1h'], ['builds', 's2h'], ['choose', 's3h'], ['flash', 's4h'], ['configure', 's5h'], ['verify', 's6h']] as const
+
+export function pageSections(lang: Lang): PageSection[] {
+  const c = copy[lang]
+  return SECTION_KEYS.map(([id, key]) => ({ id, title: c[key] }))
+}
+
 export default function GettingStartedPage() {
   const { lang } = useLang()
   const c = copy[lang as 'en' | 'nl' | 'de'] ?? copy.en
   return (
     <>
-      <Navbar />
-      <main className="page getting-started-page">
-        <div className="device-page-header">
-          <h1>🚀 {c.title}</h1>
-          <p>{c.intro}</p>
-        </div>
+      <PageLayout className="getting-started-page">
+        <PageHead lead={c.intro} />
+        <OnThisPage sections={pageSections(lang)} />
 
-        <div className="panel"><div className="panel-legend">{c.s1h}</div><p>{c.s1}</p></div>
+        <div className="panel"><SectionHeading id="what" className="panel-legend">{c.s1h}</SectionHeading><p>{c.s1}</p></div>
 
         <div className="panel">
-          <div className="panel-legend">{c.s2h}</div>
+          <SectionHeading id="builds" className="panel-legend">{c.s2h}</SectionHeading>
           <ul className="gs-tier-list">
             <li><strong>MeshCore</strong> – {c.s2official}</li>
             <li><strong>DMC Repeater</strong> – {c.s2rep}</li>
@@ -100,15 +106,15 @@ export default function GettingStartedPage() {
           <Link className="btn btn-sm" to="/cli-wiki">{c.goWiki} →</Link>
         </div>
 
-        <div className="panel"><div className="panel-legend">{c.s3h}</div><p>{c.s3}</p><p>{c.s3comp}</p></div>
+        <div className="panel"><SectionHeading id="choose" className="panel-legend">{c.s3h}</SectionHeading><p>{c.s3}</p><p>{c.s3comp}</p></div>
 
         <div className="panel">
-          <div className="panel-legend">{c.s4h}</div><p>{c.s4}</p>
+          <SectionHeading id="flash" className="panel-legend">{c.s4h}</SectionHeading><p>{c.s4}</p>
           <Link className="btn" to="/flasher">{c.goFlash}</Link>
         </div>
 
         <div className="panel">
-          <div className="panel-legend">{c.s5h}</div><p>{c.s5}</p>
+          <SectionHeading id="configure" className="panel-legend">{c.s5h}</SectionHeading><p>{c.s5}</p>
           <div className="gs-links">
             <Link className="btn btn-sm" to="/usb-config">{c.goUsb}</Link>
             <Link className="btn btn-sm" to="/mqtt-cli">{c.goMqtt}</Link>
@@ -118,10 +124,10 @@ export default function GettingStartedPage() {
         </div>
 
         <div className="panel">
-          <div className="panel-legend">{c.s6h}</div><p>{c.s6}</p>
+          <SectionHeading id="verify" className="panel-legend">{c.s6h}</SectionHeading><p>{c.s6}</p>
           <Link className="btn btn-sm" to="/cli-wiki">{c.goWiki}</Link>
         </div>
-      </main>
+      </PageLayout>
     </>
   )
 }

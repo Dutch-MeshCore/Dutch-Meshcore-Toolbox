@@ -8,6 +8,7 @@
  */
 
 import type { FlasherConfig } from '../types'
+import { compareVersionsDesc } from './flasherUtils'
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -95,6 +96,7 @@ const DEVICE_LABELS: Record<string, string> = {
   Tbeam_SX1262:                 'T-Beam SX1262',
   Tbeam_SX1276:                 'T-Beam SX1276',
   ThinkNode_M7:                 'ThinkNode M7',
+  Waveshare_S3_LR1121:          'Waveshare S3 LR1121',
   Xiao_S3_WIO:                  'Xiao S3 WIO',
 }
 
@@ -148,7 +150,8 @@ function parseReleaseAsset(name: string, url: string, roleDefs: RoleDef[]): Pars
   if (!ext) return null
 
   for (const rd of roleDefs) {
-    const sepIdx = name.indexOf(rd.separator)
+    // Case-insensitive: a few envs spell the role `_Repeater` (Ebyte EoRa-S3, ThinkNode M2 / M5).
+    const sepIdx = name.toLowerCase().indexOf(rd.separator)
     if (sepIdx < 0) continue
 
     const deviceKey = name.slice(0, sepIdx)
@@ -378,20 +381,30 @@ function writeCache<T>(key: string, data: T): void {
   try { sessionStorage.setItem(key, JSON.stringify({ data, ts: Date.now() })) } catch {}
 }
 
-// Fetch one page of releases – enough to cover all current role types per repo.
-// Using a single call instead of paginating keeps us well within the 60 req/hour
-// unauthenticated GitHub API rate limit.
-async function fetchReleaseAssets(owner: string, repo: string): Promise<GHReleaseAsset[]> {
-  const url = `${GH_API}/repos/${owner}/${repo}/releases?per_page=20`
+// Fetch one page of releases, enough to cover all current role types per repo. A single
+// call instead of paginating (the nightly script paginates) keeps us well within the
+// 60 req/hour unauthenticated GitHub API rate limit.
+async function fetchReleases(owner: string, repo: string): Promise<GHRelease[]> {
+  const url = `${GH_API}/repos/${owner}/${repo}/releases?per_page=100`
   const resp = await fetch(url, { headers: GH_HEADERS })
-  if (!resp.ok) return []
-  const releases: GHRelease[] = await resp.json()
-  return releases.flatMap(r => r.assets)
+  if (!resp.ok) throw new Error(`GitHub API ${resp.status}: ${resp.statusText}`)
+  return resp.json()
 }
 
-async function fetchMeshcoreDevConfig(): Promise<FlasherConfig> {
-  const assets = await fetchReleaseAssets('meshcore-dev', 'MeshCore')
-  const files = assets.flatMap(a => {
+// How many official versions to list. Mirrors update-firmware-list.js.
+const OFFICIAL_VERSIONS = 7
+const OFFICIAL_TAG = /^(?:companion|repeater|room-server)-v(\d+(?:\.\d+)+)$/
+
+/** All releases (companion, repeater, room server) of the newest `keep` official versions. */
+function newestOfficialReleases(releases: GHRelease[], keep: number): GHRelease[] {
+  const versionOf = (r: GHRelease) => (r.draft ? undefined : r.tag_name?.match(OFFICIAL_TAG)?.[1])
+  const versions = [...new Set(releases.flatMap(r => versionOf(r) ?? []))].sort(compareVersionsDesc).slice(0, keep)
+  return releases.filter(r => versions.includes(versionOf(r) ?? ''))
+}
+
+/** Official MeshCore config from the upstream releases. */
+export function meshcoreDevConfigFromReleases(releases: GHRelease[]): FlasherConfig {
+  const files = newestOfficialReleases(releases, OFFICIAL_VERSIONS).flatMap(r => r.assets).flatMap(a => {
     const p = parseReleaseAsset(a.name, a.browser_download_url, MESHCORE_DEV_ROLES)
     return p ? [p] : []
   })
@@ -400,6 +413,10 @@ async function fetchMeshcoreDevConfig(): Promise<FlasherConfig> {
     repo: 'https://github.com/meshcore-dev/MeshCore',
     website: 'https://meshcore.io',
   })
+}
+
+async function fetchMeshcoreDevConfig(): Promise<FlasherConfig> {
+  return meshcoreDevConfigFromReleases(await fetchReleases('meshcore-dev', 'MeshCore'))
 }
 
 /** meshcomod config from the fork's releases, newest version first. No companion release → no devices. */
@@ -411,11 +428,7 @@ export function meshcomodConfigFromReleases(releases: GHRelease[]): FlasherConfi
 }
 
 async function fetchMeshcomodConfig(): Promise<FlasherConfig> {
-  const url = `${GH_API}/repos/Elektr0Vodka/meshcomod/releases?per_page=100`
-  const resp = await fetch(url, { headers: GH_HEADERS })
-  if (!resp.ok) throw new Error(`GitHub API ${resp.status}: ${resp.statusText}`)
-  const releases: GHRelease[] = await resp.json()
-  return meshcomodConfigFromReleases(releases)
+  return meshcomodConfigFromReleases(await fetchReleases('Elektr0Vodka', 'meshcomod'))
 }
 
 // ─── Public API ───────────────────────────────────────────────────────────────

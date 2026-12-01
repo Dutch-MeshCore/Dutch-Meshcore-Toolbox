@@ -19,7 +19,7 @@ const copy = {
     enable: 'Enable packet filter',
     dryrun: 'Dry-run: count drops but keep forwarding',
     minHash: 'Min path-hash bytes (1–3)',
-    malformed: 'Scan public-channel text for malformed UTF-8',
+    malformed: 'Check Public messages (timestamp, empty, invalid UTF-8)',
     blocked: 'Blocked channels',
     hashOnly: 'Hash only',
     hashOnlyTitle: 'Block every channel with the same hash byte',
@@ -36,7 +36,7 @@ const copy = {
     remove: (ch: string) => `Remove ${ch}`,
     advertHours: 'Advert window per origin (hours, 0 = off)',
     ageMins: 'Message age limit (minutes, 0 = off)',
-    ageHint: 'Needs a set clock on the repeater; inactive until then.',
+    ageHint: 'Applies to the past and the future. Needs a set clock on the repeater; inactive until then.',
     rules: 'Paths, senders & text rules',
     paths: 'Blocked path prefixes',
     pathPlaceholder: 'hex, e.g. A1B2',
@@ -60,7 +60,7 @@ const copy = {
     enable: 'Pakketfilter inschakelen',
     dryrun: 'Dry-run: drops tellen maar wel doorsturen',
     minHash: 'Min. path-hash bytes (1–3)',
-    malformed: 'Scan tekst op publieke kanalen op ongeldige UTF-8',
+    malformed: 'Public-berichten controleren (tijdstempel, leeg, ongeldige UTF-8)',
     blocked: 'Geblokkeerde kanalen',
     hashOnly: 'Alleen hash',
     hashOnlyTitle: 'Blokkeer elk kanaal met dezelfde hash-byte',
@@ -77,7 +77,7 @@ const copy = {
     remove: (ch: string) => `${ch} verwijderen`,
     advertHours: 'Advertentievenster per afzender (uren, 0 = uit)',
     ageMins: 'Maximale berichtleeftijd (minuten, 0 = uit)',
-    ageHint: 'Werkt pas als de klok van de repeater is ingesteld.',
+    ageHint: 'Geldt voor verleden en toekomst. Werkt pas als de klok van de repeater is ingesteld.',
     rules: 'Paden, afzenders & tekstregels',
     paths: 'Geblokkeerde pad-prefixen',
     pathPlaceholder: 'hex, bijv. A1B2',
@@ -101,7 +101,7 @@ const copy = {
     enable: 'Paketfilter aktivieren',
     dryrun: 'Dry-run: Drops zählen, aber weiterleiten',
     minHash: 'Min. Path-Hash-Bytes (1–3)',
-    malformed: 'Text öffentlicher Kanäle auf fehlerhaftes UTF-8 prüfen',
+    malformed: 'Public-Nachrichten prüfen (Zeitstempel, leer, ungültiges UTF-8)',
     blocked: 'Blockierte Kanäle',
     hashOnly: 'Nur Hash',
     hashOnlyTitle: 'Jeden Kanal mit demselben Hash-Byte blockieren',
@@ -118,7 +118,7 @@ const copy = {
     remove: (ch: string) => `${ch} entfernen`,
     advertHours: 'Advert-Fenster pro Absender (Stunden, 0 = aus)',
     ageMins: 'Maximales Nachrichtenalter (Minuten, 0 = aus)',
-    ageHint: 'Wirkt erst, wenn die Uhr des Repeaters gestellt ist.',
+    ageHint: 'Gilt für Vergangenheit und Zukunft. Wirkt erst, wenn die Uhr des Repeaters gestellt ist.',
     rules: 'Pfade, Absender- & Textregeln',
     paths: 'Blockierte Pfad-Präfixe',
     pathPlaceholder: 'Hex, z. B. A1B2',
@@ -168,7 +168,7 @@ function ChipList({ label, items, max, placeholder, c, normalize, onChange, flag
     setInput('')
   }
   return (
-    <div className="field-group" style={{ marginTop: '.5rem' }}>
+    <div className="field-group mt-5">
       <label>{label} ({items.length}/{max})</label>
       <div className="filter-channel-list">
         {items.length === 0 && <span className="field-hint">{c.none}</span>}
@@ -225,7 +225,7 @@ function RuleTable({ label, rules, maxLen, placeholder, c, onChange }: {
     onChange(rules.map((x, j) => (j === i ? { ...x, ...r } : x)))
   }
   return (
-    <div className="field-group" style={{ marginTop: '.5rem' }}>
+    <div className="field-group mt-5">
       <label>{label} ({rules.length}/{FILTER_RULE_MAX})</label>
       {rules.length === 0 ? (
         <span className="field-hint">{c.none}</span>
@@ -278,7 +278,7 @@ function RuleTable({ label, rules, maxLen, placeholder, c, onChange }: {
 }
 
 export default function FilterSettingsForm({ value, onChange, features = ALL_FILTER_FEATURES }: Props) {
-  const { lang } = useLang()
+  const { lang, t } = useLang()
   const c = copy[lang]
   const [advancedOpen, setAdvancedOpen] = useState(false)
   const [rulesOpen, setRulesOpen] = useState(false)
@@ -323,7 +323,7 @@ export default function FilterSettingsForm({ value, onChange, features = ALL_FIL
       )}
 
       {repeater ? (
-        <div className="field-row" style={{ marginTop: '.5rem' }}>
+        <div className="field-row mt-5">
           <div className="field-group">
             <label htmlFor="filter-min-hash">{c.minHash}</label>
             <input
@@ -334,7 +334,7 @@ export default function FilterSettingsForm({ value, onChange, features = ALL_FIL
             />
           </div>
           <div className="field-group">
-            <label className="check-row" style={{ marginTop: '1.7rem' }}>
+            <label className="check-row mt-170">
               {malformedBox}
               {c.malformed}
             </label>
@@ -348,7 +348,7 @@ export default function FilterSettingsForm({ value, onChange, features = ALL_FIL
       )}
 
       {(features.advert || features.age) && (
-        <div className="field-row" style={{ marginTop: '.5rem' }}>
+        <div className="field-row mt-5">
           {features.advert && (
             <div className="field-group">
               <label htmlFor="filter-advert-hours">{c.advertHours}</label>
@@ -402,7 +402,7 @@ export default function FilterSettingsForm({ value, onChange, features = ALL_FIL
 
       {repeater && (
         <button
-          type="button" className="btn" style={{ marginTop: '.6rem' }}
+          type="button" className="btn mt-6"
           aria-expanded={advancedOpen}
           onClick={() => setAdvancedOpen(o => !o)}
         >
@@ -411,7 +411,7 @@ export default function FilterSettingsForm({ value, onChange, features = ALL_FIL
       )}
 
       {repeater && advancedOpen && (
-        <table className="filter-type-table" aria-label="Per-payload-type settings">
+        <table className="filter-type-table" aria-label={t('filter_type_table')}>
           <thead>
             <tr>
               <th>{c.colType}</th><th>{c.colHops}</th><th>{c.colRate}</th><th>{c.colWindow}</th>
@@ -468,7 +468,7 @@ export default function FilterSettingsForm({ value, onChange, features = ALL_FIL
 
       {hasRuleSection && (
         <button
-          type="button" className="btn" style={{ marginTop: '.6rem', marginLeft: repeater ? '.5rem' : 0 }}
+          type="button" className={`btn mt-6${repeater ? ' ml-5' : ''}`}
           aria-expanded={rulesOpen}
           onClick={() => setRulesOpen(o => !o)}
         >
@@ -496,7 +496,7 @@ export default function FilterSettingsForm({ value, onChange, features = ALL_FIL
                   onChange={watch => patch(s => { s.watch = watch })}
                 />
               )}
-              <p className="field-hint" style={{ marginTop: '.5rem' }}>{repeater ? c.rulesHint : c.cRulesHint}</p>
+              <p className="field-hint mt-5">{repeater ? c.rulesHint : c.cRulesHint}</p>
               <RuleTable
                 label={c.senders} rules={value.senders} maxLen={FILTER_SENDER_LEN}
                 placeholder={c.senderPlaceholder} c={c}

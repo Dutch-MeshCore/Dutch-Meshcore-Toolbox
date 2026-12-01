@@ -1,7 +1,8 @@
 import { useRef, useState, useCallback } from 'react'
+import { useLang } from './useLang'
 import type { SerialDeviceInfo, DeviceVars, ConnectionState } from '../types'
 import { DEFAULT_DEVICE_VARS, VAR_MIN_VERSION } from '../types'
-import { parseFirmwareVersion, versionAtLeast } from '../utils/configUtils'
+import { parseFirmwareVersion, versionAtLeast, dutyCycleCommand } from '../utils/configUtils'
 import {
   buildFilterCommands,
   readFilterFromDevice,
@@ -11,7 +12,7 @@ import {
   type FilterFeatures,
 } from '../lib/config/filterCommands'
 import {
-  regionSupported, isDcGateSupportedReply, assembleRegionSettings, cloneRegionSettings,
+  regionSupported, isDcGateImplemented, assembleRegionSettings, cloneRegionSettings,
   buildRegionCommands, regionToBackup, backupToRegion,
   type RegionSettings, type RegionBackup,
 } from '../lib/config/regionCommands'
@@ -37,6 +38,11 @@ import {
 import { COMPANION_VARS, isCompanionConsole } from '../lib/config/companionConfig'
 
 export function useSerialDevice() {
+  // Busy texts are shown in the language of the moment they are set; a ref keeps the callbacks free of it.
+  const { t } = useLang()
+  const tRef = useRef(t)
+  tRef.current = t
+  const tr = (key: Parameters<typeof t>[0]) => tRef.current(key)
   const supported = typeof navigator !== 'undefined' && 'serial' in navigator
   const [state, setState] = useState<ConnectionState>('disconnected')
   const [device, setDevice] = useState<SerialDeviceInfo | null>(null)
@@ -80,7 +86,7 @@ export function useSerialDevice() {
     sendCommand: (cmd: string) => Promise<string>
     lastReplyStyle?: 'arrow' | 'plain' | null
   }) {
-    setBusy('Reading configuration…')
+    setBusy(tr('busy_reading_config'))
     const vers = await cli.getVersion()
     // A v1.18 companion console answers without the server CLI's `  -> ` marker. It
     // has no clock, role, keys or the server settings, so only its own subset is read.
@@ -144,7 +150,7 @@ export function useSerialDevice() {
     let filterFeatures: FilterFeatures | undefined
     try {
       const read = await readFilterFromDevice(async cmd => {
-        if (cmd !== 'filter') setBusy('Reading packet filter…')
+        if (cmd !== 'filter') setBusy(tr('busy_reading_filter'))
         return cli.sendCommand(cmd)
       })
       if (read) {
@@ -184,16 +190,17 @@ export function useSerialDevice() {
     // The region tree is a base repeater feature (v1.10+), so it is read whenever
     // the `region` dump looks valid. Duty-cycle region gating (dc.gate) is a DMC
     // feature (dmc-dev builds and the MQTT observer), detected separately: firmware
-    // without it answers `get dc.gate` with `??: dc.gate` instead of on/off.
+    // without it answers `get dc.gate` with `??: dc.gate` instead of on/off, and a room
+    // server stores the setting without gating (see isDcGateImplemented).
     let region: RegionSettings | undefined
     let regionDevice: RegionSettings | undefined
     let dcGateSupported = false
     try {
       const tree = await cli.sendCommand('region')
       if (regionSupported(tree)) {
-        setBusy('Reading region config…')
+        setBusy(tr('busy_reading_region'))
         const dcGateReply = await cli.sendCommand('get dc.gate')
-        dcGateSupported = isDcGateSupportedReply(dcGateReply)
+        dcGateSupported = isDcGateImplemented(dcGateReply, await cli.sendCommand('get dc.gate.status'))
         region = assembleRegionSettings({
           tree,
           home: await cli.sendCommand('region home'),
@@ -224,7 +231,7 @@ export function useSerialDevice() {
   const readMqtt = useCallback(async () => {
     const cli = cliRef.current as { sendCommand: (c: string) => Promise<string> } | null
     if (!cli) return
-    setBusy('Reading MQTT settings…')
+    setBusy(tr('busy_reading_mqtt'))
     try {
       const replies: Record<string, string> = {}
       for (const cmd of mqttGetCommands()) {
@@ -240,7 +247,7 @@ export function useSerialDevice() {
   const readFilter = useCallback(async () => {
     const cli = cliRef.current as { sendCommand: (c: string) => Promise<string> } | null
     if (!cli) return
-    setBusy('Reading packet filter…')
+    setBusy(tr('busy_reading_filter'))
     try {
       const read = await readFilterFromDevice(cmd => cli.sendCommand(cmd))
       if (!read) return
@@ -256,12 +263,12 @@ export function useSerialDevice() {
   const readRegion = useCallback(async () => {
     const cli = cliRef.current as { sendCommand: (c: string) => Promise<string> } | null
     if (!cli) return
-    setBusy('Reading region config…')
+    setBusy(tr('busy_reading_region'))
     try {
       const tree = await cli.sendCommand('region')
       if (!regionSupported(tree)) return
       const dcGateReply = await cli.sendCommand('get dc.gate')
-      const dcGateSupported = isDcGateSupportedReply(dcGateReply)
+      const dcGateSupported = isDcGateImplemented(dcGateReply, await cli.sendCommand('get dc.gate.status'))
       const region = assembleRegionSettings({
         tree,
         home: await cli.sendCommand('region home'),
@@ -287,7 +294,7 @@ export function useSerialDevice() {
     } | null
     if (!cli) return
 
-    setBusy('Saving configuration…')
+    setBusy(tr('busy_saving'))
     const { vars, varsDevice } = device
     const fwVer = parseFirmwareVersion(device.version)
     const rebootKeys = new Set(['radio'])
@@ -301,6 +308,10 @@ export function useSerialDevice() {
         if (!(key in varsDevice)) continue
         if (rebootKeys.has(key)) needsReboot = true
 
+        if (key === 'af') {
+          await cli.sendCommand(dutyCycleCommand(fwVer, vars.af))
+          continue
+        }
         let value: unknown = vars[key]
         if (key === 'repeat' || key === 'allow.read.only' || key === 'cad' || key === 'radio.rxgain') value = value ? 'on' : 'off'
         if (key === 'owner.info') value = String(value).replace(/\n/g, '|')
@@ -416,7 +427,7 @@ export function useSerialDevice() {
     // passwords, tokens, alert PSK, owner key) are included - the backup is the
     // device owner's.
     if (device.mqttCapable) {
-      setBusy('Reading MQTT settings for backup…')
+      setBusy(tr('busy_reading_mqtt_backup'))
       try {
         const replies: Record<string, string> = {}
         for (const cmd of mqttGetCommands()) replies[cmd] = await cli.sendCommand(`get ${cmd}`)

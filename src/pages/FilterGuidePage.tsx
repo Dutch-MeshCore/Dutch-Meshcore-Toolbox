@@ -1,7 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import Navbar from '../components/layout/Navbar'
 import { useLang } from '../hooks/useLang'
+import PageHead from '../components/page/PageHead'
+import PageLayout from '../components/page/PageLayout'
+import SectionHeading from '../components/page/SectionHeading'
+import OnThisPage, { type PageSection } from '../components/page/OnThisPage'
+import type { Lang } from '../i18n'
+import CodeBlock from '../components/page/CodeBlock'
 import { useToast } from '../hooks/useToast'
 import Toast from '../components/ui/Toast'
 import FilterSettingsForm from '../components/config/FilterSettingsForm'
@@ -17,13 +22,12 @@ import {
 
 const copy = {
   en: {
-    title: 'Repeater Packet Filter – in depth',
-    intro: 'The packet filter selectively blocks forwarded packets on a DutchMeshCore repeater or room server, to keep the mesh clean. This page explains every setting and how to use it. It is available only in the custom DMC firmware.',
+    intro: 'The packet filter selectively blocks forwarded packets on a DutchMeshCore repeater, to keep the mesh clean. This page explains every setting and how to use it. It is available only in the custom DMC firmware.',
     bannerTitle: 'Custom DMC firmware',
-    bannerSub: 'The packet filter is only available in the custom DutchMeshCore repeater and room-server firmware.',
+    bannerSub: 'The packet filter is only available in the custom DutchMeshCore repeater firmware.',
 
     s_what_h: 'What the filter does',
-    s_what: 'The filter can block forwarded packets based on hop count, per-type rate limits, minimum path-hash size, group-channel name, malformed group text, and packet type. Current dev builds add a per-origin advert window, blocked path prefixes, sender and text rules, a message age limit, and a dry-run mode.',
+    s_what: 'The filter can block forwarded packets based on hop count, per-type rate limits, minimum path-hash size, group-channel name, malformed group text, and packet type. DMC v1.18.0.1 added a per-origin advert window, blocked path prefixes, sender and text rules, a message age limit, and a dry-run mode.',
     rule1: 'The filter is disabled by default; you have to enable it.',
     rule2: 'Only forwarded packets are filtered.',
     rule3: 'Direct-routed packets always bypass the filter, and priority packets involving known ACL contacts are exempt too.',
@@ -32,14 +36,14 @@ const copy = {
     s_enable: 'Use "filter" to show the status, "filter on" / "filter off" to toggle it, and "filter reset" to restore every setting to its default.',
 
     s_types_h: 'Packet types',
-    s_types: 'Every rule targets a packet type by its two-digit ID. "filter types" lists them on the device:',
+    s_types: 'Hop limits and rate limits target a packet type by its two-digit ID. "filter types" lists them on the device:',
 
     s_hops_h: 'Hop-count filtering',
-    s_hops: 'A packet that has already travelled more hops than the limit for its type is dropped. Set a limit with "filter hops <type> <max>", e.g. "filter hops 05 16". Show the current limits with "filter hops". Defaults:',
+    s_hops: 'A packet that has already made the set number of hops for its type (or more) is dropped; 0 blocks that type. Set a limit with "filter hops <type> <max>", e.g. "filter hops 05 16". Show the current limits with "filter hops". Defaults:',
 
     s_rate_h: 'Rate limiting',
     s_rate: 'Caps how many packets of a type are forwarded within a time window. Configure with "filter rate <type> <limit> <seconds>": "filter rate 05 20 60" allows 20 Group Text packets every 60 seconds. A limit of 0 disables rate limiting for that type. Defaults:',
-    s_rate_soft: 'Current dev builds add an optional soft cutoff as a fourth argument: "filter rate 05 20 60 15" forwards up to 15 packets per window normally and then drops a growing share between 15 and 20, instead of a hard stop at 20. 0 (or omitting it) turns it off; it must stay below the limit. On dev builds from 1 December 2026, Group Text is counted last, after the channel block list, the malformed scan, the age limit and the sender/text rules, so traffic those already drop does not use up the budget.',
+    s_rate_soft: 'Since v1.18.0.1 there is an optional soft cutoff as a fourth argument: "filter rate 05 20 60 15" forwards up to 15 packets per window normally and then drops a growing share between 15 and 20, instead of a hard stop at 20. 0 (or omitting it) turns it off; it must stay below the limit. On dev builds from 1 December 2026, Group Text is counted last, after the channel block list, the malformed scan, the age limit and the sender/text rules, so traffic those already drop does not use up the budget.',
 
     s_channel_h: 'Channel blocking',
     s_channel: 'Stops a repeater from forwarding a noisy group channel: "filter channel add <name>", "filter channel remove <name>", "filter channel list". Up to 16 channels can be blocked. Only Group Text (GRP_TXT) packets are affected, and the repeater still receives them; it just does not forward them. A name is at most 31 characters, including the #. Dev builds from 1 December 2026 match a blocked channel by its key: the channel hash is only one byte, so about 1 in 256 other channels share it, and older builds dropped those too. Entries saved by older firmware become key entries after the update. "filter channel add hash <name>" keeps the old hash-byte match; adding a listed channel again switches its mode, and "filter channel list" marks it as "#test (5c hash)".',
@@ -48,43 +52,43 @@ const copy = {
     s_hash: 'Discards packets whose path hash is smaller than the configured number of bytes: "filter hash <1|2|3>", default 1. Note that "filter hash 2" blocks (does not forward) all legacy packets that do not use multibyte paths.',
 
     s_malformed_h: 'Malformed group-message filtering',
-    s_malformed: 'When on, Group Text packets are validated for a valid timestamp within ±1 week, a valid message structure, non-empty text, and valid UTF-8: "filter malformed on" / "filter malformed off", default off. The scan reads the Public channel only. Dev builds from 1 December 2026 leave packets alone that the Public key cannot open (a private channel that happens to share its hash byte); older builds dropped those.',
+    s_malformed: 'When on, messages on the Public channel are checked for a timestamp within ±1 week (only once the repeater\'s clock is set; a zero timestamp is always rejected), a valid message structure, non-empty text, and valid UTF-8: "filter malformed on" / "filter malformed off", default off. Dev builds from 1 December 2026 leave packets alone that the Public key cannot open (a private channel that happens to share its hash byte); older builds dropped those.',
 
-    s_dryrun_h: 'Dry-run (dev builds)',
+    s_dryrun_h: 'Dry-run (since v1.18.0.1)',
     s_dryrun: 'Not sure a limit is right? "filter dryrun on" evaluates every rule and counts every drop exactly as it would, but still forwards the packet. The status line then ends in "(dry-run)". Watch "filter stats <topic>" and "filter stats air" (the airtime the drops would have saved), then "filter dryrun off" to enforce. Dry-run is saved and survives a reboot.',
 
-    s_advert_h: 'Per-origin advert window (dev builds)',
+    s_advert_h: 'Per-origin advert window (since v1.18.0.1)',
     s_advert: 'The advert rate limit caps the total advert budget, so one node re-advertising every few minutes eats it for everyone. "filter advert <hours>" forwards each origin\'s flood advert at most once per window (0-720 h, 0 = off), so every node still gets through once. Origins live in a 256-entry RAM cache; "filter advert clear" forgets them. Drops show in "filter stats advert".',
 
-    s_path_h: 'Blocked path prefixes (dev builds)',
+    s_path_h: 'Blocked path prefixes (since v1.18.0.1)',
     s_path: 'When one upstream repeater keeps injecting junk, "filter path add <hex>" drops everything relayed through it (2-8 hex digits, up to 8 prefixes). A prefix is matched against whole path entries of the packet\'s hash size, so to catch a repeater that floods with 1-byte hashes, block its 1-byte prefix. Short prefixes also hit other repeaters starting the same way. Drops per prefix: "filter stats path".',
 
-    s_rules_h: 'Sender and text rules (dev builds)',
+    s_rules_h: 'Sender and text rules (since v1.18.0.1)',
     s_rules: 'For one bot flooding a channel you want to keep: "filter sender add <name> [secs] [prob]" and "filter text add <pattern> [secs] [prob]". secs 0 blocks, 1-65535 lets one matching message through per that many seconds; prob 1-100 makes the rule decide only that share of matches. End a name with * for a prefix; start a text pattern with ^ to match only at the beginning. Rules are checked top to bottom and the first that decides drops the packet (up to 8 of each). They only read Public plus up to 4 #channels on the watch list ("filter watch add #name"), match the name in the message (not a verified identity), and report in "filter stats sender" / "filter stats text".',
 
-    s_age_h: 'Message age limit (dev builds)',
+    s_age_h: 'Message age limit (since v1.18.0.1)',
     s_age: '"filter age <minutes>" drops group texts on readable channels whose sender timestamp is further from the repeater\'s clock than the limit, in the past or the future (1-10080, "off" to disable), so late, replayed or future-stamped messages are not repeated. It needs a set clock on the repeater: until then "filter age" shows "(clock not set, inactive)". Phones with a wrong clock get dropped too, so start generous (e.g. 60) and try it in dry-run first.',
 
 
     s_stats_h: 'Statistics',
-    s_stats: 'The "filter" status line reports blocked counts, e.g. "Filter on: Blocked [ Hops: 3 | Rate: 12 | Channel: 1 | Hash: 0 | Malformed: 2 ]". "filter count" reports per-type counts: "05: 2, 10" means packet type 05 (Group Text) had 2 blocked by the hop limit and 10 by rate limiting. "filter stats <topic>" shows detail for hops, rate, hash, channel, malformed and top, plus advert, path, air, sender, text and age on dev builds. Statistics reset together with the repeater statistics.',
+    s_stats: 'The "filter" status line reports blocked counts, e.g. "Filter on: Blocked [ Hops: 3 | Rate: 12 | Channel: 1 | Hash: 0 | Malformed: 2 ]". "filter count" reports per-type counts: "05: 2, 10" means packet type 05 (Group Text) had 2 blocked by the hop limit and 10 by rate limiting. "filter stats <topic>" shows detail for hops, rate, hash, channel, malformed and top, plus advert, path, air, sender, text and age since v1.18.0.1. Statistics reset together with the repeater statistics.',
 
     s_persist_h: 'Persistent configuration',
-    s_persist: 'All filter settings are stored in /filter_prefs and survive reboots: the enabled state, hop limits, rate limits and soft cutoffs, blocked channels, minimum hash size, malformed filtering, and on dev builds dry-run, the advert window, path prefixes, sender/text rules, the watch list and the age limit. Files written by older firmware load the new settings at their defaults.',
+    s_persist: 'All filter settings are stored in /filter_prefs and survive reboots: the enabled state, hop limits, rate limits and soft cutoffs, blocked channels, minimum hash size, malformed filtering, and since v1.18.0.1 dry-run, the advert window, path prefixes, sender/text rules, the watch list and the age limit. Files written by older firmware load the new settings at their defaults.',
 
-    s_comp_h: 'Companion receive filter (Meshcomod)',
-    s_comp: 'The Meshcomod (EV Fork) companion firmware has its own filter, built on the same rule engine and list syntax. It keeps junk and unwanted channel messages away from the app, the web client and the touch screen instead of deciding what the mesh forwards. It is off by default and only in the fork\'s companion pre-releases so far, not yet tested on hardware.',
+    s_comp_h: 'Companion receive filter (DMC Companion, Meshcomod)',
+    s_comp: 'The DMC Companion Filter and Companion Observer firmware (v1.18.0.1) and Meshcomod (EV Fork) have their own filter, built on the same rule engine and list syntax. It keeps junk and unwanted channel messages away from the app, the web client and the touch screen instead of deciding what the mesh forwards. It is off by default.',
     comp_tbl_reason: 'Check', comp_tbl_verdict: 'Result', comp_tbl_shown: 'Shown in the app', comp_tbl_repeated: 'Repeated (repeat on)',
     comp_drop: 'dropped', comp_hide: 'hidden', comp_no: 'no', comp_yes: 'yes',
     comp_row_junk: 'malformed, age, path', comp_row_personal: 'sender, text',
-    s_comp_notes: 'Commands: "filter", "filter on|off|reset", "filter malformed on|off", "filter age <minutes>|off", "filter path add|remove|list", "filter sender|text add|remove|list" and "filter stats <topic>", from the app\'s command line, USB serial or remote CLI. There are no hops, rate, channel, hash, dry-run, advert or watch settings: the content checks run on every channel the companion holds the key for. Only flood traffic is checked, never direct messages. The raw RX log the radio sends to the app is not filtered. The status line reads "Filter on: Hidden [ Malformed | Age | Path | Sender | Text ]"; settings are saved in /cfilter.json. The Filter CLI generator has a Meshcomod companion target.',
+    s_comp_notes: 'Commands: "filter", "filter on|off|reset", "filter malformed on|off", "filter age <minutes>|off", "filter path add|remove|list", "filter sender|text add|remove|list" and "filter stats <topic>", from the app\'s command line, USB serial or remote CLI. There are no hops, rate, channel, hash, dry-run, advert or watch settings: the content checks run on every channel the companion holds the key for. Only flood traffic is checked, never direct messages. The raw RX log the radio sends to the app is not filtered. The status line reads "Filter on: Hidden [ Malformed | Age | Path | Sender | Text ]"; settings are saved in /cfilter.json. The Filter CLI generator has a companion target.',
     s_reco_h: 'Recommended configurations',
     s_reco_note: 'To block the July 2026 spammer, make sure to include "filter rate 02 5 60" (it is in the busy example, not the typical one).',
     reco_typical_h: 'Typical public repeater',
     reco_busy_h: 'Busy or abused repeater',
     reco_busy_note: 'Note: "filter hash 2" will block all legacy packets that are not using multibyte paths.',
     reco_noisy_h: 'Blocking a noisy channel',
-    reco_noisy: 'Add the channel, then watch "filter" and "filter count" to understand the effect. The repeater still receives the packets; it just stops forwarding them to other repeaters and companions.',
+    reco_noisy: 'Add the channel, then watch "filter" and "filter stats channel" to understand the effect. The repeater still receives the packets; it just stops forwarding them to other repeaters and companions.',
 
     tbl_id: 'ID', tbl_type: 'Type', tbl_maxhops: 'Max hops', tbl_limit: 'Limit', tbl_window: 'Window (s)',
     links_h: 'Related tools',
@@ -104,13 +108,12 @@ const copy = {
     stat_hops: 'Hops', stat_rate: 'Rate', stat_channel: 'Channel', stat_hash: 'Hash', stat_malformed: 'Malformed',
   },
   nl: {
-    title: 'Repeater-pakketfilter – in detail',
-    intro: 'Het pakketfilter blokkeert selectief doorgestuurde pakketten op een DutchMeshCore-repeater of room-server, om het mesh schoon te houden. Deze pagina legt elke instelling uit en hoe je die gebruikt. Het is alleen beschikbaar in de aangepaste DMC-firmware.',
+    intro: 'Het pakketfilter blokkeert selectief doorgestuurde pakketten op een DutchMeshCore-repeater, om het mesh schoon te houden. Deze pagina legt elke instelling uit en hoe je die gebruikt. Het is alleen beschikbaar in de aangepaste DMC-firmware.',
     bannerTitle: 'Aangepaste DMC-firmware',
-    bannerSub: 'Het pakketfilter is alleen beschikbaar in de aangepaste DutchMeshCore repeater- en room-server-firmware.',
+    bannerSub: 'Het pakketfilter is alleen beschikbaar in de aangepaste DutchMeshCore-repeaterfirmware.',
 
     s_what_h: 'Wat het filter doet',
-    s_what: 'Het filter kan doorgestuurde pakketten blokkeren op basis van hop-aantal, snelheidslimieten per type, minimale path-hash-grootte, groepskanaalnaam, ongeldige groepstekst en pakkettype. De huidige dev-builds voegen een advertentievenster per afzender, geblokkeerde pad-prefixen, afzender- en tekstregels, een maximale berichtleeftijd en een dry-run-modus toe.',
+    s_what: 'Het filter kan doorgestuurde pakketten blokkeren op basis van hop-aantal, snelheidslimieten per type, minimale path-hash-grootte, groepskanaalnaam, ongeldige groepstekst en pakkettype. DMC v1.18.0.1 voegde een advertentievenster per afzender, geblokkeerde pad-prefixen, afzender- en tekstregels, een maximale berichtleeftijd en een dry-run-modus toe.',
     rule1: 'Het filter staat standaard uit; je moet het zelf inschakelen.',
     rule2: 'Alleen doorgestuurde pakketten worden gefilterd.',
     rule3: 'Direct gerouteerde pakketten omzeilen het filter altijd, en prioriteitspakketten met bekende ACL-contacten zijn eveneens vrijgesteld.',
@@ -119,14 +122,14 @@ const copy = {
     s_enable: 'Gebruik "filter" om de status te tonen, "filter on" / "filter off" om te schakelen en "filter reset" om alle instellingen terug te zetten naar de standaardwaarden.',
 
     s_types_h: 'Pakkettypes',
-    s_types: 'Elke regel richt zich op een pakkettype via het tweecijferige ID. "filter types" toont ze op het apparaat:',
+    s_types: 'Hop- en snelheidslimieten richten zich op een pakkettype via het tweecijferige ID. "filter types" toont ze op het apparaat:',
 
     s_hops_h: 'Filteren op hop-aantal',
-    s_hops: 'Een pakket dat al meer hops heeft afgelegd dan de limiet voor zijn type, wordt weggegooid. Stel een limiet in met "filter hops <type> <max>", bijv. "filter hops 05 16". Toon de huidige limieten met "filter hops". Standaardwaarden:',
+    s_hops: 'Een pakket dat het ingestelde aantal hops voor zijn type al heeft bereikt (of meer), wordt weggegooid; 0 blokkeert dat type. Stel een limiet in met "filter hops <type> <max>", bijv. "filter hops 05 16". Toon de huidige limieten met "filter hops". Standaardwaarden:',
 
     s_rate_h: 'Snelheidslimiet',
     s_rate: 'Begrenst hoeveel pakketten van een type binnen een tijdvenster worden doorgestuurd. Stel in met "filter rate <type> <limiet> <seconden>": "filter rate 05 20 60" staat 20 Group Text-pakketten per 60 seconden toe. Een limiet van 0 schakelt de snelheidslimiet voor dat type uit. Standaardwaarden:',
-    s_rate_soft: 'De huidige dev-builds hebben een optionele zachte grens als vierde argument: "filter rate 05 20 60 15" stuurt tot 15 pakketten per venster gewoon door en laat daarna tussen 15 en 20 een groeiend deel vallen, in plaats van hard te stoppen bij 20. 0 (of weglaten) zet hem uit; hij moet onder de limiet blijven. Op dev-builds vanaf 1 december 2026 wordt Group Text als laatste geteld, na de geblokkeerde kanalen, de malformed-scan, de leeftijdsgrens en de afzender- en tekstregels, zodat verkeer dat daar al wegvalt het budget niet opmaakt.',
+    s_rate_soft: 'Vanaf v1.18.0.1 is er een optionele zachte grens als vierde argument: "filter rate 05 20 60 15" stuurt tot 15 pakketten per venster gewoon door en laat daarna tussen 15 en 20 een groeiend deel vallen, in plaats van hard te stoppen bij 20. 0 (of weglaten) zet hem uit; hij moet onder de limiet blijven. Op dev-builds vanaf 1 december 2026 wordt Group Text als laatste geteld, na de geblokkeerde kanalen, de malformed-scan, de leeftijdsgrens en de afzender- en tekstregels, zodat verkeer dat daar al wegvalt het budget niet opmaakt.',
 
     s_channel_h: 'Kanalen blokkeren',
     s_channel: 'Voorkomt dat een repeater een druk groepskanaal doorstuurt: "filter channel add <naam>", "filter channel remove <naam>", "filter channel list". Je kunt maximaal 16 kanalen blokkeren. Alleen Group Text (GRP_TXT)-pakketten worden geraakt, en de repeater ontvangt ze nog steeds; hij stuurt ze alleen niet door. Een naam is maximaal 31 tekens, inclusief de #. Dev-builds vanaf 1 december 2026 herkennen een geblokkeerd kanaal aan zijn sleutel: de kanaal-hash is maar één byte, dus ongeveer 1 op 256 andere kanalen heeft dezelfde, en oudere builds lieten die ook vallen. Kanalen die met oudere firmware zijn opgeslagen, worden na de update op sleutel herkend. "filter channel add hash <naam>" houdt de oude vergelijking op hash-byte; een kanaal opnieuw toevoegen wisselt de modus, en "filter channel list" toont het als "#test (5c hash)".',
@@ -135,43 +138,43 @@ const copy = {
     s_hash: 'Gooit pakketten weg waarvan de path-hash kleiner is dan het ingestelde aantal bytes: "filter hash <1|2|3>", standaard 1. Let op: "filter hash 2" blokkeert (stuurt niet door) alle legacy-pakketten die geen multibyte-paden gebruiken.',
 
     s_malformed_h: 'Filteren op ongeldige groepsberichten',
-    s_malformed: 'Als dit aanstaat, worden Group Text-pakketten gecontroleerd op een geldige tijdstempel binnen ±1 week, een geldige berichtstructuur, niet-lege tekst en geldige UTF-8: "filter malformed on" / "filter malformed off", standaard uit. De scan leest alleen het Public-kanaal. Dev-builds vanaf 1 december 2026 laten pakketten met rust die de Public-sleutel niet kan openen (een privékanaal dat toevallig dezelfde hash-byte heeft); oudere builds lieten die vallen.',
+    s_malformed: 'Als dit aanstaat, worden berichten op het kanaal Public gecontroleerd op een tijdstempel binnen ±1 week (alleen als de klok van de repeater is ingesteld; tijdstempel 0 is altijd ongeldig), een geldige berichtstructuur, niet-lege tekst en geldige UTF-8: "filter malformed on" / "filter malformed off", standaard uit. Dev-builds vanaf 1 december 2026 laten pakketten met rust die de Public-sleutel niet kan openen (een privékanaal dat toevallig dezelfde hash-byte heeft); oudere builds lieten die vallen.',
 
-    s_dryrun_h: 'Dry-run (dev-builds)',
+    s_dryrun_h: 'Dry-run (vanaf v1.18.0.1)',
     s_dryrun: 'Twijfel je of een limiet klopt? "filter dryrun on" evalueert elke regel en telt elke drop precies zoals hij zou gebeuren, maar stuurt het pakket toch door. De statusregel eindigt dan op "(dry-run)". Kijk naar "filter stats <onderwerp>" en "filter stats air" (de zendtijd die de drops zouden besparen) en zet daarna "filter dryrun off" om af te dwingen. Dry-run wordt bewaard en blijft na een herstart staan.',
 
-    s_advert_h: 'Advertentievenster per afzender (dev-builds)',
+    s_advert_h: 'Advertentievenster per afzender (vanaf v1.18.0.1)',
     s_advert: 'De snelheidslimiet voor advertenties begrenst het totale budget, dus één node die elke paar minuten adverteert, gebruikt het op voor iedereen. "filter advert <uren>" stuurt de flood-advertentie van elke afzender hooguit eens per venster door (0-720 uur, 0 = uit), zodat elke node toch één keer doorkomt. Afzenders staan in een RAM-cache van 256 plekken; "filter advert clear" wist ze. Drops staan in "filter stats advert".',
 
-    s_path_h: 'Geblokkeerde pad-prefixen (dev-builds)',
+    s_path_h: 'Geblokkeerde pad-prefixen (vanaf v1.18.0.1)',
     s_path: 'Blijft één repeater stroomopwaarts rommel insturen, dan laat "filter path add <hex>" alles vallen wat via hem is doorgestuurd (2-8 hex-cijfers, maximaal 8 prefixen). Een prefix wordt vergeleken met hele pad-items van de hash-grootte van het pakket; blokkeer dus het 1-byte-prefix om een repeater met 1-byte-hashes te raken. Korte prefixen raken ook andere repeaters die zo beginnen. Drops per prefix: "filter stats path".',
 
-    s_rules_h: 'Afzender- en tekstregels (dev-builds)',
+    s_rules_h: 'Afzender- en tekstregels (vanaf v1.18.0.1)',
     s_rules: 'Voor één bot die een kanaal overspoelt dat je wilt houden: "filter sender add <naam> [secs] [prob]" en "filter text add <patroon> [secs] [prob]". secs 0 blokkeert, 1-65535 laat één passend bericht per zoveel seconden door; prob 1-100 laat de regel alleen over dat deel van de treffers beslissen. Eindig een naam op * voor een prefix; begin een tekstpatroon met ^ om alleen aan het begin te matchen. Regels worden van boven naar beneden gecontroleerd en de eerste die beslist, laat het pakket vallen (maximaal 8 van elk). Ze lezen alleen Public plus maximaal 4 #kanalen op de volglijst ("filter watch add #naam"), matchen de naam in het bericht (geen geverifieerde identiteit) en rapporteren in "filter stats sender" / "filter stats text".',
 
-    s_age_h: 'Maximale berichtleeftijd (dev-builds)',
+    s_age_h: 'Maximale berichtleeftijd (vanaf v1.18.0.1)',
     s_age: '"filter age <minuten>" laat groepsteksten op leesbare kanalen vallen waarvan de tijdstempel van de afzender verder van de klok van de repeater ligt dan de grens, in het verleden of de toekomst (1-10080, "off" om uit te zetten), zodat late, herhaalde of vooruit gedateerde berichten niet worden doorgestuurd. De klok van de repeater moet zijn ingesteld: tot dan toont "filter age" "(clock not set, inactive)". Berichten van telefoons met een verkeerde klok vallen ook weg, dus begin ruim (bijv. 60) en probeer het eerst in dry-run.',
 
 
     s_stats_h: 'Statistieken',
-    s_stats: 'De statusregel "filter" toont het aantal geblokkeerde pakketten, bijv. "Filter on: Blocked [ Hops: 3 | Rate: 12 | Channel: 1 | Hash: 0 | Malformed: 2 ]". "filter count" toont de aantallen per type: "05: 2, 10" betekent dat pakkettype 05 (Group Text) 2 keer door de hop-limiet en 10 keer door de snelheidslimiet is geblokkeerd. "filter stats <onderwerp>" geeft details voor hops, rate, hash, channel, malformed en top, plus advert, path, air, sender, text en age op dev-builds. Statistieken worden samen met de repeater-statistieken gereset.',
+    s_stats: 'De statusregel "filter" toont het aantal geblokkeerde pakketten, bijv. "Filter on: Blocked [ Hops: 3 | Rate: 12 | Channel: 1 | Hash: 0 | Malformed: 2 ]". "filter count" toont de aantallen per type: "05: 2, 10" betekent dat pakkettype 05 (Group Text) 2 keer door de hop-limiet en 10 keer door de snelheidslimiet is geblokkeerd. "filter stats <onderwerp>" geeft details voor hops, rate, hash, channel, malformed en top, plus advert, path, air, sender, text en age vanaf v1.18.0.1. Statistieken worden samen met de repeater-statistieken gereset.',
 
     s_persist_h: 'Blijvende configuratie',
-    s_persist: 'Alle filterinstellingen worden opgeslagen in /filter_prefs en blijven na een herstart bewaard: de aan/uit-status, hop-limieten, snelheidslimieten en zachte grenzen, geblokkeerde kanalen, minimale hash-grootte, het filteren op ongeldige berichten, en op dev-builds dry-run, het advertentievenster, pad-prefixen, afzender-/tekstregels, de volglijst en de leeftijdsgrens. Bestanden van oudere firmware laden de nieuwe instellingen op hun standaardwaarden.',
+    s_persist: 'Alle filterinstellingen worden opgeslagen in /filter_prefs en blijven na een herstart bewaard: de aan/uit-status, hop-limieten, snelheidslimieten en zachte grenzen, geblokkeerde kanalen, minimale hash-grootte, het filteren op ongeldige berichten, en vanaf v1.18.0.1 dry-run, het advertentievenster, pad-prefixen, afzender-/tekstregels, de volglijst en de leeftijdsgrens. Bestanden van oudere firmware laden de nieuwe instellingen op hun standaardwaarden.',
 
-    s_comp_h: 'Ontvangstfilter van de companion (Meshcomod)',
-    s_comp: 'De companion-firmware Meshcomod (EV Fork) heeft een eigen filter, met dezelfde regelengine en lijstsyntaxis. Het houdt rommel en ongewenste kanaalberichten weg uit de app, de webclient en het touchscreen, in plaats van te bepalen wat de mesh doorstuurt. Het staat standaard uit en zit tot nu toe alleen in de companion-pre-releases van de fork, nog niet op hardware getest.',
+    s_comp_h: 'Ontvangstfilter van de companion (DMC Companion, Meshcomod)',
+    s_comp: 'De DMC Companion Filter- en Companion Observer-firmware (v1.18.0.1) en Meshcomod (EV Fork) hebben een eigen filter, met dezelfde regelengine en lijstsyntaxis. Het houdt rommel en ongewenste kanaalberichten weg uit de app, de webclient en het touchscreen, in plaats van te bepalen wat de mesh doorstuurt. Het staat standaard uit.',
     comp_tbl_reason: 'Controle', comp_tbl_verdict: 'Resultaat', comp_tbl_shown: 'Getoond in de app', comp_tbl_repeated: 'Doorgestuurd (repeat aan)',
     comp_drop: 'verwijderd', comp_hide: 'verborgen', comp_no: 'nee', comp_yes: 'ja',
     comp_row_junk: 'malformed, age, path', comp_row_personal: 'sender, text',
-    s_comp_notes: 'Opdrachten: "filter", "filter on|off|reset", "filter malformed on|off", "filter age <minuten>|off", "filter path add|remove|list", "filter sender|text add|remove|list" en "filter stats <onderwerp>", via de opdrachtregel van de app, USB-serieel of remote CLI. Er zijn geen hops-, rate-, kanaal-, hash-, dry-run-, advertentie- of volglijstinstellingen: de inhoudscontroles lopen op elk kanaal waarvan de companion de sleutel heeft. Alleen flood-verkeer wordt gecontroleerd, nooit directe berichten. Het ruwe RX-log dat de radio naar de app stuurt, wordt niet gefilterd. De statusregel luidt "Filter on: Hidden [ Malformed | Age | Path | Sender | Text ]"; de instellingen staan in /cfilter.json. De Filter CLI-generator heeft een doel Meshcomod-companion.',
+    s_comp_notes: 'Opdrachten: "filter", "filter on|off|reset", "filter malformed on|off", "filter age <minuten>|off", "filter path add|remove|list", "filter sender|text add|remove|list" en "filter stats <onderwerp>", via de opdrachtregel van de app, USB-serieel of remote CLI. Er zijn geen hops-, rate-, kanaal-, hash-, dry-run-, advertentie- of volglijstinstellingen: de inhoudscontroles lopen op elk kanaal waarvan de companion de sleutel heeft. Alleen flood-verkeer wordt gecontroleerd, nooit directe berichten. Het ruwe RX-log dat de radio naar de app stuurt, wordt niet gefilterd. De statusregel luidt "Filter on: Hidden [ Malformed | Age | Path | Sender | Text ]"; de instellingen staan in /cfilter.json. De Filter CLI-generator heeft een companion-doel.',
     s_reco_h: 'Aanbevolen configuraties',
     s_reco_note: 'Om de spammer van juli 2026 te blokkeren, neem "filter rate 02 5 60" op (het staat in het drukke voorbeeld, niet in het typische).',
     reco_typical_h: 'Typische publieke repeater',
     reco_busy_h: 'Drukke of misbruikte repeater',
     reco_busy_note: 'Let op: "filter hash 2" blokkeert alle legacy-pakketten die geen multibyte-paden gebruiken.',
     reco_noisy_h: 'Een druk kanaal blokkeren',
-    reco_noisy: 'Voeg het kanaal toe en houd daarna "filter" en "filter count" in de gaten om het effect te zien. De repeater ontvangt de pakketten nog steeds; hij stopt alleen met doorsturen naar andere repeaters en companions.',
+    reco_noisy: 'Voeg het kanaal toe en houd daarna "filter" en "filter stats channel" in de gaten om het effect te zien. De repeater ontvangt de pakketten nog steeds; hij stopt alleen met doorsturen naar andere repeaters en companions.',
 
     tbl_id: 'ID', tbl_type: 'Type', tbl_maxhops: 'Max. hops', tbl_limit: 'Limiet', tbl_window: 'Venster (s)',
     links_h: 'Gerelateerde tools',
@@ -191,13 +194,12 @@ const copy = {
     stat_hops: 'Hops', stat_rate: 'Snelheid', stat_channel: 'Kanaal', stat_hash: 'Hash', stat_malformed: 'Ongeldig',
   },
   de: {
-    title: 'Repeater-Paketfilter – im Detail',
-    intro: 'Der Paketfilter blockiert gezielt weitergeleitete Pakete auf einem DutchMeshCore-Repeater oder Room-Server, um das Mesh sauber zu halten. Diese Seite erklärt jede Einstellung und ihre Anwendung. Er ist nur in der angepassten DMC-Firmware verfügbar.',
+    intro: 'Der Paketfilter blockiert gezielt weitergeleitete Pakete auf einem DutchMeshCore-Repeater, um das Mesh sauber zu halten. Diese Seite erklärt jede Einstellung und ihre Anwendung. Er ist nur in der angepassten DMC-Firmware verfügbar.',
     bannerTitle: 'Angepasste DMC-Firmware',
-    bannerSub: 'Der Paketfilter ist nur in der angepassten DutchMeshCore repeater- und room-server-Firmware verfügbar.',
+    bannerSub: 'Der Paketfilter ist nur in der angepassten DutchMeshCore-Repeater-Firmware verfügbar.',
 
     s_what_h: 'Was der Filter macht',
-    s_what: 'Der Filter kann weitergeleitete Pakete nach Hop-Anzahl, Ratenlimits pro Typ, minimaler Path-Hash-Größe, Gruppenkanalname, fehlerhaftem Gruppentext und Pakettyp blockieren. Aktuelle Dev-Builds ergänzen ein Advert-Fenster pro Absender, blockierte Pfad-Präfixe, Absender- und Textregeln, ein maximales Nachrichtenalter und einen Dry-run-Modus.',
+    s_what: 'Der Filter kann weitergeleitete Pakete nach Hop-Anzahl, Ratenlimits pro Typ, minimaler Path-Hash-Größe, Gruppenkanalname, fehlerhaftem Gruppentext und Pakettyp blockieren. DMC v1.18.0.1 brachte ein Advert-Fenster pro Absender, blockierte Pfad-Präfixe, Absender- und Textregeln, ein maximales Nachrichtenalter und einen Dry-run-Modus.',
     rule1: 'Der Filter ist standardmäßig deaktiviert; du musst ihn aktivieren.',
     rule2: 'Nur weitergeleitete Pakete werden gefiltert.',
     rule3: 'Direkt geroutete Pakete umgehen den Filter immer, und Prioritätspakete mit bekannten ACL-Kontakten sind ebenfalls ausgenommen.',
@@ -206,14 +208,14 @@ const copy = {
     s_enable: 'Nutze "filter", um den Status anzuzeigen, "filter on" / "filter off" zum Umschalten und "filter reset", um alle Einstellungen auf die Standardwerte zurückzusetzen.',
 
     s_types_h: 'Pakettypen',
-    s_types: 'Jede Regel bezieht sich über die zweistellige ID auf einen Pakettyp. "filter types" listet sie auf dem Gerät auf:',
+    s_types: 'Hop- und Ratenlimits beziehen sich über die zweistellige ID auf einen Pakettyp. "filter types" listet sie auf dem Gerät auf:',
 
     s_hops_h: 'Filtern nach Hop-Anzahl',
-    s_hops: 'Ein Paket, das bereits mehr Hops zurückgelegt hat als das Limit für seinen Typ, wird verworfen. Setze ein Limit mit "filter hops <Typ> <max>", z. B. "filter hops 05 16". Zeige die aktuellen Limits mit "filter hops". Standardwerte:',
+    s_hops: 'Ein Paket, das die eingestellte Hop-Zahl für seinen Typ bereits erreicht hat (oder mehr), wird verworfen; 0 blockiert diesen Typ. Setze ein Limit mit "filter hops <Typ> <max>", z. B. "filter hops 05 16". Zeige die aktuellen Limits mit "filter hops". Standardwerte:',
 
     s_rate_h: 'Ratenlimit',
     s_rate: 'Begrenzt, wie viele Pakete eines Typs innerhalb eines Zeitfensters weitergeleitet werden. Konfiguriere mit "filter rate <Typ> <Limit> <Sekunden>": "filter rate 05 20 60" erlaubt 20 Group-Text-Pakete alle 60 Sekunden. Ein Limit von 0 deaktiviert das Ratenlimit für diesen Typ. Standardwerte:',
-    s_rate_soft: 'Aktuelle Dev-Builds haben eine optionale weiche Grenze als viertes Argument: "filter rate 05 20 60 15" leitet bis zu 15 Pakete pro Fenster normal weiter und verwirft danach zwischen 15 und 20 einen wachsenden Anteil, statt bei 20 hart zu stoppen. 0 (oder weglassen) schaltet sie aus; sie muss unter dem Limit bleiben. Auf Dev-Builds ab dem 1. Dezember 2026 wird Group Text zuletzt gezählt, nach den blockierten Kanälen, der Malformed-Prüfung, der Altersgrenze und den Absender- und Textregeln, damit dort schon verworfener Verkehr das Budget nicht aufbraucht.',
+    s_rate_soft: 'Ab v1.18.0.1 gibt es eine optionale weiche Grenze als viertes Argument: "filter rate 05 20 60 15" leitet bis zu 15 Pakete pro Fenster normal weiter und verwirft danach zwischen 15 und 20 einen wachsenden Anteil, statt bei 20 hart zu stoppen. 0 (oder weglassen) schaltet sie aus; sie muss unter dem Limit bleiben. Auf Dev-Builds ab dem 1. Dezember 2026 wird Group Text zuletzt gezählt, nach den blockierten Kanälen, der Malformed-Prüfung, der Altersgrenze und den Absender- und Textregeln, damit dort schon verworfener Verkehr das Budget nicht aufbraucht.',
 
     s_channel_h: 'Kanäle blockieren',
     s_channel: 'Hindert einen Repeater daran, einen lauten Gruppenkanal weiterzuleiten: "filter channel add <Name>", "filter channel remove <Name>", "filter channel list". Bis zu 16 Kanäle können blockiert werden. Nur Group-Text (GRP_TXT)-Pakete sind betroffen, und der Repeater empfängt sie weiterhin; er leitet sie nur nicht weiter. Ein Name hat höchstens 31 Zeichen, einschließlich #. Dev-Builds ab dem 1. Dezember 2026 erkennen einen blockierten Kanal an seinem Schlüssel: der Kanal-Hash ist nur ein Byte, etwa 1 von 256 anderen Kanälen teilt ihn also, und ältere Builds verwarfen auch diese. Mit älterer Firmware gespeicherte Einträge werden nach dem Update am Schlüssel erkannt. "filter channel add hash <Name>" behält den alten Vergleich per Hash-Byte; einen Kanal erneut hinzuzufügen wechselt den Modus, und "filter channel list" zeigt ihn als "#test (5c hash)".',
@@ -222,43 +224,43 @@ const copy = {
     s_hash: 'Verwirft Pakete, deren Path-Hash kleiner ist als die konfigurierte Anzahl Bytes: "filter hash <1|2|3>", Standard 1. Beachte: "filter hash 2" blockiert (leitet nicht weiter) alle Legacy-Pakete, die keine Multibyte-Pfade verwenden.',
 
     s_malformed_h: 'Filtern fehlerhafter Gruppennachrichten',
-    s_malformed: 'Wenn aktiv, werden Group-Text-Pakete auf einen gültigen Zeitstempel innerhalb von ±1 Woche, eine gültige Nachrichtenstruktur, nicht leeren Text und gültiges UTF-8 geprüft: "filter malformed on" / "filter malformed off", Standard aus. Die Prüfung liest nur den Public-Kanal. Dev-Builds ab dem 1. Dezember 2026 lassen Pakete in Ruhe, die der Public-Schlüssel nicht öffnen kann (ein privater Kanal, der zufällig dasselbe Hash-Byte hat); ältere Builds verwarfen sie.',
+    s_malformed: 'Wenn aktiv, werden Nachrichten auf dem Kanal Public geprüft auf einen Zeitstempel innerhalb von ±1 Woche (nur wenn die Uhr des Repeaters gestellt ist; Zeitstempel 0 ist immer ungültig), eine gültige Nachrichtenstruktur, nicht leeren Text und gültiges UTF-8: "filter malformed on" / "filter malformed off", Standard aus. Dev-Builds ab dem 1. Dezember 2026 lassen Pakete in Ruhe, die der Public-Schlüssel nicht öffnen kann (ein privater Kanal, der zufällig dasselbe Hash-Byte hat); ältere Builds verwarfen sie.',
 
-    s_dryrun_h: 'Dry-run (Dev-Builds)',
+    s_dryrun_h: 'Dry-run (ab v1.18.0.1)',
     s_dryrun: 'Unsicher, ob ein Limit passt? "filter dryrun on" wertet jede Regel aus und zählt jeden Drop genau so, wie er passieren würde, leitet das Paket aber trotzdem weiter. Die Statuszeile endet dann auf "(dry-run)". Beobachte "filter stats <Thema>" und "filter stats air" (die Sendezeit, die die Drops sparen würden), dann "filter dryrun off" zum Erzwingen. Dry-run wird gespeichert und übersteht einen Neustart.',
 
-    s_advert_h: 'Advert-Fenster pro Absender (Dev-Builds)',
+    s_advert_h: 'Advert-Fenster pro Absender (ab v1.18.0.1)',
     s_advert: 'Das Advert-Ratenlimit begrenzt das Gesamtbudget, also verbraucht ein Knoten, der alle paar Minuten advertet, es für alle. "filter advert <Stunden>" leitet das Flood-Advert jedes Absenders höchstens einmal pro Fenster weiter (0-720 h, 0 = aus), sodass jeder Knoten trotzdem einmal durchkommt. Absender liegen in einem RAM-Cache mit 256 Plätzen; "filter advert clear" vergisst sie. Drops stehen in "filter stats advert".',
 
-    s_path_h: 'Blockierte Pfad-Präfixe (Dev-Builds)',
+    s_path_h: 'Blockierte Pfad-Präfixe (ab v1.18.0.1)',
     s_path: 'Wenn ein vorgelagerter Repeater ständig Müll einspeist, verwirft "filter path add <hex>" alles, was über ihn weitergeleitet wurde (2-8 Hex-Ziffern, bis zu 8 Präfixe). Ein Präfix wird mit ganzen Pfadeinträgen der Hash-Größe des Pakets verglichen; um einen Repeater mit 1-Byte-Hashes zu treffen, blockiere sein 1-Byte-Präfix. Kurze Präfixe treffen auch andere Repeater mit gleichem Anfang. Drops pro Präfix: "filter stats path".',
 
-    s_rules_h: 'Absender- und Textregeln (Dev-Builds)',
+    s_rules_h: 'Absender- und Textregeln (ab v1.18.0.1)',
     s_rules: 'Für einen Bot, der einen Kanal flutet, den du behalten willst: "filter sender add <Name> [secs] [prob]" und "filter text add <Muster> [secs] [prob]". secs 0 blockiert, 1-65535 lässt eine passende Nachricht pro so vielen Sekunden durch; prob 1-100 lässt die Regel nur über diesen Anteil der Treffer entscheiden. Name mit * beenden für ein Präfix; Textmuster mit ^ beginnen, um nur am Anfang zu suchen. Regeln werden von oben nach unten geprüft, die erste, die entscheidet, verwirft das Paket (je bis zu 8). Sie lesen nur Public plus bis zu 4 #Kanäle der Beobachtungsliste ("filter watch add #Name"), vergleichen den Namen in der Nachricht (keine geprüfte Identität) und berichten in "filter stats sender" / "filter stats text".',
 
-    s_age_h: 'Maximales Nachrichtenalter (Dev-Builds)',
+    s_age_h: 'Maximales Nachrichtenalter (ab v1.18.0.1)',
     s_age: '"filter age <Minuten>" verwirft Gruppentexte auf lesbaren Kanälen, deren Absender-Zeitstempel weiter von der Uhr des Repeaters entfernt ist als die Grenze, in der Vergangenheit oder der Zukunft (1-10080, "off" zum Abschalten), damit verspätete, wiederholte oder vordatierte Nachrichten nicht weitergeleitet werden. Die Uhr des Repeaters muss gestellt sein: bis dahin zeigt "filter age" "(clock not set, inactive)". Nachrichten von Telefonen mit falscher Uhr fallen ebenfalls weg, also großzügig beginnen (z. B. 60) und zuerst im Dry-run testen.',
 
 
     s_stats_h: 'Statistiken',
-    s_stats: 'Die Statuszeile "filter" zeigt die blockierten Zähler, z. B. "Filter on: Blocked [ Hops: 3 | Rate: 12 | Channel: 1 | Hash: 0 | Malformed: 2 ]". "filter count" zeigt die Zähler pro Typ: "05: 2, 10" bedeutet, dass bei Pakettyp 05 (Group Text) 2 durch das Hop-Limit und 10 durch das Ratenlimit blockiert wurden. "filter stats <Thema>" zeigt Details zu hops, rate, hash, channel, malformed und top, auf Dev-Builds zusätzlich advert, path, air, sender, text und age. Die Statistiken werden zusammen mit den Repeater-Statistiken zurückgesetzt.',
+    s_stats: 'Die Statuszeile "filter" zeigt die blockierten Zähler, z. B. "Filter on: Blocked [ Hops: 3 | Rate: 12 | Channel: 1 | Hash: 0 | Malformed: 2 ]". "filter count" zeigt die Zähler pro Typ: "05: 2, 10" bedeutet, dass bei Pakettyp 05 (Group Text) 2 durch das Hop-Limit und 10 durch das Ratenlimit blockiert wurden. "filter stats <Thema>" zeigt Details zu hops, rate, hash, channel, malformed und top, ab v1.18.0.1 zusätzlich advert, path, air, sender, text und age. Die Statistiken werden zusammen mit den Repeater-Statistiken zurückgesetzt.',
 
     s_persist_h: 'Dauerhafte Konfiguration',
-    s_persist: 'Alle Filtereinstellungen werden in /filter_prefs gespeichert und überstehen Neustarts: der Aktiv-Status, Hop-Limits, Ratenlimits und weiche Grenzen, blockierte Kanäle, minimale Hash-Größe, das Filtern fehlerhafter Nachrichten und auf Dev-Builds Dry-run, das Advert-Fenster, Pfad-Präfixe, Absender-/Textregeln, die Beobachtungsliste und die Altersgrenze. Dateien älterer Firmware laden die neuen Einstellungen mit ihren Standardwerten.',
+    s_persist: 'Alle Filtereinstellungen werden in /filter_prefs gespeichert und überstehen Neustarts: der Aktiv-Status, Hop-Limits, Ratenlimits und weiche Grenzen, blockierte Kanäle, minimale Hash-Größe, das Filtern fehlerhafter Nachrichten und ab v1.18.0.1 Dry-run, das Advert-Fenster, Pfad-Präfixe, Absender-/Textregeln, die Beobachtungsliste und die Altersgrenze. Dateien älterer Firmware laden die neuen Einstellungen mit ihren Standardwerten.',
 
-    s_comp_h: 'Empfangsfilter des Companions (Meshcomod)',
-    s_comp: 'Die Companion-Firmware Meshcomod (EV Fork) hat einen eigenen Filter mit derselben Regel-Engine und Listensyntax. Er hält Müll und unerwünschte Kanalnachrichten von der App, dem Webclient und dem Touchscreen fern, statt zu entscheiden, was das Mesh weiterleitet. Er ist standardmäßig aus und bisher nur in den Companion-Pre-Releases des Forks enthalten, noch nicht auf Hardware getestet.',
+    s_comp_h: 'Empfangsfilter des Companions (DMC Companion, Meshcomod)',
+    s_comp: 'Die DMC-Companion-Filter- und Companion-Observer-Firmware (v1.18.0.1) und Meshcomod (EV Fork) haben einen eigenen Filter mit derselben Regel-Engine und Listensyntax. Er hält Müll und unerwünschte Kanalnachrichten von der App, dem Webclient und dem Touchscreen fern, statt zu entscheiden, was das Mesh weiterleitet. Er ist standardmäßig aus.',
     comp_tbl_reason: 'Prüfung', comp_tbl_verdict: 'Ergebnis', comp_tbl_shown: 'In der App angezeigt', comp_tbl_repeated: 'Weitergeleitet (repeat an)',
     comp_drop: 'verworfen', comp_hide: 'ausgeblendet', comp_no: 'nein', comp_yes: 'ja',
     comp_row_junk: 'malformed, age, path', comp_row_personal: 'sender, text',
-    s_comp_notes: 'Befehle: "filter", "filter on|off|reset", "filter malformed on|off", "filter age <Minuten>|off", "filter path add|remove|list", "filter sender|text add|remove|list" und "filter stats <Thema>", über die Befehlszeile der App, USB-seriell oder Remote-CLI. Es gibt keine Hops-, Rate-, Kanal-, Hash-, Dry-run-, Advert- oder Beobachtungslisten-Einstellungen: die Inhaltsprüfungen laufen auf jedem Kanal, dessen Schlüssel der Companion hat. Nur Flood-Verkehr wird geprüft, nie Direktnachrichten. Das rohe RX-Log, das das Funkmodul an die App schickt, wird nicht gefiltert. Die Statuszeile lautet "Filter on: Hidden [ Malformed | Age | Path | Sender | Text ]"; die Einstellungen liegen in /cfilter.json. Der Filter-CLI-Generator hat ein Ziel Meshcomod-Companion.',
+    s_comp_notes: 'Befehle: "filter", "filter on|off|reset", "filter malformed on|off", "filter age <Minuten>|off", "filter path add|remove|list", "filter sender|text add|remove|list" und "filter stats <Thema>", über die Befehlszeile der App, USB-seriell oder Remote-CLI. Es gibt keine Hops-, Rate-, Kanal-, Hash-, Dry-run-, Advert- oder Beobachtungslisten-Einstellungen: die Inhaltsprüfungen laufen auf jedem Kanal, dessen Schlüssel der Companion hat. Nur Flood-Verkehr wird geprüft, nie Direktnachrichten. Das rohe RX-Log, das das Funkmodul an die App schickt, wird nicht gefiltert. Die Statuszeile lautet "Filter on: Hidden [ Malformed | Age | Path | Sender | Text ]"; die Einstellungen liegen in /cfilter.json. Der Filter-CLI-Generator hat ein Companion-Ziel.',
     s_reco_h: 'Empfohlene Konfigurationen',
     s_reco_note: 'Um den Spammer vom Juli 2026 zu blockieren, füge unbedingt "filter rate 02 5 60" hinzu (es steht im Beispiel für den ausgelasteten Repeater, nicht im typischen).',
     reco_typical_h: 'Typischer öffentlicher Repeater',
     reco_busy_h: 'Ausgelasteter oder missbrauchter Repeater',
     reco_busy_note: 'Hinweis: "filter hash 2" blockiert alle Legacy-Pakete, die keine Multibyte-Pfade verwenden.',
     reco_noisy_h: 'Einen lauten Kanal blockieren',
-    reco_noisy: 'Füge den Kanal hinzu und beobachte dann "filter" und "filter count", um den Effekt zu verstehen. Der Repeater empfängt die Pakete weiterhin; er leitet sie nur nicht mehr an andere Repeater und Companions weiter.',
+    reco_noisy: 'Füge den Kanal hinzu und beobachte dann "filter" und "filter stats channel", um den Effekt zu verstehen. Der Repeater empfängt die Pakete weiterhin; er leitet sie nur nicht mehr an andere Repeater und Companions weiter.',
 
     tbl_id: 'ID', tbl_type: 'Typ', tbl_maxhops: 'Max. Hops', tbl_limit: 'Limit', tbl_window: 'Fenster (s)',
     links_h: 'Verwandte Tools',
@@ -285,7 +287,15 @@ const LS_AUTO_STATS = 'meshcore-filter-autostats'
 const DEFAULTS = defaultFilterSettings()
 
 const TYPICAL_CONFIG = 'filter on\nfilter hash 1\nfilter malformed on\nfilter rate 05 20 60\nfilter rate 02 20 60\nfilter hops 05 32'
-const BUSY_CONFIG = 'filter on\nfilter hash 2\nfilter malformed on\nfilter rate 05 10 60\nfilter rate 02 5 60\nfilter rate 04 5 60\nfilter hops 05 16\nfilter hops 02 16\nfilter hops 04 8'
+const BUSY_CONFIG = 'filter on\nfilter hash 2\nfilter malformed on\nfilter rate 05 10 60\nfilter rate 02 5 60\nfilter rate 04 5 60\nfilter advert 24\nfilter hops 05 16\nfilter hops 02 16\nfilter hops 04 8'
+
+/** The sections of the page: language-independent ids, titles in the chosen language (also used by the search). */
+const SECTION_KEYS = [['live', 'live_h'], ['what', 's_what_h'], ['enable', 's_enable_h'], ['types', 's_types_h'], ['hops', 's_hops_h'], ['rate', 's_rate_h'], ['channel', 's_channel_h'], ['hash', 's_hash_h'], ['malformed', 's_malformed_h'], ['dry-run', 's_dryrun_h'], ['advert', 's_advert_h'], ['blocked-paths', 's_path_h'], ['rules', 's_rules_h'], ['age', 's_age_h'], ['stats', 's_stats_h'], ['persist', 's_persist_h'], ['companion', 's_comp_h'], ['recommended', 's_reco_h'], ['related', 'links_h']] as const
+
+export function pageSections(lang: Lang): PageSection[] {
+  const c = copy[lang]
+  return SECTION_KEYS.map(([id, key]) => ({ id, title: c[key] }))
+}
 
 export default function FilterGuidePage() {
   const { lang } = useLang()
@@ -344,8 +354,9 @@ export default function FilterGuidePage() {
 
   return (
     <>
-      <Navbar />
-      <main className="page mqtt-page">
+      <PageLayout>
+        <PageHead lead={c.intro} />
+        <OnThisPage sections={pageSections(lang)} />
         <div className="fw-banner">
           <span className="fw-banner-icon">🇳🇱</span>
           <div className="fw-banner-text">
@@ -355,30 +366,26 @@ export default function FilterGuidePage() {
           <a href="https://dutchmeshcore.nl" target="_blank" rel="noopener noreferrer">dutchmeshcore.nl</a>
         </div>
 
-        <div className="device-page-header">
-          <h1>🛡 {c.title}</h1>
-          <p>{c.intro}</p>
-        </div>
 
         <div className="panel">
-          <div className="panel-legend">{c.live_h}</div>
+          <SectionHeading id="live" className="panel-legend">{c.live_h}</SectionHeading>
           <p>{c.live_intro}</p>
           {!supported ? (
-            <div className="info-box"><span>⚠</span><p>{c.live_unsupported}</p></div>
+            <div className="note"><span>⚠</span><p>{c.live_unsupported}</p></div>
           ) : state !== 'connected' ? (
-            <button className="btn btn-accent" onClick={connect} disabled={state === 'connecting'}>
+            <button className="btn btn-primary" onClick={connect} disabled={state === 'connecting'}>
               {state === 'connecting' ? c.live_connecting : c.live_connect}
             </button>
           ) : !device?.filter ? (
             <>
-              <div className="info-box"><span>ℹ</span><p>{c.live_nofilter}</p></div>
+              <div className="note"><span>ℹ</span><p>{c.live_nofilter}</p></div>
               <button className="btn" onClick={disconnect}>{c.live_disconnect}</button>
             </>
           ) : (
             <>
               <FilterSettingsForm value={device.filter} onChange={f => updateDevice({ filter: f })} features={device.filterFeatures} />
-              <div className="gs-links" style={{ marginTop: '.6rem' }}>
-                <button className="btn btn-accent" onClick={applyFilter}>{c.live_apply}</button>
+              <div className="gs-links mt-6">
+                <button className="btn btn-primary" onClick={applyFilter}>{c.live_apply}</button>
                 <button className="btn btn-sm" onClick={readFilter}>{c.live_reread}</button>
                 <button className="btn btn-sm" onClick={disconnect}>{c.live_disconnect}</button>
               </div>
@@ -389,7 +396,7 @@ export default function FilterGuidePage() {
                 onToast={toast}
               />
 
-              <div className="output-header" style={{ marginTop: '1rem' }}>
+              <div className="output-header mt-100">
                 <p className="section-title">
                   {c.live_stats_h}
                   {statsAt && <span className="field-hint"> · {c.live_stats_updated(statsAt)}</span>}
@@ -431,15 +438,15 @@ export default function FilterGuidePage() {
         </div>
 
         <div className="panel">
-          <div className="panel-legend">{c.s_what_h}</div>
+          <SectionHeading id="what" className="panel-legend">{c.s_what_h}</SectionHeading>
           <p>{c.s_what}</p>
-          <div className="info-box privacy-box"><span>ℹ</span><p>{c.rule1} {c.rule2} {c.rule3}</p></div>
+          <div className="note privacy-box"><span>ℹ</span><p>{c.rule1} {c.rule2} {c.rule3}</p></div>
         </div>
 
-        <div className="panel"><div className="panel-legend">{c.s_enable_h}</div><p>{c.s_enable}</p></div>
+        <div className="panel"><SectionHeading id="enable" className="panel-legend">{c.s_enable_h}</SectionHeading><p>{c.s_enable}</p></div>
 
         <div className="panel">
-          <div className="panel-legend">{c.s_types_h}</div>
+          <SectionHeading id="types" className="panel-legend">{c.s_types_h}</SectionHeading>
           <p>{c.s_types}</p>
           <table className="filter-type-table">
             <thead><tr><th>{c.tbl_id}</th><th>{c.tbl_type}</th></tr></thead>
@@ -452,7 +459,7 @@ export default function FilterGuidePage() {
         </div>
 
         <div className="panel">
-          <div className="panel-legend">{c.s_hops_h}</div>
+          <SectionHeading id="hops" className="panel-legend">{c.s_hops_h}</SectionHeading>
           <p>{c.s_hops}</p>
           <table className="filter-type-table">
             <thead><tr><th>{c.tbl_type}</th><th>{c.tbl_maxhops}</th></tr></thead>
@@ -465,7 +472,7 @@ export default function FilterGuidePage() {
         </div>
 
         <div className="panel">
-          <div className="panel-legend">{c.s_rate_h}</div>
+          <SectionHeading id="rate" className="panel-legend">{c.s_rate_h}</SectionHeading>
           <p>{c.s_rate}</p>
           <p>{c.s_rate_soft}</p>
           <table className="filter-type-table">
@@ -482,19 +489,19 @@ export default function FilterGuidePage() {
           </table>
         </div>
 
-        <div className="panel"><div className="panel-legend">{c.s_channel_h}</div><p>{c.s_channel}</p></div>
-        <div className="panel"><div className="panel-legend">{c.s_hash_h}</div><p>{c.s_hash}</p></div>
-        <div className="panel"><div className="panel-legend">{c.s_malformed_h}</div><p>{c.s_malformed}</p></div>
-        <div className="panel"><div className="panel-legend">{c.s_dryrun_h}</div><p>{c.s_dryrun}</p></div>
-        <div className="panel"><div className="panel-legend">{c.s_advert_h}</div><p>{c.s_advert}</p></div>
-        <div className="panel"><div className="panel-legend">{c.s_path_h}</div><p>{c.s_path}</p></div>
-        <div className="panel"><div className="panel-legend">{c.s_rules_h}</div><p>{c.s_rules}</p></div>
-        <div className="panel"><div className="panel-legend">{c.s_age_h}</div><p>{c.s_age}</p></div>
-        <div className="panel"><div className="panel-legend">{c.s_stats_h}</div><p>{c.s_stats}</p></div>
-        <div className="panel"><div className="panel-legend">{c.s_persist_h}</div><p>{c.s_persist}</p></div>
+        <div className="panel"><SectionHeading id="channel" className="panel-legend">{c.s_channel_h}</SectionHeading><p>{c.s_channel}</p></div>
+        <div className="panel"><SectionHeading id="hash" className="panel-legend">{c.s_hash_h}</SectionHeading><p>{c.s_hash}</p></div>
+        <div className="panel"><SectionHeading id="malformed" className="panel-legend">{c.s_malformed_h}</SectionHeading><p>{c.s_malformed}</p></div>
+        <div className="panel"><SectionHeading id="dry-run" className="panel-legend">{c.s_dryrun_h}</SectionHeading><p>{c.s_dryrun}</p></div>
+        <div className="panel"><SectionHeading id="advert" className="panel-legend">{c.s_advert_h}</SectionHeading><p>{c.s_advert}</p></div>
+        <div className="panel"><SectionHeading id="blocked-paths" className="panel-legend">{c.s_path_h}</SectionHeading><p>{c.s_path}</p></div>
+        <div className="panel"><SectionHeading id="rules" className="panel-legend">{c.s_rules_h}</SectionHeading><p>{c.s_rules}</p></div>
+        <div className="panel"><SectionHeading id="age" className="panel-legend">{c.s_age_h}</SectionHeading><p>{c.s_age}</p></div>
+        <div className="panel"><SectionHeading id="stats" className="panel-legend">{c.s_stats_h}</SectionHeading><p>{c.s_stats}</p></div>
+        <div className="panel"><SectionHeading id="persist" className="panel-legend">{c.s_persist_h}</SectionHeading><p>{c.s_persist}</p></div>
 
         <div className="panel">
-          <div className="panel-legend">{c.s_comp_h}</div>
+          <SectionHeading id="companion" className="panel-legend">{c.s_comp_h}</SectionHeading>
           <p>{c.s_comp}</p>
           <table className="filter-type-table">
             <thead>
@@ -509,26 +516,26 @@ export default function FilterGuidePage() {
         </div>
 
         <div className="panel">
-          <div className="panel-legend">{c.s_reco_h}</div>
-          <div className="info-box"><span>⚠</span><p>{c.s_reco_note}</p></div>
-          <p className="section-title">{c.reco_typical_h}</p>
-          <pre className="cmd-block"><code>{TYPICAL_CONFIG}</code></pre>
-          <p className="section-title">{c.reco_busy_h}</p>
-          <pre className="cmd-block"><code>{BUSY_CONFIG}</code></pre>
+          <SectionHeading id="recommended" className="panel-legend">{c.s_reco_h}</SectionHeading>
+          <div className="note"><span>⚠</span><p>{c.s_reco_note}</p></div>
+          <h3 className="section-title">{c.reco_typical_h}</h3>
+          <CodeBlock code={TYPICAL_CONFIG} />
+          <h3 className="section-title">{c.reco_busy_h}</h3>
+          <CodeBlock code={BUSY_CONFIG} />
           <p className="field-hint">{c.reco_busy_note}</p>
-          <p className="section-title">{c.reco_noisy_h}</p>
+          <h3 className="section-title">{c.reco_noisy_h}</h3>
           <p>{c.reco_noisy}</p>
         </div>
 
         <div className="panel">
-          <div className="panel-legend">{c.links_h}</div>
+          <SectionHeading id="related" className="panel-legend">{c.links_h}</SectionHeading>
           <div className="gs-links">
             <Link className="btn btn-sm" to="/filter-cli">{c.go_cli}</Link>
             <Link className="btn btn-sm" to="/usb-config">{c.go_usb}</Link>
             <Link className="btn btn-sm" to="/cli-wiki">{c.go_wiki}</Link>
           </div>
         </div>
-      </main>
+      </PageLayout>
 
       <Toast toasts={toasts} />
     </>

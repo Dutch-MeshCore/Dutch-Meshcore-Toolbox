@@ -59,7 +59,7 @@ export default function RegionGatingForm({ value, onChange, onSendCommand }: Pro
       >
         {t('region_dcgate_status')}
       </button>
-      {gateStatus && <span style={{ marginLeft: '.5rem' }}>{gateStatus}</span>}
+      {gateStatus && <span className="ml-5">{gateStatus}</span>}
     </div>
   )
 }

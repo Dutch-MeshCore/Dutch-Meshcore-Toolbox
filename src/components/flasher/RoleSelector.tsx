@@ -1,3 +1,4 @@
+import { useLang } from '../../hooks/useLang'
 import type { FlasherDevice, FlasherConfig, DeviceFirmware } from '../../types'
 import { firmwareHasData, getRoleFwValue } from '../../utils/flasherUtils'
 
@@ -9,12 +10,13 @@ interface Props {
 }
 
 export default function RoleSelector({ device, config, onSelect, onBack }: Props) {
+  const { t } = useLang()
   const available = device.firmware.filter(fw => firmwareHasData(fw))
 
   return (
     <div>
       <div className="device-page-header">
-        <button className="btn" onClick={onBack} aria-label="Back">← {device.name}</button>
+        <button className="btn" onClick={onBack} aria-label={t('back')}>← {device.name}</button>
       </div>
       <ul className="role-list">
         {available.map((fw, i) => {

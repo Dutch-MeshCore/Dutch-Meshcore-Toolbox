@@ -43,3 +43,51 @@ describe('i18n – no orphaned editor/howto keys', () => {
     expect('th_source' in STRINGS.nl).toBe(false)
   })
 })
+
+// ── Unused and missing keys ─────────────────────────────────────────────────────────────────────
+// A key nobody reads is dead text that still gets translated and reviewed. Every key must be used
+// somewhere in the app: a quoted literal of the key in any source file except the texts themselves
+// and the tests. (Keys built from a template string are not found; there are none.)
+const sources = import.meta.glob(['../**/*.ts', '../**/*.tsx', '!../test/**', '!../i18n.ts'], {
+  query: '?raw', import: 'default', eager: true,
+}) as Record<string, string>
+const allSource = Object.values(sources).join('\n')
+
+describe('i18n: keys and their use', () => {
+  it('reads the source files (guards the glob)', () => {
+    expect(Object.keys(sources).length).toBeGreaterThan(50)
+    expect(allSource).toContain('useLang')
+  })
+
+  it('has no key that no source file uses', () => {
+    const unused = Object.keys(STRINGS.en).filter(
+      (k) => !new RegExp(`['"\`]${k}['"\`]`).test(allSource),
+    )
+    expect(unused).toEqual([])
+  })
+
+  it('no longer has the keys of the old navbar, the old themes and the old footer', () => {
+    const old = ['nav_home', 'nav_browser', 'nav_config', 'nav_mqtt', 'nav_toml', 'nav_keygen', 'nav_filter',
+      'nav_filter_guide', 'nav_connected', 'nav_changelog', 'nav_getstarted', 'nav_cli_wiki', 'nav_tools', 'nav_info',
+      'nav_theme', 'nav_language', 'nav_triangulator', 'nav_flasher', 'nav_usbconfig',
+      'theme_dark', 'theme_light', 'theme_win95', 'theme_minimal', 'footer']
+    for (const lang of ['nl', 'en', 'de'] as const) {
+      for (const key of old) expect(key in STRINGS[lang], `${lang}.${key}`).toBe(false)
+    }
+  })
+
+  it('has the same keys in nl, en and de', () => {
+    const en = Object.keys(STRINGS.en).sort()
+    expect(Object.keys(STRINGS.nl).sort()).toEqual(en)
+    expect(Object.keys(STRINGS.de).sort()).toEqual(en)
+  })
+
+  it('keeps the same {placeholders} in every language', () => {
+    const holes = (s: string) => (s.match(/\{[a-z]+\}/g) ?? []).sort().join(' ')
+    const en = STRINGS.en as Record<string, string>
+    for (const lang of ['nl', 'de'] as const) {
+      const other = STRINGS[lang] as Record<string, string>
+      for (const key of Object.keys(en)) expect(holes(other[key]), `${lang}.${key}`).toBe(holes(en[key]))
+    }
+  })
+})

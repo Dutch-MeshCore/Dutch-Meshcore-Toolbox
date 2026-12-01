@@ -40,13 +40,13 @@ export default function ConsoleDialog({ open, content, onSend, onClose }: Props)
 
   return (
     <div className="modal-overlay" onClick={onClose}>
-      <div className="modal" style={{ maxWidth: 700 }} onClick={e => e.stopPropagation()}>
+      <div className="modal modal-700" onClick={e => e.stopPropagation()}>
         <div className="modal-head">
           <h2>{t('config_console')}</h2>
           <button className="btn" onClick={onClose}>✕</button>
         </div>
-        <div className="modal-body" style={{ padding: 0 }}>
-          <pre className="serial-console" ref={scrollRef} style={{ maxHeight: 380 }}>{localLog}</pre>
+        <div className="modal-body p-0">
+          <pre className="serial-console maxh-380" ref={scrollRef}>{localLog}</pre>
           <div className="serial-input-row">
             <span className="serial-prompt">&gt;&nbsp;</span>
             <input

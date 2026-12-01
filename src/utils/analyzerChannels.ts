@@ -47,6 +47,11 @@ export function mapAnalyzerChannel(raw: AnalyzerChannel): ChannelMeta | null {
   }
 }
 
+/** True when an answer has the feed's shape. A block page or error object does not. */
+export function isAnalyzerResponse(json: unknown): json is { channels: unknown[] } {
+  return Array.isArray((json as { channels?: unknown } | null)?.channels)
+}
+
 /** Validate and map the full `{ channels: [...] }` response; drops malformed records. */
 export function mapAnalyzerResponse(json: unknown): ChannelMeta[] {
   const list = (json as { channels?: unknown })?.channels

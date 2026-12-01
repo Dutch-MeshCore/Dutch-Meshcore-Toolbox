@@ -23,7 +23,7 @@ export default function FilterControls({
   const countries = [...new Set(allChannels.flatMap(c => c.countries || []))].sort()
 
   return (
-    <div className="controls">
+    <div className="filter-controls">
       <div className="search-wrap">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
           <circle cx="11" cy="11" r="8"/>
@@ -95,7 +95,7 @@ export default function FilterControls({
       <div className="view-btns">
         <button
           className={`view-btn${viewMode === 'grid' ? ' active' : ''}`}
-          title="Grid view"
+          title={t('view_grid')}
           onClick={() => setViewMode('grid')}
         >
           <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
@@ -107,7 +107,7 @@ export default function FilterControls({
         </button>
         <button
           className={`view-btn${viewMode === 'list' ? ' active' : ''}`}
-          title="List view"
+          title={t('view_list')}
           onClick={() => setViewMode('list')}
         >
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">

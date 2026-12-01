@@ -1,0 +1,204 @@
+{
+  "brand": {
+    "id": "brand",
+    "name": "DutchMeshCore Toolbox",
+    "mark": { "prefix": "#", "text": "dmc", "suffix": "/toolbox" },
+    "page": "home",
+    "href": "#/"
+  },
+  "disclaimer": {
+    "id": "disclaimer",
+    "href": "https://dutchmeshcore.nl/",
+    "label": { "nl": "Community-tools voor MeshCore NL", "en": "Community tools for MeshCore NL", "de": "Community-Tools für MeshCore NL" }
+  },
+  "umbrella": {
+    "id": "umbrella",
+    "external": true,
+    "href": "https://meshcore-info.eu/",
+    "name": "meshcore-info.eu",
+    "label": { "nl": "Onderdeel van het Europese off-grid mesh-netwerk", "en": "Part of the European off-grid mesh network", "de": "Teil des europäischen Off-Grid-Mesh-Netzwerks" }
+  },
+  "primary": [
+    {
+      "id": "start",
+      "page": "getting-started",
+      "href": "#/getting-started",
+      "label": { "nl": "Start", "en": "Start", "de": "Start" }
+    },
+    {
+      "id": "firmware",
+      "label": { "nl": "Firmware", "en": "Firmware", "de": "Firmware" },
+      "groups": [
+        { "title": { "nl": "Op je radio", "en": "On your radio", "de": "Auf dein Funkgerät" }, "items": ["fw-flasher", "fw-console"] },
+        { "title": { "nl": "Bijhouden", "en": "Keep up to date", "de": "Auf dem Laufenden" }, "items": ["fw-changelog"] }
+      ],
+      "card": {
+        "eyebrow": { "nl": "Changelog", "en": "Changelog", "de": "Changelog" },
+        "title": { "nl": "Wat is er nieuw", "en": "What's new", "de": "Was ist neu" },
+        "body": { "nl": "Firmware en toolbox, elk op een eigen tabblad.", "en": "Firmware and toolbox, each on its own tab.", "de": "Firmware und Toolbox, jeweils auf einem eigenen Tab." },
+        "primary": "fw-changelog",
+        "primaryLabel": { "nl": "Hele changelog", "en": "Full changelog", "de": "Ganzes Changelog" }
+      },
+      "children": [
+        {
+          "id": "fw-flasher", "icon": "chip", "page": "flasher", "href": "#/flasher",
+          "label": { "nl": "Flashen", "en": "Flash", "de": "Flashen" },
+          "sub": { "nl": "Vanuit je browser, via USB", "en": "From your browser, over USB", "de": "Aus dem Browser, per USB" }
+        },
+        {
+          "id": "fw-console", "icon": "terminal", "page": "flasher-console", "href": "#/flasher?console=1",
+          "label": { "nl": "Seriële console", "en": "Serial console", "de": "Serielle Konsole" },
+          "sub": { "nl": "Commando's typen via USB", "en": "Type commands over USB", "de": "Befehle per USB tippen" }
+        },
+        {
+          "id": "fw-changelog", "icon": "file", "page": "changelog", "href": "#/changelog",
+          "label": { "nl": "Changelog", "en": "Changelog", "de": "Changelog" },
+          "sub": { "nl": "Wat er veranderde", "en": "What changed", "de": "Was sich geändert hat" }
+        }
+      ]
+    },
+    {
+      "id": "guides",
+      "label": { "nl": "Handleidingen", "en": "Guides", "de": "Anleitungen" },
+      "groups": [
+        { "title": { "nl": "Beginnen", "en": "Getting started", "de": "Einstieg" }, "items": ["guide-start"] },
+        { "title": { "nl": "Je node instellen", "en": "Set up your node", "de": "Deinen Node einrichten" }, "items": ["guide-repeater", "guide-keygen", "guide-channels"] },
+        { "title": { "nl": "Verdieping", "en": "Going deeper", "de": "Vertiefung" }, "items": ["guide-filter", "guide-filter-cli", "guide-mqtt", "guide-bridge", "guide-cli"] }
+      ],
+      "card": {
+        "eyebrow": { "nl": "Kennisbank", "en": "Knowledge base", "de": "Wissensbasis" },
+        "title": { "nl": "MeshWiki.nl", "en": "MeshWiki.nl", "de": "MeshWiki.nl" },
+        "body": { "nl": "De Nederlandse wiki over MeshCore, door de community bijgehouden. Voor alles wat hier niet staat.", "en": "The Dutch wiki on MeshCore, kept by the community. For everything not covered here.", "de": "Das niederländische Wiki zu MeshCore, von der Community gepflegt. Für alles, was hier nicht steht." },
+        "primary": "com-meshwiki",
+        "primaryLabel": { "nl": "Naar MeshWiki", "en": "Go to MeshWiki", "de": "Zu MeshWiki" }
+      },
+      "children": [
+        {
+          "id": "guide-start", "icon": "play", "page": "getting-started", "href": "#/getting-started",
+          "label": { "nl": "Aan de slag", "en": "Get started", "de": "Loslegen" },
+          "sub": { "nl": "Overstappen vanaf officiële MeshCore", "en": "Switching from official MeshCore", "de": "Umstieg von offiziellem MeshCore" }
+        },
+        {
+          "id": "guide-repeater", "icon": "antenna", "page": "usb-config", "href": "#/usb-config",
+          "label": { "nl": "Repeater instellen", "en": "Set up a repeater", "de": "Repeater einrichten" },
+          "sub": { "nl": "Naam, radio, regio en MQTT", "en": "Name, radio, region and MQTT", "de": "Name, Funk, Region und MQTT" }
+        },
+        {
+          "id": "guide-keygen", "icon": "key", "page": "keygen", "href": "#/keygen",
+          "label": { "nl": "Sleutel genereren", "en": "Generate a key", "de": "Schlüssel erzeugen" },
+          "sub": { "nl": "Met een prefix die jij kiest", "en": "With a prefix you choose", "de": "Mit einem Präfix deiner Wahl" }
+        },
+        {
+          "id": "guide-channels", "icon": "hash", "page": "channel-browser", "href": "#/channel-browser",
+          "label": { "nl": "Kanalen vinden", "en": "Find channels", "de": "Kanäle finden" },
+          "sub": { "nl": "Sleutels kopiëren en exporteren", "en": "Copy and export keys", "de": "Schlüssel kopieren und exportieren" }
+        },
+        {
+          "id": "guide-filter", "icon": "filter", "page": "filter-guide", "href": "#/filter-guide",
+          "label": { "nl": "Pakketfilter", "en": "Packet filter", "de": "Paketfilter" },
+          "sub": { "nl": "Hoe het filter werkt", "en": "How the filter works", "de": "Wie der Filter funktioniert" }
+        },
+        {
+          "id": "guide-filter-cli", "icon": "sliders", "page": "filter-cli", "href": "#/filter-cli",
+          "label": { "nl": "Pakketfilter instellen", "en": "Set up the packet filter", "de": "Paketfilter einstellen" },
+          "sub": { "nl": "Commando's voor je repeater", "en": "Commands for your repeater", "de": "Befehle für deinen Repeater" }
+        },
+        {
+          "id": "guide-mqtt", "icon": "terminal", "page": "mqtt-cli", "href": "#/mqtt-cli",
+          "label": { "nl": "MQTT op je observer", "en": "MQTT on your observer", "de": "MQTT auf deinem Observer" },
+          "sub": { "nl": "Commando's voor de collectors", "en": "Commands for the collectors", "de": "Befehle für die Collector" }
+        },
+        {
+          "id": "guide-bridge", "icon": "file", "page": "mcmqtt-toml", "href": "#/mcmqtt-toml",
+          "label": { "nl": "Bridge-config", "en": "Bridge config", "de": "Bridge-Konfiguration" },
+          "sub": { "nl": "MCtoMQTT op je computer", "en": "MCtoMQTT on your computer", "de": "MCtoMQTT auf deinem Computer" }
+        },
+        {
+          "id": "guide-cli", "icon": "book", "page": "cli-wiki", "href": "#/cli-wiki",
+          "label": { "nl": "CLI-commando's", "en": "CLI commands", "de": "CLI-Befehle" },
+          "sub": { "nl": "Elk commando met uitleg", "en": "Every command explained", "de": "Jeder Befehl erklärt" }
+        }
+      ]
+    },
+    {
+      "id": "connected",
+      "label": { "nl": "Verbonden tools", "en": "Connected tools", "de": "Verbundene Tools" },
+      "groups": [
+        { "title": { "nl": "Op het netwerk", "en": "On the network", "de": "Im Netzwerk" }, "items": ["con-projects", "con-triangulator"] }
+      ],
+      "card": {
+        "eyebrow": { "nl": "Zelf aansluiten", "en": "Connect your own", "de": "Selbst anbinden" },
+        "title": { "nl": "Je eigen project aansluiten", "en": "Connect your own project", "de": "Eigenes Projekt anbinden" },
+        "body": { "nl": "Voor het ontvangen van DMC-MQTT-verkeer heb je een gratis subscriber-account nodig.", "en": "Receiving DMC MQTT traffic needs a free subscriber account.", "de": "Für den Empfang von DMC-MQTT-Daten brauchst du ein kostenloses Subscriber-Konto." },
+        "primary": {
+          "id": "con-portal", "external": true, "href": "https://portal.dutchmeshcore.nl/",
+          "label": { "nl": "Naar het portal", "en": "Go to the portal", "de": "Zum Portal" }
+        }
+      },
+      "children": [
+        {
+          "id": "con-projects", "icon": "plug", "page": "connected-projects", "href": "#/connected-projects",
+          "label": { "nl": "Verbonden projecten", "en": "Connected projects", "de": "Verbundene Projekte" },
+          "sub": { "nl": "Wie live data van het netwerk krijgt", "en": "Who receives live data from the network", "de": "Wer Live-Daten aus dem Netz erhält" }
+        },
+        {
+          "id": "con-triangulator", "icon": "target", "external": true, "href": "https://triangulator.dutchmeshcore.nl/",
+          "label": { "nl": "Triangulator", "en": "Triangulator", "de": "Triangulator" },
+          "sub": { "nl": "Repeaters lokaliseren uit de mesh-topologie", "en": "Locate repeaters from the mesh topology", "de": "Repeater aus der Mesh-Topologie orten" }
+        }
+      ]
+    },
+    {
+      "id": "community",
+      "label": { "nl": "Community", "en": "Community", "de": "Community" },
+      "groups": [
+        { "title": { "nl": "Meedoen", "en": "Take part", "de": "Mitmachen" }, "items": ["com-discord", "com-site"] },
+        { "title": { "nl": "Open en gedeeld", "en": "Open and shared", "de": "Offen und geteilt" }, "items": ["com-github", "com-meshwiki"] }
+      ],
+      "card": {
+        "eyebrow": { "nl": "Hulp nodig?", "en": "Need help?", "de": "Hilfe nötig?" },
+        "title": { "nl": "Vraag het op Discord", "en": "Ask on Discord", "de": "Frag auf Discord" },
+        "body": { "nl": "Zet er je apparaat en firmwareversie bij, dan helpt iemand je meestal dezelfde dag.", "en": "Add your device and firmware version, and someone usually helps you the same day.", "de": "Nenn dein Gerät und deine Firmware-Version, dann hilft dir meist am selben Tag jemand." },
+        "primary": "com-discord",
+        "primaryLabel": { "nl": "Naar Discord", "en": "Join Discord", "de": "Zu Discord" }
+      },
+      "children": [
+        {
+          "id": "com-discord", "icon": "chat", "external": true, "href": "https://discord.dutchmeshcore.nl/",
+          "label": { "nl": "Discord", "en": "Discord", "de": "Discord" },
+          "sub": { "nl": "Vragen en meepraten", "en": "Questions and chat", "de": "Fragen und mitreden" }
+        },
+        {
+          "id": "com-site", "icon": "users", "external": true, "href": "https://dutchmeshcore.nl/",
+          "label": { "nl": "DutchMeshCore.nl", "en": "DutchMeshCore.nl", "de": "DutchMeshCore.nl" },
+          "sub": { "nl": "De hoofdsite van de community", "en": "The community's main site", "de": "Die Hauptseite der Community" }
+        },
+        {
+          "id": "com-github", "icon": "code", "external": true, "href": "https://github.com/Dutch-MeshCore",
+          "label": { "nl": "GitHub", "en": "GitHub", "de": "GitHub" },
+          "sub": { "nl": "Alle code is open source", "en": "All code is open source", "de": "Aller Code ist Open Source" }
+        },
+        {
+          "id": "com-meshwiki", "icon": "book", "external": true, "href": "https://meshwiki.nl",
+          "label": { "nl": "MeshWiki.nl", "en": "MeshWiki.nl", "de": "MeshWiki.nl" },
+          "sub": { "nl": "De Nederlandse kennisbank", "en": "The Dutch knowledge base", "de": "Die niederländische Wissensbasis" }
+        }
+      ]
+    }
+  ],
+  "apps": {},
+  "footer": [
+    {
+      "title": { "nl": "Firmware", "en": "Firmware", "de": "Firmware" },
+      "items": ["fw-flasher", "fw-console", "fw-changelog"]
+    },
+    {
+      "title": { "nl": "Handleidingen", "en": "Guides", "de": "Anleitungen" },
+      "items": ["guide-start", "guide-repeater", "guide-keygen", "guide-channels", "guide-filter", "guide-filter-cli", "guide-mqtt", "guide-bridge", "guide-cli"]
+    },
+    {
+      "title": { "nl": "Community", "en": "Community", "de": "Community" },
+      "items": ["con-projects", "con-triangulator", "com-discord", "com-github", "com-meshwiki", "com-site"]
+    }
+  ]
+}

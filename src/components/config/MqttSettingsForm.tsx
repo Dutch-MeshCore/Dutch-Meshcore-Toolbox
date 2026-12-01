@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import {
-  MQTT_PRESETS, MQTT_SLOT_COUNT, cloneMqttSettings, type MqttSettings, type MqttSlot,
+  MQTT_PRESETS, MQTT_SLOT_COUNT, PRESET_CREDENTIALS, cloneMqttSettings, type MqttSettings, type MqttSlot,
   PACKET_TYPES, PACKET_FILTER_ALL, PACKET_FILTER_NONE,
   parsePacketFilter, formatPacketFilter, normalizePacketFilter,
 } from '../../lib/config/mqttCommands'
@@ -14,13 +14,13 @@ function PacketFilterField({ value, onChange }: { value: string; onChange: (v: s
   return (
     <div className="field-group">
       <label>Packet-type filter <span className="field-hint">({normalizePacketFilter(value)})</span></label>
-      <div className="btn-row" style={{ display: 'flex', gap: '.4rem', marginBottom: '.3rem' }}>
+      <div className="btn-row flex-row-4 mb-3">
         <button type="button" className="btn btn-sm" onClick={() => onChange(PACKET_FILTER_ALL)}>All</button>
         <button type="button" className="btn btn-sm" onClick={() => onChange(PACKET_FILTER_NONE)}>None</button>
       </div>
-      <div className="packet-filter-types" style={{ display: 'flex', flexWrap: 'wrap', gap: '.15rem 1rem' }}>
+      <div className="packet-filter-types flex-wrap-gap">
         {PACKET_TYPES.map(pt => (
-          <label key={pt.num} className="check-row" style={{ minWidth: '9rem' }}>
+          <label key={pt.num} className="check-row minw-9">
             <input type="checkbox" checked={selected.has(pt.num)} onChange={e => {
               const next = new Set(selected)
               if (e.target.checked) next.add(pt.num); else next.delete(pt.num)
@@ -86,16 +86,16 @@ export default function MqttSettingsForm({ value, onChange, onSendCommand }: Pro
           <div className="field-row">
             <div className="field-group">
               <label>Origin (device name in topic)</label>
-              <input value={value.origin} maxLength={32} onChange={e => patch(s => { s.origin = e.target.value })} />
+              <input value={value.origin} maxLength={31} onChange={e => patch(s => { s.origin = e.target.value })} />
             </div>
             <div className="field-group">
               <label>IATA code</label>
-              <input value={value.iata} maxLength={8} onChange={e => patch(s => { s.iata = e.target.value.toUpperCase() })} />
+              <input value={value.iata} maxLength={3} onChange={e => patch(s => { s.iata = e.target.value.toUpperCase() })} />
             </div>
           </div>
           <label className="check-row">
             <input type="checkbox" checked={value.status} onChange={e => patch(s => { s.status = e.target.checked })} />
-            Publish periodic status messages <span className="field-hint">(write-only – firmware does not report current state)</span>
+            Publish periodic status messages <span className="field-hint">(not read back here; get mqtt.status shows msgs: on/off)</span>
           </label>
           <label className="check-row">
             <input type="checkbox" checked={value.packets} onChange={e => patch(s => { s.packets = e.target.checked })} />
@@ -128,7 +128,7 @@ export default function MqttSettingsForm({ value, onChange, onSendCommand }: Pro
             <>
               <label className="check-row">
                 <input type="checkbox" checked={value.neighbors} onChange={e => patch(s => { s.neighbors = e.target.checked })} />
-                Publish neighbor tables <span className="field-hint">(PSRAM boards only)</span>
+                Publish neighbor tables <span className="field-hint">(PSRAM boards and some ESP32-S3 boards without)</span>
               </label>
               <div className="field-group">
                 <label>Neighbor publish interval (12–336 h)</label>
@@ -144,7 +144,7 @@ export default function MqttSettingsForm({ value, onChange, onSendCommand }: Pro
           </div>
           <div className="field-group">
             <label>NTP server (blank = pool.ntp.org)</label>
-            <input value={value.ntp} maxLength={64} onChange={e => patch(s => { s.ntp = e.target.value })} />
+            <input value={value.ntp} maxLength={63} onChange={e => patch(s => { s.ntp = e.target.value })} />
           </div>
           <div className="field-row">
             <div className="field-group">
@@ -153,7 +153,7 @@ export default function MqttSettingsForm({ value, onChange, onSendCommand }: Pro
             </div>
             <div className="field-group">
               <label>Owner email</label>
-              <input value={value.email} maxLength={64} onChange={e => patch(s => { s.email = e.target.value })} />
+              <input value={value.email} maxLength={63} onChange={e => patch(s => { s.email = e.target.value })} />
             </div>
           </div>
         </div>
@@ -168,11 +168,11 @@ export default function MqttSettingsForm({ value, onChange, onSendCommand }: Pro
           <div className="field-row">
             <div className="field-group">
               <label>WiFi SSID</label>
-              <input value={value.wifiSsid} maxLength={32} onChange={e => patch(s => { s.wifiSsid = e.target.value })} />
+              <input value={value.wifiSsid} maxLength={31} onChange={e => patch(s => { s.wifiSsid = e.target.value })} />
             </div>
             <div className="field-group">
               <label>WiFi password</label>
-              <input type="password" value={value.wifiPassword} maxLength={64} onChange={e => patch(s => { s.wifiPassword = e.target.value })} />
+              <input type="password" value={value.wifiPassword} maxLength={63} onChange={e => patch(s => { s.wifiPassword = e.target.value })} />
             </div>
           </div>
           <div className="field-row">
@@ -198,7 +198,7 @@ export default function MqttSettingsForm({ value, onChange, onSendCommand }: Pro
           )}
           <div className="field-group">
             <label>Timezone (IANA, e.g. Europe/Amsterdam)</label>
-            <input value={value.timezone} maxLength={48} onChange={e => patch(s => { s.timezone = e.target.value })} />
+            <input value={value.timezone} maxLength={31} onChange={e => patch(s => { s.timezone = e.target.value })} />
           </div>
           <span className="field-hint">Changing SSID or password needs a reboot to reconnect.</span>
         </div>
@@ -230,7 +230,7 @@ export default function MqttSettingsForm({ value, onChange, onSendCommand }: Pro
                     <div className="field-row">
                       <div className="field-group">
                         <label>Server</label>
-                        <input value={sl.server} maxLength={64} onChange={e => patchSlot(i, s => { s.server = e.target.value })} />
+                        <input value={sl.server} maxLength={63} onChange={e => patchSlot(i, s => { s.server = e.target.value })} />
                       </div>
                       <div className="field-group">
                         <label>Port</label>
@@ -241,28 +241,40 @@ export default function MqttSettingsForm({ value, onChange, onSendCommand }: Pro
                     <div className="field-row">
                       <div className="field-group">
                         <label>Username</label>
-                        <input value={sl.username} maxLength={32} onChange={e => patchSlot(i, s => { s.username = e.target.value })} />
+                        <input value={sl.username} maxLength={31} onChange={e => patchSlot(i, s => { s.username = e.target.value })} />
                       </div>
                       <div className="field-group">
                         <label>Password</label>
-                        <input type="password" value={sl.password} maxLength={64} onChange={e => patchSlot(i, s => { s.password = e.target.value })} />
+                        <input type="password" value={sl.password} maxLength={63} onChange={e => patchSlot(i, s => { s.password = e.target.value })} />
                       </div>
                     </div>
                     <div className="field-group">
                       <label>Topic template</label>
-                      <input value={sl.topic} maxLength={96} placeholder="meshcore/{iata}/{device}/{type}"
+                      <input value={sl.topic} maxLength={95} placeholder="meshcore/{iata}/{device}/{type}"
                         onChange={e => patchSlot(i, s => { s.topic = e.target.value })} />
                     </div>
                     <div className="field-row">
                       <div className="field-group">
                         <label>Token</label>
-                        <input type="password" value={sl.token} maxLength={48} onChange={e => patchSlot(i, s => { s.token = e.target.value })} />
+                        <input type="password" value={sl.token} maxLength={47} onChange={e => patchSlot(i, s => { s.token = e.target.value })} />
                       </div>
                       <div className="field-group">
                         <label>JWT audience</label>
-                        <input value={sl.audience} maxLength={64} onChange={e => patchSlot(i, s => { s.audience = e.target.value })} />
+                        <input value={sl.audience} maxLength={63} onChange={e => patchSlot(i, s => { s.audience = e.target.value })} />
                       </div>
                     </div>
+                  </div>
+                )}
+                {PRESET_CREDENTIALS[sl.preset] && (
+                  <div className="field-row">
+                    {PRESET_CREDENTIALS[sl.preset].map(key => (
+                      <div className="field-group" key={key}>
+                        <label>{{ username: 'Username', password: 'Password', token: 'Token' }[key]}</label>
+                        <input type={key === 'username' ? 'text' : 'password'} value={sl[key]}
+                          maxLength={{ username: 31, password: 63, token: 47 }[key]}
+                          onChange={e => patchSlot(i, s => { s[key] = e.target.value })} />
+                      </div>
+                    ))}
                   </div>
                 )}
                 {sl.preset !== 'none' && (
@@ -291,12 +303,12 @@ export default function MqttSettingsForm({ value, onChange, onSendCommand }: Pro
             </div>
             <div className="field-group">
               <label>Hashtag (derives PSK)</label>
-              <input value={value.alertHashtag} maxLength={24} onChange={e => patch(s => { s.alertHashtag = e.target.value })} />
+              <input value={value.alertHashtag} maxLength={23} onChange={e => patch(s => { s.alertHashtag = e.target.value })} />
             </div>
           </div>
           <div className="field-group">
             <label>Region override (blank = default scope)</label>
-            <input value={value.alertRegion} maxLength={31} onChange={e => patch(s => { s.alertRegion = e.target.value })} />
+            <input value={value.alertRegion} maxLength={30} onChange={e => patch(s => { s.alertRegion = e.target.value })} />
           </div>
           <div className="field-row">
             <div className="field-group">
@@ -315,11 +327,11 @@ export default function MqttSettingsForm({ value, onChange, onSendCommand }: Pro
             <input type="number" min={60} max={10080} value={value.alertInterval}
               onChange={e => patch(s => { s.alertInterval = clampInt(e.target.value, 60, 10080) })} />
           </div>
-          <button type="button" className="btn" style={{ marginTop: '.5rem' }}
+          <button type="button" className="btn mt-5"
             onClick={async () => setAlertResult(await onSendCommand('alert test'))}>
             Send test alert
           </button>
-          {alertResult && <div className="field-hint" style={{ marginTop: '.4rem' }}>{alertResult}</div>}
+          {alertResult && <div className="field-hint mt-4">{alertResult}</div>}
         </div>
       )}
 
@@ -333,9 +345,9 @@ export default function MqttSettingsForm({ value, onChange, onSendCommand }: Pro
             <input type="checkbox" checked={value.snmp} onChange={e => patch(s => { s.snmp = e.target.checked })} />
             Enable SNMP agent <span className="field-hint">(reboot required to apply)</span>
           </label>
-          <div className="field-group" style={{ marginTop: '.5rem' }}>
+          <div className="field-group mt-5">
             <label>Community string</label>
-            <input value={value.snmpCommunity} maxLength={24} onChange={e => patch(s => { s.snmpCommunity = e.target.value })} />
+            <input value={value.snmpCommunity} maxLength={23} onChange={e => patch(s => { s.snmpCommunity = e.target.value })} />
           </div>
         </div>
       )}
@@ -349,7 +361,7 @@ export default function MqttSettingsForm({ value, onChange, onSendCommand }: Pro
           <button type="button" className="btn" onClick={runDiagnostics} disabled={diagBusy}>
             {diagBusy ? 'Reading…' : '↻ Refresh diagnostics'}
           </button>
-          {diag && <pre className="mqtt-diag" style={{ whiteSpace: 'pre-wrap', marginTop: '.5rem' }}>{diag}</pre>}
+          {diag && <pre className="mqtt-diag pre-wrap mt-5">{diag}</pre>}
         </div>
       )}
     </div>

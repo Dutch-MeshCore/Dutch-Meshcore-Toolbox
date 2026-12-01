@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react'
 import { useLang } from '../hooks/useLang'
+import PageHead from '../components/page/PageHead'
+import PageLayout from '../components/page/PageLayout'
 import { useSerialDevice } from '../hooks/useSerialDevice'
 import ConfigForm from '../components/config/ConfigForm'
-import Navbar from '../components/layout/Navbar'
 import type { RadioPreset, SerialDeviceInfo } from '../types'
-import { PRESETS_URL } from '../utils/configUtils'
+import { PRESETS_URL, parseRadioPresets } from '../utils/configUtils'
 
 export default function UsbConfigPage() {
   const { t } = useLang()
@@ -18,7 +19,7 @@ export default function UsbConfigPage() {
   useEffect(() => {
     fetch(PRESETS_URL)
       .then(r => r.json())
-      .then((data: RadioPreset[]) => setPresets(Array.isArray(data) ? data : []))
+      .then((data: unknown) => setPresets(parseRadioPresets(data)))
       .catch(() => setPresets([]))
   }, [])
 
@@ -95,12 +96,12 @@ export default function UsbConfigPage() {
   if (!supported) {
     return (
       <>
-        <Navbar />
-        <div className="page">
+        <PageLayout>
+          <PageHead lead={t('lead_usb_config')} />
           <div className="connect-screen">
-            <p className="info-banner warn">{t('config_unsupported')}</p>
+            <p className="note warn">{t('config_unsupported')}</p>
           </div>
-        </div>
+        </PageLayout>
       </>
     )
   }
@@ -109,20 +110,19 @@ export default function UsbConfigPage() {
   if (state !== 'connected' || !device) {
     return (
       <>
-        <Navbar />
-        <div className="page">
+        <PageLayout>
+          <PageHead lead={t('lead_usb_config')} />
           <div className="connect-screen">
-            <h2>{t('config_title')}</h2>
             <button
-              className="btn btn-accent"
+              className="btn btn-primary"
               onClick={connect}
               disabled={state === 'connecting'}
             >
               {state === 'connecting' ? t('config_connecting') : t('config_connect')}
             </button>
-            <p className="field-hint" style={{ marginTop: '.75rem', maxWidth: '36rem' }}>{t('config_companion_connect')}</p>
+            <p className="field-hint connect-hint">{t('config_companion_connect')}</p>
           </div>
-        </div>
+        </PageLayout>
       </>
     )
   }
@@ -130,8 +130,12 @@ export default function UsbConfigPage() {
   // ── Connected ─────────────────────────────────────────────────────────────────
   return (
     <>
-    <Navbar />
-    <div className="page device-page">
+    <PageLayout>
+      <PageHead
+        lead={t('lead_usb_config')}
+        actions={<button className="btn" onClick={disconnect}>{t('config_disconnect')}</button>}
+      />
+
       {/* Busy overlay */}
       {busy && (
         <div className="busy-overlay">
@@ -142,12 +146,6 @@ export default function UsbConfigPage() {
 
       {/* Toast */}
       {toast && <div className="toast">{toast}</div>}
-
-      {/* Top bar */}
-      <div className="device-page-topbar">
-        <span className="device-page-title">{t('config_title')}</span>
-        <button className="btn" onClick={disconnect}>{t('config_disconnect')}</button>
-      </div>
 
       <ConfigForm
         device={device}
@@ -169,7 +167,7 @@ export default function UsbConfigPage() {
       />
 
       {/* Footer */}
-      <footer className="page-footer">
+      <p className="page-footer">
         {t('config_source')}{' '}
         <a
           href="https://github.com/meshcore-dev/config.meshcore.io"
@@ -178,8 +176,8 @@ export default function UsbConfigPage() {
         >
           config.meshcore.io
         </a>
-      </footer>
-    </div>
+      </p>
+    </PageLayout>
     </>
   )
 }

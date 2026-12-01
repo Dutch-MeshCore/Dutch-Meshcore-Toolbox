@@ -20,6 +20,13 @@ export const MQTT_PRESETS: readonly string[] = [
   'virginiamesh',
 ] as const
 
+/** Presets that stay in "wait" until the slot has these credentials (MQTTBridge.cpp, MQTTPresets.h). */
+export const PRESET_CREDENTIALS: Record<string, readonly ('username' | 'password' | 'token')[]> = {
+  meshrank: ['token'],
+  inwmesh: ['username', 'password'],
+  'mesh-chaun14': ['password'],
+}
+
 /** MQTT per-slot packet-type filter (mirrors MeshCore/src/helpers/MQTTPacketFilter.h).
  *  The firmware stores a uint16 bitmask over MeshCore payload types 0..15. The CLI
  *  `set mqttN.filter <spec>` accepts `all`, `none`, or a CSV of type names/numbers;
@@ -92,7 +99,7 @@ export interface MqttSettings {
   tx: 'off' | 'on' | 'advert'
   rx: boolean
   interval: number
-  neighbors: boolean // PSRAM-only (WITH_MQTT_NEIGHBORS); unsupported elsewhere
+  neighbors: boolean // builds with WITH_MQTT_NEIGHBORS (PSRAM, and some ESP32-S3 boards without)
   neighborsInterval: number // hours, 12-336
   neighborsSupported: boolean // false when firmware rejects get mqtt.neighbors
   radioWatchdog: number // minutes, 0-120 (0 = disabled)
@@ -253,11 +260,12 @@ export function assembleMqttSettings(r: Record<string, string>): MqttSettings {
   s.tx = parseTx(g('mqtt.tx'))
   s.rx = parseBool(g('mqtt.rx'))
   s.interval = parseFirstInt(g('mqtt.interval')) || s.interval
-  // mqtt.neighbors is PSRAM-only; a non-on/off reply (unknown command / error)
-  // means the running firmware doesn't support it - hide the control instead.
+  // Since v1.18.0.1 the default is `auto`: `> auto (active)` / `> auto (inactive)`. Read it
+  // as whether it publishes now; only a change is written back, so auto stays auto. Any
+  // other reply means the firmware has no neighbour publishing - hide the control.
   const neighborsReply = stripReply(g('mqtt.neighbors')).toLowerCase()
-  s.neighborsSupported = neighborsReply === 'on' || neighborsReply === 'off'
-  s.neighbors = neighborsReply === 'on'
+  s.neighborsSupported = /^(on|off|auto( \(.*\))?)$/.test(neighborsReply)
+  s.neighbors = neighborsReply === 'on' || neighborsReply === 'auto (active)'
   s.neighborsInterval = parseFirstInt(g('mqtt.neighbors.interval')) || s.neighborsInterval
   s.radioWatchdog = parseFirstInt(g('radio.watchdog'))
   s.ntp = parseStr(g('mqtt.ntp'))
@@ -350,6 +358,9 @@ export function buildMqttCommands(
       if (a.token !== b.token && a.token) cmds.push(`set mqtt${n}.token ${a.token}`)
       if (a.topic !== b.topic && a.topic) cmds.push(`set mqtt${n}.topic ${a.topic}`)
       if (a.audience !== b.audience && a.audience) cmds.push(`set mqtt${n}.audience ${a.audience}`)
+    }
+    for (const key of PRESET_CREDENTIALS[a.preset] ?? []) {
+      if (a[key] !== b[key] && a[key]) cmds.push(`set mqtt${n}.${key} ${a[key]}`)
     }
     // Packet-type filter applies to any active slot (preset or custom).
     if (a.preset !== 'none' && a.filter !== b.filter) {

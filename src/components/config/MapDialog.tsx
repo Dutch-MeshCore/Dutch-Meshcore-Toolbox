@@ -81,21 +81,21 @@ export default function MapDialog({ open, lat, lon, onSet, onCancel }: Props) {
 
   return (
     <div className="modal-overlay" onClick={onCancel}>
-      <div className="modal" style={{ maxWidth: 680 }} onClick={e => e.stopPropagation()}>
+      <div className="modal modal-680" onClick={e => e.stopPropagation()}>
         <div className="modal-head">
           <h2>{t('map_title')}</h2>
           <button className="btn" onClick={onCancel}>✕</button>
         </div>
         <div className="modal-body">
           <div id="usb-config-map" />
-          <p style={{ fontSize: '.82rem', color: 'var(--muted)', marginTop: '.5rem' }}>
+          <p className="hint-text mt-5">
             Lat: {pos[0]}, Lon: {pos[1]}
           </p>
         </div>
         <div className="modal-foot">
           <button className="btn" onClick={requestLocation}>{t('map_request')}</button>
           <button className="btn" onClick={onCancel}>{t('map_cancel')}</button>
-          <button className="btn btn-accent" onClick={() => onSet(pos[0], pos[1])}>{t('map_set')}</button>
+          <button className="btn btn-primary" onClick={() => onSet(pos[0], pos[1])}>{t('map_set')}</button>
         </div>
       </div>
     </div>

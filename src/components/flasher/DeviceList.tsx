@@ -220,8 +220,7 @@ export default function DeviceList({ devices, makerNames, onSelect }: Props) {
               <span>{t('flasher_group_custom')}</span>
               <input
                 type="file"
-                accept=".zip,.bin"
-                style={{ display: 'none' }}
+                accept=".zip,.bin" className="d-none"
                 onChange={e => {
                   const file = e.target.files?.[0]
                   if (!file) return

@@ -1,19 +1,19 @@
 /**
- * Channels feed proxy — Cloudflare Pages Function.
+ * Channels feed proxy – Cloudflare Pages Function.
  *
  * Served same-origin at `/channels-data`. Fetches the meshcore-analyzer.eu feed
  * server-side, caches it on Cloudflare's edge (`cf.cacheTtl`), maps it to the
  * toolbox channel model, and returns JSON. Because the edge cache is shared, the
- * upstream sees at most one request per cache window across all visitors — the
+ * upstream sees at most one request per cache window across all visitors – the
  * browser never calls the analyzer directly.
  *
  * Wired up in src/hooks/useChannelData.ts (`fetch('/channels-data')`).
  */
 
-import { mapAnalyzerResponse } from '../src/utils/analyzerChannels.ts'
+import { isAnalyzerResponse, mapAnalyzerResponse } from '../src/utils/analyzerChannels.ts'
 
 const UPSTREAM = 'https://meshcore-analyzer.eu/api/channels'
-const EDGE_TTL = 300 // seconds — one upstream hit per 5 min, shared across visitors
+const EDGE_TTL = 300 // seconds – one upstream hit per 5 min, shared across visitors
 
 const CORS = {
   'Access-Control-Allow-Origin': '*',
@@ -38,7 +38,10 @@ export async function onRequest(context) {
       cf: { cacheTtl: EDGE_TTL, cacheEverything: true },
     })
     if (!upstream.ok) throw new Error(`upstream HTTP ${upstream.status}`)
-    channels = mapAnalyzerResponse(await upstream.json())
+    const feed = await upstream.json()
+    // An empty list would be shown as live data; a 502 makes the page fall back, labelled.
+    if (!isAnalyzerResponse(feed)) throw new Error('upstream answer has no channel list')
+    channels = mapAnalyzerResponse(feed)
   } catch (err) {
     return new Response(JSON.stringify({ error: String(err && err.message || err) }), {
       status: 502,
