@@ -324,6 +324,13 @@ const PUBLIC_BROKERS: BrokerEntry[] = [
     icon: '🌐',
   },
   {
+    name: PROJECTS.meshrank.name,
+    url: PROJECTS.meshrank.url,
+    typeKey: 'type_analyzer',
+    desc: PROJECTS.meshrank.desc,
+    icon: '📊',
+  },
+  {
     name: PROJECTS.digitalecloud.name,
     url: PROJECTS.digitalecloud.url,
     typeKey: 'type_analyzer',

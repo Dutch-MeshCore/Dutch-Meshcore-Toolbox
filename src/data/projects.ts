@@ -16,19 +16,27 @@ export interface CommunityProject extends Sourced {
 // `source` is the page that was opened to check the entry. Which projects are listed, and
 // their `dmcFeed`, are the owner's call: both were carried over as the pages had them, except
 // where an entry says otherwise.
-const project = (p: Omit<CommunityProject, 'source' | 'lastChecked'> & { source?: string }): CommunityProject =>
-  ({ ...p, source: p.source ?? p.url, lastChecked: '2026-12-01' })
+const project = (p: Omit<CommunityProject, 'source' | 'lastChecked'> & { source?: string; lastChecked?: string }): CommunityProject =>
+  ({ ...p, source: p.source ?? p.url, lastChecked: p.lastChecked ?? '2026-12-01' })
 
 export const PROJECTS = {
   cornmeister: project({ name: 'Cornmeister.nl', url: 'https://cornmeister.nl', dmcFeed: true, homeAnalyzer: true }),
   kiekr: project({ name: 'KiekR', url: 'https://kiekr.app/', dmcFeed: true, homeAnalyzer: false }),
   mcradar: project({ name: 'MC-Radar by woodwar.com', shortName: 'MC-Radar', url: 'https://mc-radar.woodwar.com/', dmcFeed: true, homeAnalyzer: true }),
-  meshrank: project({ name: 'MeshRank', url: 'https://meshrank.net', dmcFeed: false, homeAnalyzer: true }),
-  letsmesh: project({ name: 'LetsMesh Analyzer', url: 'https://analyzer.letsmesh.net/', dmcFeed: false, homeAnalyzer: true }),
+  meshrank: project({
+    name: 'MeshRank', url: 'https://meshrank.net', homeAnalyzer: false, lastChecked: '2026-12-02',
+    // Has read access to the DutchMeshCore feed (owner, 2026-12-02). The text describes what the site showed that day.
+    dmcFeed: true,
+    desc: {
+      nl: 'Live overzicht van MeshCore-kanaalberichten per regio, met bij elk bericht hoeveel observers en repeaters het zagen. Ook kanalen, regio\'s, ranglijsten en observers.',
+      en: 'Live view of MeshCore channel messages per region, showing for each message how many observers and repeaters saw it. Also channels, regions, rankings and observers.',
+      de: 'Live-Übersicht der MeshCore-Kanalnachrichten je Region, mit der Zahl der Observer und Repeater, die jede Nachricht gesehen haben. Dazu Kanäle, Regionen, Ranglisten und Observer.',
+    },
+  }),
   meshwiki: project({ name: 'MeshWiki.nl', url: 'https://meshwiki.nl', dmcFeed: true, homeAnalyzer: false }),
   techspeeltuin: project({ name: 'Techspeeltuin.nl', url: 'https://techspeeltuin.nl/meshcore', dmcFeed: true, homeAnalyzer: false }),
   spamdetector: project({ name: 'mc-spamdetector.nl', shortName: 'MC Spam Detector', url: 'https://mc-spamdetector.nl/', dmcFeed: true, homeAnalyzer: true }),
-  analyzerEu: project({ name: 'MeshCore Analyzer EU', url: 'https://meshcore-analyzer.eu', dmcFeed: true, homeAnalyzer: false }),
+  analyzerEu: project({ name: 'MeshCore Analyzer EU', url: 'https://meshcore-analyzer.eu', dmcFeed: true, homeAnalyzer: true }),
   digitalecloud: project({
     name: 'DigitaleCloud.nl MeshCore', url: 'https://meshcore.digitalecloud.nl/', homeAnalyzer: false,
     // Its About page names the DutchMeshCore observers as a source of its figures and packets.

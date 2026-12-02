@@ -118,6 +118,16 @@ describe('community projects', () => {
     expect(new Set(urls.map(u => new URL(u).hostname)).size).toBe(urls.length)
   })
 
+  // Owner, 2026-12-02: the home page lists only analyzers that get DMC data; MeshRank (read access
+  // to the feed) moves to the connected projects, LetsMesh goes.
+  it('list only analyzers with DutchMeshCore data on the home page', () => {
+    expect(HOME_ANALYZERS.filter(p => !p.dmcFeed).map(p => p.name)).toEqual([])
+    expect(HOME_ANALYZERS.map(p => p.url)).toEqual(expect.arrayContaining([PROJECTS.cornmeister.url, PROJECTS.analyzerEu.url]))
+    expect(HOME_ANALYZERS.map(p => p.url)).not.toContain(PROJECTS.meshrank.url)
+    expect(PROJECTS.meshrank.dmcFeed).toBe(true)
+    expect(Object.values(PROJECTS).map(p => p.url).filter(u => /letsmesh/i.test(u))).toEqual([])
+  })
+
   it('leave nothing of a removed project on the page', () => {
     expect(page).not.toMatch(/override/i)
     for (const [, id] of page.matchAll(/PROJECTS\.(\w+)\./g)) expect(ids).toContain(id)
