@@ -3,7 +3,7 @@ import { FIRMWARE } from '../data/firmware'
 import { NL_RADIO, NL_RADIO_LIMBURG } from '../data/radio'
 import { COMMUNITY_LINKS, LINKS, REFERENCE_LINKS } from '../data/links'
 import { HOME_ANALYZERS, PROJECTS } from '../data/projects'
-import { MCTOMQTT_BROKERS, MQTT_CLI_PRESETS, MQTT_COLLECTORS, MQTT_TOPIC_FORMAT, brokerBadge } from '../data/mqtt'
+import { MCTOMQTT_BROKERS, MQTT_ANALYZER, MQTT_CLI_PRESETS, MQTT_COLLECTORS, MQTT_TOPIC_FORMAT, brokerBadge } from '../data/mqtt'
 import { MQTT_PRESETS } from '../lib/config/mqttCommands'
 import { compareVersionsDesc, sortVersionsDesc } from '../utils/flasherUtils'
 import type { FlasherConfig } from '../types'
@@ -187,17 +187,26 @@ describe('MQTT facts', () => {
     for (const c of MQTT_COLLECTORS) {
       expect(new URL(c.url).hostname).toBe(c.host)
       expect(c.audience).toBe(c.host)
-      expect(MCTOMQTT_BROKERS.find(b => b.id === c.mctomqttId)).toMatchObject({ server: c.host, port: c.port, audience: c.audience, dmc: 'source' })
+      expect(MCTOMQTT_BROKERS.find(b => b.id === c.mctomqttId)).toMatchObject({ server: c.host, port: c.port, audience: c.audience })
       expect(MQTT_CLI_PRESETS.map(p => p.id)).toContain(c.preset)
     }
+  })
+
+  // MQTTPresets.h: { "meshcore-analyzer-eu", "wss://mqtt.meshcore-analyzer.eu:443", "mqtt.meshcore-analyzer.eu", ..., MQTT_AUTH_JWT, ... }
+  it('agree on the meshcore-analyzer.eu broker everywhere it is listed', () => {
+    expect(MQTT_PRESETS).toContain(MQTT_ANALYZER.preset)
+    expect(MQTT_ANALYZER.audience).toBe(MQTT_ANALYZER.host)
+    expect(MCTOMQTT_BROKERS.find(b => b.id === MQTT_ANALYZER.preset)).toMatchObject({
+      server: MQTT_ANALYZER.host, port: MQTT_ANALYZER.port, transport: 'websockets', auth: 'token', audience: MQTT_ANALYZER.audience,
+    })
+    expect(MQTT_CLI_PRESETS.find(p => p.id === MQTT_ANALYZER.preset)).toMatchObject({ auth: 'jwt', needsIata: true, credentials: [] })
   })
 
   it('have unique ids and a badge derived from the connection', () => {
     expect(new Set(MCTOMQTT_BROKERS.map(b => b.id)).size).toBe(MCTOMQTT_BROKERS.length)
     const badge = (id: string) => brokerBadge(MCTOMQTT_BROKERS.find(b => b.id === id)!)
     expect(badge('dutch-meshcore-1')).toBe(':443 WSS · TLS · token')
-    expect(badge('meshrank')).toBe(':8883 TCP · TLS · no auth')
-    expect(badge('meshwiki')).toBe(':8883 TCP · TLS · password')
+    expect(badge('meshcore-analyzer-eu')).toBe(':443 WSS · TLS · token')
   })
 
   it('do not offer a broker that refuses connections', () => {
@@ -209,7 +218,7 @@ describe('every record in src/data', () => {
   const records = [
     ...Object.entries(FIRMWARE), ...Object.entries(NL_RADIO), ...Object.entries(NL_RADIO_LIMBURG).map(([k, v]) => [`limburg ${k}`, v] as const), ...Object.entries(LINKS), ...Object.entries(PROJECTS),
     ['topic', MQTT_TOPIC_FORMAT],
-    ...[...MQTT_COLLECTORS, ...MCTOMQTT_BROKERS, ...MQTT_CLI_PRESETS].map(r => ['id' in r ? r.id : r.preset, r]),
+    ...[...MQTT_COLLECTORS, MQTT_ANALYZER, ...MCTOMQTT_BROKERS, ...MQTT_CLI_PRESETS].map(r => ['id' in r ? r.id : r.preset, r]),
   ] as [string, { source: string; lastChecked: string }][]
 
   it.each(records)('%s names its source and a plausible check date', (_id, r) => {

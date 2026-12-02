@@ -15,17 +15,6 @@ interface BrokerState {
   enabled: boolean
 }
 
-// Brokers that publish to DutchMeshCore – used to determine whether receiver brokers should be locked.
-const DMC_SOURCE_IDS = new Set<string>(ALL_BROKERS.filter(b => b.dmc === 'source').map(b => b.id))
-
-// Brokers that already receive a full copy of DutchMeshCore data via the subscriber feed.
-// Publishing to these directly would duplicate every packet – lock them while any DMC source is active.
-const DMC_RECEIVER_IDS = new Set<string>(ALL_BROKERS.filter(b => b.dmc === 'receiver').map(b => b.id))
-
-// Brokers that may be connected to the DutchMeshCore subscriber in the future.
-// Still configurable, but shown with a warning.
-const DMC_PENDING_IDS = new Set<string>(ALL_BROKERS.filter(b => b.dmc === 'pending').map(b => b.id))
-
 const AIRPORTS = [
   ['AMS', 'Schiphol Airport'],
   ['DHR', 'Den Helder Airport'],
@@ -67,7 +56,7 @@ const SEPARATOR = [
 const copy = {
   nl: {
     merged: 'samengevoegd',
-    sub: 'Genereer een MCtoMQTT-configuratiebestand voor de DutchMeshCore collectors.',
+    sub: 'Genereer een MCtoMQTT-configuratiebestand voor de DutchMeshCore-collectors en meshcore-analyzer.eu.',
     modeLabel: 'Welke versie gebruik je?',
     modeToml: 'Nieuw (TOML)',
     modeLegacy: 'Oud (.env.local)',
@@ -97,11 +86,6 @@ const copy = {
     serialHint: 'Kommagescheiden lijst van seriële poorten, bijv. /dev/ttyUSB0. Leeg = de standaard /dev/ttyACM0.',
     brokersTitle: 'Brokers',
     brokerEnabled: 'Ingeschakeld',
-    authPassword: 'wachtwoord (vast)',
-    blockedBadge: 'Ontvangt DMC-data',
-    blockedHint: 'Dit platform ontvangt al data via de DutchMeshCore subscriber. Het direct toevoegen zou dubbele pakketten veroorzaken.',
-    pendingBadge: 'DMC-koppeling binnenkort',
-    pendingHint: 'Dit platform wordt mogelijk binnenkort verbonden met DutchMeshCore. Controleer de Connected Brokers-pagina voor updates.',
     outputTitleToml: 'Gegenereerde configuratie (99-user.toml)',
     outputTitleLegacy: 'Gegenereerde configuratie (.env.local)',
     outputTitleMergedToml: 'Gecombineerde configuratie (99-user.toml)',
@@ -110,7 +94,7 @@ const copy = {
   },
   en: {
     merged: 'merged',
-    sub: 'Generate a MCtoMQTT configuration file for the DutchMeshCore collectors.',
+    sub: 'Generate a MCtoMQTT configuration file for the DutchMeshCore collectors and meshcore-analyzer.eu.',
     modeLabel: 'Which version are you using?',
     modeToml: 'New (TOML)',
     modeLegacy: 'Old (.env.local)',
@@ -140,11 +124,6 @@ const copy = {
     serialHint: 'Comma-separated list of serial ports, e.g. /dev/ttyUSB0. Empty = the default /dev/ttyACM0.',
     brokersTitle: 'Brokers',
     brokerEnabled: 'Enabled',
-    authPassword: 'password (fixed)',
-    blockedBadge: 'Receives DMC data',
-    blockedHint: 'This platform already receives data via the DutchMeshCore subscriber. Adding it directly would duplicate every packet.',
-    pendingBadge: 'DMC connection pending',
-    pendingHint: 'This platform may be connected to DutchMeshCore soon. Check the Connected Brokers page for updates.',
     outputTitleToml: 'Generated configuration (99-user.toml)',
     outputTitleLegacy: 'Generated configuration (.env.local)',
     outputTitleMergedToml: 'Combined configuration (99-user.toml)',
@@ -153,7 +132,7 @@ const copy = {
   },
   de: {
     merged: 'zusammengeführt',
-    sub: 'Erzeuge eine MCtoMQTT-Konfigurationsdatei für die DutchMeshCore-Collectors.',
+    sub: 'Erzeuge eine MCtoMQTT-Konfigurationsdatei für die DutchMeshCore-Collectors und meshcore-analyzer.eu.',
     modeLabel: 'Welche Version verwendest du?',
     modeToml: 'Neu (TOML)',
     modeLegacy: 'Alt (.env.local)',
@@ -183,11 +162,6 @@ const copy = {
     serialHint: 'Kommagetrennte Liste serieller Ports, z. B. /dev/ttyUSB0. Leer = der Standard /dev/ttyACM0.',
     brokersTitle: 'Broker',
     brokerEnabled: 'Aktiviert',
-    authPassword: 'Passwort (fest)',
-    blockedBadge: 'Empfängt DMC-Daten',
-    blockedHint: 'Diese Plattform empfängt bereits Daten über den DutchMeshCore-Subscriber. Ein direktes Hinzufügen würde jedes Paket duplizieren.',
-    pendingBadge: 'DMC-Verbindung ausstehend',
-    pendingHint: 'Diese Plattform wird möglicherweise bald mit DutchMeshCore verbunden. Überprüfe die Connected-Brokers-Seite auf Updates.',
     outputTitleToml: 'Erzeugte Konfiguration (99-user.toml)',
     outputTitleLegacy: 'Erzeugte Konfiguration (.env.local)',
     outputTitleMergedToml: 'Kombinierte Konfiguration (99-user.toml)',
@@ -219,23 +193,14 @@ function buildToml(owner: string, email: string, iata: string, serialPorts: stri
   ALL_BROKERS.forEach((broker, i) => {
     if (!states[i].enabled) return
 
-    const authLines =
-      broker.auth === 'token'
-        ? [
-            `method = "token"`,
-            `audience = "${broker.audience}"`,
-            `# owner: public key of the owner's MeshCore companion device (64 hex chars)`,
-            `owner = "${owner}"`,
-            `# email: e-mail of the node owner (optional)`,
-            `email = "${email}"`,
-          ]
-        : broker.auth === 'password'
-        ? [
-            `method = "password"`,
-            `username = "${broker.username}"`,
-            `password = "${broker.password}"`,
-          ]
-        : [`method = "none"`]
+    const authLines = [
+      `method = "${broker.auth}"`,
+      `audience = "${broker.audience}"`,
+      `# owner: public key of the owner's MeshCore companion device (64 hex chars)`,
+      `owner = "${owner}"`,
+      `# email: e-mail of the node owner (optional)`,
+      `email = "${email}"`,
+    ]
 
     blocks.push(
       [
@@ -295,18 +260,10 @@ function buildLegacy(
     lines.push(`MCTOMQTT_MQTT${num}_TRANSPORT=${broker.transport}`)
     lines.push(`MCTOMQTT_MQTT${num}_USE_TLS=true`)
 
-    if (broker.auth === 'token') {
-      lines.push(`MCTOMQTT_MQTT${num}_USE_AUTH_TOKEN=true`)
-      lines.push(`MCTOMQTT_MQTT${num}_TOKEN_AUDIENCE=${broker.audience}`)
-      lines.push(`MCTOMQTT_MQTT${num}_TOKEN_OWNER=${owner}`)
-      lines.push(`MCTOMQTT_MQTT${num}_TOKEN_EMAIL=${email}`)
-    } else if (broker.auth === 'password') {
-      lines.push(`MCTOMQTT_MQTT${num}_USE_AUTH_TOKEN=false`)
-      lines.push(`MCTOMQTT_MQTT${num}_USERNAME=${broker.username}`)
-      lines.push(`MCTOMQTT_MQTT${num}_PASSWORD=${broker.password}`)
-    } else {
-      lines.push(`MCTOMQTT_MQTT${num}_USE_AUTH_TOKEN=false`)
-    }
+    lines.push(`MCTOMQTT_MQTT${num}_USE_AUTH_TOKEN=true`)
+    lines.push(`MCTOMQTT_MQTT${num}_TOKEN_AUDIENCE=${broker.audience}`)
+    lines.push(`MCTOMQTT_MQTT${num}_TOKEN_OWNER=${owner}`)
+    lines.push(`MCTOMQTT_MQTT${num}_TOKEN_EMAIL=${email}`)
   })
 
   return lines.join('\n')
@@ -333,29 +290,18 @@ export default function MctoMqttPage() {
   const [serialPorts, setSerialPorts] = useState('')
 
   const iata = iataSelect === 'other' ? normalizeIata(iataCustom) : iataSelect
-  const [brokerStates, setBrokerStates] = useState<BrokerState[]>(
-    ALL_BROKERS.map(b => ({ enabled: DMC_SOURCE_IDS.has(b.id) })),
-  )
+  // All on, as in the firmware, which publishes to the same three brokers by default.
+  const [brokerStates, setBrokerStates] = useState<BrokerState[]>(ALL_BROKERS.map(() => ({ enabled: true })))
   const [uploadedFileName, setUploadedFileName] = useState<string | null>(null)
   const [uploadedContent, setUploadedContent] = useState<string | null>(null)
 
   const ownerError = owner !== '' && !isValidHex64(owner)
 
-  const dmcActive = ALL_BROKERS.some((b, i) => DMC_SOURCE_IDS.has(b.id) && brokerStates[i].enabled)
-
-  // Receivers are forced to disabled while any DMC source broker is active.
-  const effectiveBrokerStates = ALL_BROKERS.map((b, i) => ({
-    enabled: DMC_RECEIVER_IDS.has(b.id) && dmcActive ? false : brokerStates[i].enabled,
-  }))
-
   const output = useMemo(() => {
-    const effective = ALL_BROKERS.map((b, i) => ({
-      enabled: DMC_RECEIVER_IDS.has(b.id) && ALL_BROKERS.some((sb, si) => DMC_SOURCE_IDS.has(sb.id) && brokerStates[si].enabled) ? false : brokerStates[i].enabled,
-    }))
     const generated =
       mode === 'toml'
-        ? buildToml(owner, email, iata, serialPorts, effective)
-        : buildLegacy(owner, email, iata, serialPorts, effective)
+        ? buildToml(owner, email, iata, serialPorts, brokerStates)
+        : buildLegacy(owner, email, iata, serialPorts, brokerStates)
 
     if (!uploadedContent) return generated
     return uploadedContent.trimEnd() + SEPARATOR + generated
@@ -563,50 +509,27 @@ export default function MctoMqttPage() {
           <SectionHeading id="brokers" level={3} className="section-label">{c.brokersTitle}</SectionHeading>
           <div className="slots-grid mcmqtt-brokers">
             {ALL_BROKERS.map((broker, i) => {
-              const isBlocked = DMC_RECEIVER_IDS.has(broker.id) && dmcActive
-              const isPending = DMC_PENDING_IDS.has(broker.id)
-              const effectiveEnabled = effectiveBrokerStates[i].enabled
+              const enabled = brokerStates[i].enabled
               return (
                 <div
                   key={broker.id}
-                  className={`slot-card mcmqtt-broker-card${isBlocked ? ' slot-blocked' : !effectiveEnabled ? ' slot-disabled' : ''}`}
+                  className={`slot-card mcmqtt-broker-card${!enabled ? ' slot-disabled' : ''}`}
                 >
                   <div className="slot-header">
-                    <span className="slot-name">
-                      {broker.id}
-                      {broker.auth === 'password' && (
-                        <span className="mcmqtt-badge mcmqtt-badge-fixed">
-                          {c.authPassword}
-                        </span>
-                      )}
-                    </span>
-                    {isBlocked ? (
-                      <span className="mcmqtt-badge mcmqtt-badge-blocked" title={c.blockedHint}>
-                        🔒 {c.blockedBadge}
-                      </span>
-                    ) : (
-                      <label className="mcmqtt-toggle">
-                        <input
-                          type="checkbox"
-                          checked={effectiveEnabled}
-                          onChange={() => toggleBroker(i)}
-                        />
-                        <span>{c.brokerEnabled}</span>
-                      </label>
-                    )}
+                    <span className="slot-name">{broker.id}</span>
+                    <label className="mcmqtt-toggle">
+                      <input
+                        type="checkbox"
+                        checked={enabled}
+                        onChange={() => toggleBroker(i)}
+                      />
+                      <span>{c.brokerEnabled}</span>
+                    </label>
                   </div>
                   <div className="slot-meta">
                     <span className="mcmqtt-server">{broker.server}</span>
                     <span className="mcmqtt-badge">{brokerBadge(broker)}</span>
-                    {isPending && (
-                      <span className="mcmqtt-badge mcmqtt-badge-pending" title={c.pendingHint}>
-                        ⏳ {c.pendingBadge}
-                      </span>
-                    )}
                   </div>
-                  {isBlocked && (
-                    <p className="mcmqtt-blocked-note">{c.blockedHint}</p>
-                  )}
                 </div>
               )
             })}

@@ -1,11 +1,9 @@
 import type { Sourced } from './source'
+import { MQTT_PRESETS, PRESET_CREDENTIALS } from '../lib/config/mqttCommands'
 
 // The DMC firmware release whose preset table and docs the broker facts were read from.
 const FIRMWARE_PRESETS = 'Dutch-MeshCore/MeshCore dmc-repeater-mqtt-v1.18.0.1 src/helpers/MQTTPresets.h'
 const FIRMWARE_DOCS = 'Dutch-MeshCore/MeshCore dmc-repeater-mqtt-v1.18.0.1 MQTT_IMPLEMENTATION.md'
-const MCTOMQTT_PRESETS = 'https://github.com/Cisien/meshcoretomqtt/tree/main/presets'
-/** Not in a public primary source: carried over as the page had it. */
-const TOOLBOX_ONLY = 'Dutch-Meshcore-Toolbox src/pages/MctoMqttPage.tsx (no public primary source found)'
 const CHECKED = '2026-12-01'
 
 export interface MqttCollector extends Sourced {
@@ -42,68 +40,49 @@ export const MQTT_TOPIC_FORMAT = {
   lastChecked: CHECKED,
 } as const
 
+// ─── The meshcore-analyzer.eu broker (firmware default for slot 3) ───────────
+
+/** MQTTPresets.h: `meshcore-analyzer-eu`, wss://mqtt.meshcore-analyzer.eu:443, JWT with that host as audience. */
+export const MQTT_ANALYZER = {
+  preset: 'meshcore-analyzer-eu',
+  label: 'meshcore-analyzer.eu',
+  host: 'mqtt.meshcore-analyzer.eu',
+  port: 443,
+  audience: 'mqtt.meshcore-analyzer.eu',
+  source: FIRMWARE_PRESETS,
+  lastChecked: '2026-12-02',
+} as const
+
 // ─── Brokers of the MCtoMQTT config generator ────────────────────────────────
 
-interface McToMqttBase extends Sourced {
+/** A broker in a generated MCtoMQTT config: WebSockets over TLS, a JWT signed with the node's key. */
+export interface McToMqttBroker extends Sourced {
   id: string
   label: string
   server: string
   port: number
-  transport: 'websockets' | 'tcp'
+  transport: 'websockets'
   retain: boolean
-  /**
-   * How the broker relates to the DutchMeshCore feed. `source`: a DMC collector. `receiver`:
-   * already gets a full copy, so publishing there too would duplicate every packet.
-   * `pending`: may be connected in the future.
-   */
-  dmc?: 'source' | 'receiver' | 'pending'
+  auth: 'token'
+  audience: string
 }
 
-export type McToMqttBroker = McToMqttBase & (
-  | { auth: 'token'; audience: string }
-  | { auth: 'password'; username: string; password: string }
-  | { auth: 'none' }
-)
-
+/** The two DMC collectors and meshcore-analyzer.eu, the brokers the DMC firmware publishes to by default. */
 export const MCTOMQTT_BROKERS: readonly McToMqttBroker[] = [
   ...MQTT_COLLECTORS.map((c): McToMqttBroker => ({
     id: c.mctomqttId, label: c.label, server: c.host, port: c.port, transport: 'websockets', retain: true,
-    auth: 'token', audience: c.audience, dmc: 'source', source: c.source, lastChecked: c.lastChecked,
+    auth: 'token', audience: c.audience, source: c.source, lastChecked: c.lastChecked,
   })),
   {
-    id: 'letsmesh-eu', label: 'LetsMesh.net (EU)', server: 'mqtt-eu-v1.letsmesh.net', port: 443, transport: 'websockets', retain: true,
-    auth: 'token', audience: 'mqtt-eu-v1.letsmesh.net', source: `${MCTOMQTT_PRESETS}/letsmesh.toml`, lastChecked: CHECKED,
-  },
-  {
-    id: 'letsmesh-us', label: 'LetsMesh.net (US)', server: 'mqtt-us-v1.letsmesh.net', port: 443, transport: 'websockets', retain: true,
-    auth: 'token', audience: 'mqtt-us-v1.letsmesh.net', source: `${MCTOMQTT_PRESETS}/letsmesh.toml`, lastChecked: CHECKED,
-  },
-  {
-    id: 'meshmapper', label: 'MeshMapper', server: 'mqtt.meshmapper.net', port: 443, transport: 'websockets', retain: true,
-    auth: 'token', audience: 'mqtt.meshmapper.net', source: `${MCTOMQTT_PRESETS}/meshmapper.toml`, lastChecked: CHECKED,
-  },
-  {
-    // The MCtoMQTT preset has mqtt-a / mqtt-b.waev.app, the firmware preset mqtt.waev.app (which answers).
-    id: 'waev', label: 'WAEV', server: 'mqtt.waev.app', port: 443, transport: 'websockets', retain: true,
-    auth: 'token', audience: 'mqtt.waev.app', source: FIRMWARE_PRESETS, lastChecked: CHECKED,
-  },
-  {
-    id: 'meshrank', label: 'MeshRank', server: 'meshrank.net', port: 8883, transport: 'tcp', retain: false,
-    auth: 'none', dmc: 'pending', source: `${MCTOMQTT_PRESETS}/meshrank.toml`, lastChecked: CHECKED,
-  },
-  {
-    id: 'meshat-se', label: 'MeshAt.se', server: 'meshcore-mqtt.meshat.se', port: 443, transport: 'websockets', retain: true,
-    auth: 'token', audience: 'meshcore-mqtt.meshat.se', source: `${MCTOMQTT_PRESETS}/meshat-se.toml`, lastChecked: CHECKED,
-  },
-  {
-    id: 'meshwiki', label: 'MeshWiki.nl', server: 'mqtt.mwiki.nl', port: 8883, transport: 'tcp', retain: true,
-    auth: 'password', username: 'observer', password: '86w7bW9NJxuPcErp2Y5NCQ==', dmc: 'receiver', source: TOOLBOX_ONLY, lastChecked: CHECKED,
+    // Same shape as the collectors. The firmware URL has no path, and MCtoMQTT's own presets set none for such a broker.
+    id: MQTT_ANALYZER.preset, label: MQTT_ANALYZER.label, server: MQTT_ANALYZER.host, port: MQTT_ANALYZER.port, transport: 'websockets', retain: true,
+    auth: 'token', audience: MQTT_ANALYZER.audience, source: MQTT_ANALYZER.source, lastChecked: MQTT_ANALYZER.lastChecked,
   },
 ]
 
 /** One-line summary of how to reach a broker, for example ":443 WSS · TLS · token". */
 export function brokerBadge(b: McToMqttBroker): string {
-  return `:${b.port} ${b.transport === 'websockets' ? 'WSS' : 'TCP'} · TLS · ${b.auth === 'none' ? 'no auth' : b.auth}`
+  return `:${b.port} WSS · TLS · ${b.auth}`
 }
 
 // ─── Firmware presets offered by the MQTT CLI page ───────────────────────────
@@ -112,36 +91,44 @@ export interface MqttCliPreset extends Sourced {
   /** Firmware preset name, or `none` / `custom`. */
   id: string
   label: string
-  /** What the page must ask for: `token` needs a broker token, `pass` has fixed credentials in firmware. */
-  auth: 'none' | 'jwt' | 'token' | 'pass'
-  /** Publishes under meshcore/{iata}/...; a custom slot does too, unless it has its own topic template. */
+  /**
+   * The auth badge: `jwt` for the DMC destinations, `token` / `pass` when the slot needs a
+   * token or login from the user (PRESET_CREDENTIALS). Unset for the other firmware presets:
+   * the toolbox says nothing about those brokers.
+   */
+  auth?: 'none' | 'jwt' | 'token' | 'pass'
+  /** Credentials the slot needs before the preset connects (`set mqttN.<key> <value>`). */
+  credentials: readonly ('username' | 'password' | 'token')[]
+  /** Publishes under meshcore/{iata}/...; a token preset fills {token} in its topic instead. */
   needsIata: boolean
-  region: string
 }
 
-const cli = (id: string, label: string, auth: MqttCliPreset['auth'], region: string): MqttCliPreset =>
-  ({ id, label, auth, needsIata: auth === 'jwt' || auth === 'pass' || id === 'custom', region, source: FIRMWARE_PRESETS, lastChecked: CHECKED })
+const OWN_LABELS: Record<string, string> = {
+  none: 'None (disabled)',
+  'dutchmeshcore-1': 'DutchMeshCore 1',
+  'dutchmeshcore-2': 'DutchMeshCore 2',
+  [MQTT_ANALYZER.preset]: MQTT_ANALYZER.label,
+  custom: 'Custom',
+}
+const OWN_JWT = new Set(['dutchmeshcore-1', 'dutchmeshcore-2', MQTT_ANALYZER.preset])
 
-/** A selection of the firmware presets (the full list is MQTT_PRESETS in src/lib/config/mqttCommands.ts). */
-export const MQTT_CLI_PRESETS: readonly MqttCliPreset[] = [
-  cli('none', 'None (disabled)', 'none', ''),
-  cli('dutchmeshcore-1', 'DutchMeshCore 1', 'jwt', 'NL'),
-  cli('dutchmeshcore-2', 'DutchMeshCore 2', 'jwt', 'NL'),
-  cli('meshcore-analyzer-eu', 'MeshCore Analyzer EU', 'jwt', 'EU'),
-  cli('analyzer-us', 'Analyzer US (LetsMesh)', 'jwt', 'US'),
-  cli('analyzer-eu', 'Analyzer EU (LetsMesh)', 'jwt', 'EU'),
-  cli('meshmapper', 'MeshMapper', 'jwt', 'Global'),
-  cli('meshrank', 'MeshRank', 'token', 'Global'),
-  cli('waev', 'WAEV', 'jwt', 'AU'),
-  cli('meshomatic', 'MeshOmatic (US East)', 'jwt', 'US'),
-  cli('cascadiamesh', 'CascadiaMesh', 'jwt', 'US'),
-  cli('tennmesh', 'TennMesh', 'pass', 'US'),
-  cli('nashmesh', 'NashMe.sh', 'pass', 'US'),
-  cli('chimesh', 'ChiMesh', 'jwt', 'US'),
-  cli('meshat.se', 'Meshat.se', 'jwt', 'SE'),
-  cli('custom', 'Custom', 'none', ''),
-]
+function cliPreset(id: string): MqttCliPreset {
+  const credentials = PRESET_CREDENTIALS[id] ?? []
+  const auth = id === 'none' ? 'none'
+    : OWN_JWT.has(id) ? 'jwt'
+    : credentials.includes('token') ? 'token'
+    : credentials.length > 0 ? 'pass'
+    : undefined
+  return {
+    id, label: OWN_LABELS[id] ?? id, auth, credentials,
+    needsIata: id !== 'none' && !credentials.includes('token'),
+    source: FIRMWARE_PRESETS, lastChecked: CHECKED,
+  }
+}
+
+/** Every firmware preset, in firmware order, between `none` and `custom` (MQTT_PRESETS mirrors MQTTPresets.h). */
+export const MQTT_CLI_PRESETS: readonly MqttCliPreset[] = ['none', ...MQTT_PRESETS, 'custom'].map(cliPreset)
 
 /** What the firmware has in slots 1-6 before anything is set (MQTTDefaults.h). */
 export const FIRMWARE_DEFAULT_SLOTS: readonly string[] =
-  ['dutchmeshcore-1', 'dutchmeshcore-2', 'meshcore-analyzer-eu', 'none', 'none', 'none']
+  ['dutchmeshcore-1', 'dutchmeshcore-2', MQTT_ANALYZER.preset, 'none', 'none', 'none']

@@ -10,12 +10,15 @@ import type { PageSection } from '../lib/siteSearch'
 import type { Lang } from '../i18n'
 import { parseServerUrl } from '../utils/mqttUtils'
 import { LINKS } from '../data/links'
-import { FIRMWARE_DEFAULT_SLOTS, MQTT_CLI_PRESETS as PRESETS, type MqttCliPreset as Preset } from '../data/mqtt'
+import { FIRMWARE_DEFAULT_SLOTS, MQTT_CLI_PRESETS as PRESETS, type MqttCliPreset } from '../data/mqtt'
+
+type Credential = MqttCliPreset['credentials'][number]
+type Credentials = Record<Credential, string>
 
 interface CustomConfig {
   server: string
   port: string
-  /** 'token' is intentionally excluded – token auth is only for named presets (e.g. MeshRank), not custom brokers */
+  /** No 'token' here: a token only fills {token} in a preset's topic; a custom slot sets its own topic. */
   authMode: 'none' | 'jwt' | 'pass'
   audience: string
   username: string
@@ -71,7 +74,6 @@ const copy = {
     copyAll: 'Alles kopiëren',
     empty: 'Selecteer een preset om opdrachten te genereren.',
     token: 'Token',
-    tokenHint: 'Haal je MeshRank-token op via',
     help: 'Commandoreferentie',
     customServer: 'Server-URL',
     customServerHint: 'Volledige broker-URL inclusief pad, bijv. wss://my-broker.example.com:443/mqtt',
@@ -116,7 +118,6 @@ const copy = {
     copyAll: 'Copy all',
     empty: 'Select a preset to generate commands.',
     token: 'Token',
-    tokenHint: 'Get your MeshRank token at',
     help: 'Command reference',
     customServer: 'Server URL',
     customServerHint: 'Full broker URL including path, e.g. wss://my-broker.example.com:443/mqtt',
@@ -161,7 +162,6 @@ const copy = {
     copyAll: 'Alle kopieren',
     empty: 'Wähle ein Preset, um Befehle zu generieren.',
     token: 'Token',
-    tokenHint: 'Hol dir deinen MeshRank-Token unter',
     help: 'Befehlsreferenz',
     customServer: 'Server-URL',
     customServerHint: 'Vollständige broker-URL inklusive Pfad, z. B. wss://my-broker.example.com:443/mqtt',
@@ -183,11 +183,13 @@ function normalizeIata(value: string) {
   return value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 3)
 }
 
-function authBadge(auth: Preset['auth']) {
+/** Badge class and text, or null for a firmware preset the toolbox says nothing about. */
+function authBadge(auth: MqttCliPreset['auth']): [string, string] | null {
   if (auth === 'jwt') return ['badge-jwt', 'JWT']
   if (auth === 'token') return ['badge-token', 'Token']
   if (auth === 'pass') return ['badge-pass', 'User/Pass']
-  return ['badge-none', 'none']
+  if (auth === 'none') return ['badge-none', 'none']
+  return null
 }
 
 /** The sections of the page: language-independent ids, titles in the chosen language (also used by the search). */
@@ -221,7 +223,7 @@ const HELP_GROUPS: HelpGroup[] = [
     title: { nl: 'Per slot', en: 'Per slot', de: 'Pro Slot' },
     rows: [
       { cmd: 'set mqtt<N>.preset <name>', text: { nl: 'Kiest de preset voor slot N.', en: 'Selects the preset for slot N.', de: 'Wählt das preset für Slot N.' } },
-      { cmd: 'set mqtt<N>.token <token>', text: { nl: 'Per-slot token (bijv. MeshRank).', en: 'Per-slot token (e.g. MeshRank).', de: 'Token pro Slot (z. B. MeshRank).' } },
+      { cmd: 'set mqtt<N>.token <token>', text: { nl: 'Token voor slot N, voor een preset die er een vraagt.', en: 'Token for slot N, for a preset that asks for one.', de: 'Token für Slot N, für ein preset, das eines verlangt.' } },
       { cmd: 'get mqtt.presets', text: { nl: 'Toont alle beschikbare presets.', en: 'Lists all available presets.', de: 'Listet alle verfügbaren presets auf.' } },
     ],
   },
@@ -267,7 +269,9 @@ export default function MqttCliPage() {
   const [wifiPassword, setWifiPassword] = useState('')
   const [email, setEmail] = useState('')
   const [slots, setSlots] = useState([...FIRMWARE_DEFAULT_SLOTS])
-  const [tokens, setTokens] = useState(['', '', '', '', '', ''])
+  const [credentials, setCredentials] = useState<Credentials[]>(
+    Array.from({ length: 6 }, () => ({ username: '', password: '', token: '' }))
+  )
   const emptyCustomConfig = (): CustomConfig => ({
     server: '', port: '', authMode: 'none',
     audience: '', username: '', password: '', topic: '',
@@ -277,7 +281,7 @@ export default function MqttCliPage() {
   )
   const [helpOpen, setHelpOpen] = useState(false)
 
-  const presetMap = useMemo(() => Object.fromEntries(PRESETS.map(p => [p.id, p])) as Record<string, Preset>, [])
+  const presetMap = useMemo(() => Object.fromEntries(PRESETS.map(p => [p.id, p])) as Record<string, MqttCliPreset>, [])
   const iata = iataSelect === 'other' ? normalizeIata(iataCustom) : iataSelect
 
   const commands = useMemo(() => {
@@ -326,8 +330,10 @@ export default function MqttCliPage() {
           if (cfg.password) lines.push({ type: 'cmd', text: `set mqtt${idx + 1}.password ${cfg.password}` })
         }
         if (cfg.topic) lines.push({ type: 'cmd', text: `set mqtt${idx + 1}.topic ${cfg.topic}` })
-      } else if (preset.auth === 'token') {
-        lines.push({ type: 'cmd', text: `set mqtt${idx + 1}.token ${tokens[idx] || '<your-meshrank-token>'}` })
+      } else {
+        for (const key of preset.credentials) {
+          lines.push({ type: 'cmd', text: `set mqtt${idx + 1}.${key} ${credentials[idx][key] || `<${key}>`}` })
+        }
       }
     }
 
@@ -339,14 +345,14 @@ export default function MqttCliPage() {
     lines.push({ type: 'comment', text: COMMENTS.reboot[lang] })
     lines.push({ type: 'cmd', text: 'reboot' })
     return lines
-  }, [c.wifiSection, customConfigs, email, iata, lang, presetMap, slots, tokens, wifiSsid, wifiPassword])
+  }, [c.wifiSection, credentials, customConfigs, email, iata, lang, presetMap, slots, wifiSsid, wifiPassword])
 
   function updateSlot(index: number, value: string) {
     setSlots(current => current.map((slot, i) => i === index ? value : slot))
   }
 
-  function updateToken(index: number, value: string) {
-    setTokens(current => current.map((token, i) => i === index ? value.trim() : token))
+  function updateCredential(index: number, key: Credential, value: string) {
+    setCredentials(current => current.map((cred, i) => i === index ? { ...cred, [key]: value.trim() } : cred))
   }
 
   function updateCustomConfig(index: number, patch: Partial<CustomConfig>) {
@@ -400,7 +406,6 @@ export default function MqttCliPage() {
               <h4>Links</h4>
               <div className="quick-links">
                 <a className="quick-link" href="https://www.iata.org/en/publications/directories/code-search/" target="_blank" rel="noopener noreferrer">IATA</a>
-                <a className="quick-link" href="https://meshrank.net" target="_blank" rel="noopener noreferrer">MeshRank</a>
                 <a className="quick-link" href={LINKS.meshcoreFlasher.url} target="_blank" rel="noopener noreferrer">MeshCore Flasher</a>
                 <a className="quick-link" href="https://github.com/Dutch-MeshCore/MeshCore" target="_blank" rel="noopener noreferrer">Firmware Repo</a>
               </div>
@@ -459,17 +464,17 @@ export default function MqttCliPage() {
             const effectiveAuth = slot === 'custom'
               ? customConfigs[index].authMode
               : preset.auth
-            const [badgeClass, badgeLabel] = authBadge(effectiveAuth)
+            const badge = authBadge(effectiveAuth)
             return (
               <div key={index} className={`slot-card${slot !== 'none' ? ' has-preset' : ''}`}>
                 <div className="slot-head">
                   <span className="slot-label">mqtt{index + 1}</span>
-                  <span className={`slot-badge ${badgeClass}`}>{badgeLabel}</span>
+                  {badge && <span className={`slot-badge ${badge[0]}`}>{badge[1]}</span>}
                 </div>
                 <select className="slot-select" value={slot} onChange={event => updateSlot(index, event.target.value)}>
                   {PRESETS.map(presetOption => (
                     <option key={presetOption.id} value={presetOption.id}>
-                      {presetOption.region ? `${presetOption.region} ` : ''}{presetOption.label}
+                      {presetOption.id === 'none' || presetOption.id === 'custom' ? presetOption.label : presetOption.id}
                     </option>
                   ))}
                 </select>
@@ -573,13 +578,21 @@ export default function MqttCliPage() {
                   </div>
                 )}
 
-                {slot !== 'custom' && preset.auth === 'token' && (
+                {slot !== 'custom' && preset.credentials.length > 0 && (
                   <div className="slot-extra">
-                    <div className="field-group">
-                      <label htmlFor={`slot-token-${index}`}>{c.token}</label>
-                      <input id={`slot-token-${index}`} value={tokens[index]} onChange={event => updateToken(index, event.target.value)} placeholder="..." />
-                      <span className="field-hint">{c.tokenHint} <a href="https://meshrank.net" target="_blank" rel="noopener noreferrer">meshrank.net</a></span>
-                    </div>
+                    {preset.credentials.map(key => (
+                      <div className="field-group" key={key}>
+                        <label htmlFor={`slot-${key}-${index}`}>{{ token: c.token, username: c.customUsername, password: c.customPassword }[key]}</label>
+                        <input
+                          id={`slot-${key}-${index}`}
+                          type={key === 'username' ? 'text' : 'password'}
+                          value={credentials[index][key]}
+                          onChange={event => updateCredential(index, key, event.target.value)}
+                          placeholder="..."
+                          autoComplete={key === 'username' ? 'off' : 'new-password'}
+                        />
+                      </div>
+                    ))}
                   </div>
                 )}
               </div>

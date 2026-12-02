@@ -4,6 +4,7 @@ import { MemoryRouter } from 'react-router-dom'
 import MqttCliPage from '../pages/MqttCliPage'
 import { LangProvider } from '../hooks/useLang'
 import pageSource from '../pages/MqttCliPage.tsx?raw'
+import { MQTT_PRESETS, PRESET_CREDENTIALS } from '../lib/config/mqttCommands'
 
 describe('MqttCliPage commands', () => {
   const show = () => {
@@ -30,6 +31,33 @@ describe('MqttCliPage commands', () => {
     const { text } = show()
     expect(text()).toContain('set mqtt.raw on')
     expect(text()).toContain('set mqtt.interval 1')
+  })
+
+  it('offers every firmware preset, between none and custom', () => {
+    const { selects } = show()
+    expect([...selects[0].options].map(o => o.value)).toEqual(['none', ...MQTT_PRESETS, 'custom'])
+  })
+
+  it('asks for the credentials a preset needs and sets them', () => {
+    const [id, keys] = Object.entries(PRESET_CREDENTIALS)[0]
+    const { selects, text } = show()
+    fireEvent.change(selects[3], { target: { value: id } })
+    expect(text()).toContain(`set mqtt4.preset ${id}`)
+    for (const key of keys) expect(text()).toContain(`set mqtt4.${key} <${key}>`)
+    const field = document.getElementById(`slot-${keys[0]}-3`) as HTMLInputElement
+    fireEvent.change(field, { target: { value: 'secret1' } })
+    expect(text()).toContain(`set mqtt4.${keys[0]} secret1`)
+  })
+
+  it('builds the commands for a broker of your own', () => {
+    const { selects, text } = show()
+    fireEvent.change(selects[3], { target: { value: 'custom' } })
+    fireEvent.change(document.getElementById('slot-server-3')!, { target: { value: 'wss://my-broker.example.com:443/mqtt' } })
+    fireEvent.click(document.getElementById('slot-auth-jwt-3')!)
+    expect(text()).toContain('set mqtt4.preset custom')
+    expect(text()).toContain('set mqtt4.server wss://my-broker.example.com:443/mqtt')
+    expect(text()).toContain('set mqtt4.port 443')
+    expect(text()).toContain('set mqtt4.audience my-broker.example.com')
   })
 
   it('has no prefill from another page left', () => {
