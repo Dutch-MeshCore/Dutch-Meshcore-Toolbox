@@ -76,6 +76,25 @@ export function sortVersionsDesc(versions: string[]): string[] {
   return [...versions].sort(compareVersionsDesc)
 }
 
+export type VersionChannel = 'stable' | 'dev'
+
+/**
+ * Whether a version label names a stable release or a dev build. Any pre-release suffix
+ * counts as dev ("-dev", "-pre8"). Null when the label is not a version, such as the
+ * "custom" entry of an uploaded file.
+ */
+export function versionChannel(label: string): VersionChannel | null {
+  const m = label.match(VERSION_LABEL)
+  if (!m) return null
+  return m[2] ? 'dev' : 'stable'
+}
+
+/** The text of a version in a dropdown: the label followed by its channel, "1.18.0.1 (stable)". */
+export function versionOptionLabel(label: string, names: Record<VersionChannel, string>): string {
+  const channel = versionChannel(label)
+  return channel ? `${label} (${names[channel]})` : label
+}
+
 export function getFirmwarePath(file: { name: string }, staticPath: string, base: string): string {
   if (file.name.startsWith('http://') || file.name.startsWith('https://')) return file.name
   if (file.name.startsWith('/')) return base + file.name

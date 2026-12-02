@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { buildDmcConfig, buildDmcRepeaterConfig, dmcTagVersion, listableReleases as listableTs } from '../utils/dutchFlasherConfig'
+import { buildDmcConfig, buildDmcRepeaterConfig, dmcTagVersion } from '../utils/dutchFlasherConfig'
 import { compareVersionsDesc, sortVersionsDesc } from '../utils/flasherUtils'
 import { meshcoreDevConfigFromReleases } from '../utils/communityFirmwareConfigs'
 import type { FlasherConfig } from '../types'
@@ -206,19 +206,6 @@ describe('asset parsing', () => {
     }])
     expect(JSON.stringify(cfg.device)).toContain('f09ac79')
     expect(JSON.stringify(cfg.device)).not.toContain('a720e60')
-  })
-})
-
-describe('rolling dev releases', () => {
-  // Their files are replaced, names included, by every firmware build, so a listed link
-  // goes dead within hours. Numbered and meshcomod pre-releases keep their files.
-  const tags = ['dmc-repeater-dev', 'dmc-repeater-packetlog-dev', 'dmc-companion-dev', 'dmc-companion-observer-dev', 'observer-mqtt-dev']
-  const kept = ['dmc-repeater-v1.18.0.1', 'dmc-room-server-mqtt-v1.16.0-dev', 'companion-v1.18.0.1-pre8', 'repeater-v1.18.0']
-
-  it('are left out of the lists, by the builder and by the live fallback alike', async () => {
-    const { listableReleases } = await load()
-    const releases = [...tags, ...kept].map(tag_name => ({ tag_name, assets: [] }))
-    for (const fn of [listableReleases, listableTs]) expect(fn(releases).map((r: { tag_name: string }) => r.tag_name)).toEqual(kept)
   })
 })
 

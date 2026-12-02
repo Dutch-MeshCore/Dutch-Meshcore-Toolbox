@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { createPortal } from 'react-dom'
 import type { FlasherDevice, FlasherMakerDef } from '../../types'
-import { groupDevicesByMaker, filterDevices } from '../../utils/flasherUtils'
+import { groupDevicesByMaker, filterDevices, sortVersionsDesc, versionOptionLabel } from '../../utils/flasherUtils'
 import { deviceImageSrc } from '../../utils/deviceImage'
 import { useLang } from '../../hooks/useLang'
 import FirmwareHelp from './FirmwareHelp'
@@ -40,7 +40,9 @@ function getGroupVersions(devices: FlasherDevice[]): string[] {
       }
     }
   }
-  return result.sort((a, b) => b.localeCompare(a))
+  // Newest first, and a stable release above the dev build of the same version, so a
+  // group never opens on a dev build while its stable release exists.
+  return sortVersionsDesc(result)
 }
 
 function deviceHasVersion(device: FlasherDevice, version: string): boolean {
@@ -62,6 +64,7 @@ interface Props {
 
 export default function DeviceList({ devices, makerNames, onSelect }: Props) {
   const { t } = useLang()
+  const channelNames = { stable: t('flasher_channel_stable'), dev: t('flasher_channel_dev') }
   const [query, setQuery] = useState('')
   // All maker groups start collapsed; the user expands the one they want.
   const [expanded, setExpanded] = useState<Set<string>>(new Set())
@@ -146,7 +149,7 @@ export default function DeviceList({ devices, makerNames, onSelect }: Props) {
                   }}
                   className="device-group-version"
                 >
-                  {versions.map(v => <option key={v} value={v}>{v}</option>)}
+                  {versions.map(v => <option key={v} value={v}>{versionOptionLabel(v, channelNames)}</option>)}
                 </select>
               )}
               <span className="device-group-links">

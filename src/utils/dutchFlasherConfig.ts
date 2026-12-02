@@ -645,7 +645,7 @@ export async function fetchDmcConfig(): Promise<FlasherConfig> {
   // config; `dmc-repeater-*` releases feed the non-MQTT repeater config; and the
   // `dmc-repeater-packetlog-*` subset feeds the PacketLog config; `dmc-companion-*`
   // releases feed the companion (receive filter) config.
-  const releases = listableReleases(await fetchMeshcoreReleases())
+  const releases = await fetchMeshcoreReleases()
 
   const mqttFiles: GHFile[] = releases
     .filter(r => /mqtt/i.test(r.tag_name))
@@ -678,14 +678,6 @@ export async function fetchDmcConfig(): Promise<FlasherConfig> {
  *  the repeater list's label style. */
 export function dmcTagVersion(tag: string): string | undefined {
   return tag.match(/v?\d+\.\d+\.\d+(?:\.\d+)?(?:-[\w.]+)?/)?.[0]?.replace(/^v/, '')
-}
-
-// Rolling dev releases replace their files with every firmware build, so their links do not
-// last. Mirrors listableReleases() in update-firmware-list.js.
-const ROLLING_TAG = /^(?:dmc-[a-z-]+|observer-mqtt)-dev$/
-
-export function listableReleases<T extends { tag_name: string }>(releases: T[]): T[] {
-  return releases.filter(r => !ROLLING_TAG.test(r.tag_name))
 }
 
 async function fetchMeshcoreReleases(): Promise<GHRelease[]> {

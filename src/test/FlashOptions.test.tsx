@@ -35,8 +35,8 @@ describe('FlashOptions', () => {
         supported={false} onFlash={vi.fn()} onBack={vi.fn()}
       />
     ))
-    expect(screen.getByText('v1.2')).toBeInTheDocument()
-    expect(screen.getByText('v1.1')).toBeInTheDocument()
+    expect(screen.getByText('v1.2 (stable)')).toBeInTheDocument()
+    expect(screen.getByText('v1.1 (stable)')).toBeInTheDocument()
   })
 
   // "Full flash" overwrites everything, so it must never be the choice nobody made.

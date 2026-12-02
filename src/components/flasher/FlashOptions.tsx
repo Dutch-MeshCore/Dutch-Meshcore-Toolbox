@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { FlasherDevice, DeviceFirmware, FlasherConfig } from '../../types'
-import { getFirmwarePath, getRoleFwValue, sortVersionsDesc, FLASHER_BASE_URL } from '../../utils/flasherUtils'
+import { getFirmwarePath, getRoleFwValue, sortVersionsDesc, versionOptionLabel, FLASHER_BASE_URL } from '../../utils/flasherUtils'
 import { useLang } from '../../hooks/useLang'
 import FlashConfirmModal from './FlashConfirmModal'
 
@@ -25,6 +25,7 @@ export default function FlashOptions({
   onDfuMode, onNrfErase,
 }: Props) {
   const { t } = useLang()
+  const channelNames = { stable: t('flasher_channel_stable'), dev: t('flasher_channel_dev') }
   const versions = sortVersionsDesc(Object.keys(firmware.version ?? {}))
   // A "Full flash" overwrites everything on the device, so when it is one of several choices
   // the user has to make that choice: nothing is preselected.
@@ -66,7 +67,7 @@ export default function FlashOptions({
           <label>{t('flasher_version')}</label>
           <select value={version} onChange={e => setVersion(e.target.value)}>
             {mustChoose && <option value="" disabled>{t('flasher_choose_version')}</option>}
-            {versions.map(v => <option key={v} value={v}>{v}</option>)}
+            {versions.map(v => <option key={v} value={v}>{versionOptionLabel(v, channelNames)}</option>)}
           </select>
           {mustChoose && !version && <span className="field-hint">{t('flasher_choose_version_hint')}</span>}
         </div>

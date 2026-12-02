@@ -52,11 +52,6 @@ describe('published data', () => {
     expect(sample.length).toBeGreaterThan(5)
     for (const c of sample) expect([c.last_sender, c.last_message], String(c.channel)).toEqual(['', ''])
   })
-
-  it('lists no file of a rolling dev release', () => {
-    const urls = dmc.device.flatMap(d => d.firmware.flatMap(f => Object.values(f.version).flatMap(v => v.files.map(x => x.name))))
-    expect(urls.filter(u => /\/(dmc-[a-z-]+|observer-mqtt)-dev\//.test(u))).toEqual([])
-  })
 })
 
 describe('home page', () => {

@@ -406,14 +406,9 @@ function mergeConfigs(configs) {
 // ─── GitHub fetchers ──────────────────────────────────────────────────────────
 
 // A rolling release (`dmc-repeater-dev`, `observer-mqtt-dev`, ...) is rebuilt in place: every
-// firmware build replaces its files under new names, so a listed link is dead within hours.
-// Not listed until the firmware release workflow triggers this script (repository_dispatch
-// `dmc-firmware-released`, see update-firmware-list.yml); then drop this filter.
-const ROLLING_TAG = /^(?:dmc-[a-z-]+|observer-mqtt)-dev$/
-
-export function listableReleases(releases) {
-  return releases.filter(r => !ROLLING_TAG.test(r.tag_name ?? ''))
-}
+// firmware build replaces its files under new names. Those builds are listed, so the list has
+// to be rebuilt right after a firmware build: the firmware release workflow triggers this
+// script for that (repository_dispatch `dmc-firmware-released`, see update-firmware-list.yml).
 
 const PAGE_SIZE = 100
 
@@ -736,7 +731,7 @@ async function main() {
 
   // All five DMC groups come from one repo, so its releases are fetched once.
   console.log('Dutch-MeshCore/MeshCore')
-  const dmcReleases = fetchAllReleases('Dutch-MeshCore', 'MeshCore').then(listableReleases)
+  const dmcReleases = fetchAllReleases('Dutch-MeshCore', 'MeshCore')
   const fromDmc = build => async () => build(await dmcReleases)
   const dmc = await updateList({
     name: 'dmc-firmware.json',

@@ -408,6 +408,8 @@ export const STRINGS = {
     // Data track additions
     flasher_choose_version: 'Kies een versie',
     flasher_choose_version_hint: 'App update voor een node die al draait, Full flash voor een nieuwe node (wist alles).',
+    flasher_channel_stable: 'stabiel',
+    flasher_channel_dev: 'dev',
     wiki_fw_dmccomp_short: 'DMC Companion Filter: companion met ontvangstfilter.',
     wiki_fw_dmccomp_full: 'De DutchMeshCore Companion Filter-firmware: de companion-radio (BLE of wifi) met het DMC-ontvangstfilter en instellingen voor gps, scherm en Bluetooth-naam. Wifi-builds hebben ook een SNMP-agent en OTA.',
   },
@@ -818,6 +820,8 @@ export const STRINGS = {
     // Data track additions
     flasher_choose_version: 'Choose a version',
     flasher_choose_version_hint: 'App update for a node already running, Full flash for a new node (erases everything).',
+    flasher_channel_stable: 'stable',
+    flasher_channel_dev: 'dev',
     wiki_fw_dmccomp_short: 'DMC Companion Filter: companion with receive filter.',
     wiki_fw_dmccomp_full: 'The DutchMeshCore Companion Filter firmware: the companion radio (BLE or WiFi) with the DMC receive filter and settings for GPS, display and Bluetooth name. WiFi builds also have an SNMP agent and OTA.',
   },
@@ -1228,6 +1232,8 @@ export const STRINGS = {
     // Data track additions
     flasher_choose_version: 'Version wählen',
     flasher_choose_version_hint: 'App update für einen laufenden Knoten, Full flash für einen neuen Knoten (löscht alles).',
+    flasher_channel_stable: 'stabil',
+    flasher_channel_dev: 'dev',
     wiki_fw_dmccomp_short: 'DMC Companion Filter: Companion mit Empfangsfilter.',
     wiki_fw_dmccomp_full: 'Die DutchMeshCore-Companion-Filter-Firmware: das Companion-Radio (BLE oder WLAN) mit dem DMC-Empfangsfilter und Einstellungen für GPS, Display und Bluetooth-Namen. WLAN-Builds haben außerdem einen SNMP-Agenten und OTA.',
   },
