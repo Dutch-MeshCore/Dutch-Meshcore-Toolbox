@@ -1,7 +1,8 @@
 /* Toolbox styles, on top of the shared DMC shell.
    Load order (src/main.tsx): shell/fonts.css, shell/tokens.css, shell/base.css, shell/shell.css,
    styles/app.css, then this file and devices.css.
-   Colours come only from the shell tokens (src/shell/tokens.css): src/test/colourRatchet.test.ts counts
+   Colours come only from the shell tokens (src/shell/tokens.css) and the toolbox's DMC colours over them
+   (src/styles/theme-dmc.css): src/test/colourRatchet.test.ts counts
    raw hex and rgb literals in the toolbox stylesheets and fails when the count rises. Tints are made
    with color-mix(), as the shell does. There is one style in two modes (dark and light, set by
    src/shell/prefs.js on <html data-theme>); the win95 and minimalistic themes were removed on 2026-12-01. */
@@ -11,8 +12,8 @@
    Each one is an alias of a shell token here, so both modes follow tokens.css. New CSS uses the shell
    token directly; an alias goes when its last use is gone. Names the shell also has (--bg, --text,
    --border, --accent, --input-bg, --body-bg, --panel-shadow, --font-sans, --font-mono) are not listed:
-   they are the shell's own now. Note that --accent is the shell's lime (olive in light), no longer blue:
-   text on an accent fill uses --accent-ink. */
+   they are the shell's own now. --accent is the DMC brand blue (src/styles/theme-dmc.css), deep enough
+   to carry white text: text on an accent fill uses --accent-ink, text in the accent colour --accent-light. */
 :root {
   /* surfaces */
   --surf: var(--surface);
@@ -35,8 +36,8 @@
   --button-accent-bg: var(--primary);
   --button-accent-hover-bg: color-mix(in srgb, var(--primary) 88%, transparent);
   --button-accent-color: var(--primary-ink);
-  /* status: the old flag red was the second accent and the danger colour */
-  --accent2: var(--danger);
+  /* status (the old flag red was also the danger colour; brand red is now only the wordmark's #, see
+     theme-dmc.css) */
   --green: var(--success);
   --yellow: var(--warning);
   --red: var(--danger);
@@ -629,10 +630,12 @@ code, pre, kbd, samp {
   border: 1px solid var(--scope-border);
 }
 
+/* An auth kind is a label, not a state: a token is a credential like a JWT and shares its blue. Red is for
+   errors only (theme-dmc.css). */
 .badge-token {
-  background: color-mix(in srgb, var(--danger) 12%, transparent);
-  color: var(--danger-text);
-  border: 1px solid color-mix(in srgb, var(--danger) 35%, transparent);
+  background: var(--scope-bg);
+  color: var(--scope-color);
+  border: 1px solid var(--scope-border);
 }
 
 .badge-pass {
@@ -1510,8 +1513,8 @@ select option {
 }
 
 .act.edit-btn:hover {
-  border-color: var(--accent2);
-  color: var(--accent2);
+  border-color: var(--accent);
+  color: var(--accent-light);
 }
 
 /* ── States ────────────────────────────────────────────────────────────────── */
@@ -1757,7 +1760,7 @@ select option {
   left: 0;
   right: 0;
   background: var(--surf2);
-  border-top: 2px solid var(--accent2);
+  border-top: 2px solid var(--accent);
   padding: 10px 20px;
   display: flex;
   align-items: center;
@@ -1962,51 +1965,6 @@ select option {
   margin: 0;
 }
 
-/* ── RTfM warning block ────────────────────────────────────────────────────── */
-.rtfm-warning {
-  margin: 1rem 0 1.5rem 0;
-  padding: 1rem 1.2rem;
-  border-radius: 14px;
-  border: 1px solid var(--border);
-  background: var(--panel-bg);
-  box-shadow: var(--panel-shadow);
-}
-
-.rtfm-warning h3 {
-  margin: 0 0 0.6rem 0;
-  color: var(--heading);
-  font-size: 1.15rem;
-}
-
-.rtfm-warning p {
-  margin: 0 0 0.85rem 0;
-  color: var(--body-text);
-  line-height: 1.6;
-}
-
-.rtfm-warning a {
-  color: var(--link);
-  text-decoration: none;
-  font-weight: 600;
-}
-
-.rtfm-warning .danger-notice {
-  padding: 0.85rem 1rem;
-  border-radius: 10px;
-  background: color-mix(in srgb, var(--danger) 8%, transparent);
-  border: 1px solid color-mix(in srgb, var(--danger) 30%, transparent);
-}
-
-.rtfm-warning .danger-notice p:first-child {
-  color: var(--danger-text);
-  font-weight: 700;
-  margin: 0;
-}
-
-.rtfm-warning .danger-notice p:last-child {
-  margin: 0.45rem 0 0 0;
-}
-
 /* ── Scroll to top button ─────────────────────────────────────────────────── */
 #scrollTopBtn {
   position: fixed;
@@ -2164,11 +2122,6 @@ select option {
   background: var(--tag-bg);
   color: var(--text-muted);
   margin-left: 4px;
-}
-
-.mcmqtt-badge-fixed {
-  background: color-mix(in srgb, var(--warning) 13%, transparent);
-  color: var(--warning);
 }
 
 .mcmqtt-import-card {
@@ -2361,7 +2314,7 @@ select option {
 
 .keygen-warn {
   font-size: 12px;
-  color: var(--danger-text);
+  color: var(--warning);
   margin: 0;
 }
 
@@ -2837,45 +2790,6 @@ select option {
   gap: 6px;
   flex-wrap: wrap;
   align-items: center;
-}
-
-/* ── MCtoMQTT blocked / pending broker states ───────────────────────────────── */
-.slot-blocked {
-  opacity: .6;
-  pointer-events: none;
-}
-.slot-blocked .mcmqtt-badge-blocked {
-  pointer-events: auto;
-}
-.mcmqtt-badge-blocked {
-  font-size: 11px;
-  font-weight: 600;
-  padding: 3px 8px;
-  border-radius: 20px;
-  background: color-mix(in srgb, var(--danger) 12%, transparent);
-  color: var(--danger-text);
-  border: 1px solid color-mix(in srgb, var(--danger) 30%, transparent);
-  white-space: nowrap;
-  cursor: default;
-}
-.mcmqtt-badge-pending {
-  font-size: 11px;
-  font-weight: 600;
-  padding: 3px 8px;
-  border-radius: 20px;
-  background: color-mix(in srgb, var(--warning) 10%, transparent);
-  color: var(--warning);
-  border: 1px solid color-mix(in srgb, var(--warning) 28%, transparent);
-  white-space: nowrap;
-  cursor: default;
-}
-.mcmqtt-blocked-note {
-  font-size: 12px;
-  color: var(--muted);
-  margin: 8px 0 0;
-  font-style: italic;
-  line-height: 1.45;
-  pointer-events: auto;
 }
 
 /* ── Connected Brokers page ─────────────────────────────────────────────────── */

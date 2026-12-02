@@ -1,5 +1,6 @@
-// Colours live in the shell tokens (src/shell/tokens.css), in dark and light. A raw hex or rgb()/hsl()
-// literal anywhere else is a colour that does not follow the mode. This test counts them in every
+// Colours live in the shell tokens (src/shell/tokens.css) and the toolbox's DMC theme over them
+// (src/styles/theme-dmc.css), in dark and light. A raw hex or rgb()/hsl() literal anywhere else is a
+// colour that does not follow the mode. This test counts them in every
 // stylesheet under src/ and fails when the count rises. It is a ratchet: when you remove literals,
 // lower the number; never raise it. Before the move to the shared shell (2026-12-01) the count was
 // 555 (globals.css 488, devices.css 67).
@@ -13,8 +14,14 @@ beforeAll(async () => {
   for (const file of await listRepoFiles('src', '.css')) sheets[file] = await readRepoFile(file)
 })
 
-/** The one file that may hold raw colours. */
+/** The vendored shell palette. */
 const TOKENS = 'src/shell/tokens.css'
+
+/** The toolbox's DMC palette, which redefines the shell's colour tokens (2026-12-02). */
+const THEME = 'src/styles/theme-dmc.css'
+
+/** The only files that may hold raw colours. */
+const PALETTES = [TOKENS, THEME]
 
 /** The most raw colour literals allowed outside tokens.css. Zero is the goal, and where it stands. */
 const MAX_LITERALS = 0
@@ -33,7 +40,7 @@ function literals(css: string): string[] {
 
 describe('colour literals', () => {
   it('finds the stylesheets', () => {
-    expect(Object.keys(sheets)).toEqual(expect.arrayContaining([TOKENS, 'src/shell/base.css', 'src/shell/shell.css', 'src/styles/app.css', 'src/styles/globals.css', 'src/styles/devices.css']))
+    expect(Object.keys(sheets)).toEqual(expect.arrayContaining([TOKENS, THEME, 'src/shell/base.css', 'src/shell/shell.css', 'src/styles/app.css', 'src/styles/globals.css', 'src/styles/devices.css']))
   })
 
   it('counts a literal when it sees one', () => {
@@ -41,18 +48,19 @@ describe('colour literals', () => {
     expect(literals('.a { color: var(--text); background: color-mix(in srgb, var(--accent) 12%, transparent) }')).toHaveLength(0)
   })
 
-  it('tokens.css defines the palette', () => {
+  it('tokens.css and theme-dmc.css define the palettes', () => {
     expect(literals(sheets[TOKENS]).length).toBeGreaterThan(50)
+    expect(literals(sheets[THEME]).length).toBeGreaterThan(50)
   })
 
-  it(`stays at or below ${MAX_LITERALS} outside tokens.css`, () => {
+  it(`stays at or below ${MAX_LITERALS} outside the two palette files`, () => {
     const perFile = Object.entries(sheets)
-      .filter(([file]) => file !== TOKENS)
+      .filter(([file]) => !PALETTES.includes(file))
       .map(([file, css]) => ({ file, hits: literals(css) }))
       .filter((f) => f.hits.length > 0)
     const total = perFile.reduce((n, f) => n + f.hits.length, 0)
     const report = perFile.map((f) => `${f.file}: ${f.hits.length} (${f.hits.slice(0, 5).join(', ')})`).join('\n')
-    expect(total, `raw colour literals outside tokens.css:\n${report}`).toBeLessThanOrEqual(MAX_LITERALS)
+    expect(total, `raw colour literals outside ${PALETTES.join(' and ')}:\n${report}`).toBeLessThanOrEqual(MAX_LITERALS)
   })
 
   it('has no win95 or minimalistic theme rule left', () => {

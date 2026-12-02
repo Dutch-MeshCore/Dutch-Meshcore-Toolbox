@@ -171,7 +171,7 @@ export default function KeygenPage() {
           )}
 
           {state.status === 'error' && (
-            <div className="note warn">
+            <div className="note danger">
               <strong>{t('keygen_error')}</strong>
               <p>{state.error}</p>
             </div>
@@ -218,7 +218,7 @@ export default function KeygenPage() {
                 </button>
               </div>
 
-              <div className="note warn mt-100">
+              <div className="note danger mt-100">
                 <strong>{t('keygen_privkey_warn_title')}</strong>
                 <p>{t('keygen_privkey_warn_body')}</p>
               </div>

@@ -4,6 +4,8 @@ import { createRoot } from 'react-dom/client'
 // order its README asks for, then the toolbox's own styles.
 import './shell/fonts.css'
 import './shell/tokens.css'
+// The toolbox's own DMC colours over the shell's industrial ones (dark and light); every colour token, nothing else.
+import './styles/theme-dmc.css'
 import './shell/base.css'
 import './shell/shell.css'
 import './styles/app.css'

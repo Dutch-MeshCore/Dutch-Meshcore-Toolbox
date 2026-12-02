@@ -86,7 +86,7 @@ export default function FlashOptions({
             <input type="checkbox" checked={wipe} onChange={e => setWipe(e.target.checked)} />
             {t('flasher_erase')}
           </label>
-          {wipe && <div className="note warn">{t('flasher_erase_warn')}</div>}
+          {wipe && <div className="note danger">{t('flasher_erase_warn')}</div>}
         </div>
       )}
 

@@ -60,6 +60,34 @@ main:focus-visible {
   }
 }
 
+/* The DMC wordmark (theme-dmc.css): the # in brand red, dmc in the text colour and /toolbox in brand blue, so
+   the mark carries the red, white and blue of the brand. shell.css colours the suffix with --accent, which in
+   the DMC theme is a fill blue too deep for text on the dark ground (reported for the Branding repo): the
+   text-safe accent takes its place. */
+.brand-mark .bk {
+  color: var(--dmc-red);
+}
+
+.brand-mark .tld {
+  color: var(--accent-light);
+}
+
+/* Notes. base.css tints .note.warn with the danger red. In the DMC theme red is the brand's and the errors'
+   only (theme-dmc.css), so in the toolbox a .warn note is a caution in amber, the same as the Beta banner
+   (globals.css), and red is a separate .note.danger: for something that can be lost or broken, such as
+   erasing a device, replacing its identity or leaking a private key, and for errors. Plain information is a
+   plain .note. (A caution variant upstream would make this override unnecessary: reported for the Branding
+   repo.) */
+.note.warn {
+  border-color: color-mix(in srgb, var(--warning) 35%, var(--border));
+  background: color-mix(in srgb, var(--warning) 8%, var(--surface));
+}
+
+.note.danger {
+  border-color: color-mix(in srgb, var(--danger) 45%, var(--border));
+  background: color-mix(in srgb, var(--danger) 6%, var(--surface));
+}
+
 /* The mega menus are full-width panels under the header: on a short window they scroll inside
    themselves instead of running off the bottom of the screen. */
 .dd-menu.mega {

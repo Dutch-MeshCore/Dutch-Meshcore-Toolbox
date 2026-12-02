@@ -1,0 +1,82 @@
+/* DutchMeshCore colours for the toolbox, in dark and light (2026-12-02).
+   The shared shell (src/shell/tokens.css, vendored and hash-locked) gives every site the industrial style:
+   graphite with a lime accent. The toolbox, and only the toolbox, carries the DMC brand instead. This file is
+   loaded right after tokens.css (src/main.tsx) and redefines every colour token tokens.css defines, in the same
+   three blocks, so no industrial colour can leak through. Spacing, radii, type scale and fonts stay the shell's.
+   This is the only toolbox stylesheet with raw colours (src/test/colourRatchet.test.ts); the WCAG checks of the
+   pairs below are in src/test/themeContrast.test.ts.
+
+   Roles (source: the DMC style guide, EU-Meshcore-Analyzer/Branding STYLE-GUIDE.md, section 4):
+   - Blue (#1976e8, "primary accent, links") is the one interactive colour: links, primary buttons, the focus
+     ring, selected tabs and pages, the /toolbox part of the wordmark. --accent and --primary are the brand blue
+     taken just deep enough for white ink to reach 4.5:1; text in the accent colour uses the lighter
+     --link / --accent-light in dark and the deeper ones in light.
+   - Red (#df2020) is identity, not state: the # of the wordmark (so the mark reads red, white, blue) and the
+     soft glow top-left of the dark background. It never colours a control, a message or a badge, so it cannot
+     be read as an error.
+   - Danger is a rose red (hue about 352 degrees, brand red is 0) and always comes with a tinted fill or a border;
+     warning is the brand yellow, success the brand green, each darkened for light mode.
+   - Surfaces are flat and opaque, as on the shell, on a blue-black ground in dark and a cool blue-white in
+     light. The only glow is the background itself, in dark mode. */
+
+:root {
+  /* Brand constants, identical in both modes (style guide section 4). */
+  --red: #df2020; --blue: #1976e8; --green: #3ecf8e; --yellow: #f5c542;
+  /* The overlay header (body[data-header="overlay"]) is not used by the toolbox; its chips get DMC values anyway. */
+  --overlay-chip-bg: rgba(255,255,255,.12); --overlay-chip-hover: rgba(255,255,255,.22); --overlay-chip-border: rgba(255,255,255,.16);
+  --overlay-ink: #f4f6fb;
+  --overlay-panel-border: rgba(255,255,255,.08);
+}
+
+:root, :root[data-theme="industrial"] {
+  /* Dark: the style guide's blue-black ground and cool white text, flat opaque surfaces a step lighter. */
+  color-scheme: dark;
+  --bg: #07090d; --text: #e9edf4; --text-muted: #aab3c2; --text-faint: #8a93a3; --body-text: #d3d8e1;
+  --heading: #ffffff; --heading-shadow: none;
+  --link: #6aaeff; --accent: #1a6fdc; --accent-light: #7db6ff; --accent-strong: #a3cbff; --accent-ink: #ffffff;
+  --primary: #1a6fdc; --primary-ink: #ffffff;
+  --border: #252c38; --border-strong: #343d4d;
+  --surface: #0e1117; --surface-2: #131821; --surface-hover: #1a202b;
+  --code-bg: #0a0d12; --input-bg: #0a0d12; --chip-bg: #0e1117;
+  --menu-bg: #0e1117; --menu-shadow: 0 12px 32px rgba(0,0,0,.6);
+  --drawer-bg: #0e1117;
+  --navbar-bg: rgba(7,9,13,.8); --navbar-shadow: none;
+  --panel-shadow: none; --logo-glow: none;
+  /* The DMC background: a soft red glow top-left and a blue one opposite (style guide section 6), weaker than on
+     the marketing site so text on the bare ground keeps its contrast. */
+  --dmc-glow-red: rgba(223,32,32,.10); --dmc-glow-blue: rgba(25,118,232,.10);
+  --body-bg:
+    radial-gradient(circle at 12% 0%, var(--dmc-glow-red), transparent 34%),
+    radial-gradient(circle at 88% 8%, var(--dmc-glow-blue), transparent 36%),
+    var(--bg);
+  /* The # of the wordmark: brand red, lifted to read on the dark ground. */
+  --dmc-red: #f04545;
+  --ring: #5c9ef5;
+  --success: #3ecf8e; --warning: #f5c542; --danger: #ff6b7a; --danger-text: #ff9aa4;
+  --chart-1: #6aaeff; --chart-2: #3ecf8e; --chart-3: #f5c542; --chart-4: #ff6b7a;
+  --overlay-panel-bg: rgba(14,17,23,.9);
+}
+
+:root[data-theme="industrial-light"] {
+  /* Light: a cool blue-white ground with white surfaces, navy ink, the brand blue deepened for text on white. */
+  color-scheme: light;
+  --bg: #f4f6fb; --text: #161a2b; --text-muted: #535b7c; --text-faint: #5a6282; --body-text: #363d5c;
+  --heading: #11152a; --heading-shadow: none;
+  --link: #1f5cc8; --accent: #1f63d6; --accent-light: #1d55b8; --accent-strong: #163f8c; --accent-ink: #ffffff;
+  --primary: #1a5bc8; --primary-ink: #ffffff;
+  --border: #d3d8ea; --border-strong: #b3bbd8;
+  --surface: #ffffff; --surface-2: #eceff8; --surface-hover: #e3e7f4;
+  --code-bg: #eceff8; --input-bg: #ffffff; --chip-bg: #ffffff;
+  --menu-bg: #ffffff; --menu-shadow: 0 12px 32px rgba(22,26,43,.12);
+  --drawer-bg: #ffffff;
+  --navbar-bg: rgba(244,246,251,.85); --navbar-shadow: none;
+  --panel-shadow: none; --logo-glow: none;
+  /* No glow in light mode (style guide section 6): the ground is flat. */
+  --dmc-glow-red: transparent; --dmc-glow-blue: transparent;
+  --body-bg: var(--bg);
+  --dmc-red: #c81e1e;
+  --ring: #1f63d6;
+  --success: #12704a; --warning: #7a5500; --danger: #c0283f; --danger-text: #a81f36;
+  --chart-1: #1f63d6; --chart-2: #12704a; --chart-3: #7a5500; --chart-4: #c0283f;
+  --overlay-panel-bg: rgba(255,255,255,.92); --overlay-panel-border: rgba(255,255,255,.5);
+}

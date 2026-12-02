@@ -144,7 +144,7 @@ export default function FlasherPage() {
         {configLoading && <p className="muted">{t('loading')}</p>}
 
         {configError && (
-          <div className="note warn">
+          <div className="note danger">
             {t('flasher_config_error')}{' '}
             <button className="btn" onClick={retryConfig}>
               {t('flasher_config_retry')}

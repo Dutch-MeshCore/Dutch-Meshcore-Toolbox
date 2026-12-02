@@ -53,7 +53,7 @@ export default function ChannelRow({ channel: c, selected, onToggleSelect, onCop
           className="lt-name"
           title={t('hint_copy_channel_name')}
           onClick={handleCopyName}
-          style={selected ? { color: 'var(--accent)' } : undefined}
+          style={selected ? { color: 'var(--accent-light)' } : undefined}
         >
           {c.channel}
         </span>

@@ -398,7 +398,7 @@ export default function MqttCliPage() {
               <h4>{c.stepsTitle}</h4>
               <p>{c.steps}</p>
             </div>
-            <div className="note warn">
+            <div className="note">
               <h4>{c.defaultsTitle}</h4>
               <p>{c.defaults}</p>
             </div>

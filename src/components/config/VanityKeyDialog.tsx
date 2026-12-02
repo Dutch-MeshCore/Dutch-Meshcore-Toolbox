@@ -88,7 +88,7 @@ export default function VanityKeyDialog({
                 <label>{t('vanity_privkey')}</label>
                 <input type="password" value={resultPrvKey} readOnly />
               </div>
-              <div className="note warn">{t('vanity_apply_warn')}</div>
+              <div className="note danger">{t('vanity_apply_warn')}</div>
             </>
           )}
         </div>
