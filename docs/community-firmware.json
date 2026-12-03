@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-01T22:12:04.936Z",
+  "generated": "2026-12-03T03:24:46.637Z",
   "staticPath": "",
   "role": {
     "companion_radio_ble": {
@@ -242,6 +242,155 @@
           }
         },
         {
+          "role": "repeater",
+          "tooltip": "App update keeps bootloader & settings. Full flash is for new or factory-reset devices.",
+          "icon": "📡",
+          "title": "Repeater",
+          "subTitle": "",
+          "version": {
+            "v1.18.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/repeater-v1.18.0/Ebyte_EoRa-S3_Repeater-v1.18.0-81dbae5.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "v1.18.0 – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/repeater-v1.18.0/Ebyte_EoRa-S3_Repeater-v1.18.0-81dbae5-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            },
+            "v1.17.1 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/repeater-v1.17.1/Ebyte_EoRa-S3_Repeater-v1.17.1-d929643.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "v1.17.1 – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/repeater-v1.17.1/Ebyte_EoRa-S3_Repeater-v1.17.1-d929643-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            },
+            "v1.17.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/repeater-v1.17.0/Ebyte_EoRa-S3_Repeater-v1.17.0-727fc05.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "v1.17.0 – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/repeater-v1.17.0/Ebyte_EoRa-S3_Repeater-v1.17.0-727fc05-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            },
+            "v1.16.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/repeater-v1.16.0/Ebyte_EoRa-S3_Repeater-v1.16.0-07a3ca9.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "v1.16.0 – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/repeater-v1.16.0/Ebyte_EoRa-S3_Repeater-v1.16.0-07a3ca9-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            },
+            "v1.15.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/repeater-v1.15.0/Ebyte_EoRa-S3_Repeater-v1.15.0-dee3e26.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "v1.15.0 – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/repeater-v1.15.0/Ebyte_EoRa-S3_Repeater-v1.15.0-dee3e26-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            },
+            "v1.14.1 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/repeater-v1.14.1/Ebyte_EoRa-S3_Repeater-v1.14.1-467959c.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "v1.14.1 – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/repeater-v1.14.1/Ebyte_EoRa-S3_Repeater-v1.14.1-467959c-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            },
+            "v1.14.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/repeater-v1.14.0/Ebyte_EoRa-S3_Repeater-v1.14.0-9f1a3ea.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "v1.14.0 – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/repeater-v1.14.0/Ebyte_EoRa-S3_Repeater-v1.14.0-9f1a3ea-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            }
+          }
+        },
+        {
           "role": "companion_radio_ble",
           "tooltip": "App update keeps bootloader & settings. Full flash is for new or factory-reset devices.",
           "icon": "📻",
@@ -363,6 +512,26 @@
                 {
                   "type": "flash-wipe",
                   "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.1/Ebyte_EoRa-S3_companion_radio_ble-v1.14.1-467959c-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            },
+            "v1.14.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/Ebyte_EoRa-S3_companion_radio_ble-v1.14.0-9f1a3ea.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "v1.14.0 – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/Ebyte_EoRa-S3_companion_radio_ble-v1.14.0-9f1a3ea-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -492,6 +661,26 @@
                 {
                   "type": "flash-wipe",
                   "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.1/Ebyte_EoRa-S3_companion_radio_usb-v1.14.1-467959c-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            },
+            "v1.14.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/Ebyte_EoRa-S3_companion_radio_usb-v1.14.0-9f1a3ea.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "v1.14.0 – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/Ebyte_EoRa-S3_companion_radio_usb-v1.14.0-9f1a3ea-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -1783,6 +1972,26 @@
                 }
               ],
               "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            },
+            "v1.14.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/Heltec_ct62_companion_radio_ble-v1.14.0-9f1a3ea.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "v1.14.0 – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/Heltec_ct62_companion_radio_ble-v1.14.0-9f1a3ea-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
             }
           }
         },
@@ -1908,6 +2117,26 @@
                 {
                   "type": "flash-wipe",
                   "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.1/Heltec_ct62_companion_radio_usb-v1.14.1-467959c-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            },
+            "v1.14.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/Heltec_ct62_companion_radio_usb-v1.14.0-9f1a3ea.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "v1.14.0 – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/Heltec_ct62_companion_radio_usb-v1.14.0-9f1a3ea-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -2905,6 +3134,15 @@
                   "title": "Firmware update"
                 }
               ]
+            },
+            "v1.14.0": {
+              "files": [
+                {
+                  "type": "nrf-dfu-zip",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/Heltec_mesh_solar_companion_radio_ble-v1.14.0-9f1a3ea.zip",
+                  "title": "Firmware update"
+                }
+              ]
             }
           }
         },
@@ -2955,6 +3193,15 @@
                 {
                   "type": "nrf-dfu-zip",
                   "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.1/Heltec_mesh_solar_companion_radio_usb-v1.14.1-467959c.zip",
+                  "title": "Firmware update"
+                }
+              ]
+            },
+            "v1.14.0": {
+              "files": [
+                {
+                  "type": "nrf-dfu-zip",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/Heltec_mesh_solar_companion_radio_usb-v1.14.0-9f1a3ea.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -4142,6 +4389,15 @@
                   "title": "Firmware update"
                 }
               ]
+            },
+            "v1.14.0": {
+              "files": [
+                {
+                  "type": "nrf-dfu-zip",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/Heltec_t114_companion_radio_ble-v1.14.0-9f1a3ea.zip",
+                  "title": "Firmware update"
+                }
+              ]
             }
           }
         },
@@ -4201,6 +4457,15 @@
                 {
                   "type": "nrf-dfu-zip",
                   "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.1/Heltec_t114_companion_radio_usb-v1.14.1-467959c.zip",
+                  "title": "Firmware update"
+                }
+              ]
+            },
+            "v1.14.0": {
+              "files": [
+                {
+                  "type": "nrf-dfu-zip",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/Heltec_t114_companion_radio_usb-v1.14.0-9f1a3ea.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -4416,6 +4681,15 @@
                   "title": "Firmware update"
                 }
               ]
+            },
+            "v1.14.0": {
+              "files": [
+                {
+                  "type": "nrf-dfu-zip",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/Heltec_t114_without_display_companion_radio_ble-v1.14.0-9f1a3ea.zip",
+                  "title": "Firmware update"
+                }
+              ]
             }
           }
         },
@@ -4475,6 +4749,15 @@
                 {
                   "type": "nrf-dfu-zip",
                   "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.1/Heltec_t114_without_display_companion_radio_usb-v1.14.1-467959c.zip",
+                  "title": "Firmware update"
+                }
+              ]
+            },
+            "v1.14.0": {
+              "files": [
+                {
+                  "type": "nrf-dfu-zip",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/Heltec_t114_without_display_companion_radio_usb-v1.14.0-9f1a3ea.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -5061,6 +5344,26 @@
                 }
               ],
               "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            },
+            "v1.14.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/heltec_tracker_v2_companion_radio_ble-v1.14.0-9f1a3ea.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "v1.14.0 – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/heltec_tracker_v2_companion_radio_ble-v1.14.0-9f1a3ea-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
             }
           }
         },
@@ -5186,6 +5489,26 @@
                 {
                   "type": "flash-wipe",
                   "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.1/heltec_tracker_v2_companion_radio_usb-v1.14.1-467959c-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            },
+            "v1.14.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/heltec_tracker_v2_companion_radio_usb-v1.14.0-9f1a3ea.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "v1.14.0 – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/heltec_tracker_v2_companion_radio_usb-v1.14.0-9f1a3ea-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -5625,6 +5948,26 @@
                 }
               ],
               "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            },
+            "v1.14.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/Heltec_v2_companion_radio_ble-v1.14.0-9f1a3ea.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "v1.14.0 – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/Heltec_v2_companion_radio_ble-v1.14.0-9f1a3ea-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
             }
           }
         },
@@ -5750,6 +6093,26 @@
                 {
                   "type": "flash-wipe",
                   "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.1/Heltec_v2_companion_radio_usb-v1.14.1-467959c-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            },
+            "v1.14.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/Heltec_v2_companion_radio_usb-v1.14.0-9f1a3ea.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "v1.14.0 – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/Heltec_v2_companion_radio_usb-v1.14.0-9f1a3ea-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -6189,6 +6552,26 @@
                 }
               ],
               "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            },
+            "v1.14.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/Heltec_v3_companion_radio_ble-v1.14.0-9f1a3ea.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "v1.14.0 – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/Heltec_v3_companion_radio_ble-v1.14.0-9f1a3ea-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
             }
           }
         },
@@ -6314,6 +6697,26 @@
                 {
                   "type": "flash-wipe",
                   "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.1/Heltec_v3_companion_radio_usb-v1.14.1-467959c-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            },
+            "v1.14.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/Heltec_v3_companion_radio_usb-v1.14.0-9f1a3ea.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "v1.14.0 – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/Heltec_v3_companion_radio_usb-v1.14.0-9f1a3ea-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -6753,6 +7156,26 @@
                 }
               ],
               "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            },
+            "v1.14.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/heltec_v4_companion_radio_ble-v1.14.0-9f1a3ea.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "v1.14.0 – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/heltec_v4_companion_radio_ble-v1.14.0-9f1a3ea-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
             }
           }
         },
@@ -6878,6 +7301,26 @@
                 {
                   "type": "flash-wipe",
                   "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.1/heltec_v4_companion_radio_usb-v1.14.1-467959c-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            },
+            "v1.14.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/heltec_v4_companion_radio_usb-v1.14.0-9f1a3ea.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "v1.14.0 – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/heltec_v4_companion_radio_usb-v1.14.0-9f1a3ea-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -7982,6 +8425,26 @@
                 }
               ],
               "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            },
+            "v1.14.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/heltec_v4_tft_companion_radio_ble-v1.14.0-9f1a3ea.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "v1.14.0 – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/heltec_v4_tft_companion_radio_ble-v1.14.0-9f1a3ea-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
             }
           }
         },
@@ -8107,6 +8570,26 @@
                 {
                   "type": "flash-wipe",
                   "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.1/heltec_v4_tft_companion_radio_usb-v1.14.1-467959c-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            },
+            "v1.14.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/heltec_v4_tft_companion_radio_usb-v1.14.0-9f1a3ea.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "v1.14.0 – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/heltec_v4_tft_companion_radio_usb-v1.14.0-9f1a3ea-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -8542,6 +9025,26 @@
                 {
                   "type": "flash-wipe",
                   "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.1/Heltec_Wireless_Paper_companion_radio_ble-v1.14.1-467959c-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            },
+            "v1.14.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/Heltec_Wireless_Paper_companion_radio_ble-v1.14.0-9f1a3ea.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "v1.14.0 – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/Heltec_Wireless_Paper_companion_radio_ble-v1.14.0-9f1a3ea-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -9090,6 +9593,26 @@
                 }
               ],
               "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            },
+            "v1.14.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/Heltec_Wireless_Tracker_companion_radio_ble-v1.14.0-9f1a3ea.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "v1.14.0 – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/Heltec_Wireless_Tracker_companion_radio_ble-v1.14.0-9f1a3ea-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
             }
           }
         },
@@ -9215,6 +9738,26 @@
                 {
                   "type": "flash-wipe",
                   "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.1/Heltec_Wireless_Tracker_companion_radio_usb-v1.14.1-467959c-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            },
+            "v1.14.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/Heltec_Wireless_Tracker_companion_radio_usb-v1.14.0-9f1a3ea.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "v1.14.0 – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/Heltec_Wireless_Tracker_companion_radio_usb-v1.14.0-9f1a3ea-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -9654,6 +10197,26 @@
                 }
               ],
               "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            },
+            "v1.14.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/Heltec_WSL3_companion_radio_ble-v1.14.0-9f1a3ea.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "v1.14.0 – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/Heltec_WSL3_companion_radio_ble-v1.14.0-9f1a3ea-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
             }
           }
         },
@@ -9779,6 +10342,26 @@
                 {
                   "type": "flash-wipe",
                   "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.1/Heltec_WSL3_companion_radio_usb-v1.14.1-467959c-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            },
+            "v1.14.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/Heltec_WSL3_companion_radio_usb-v1.14.0-9f1a3ea.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "v1.14.0 – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/Heltec_WSL3_companion_radio_usb-v1.14.0-9f1a3ea-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -10003,6 +10586,15 @@
                   "title": "Firmware update"
                 }
               ]
+            },
+            "v1.14.0": {
+              "files": [
+                {
+                  "type": "nrf-dfu-zip",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/ikoka_handheld_nrf_e22_30dbm_096_companion_radio_ble-v1.14.0-9f1a3ea.zip",
+                  "title": "Firmware update"
+                }
+              ]
             }
           }
         },
@@ -10062,6 +10654,15 @@
                 {
                   "type": "nrf-dfu-zip",
                   "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.1/ikoka_handheld_nrf_e22_30dbm_096_companion_radio_usb-v1.14.1-467959c.zip",
+                  "title": "Firmware update"
+                }
+              ]
+            },
+            "v1.14.0": {
+              "files": [
+                {
+                  "type": "nrf-dfu-zip",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/ikoka_handheld_nrf_e22_30dbm_096_companion_radio_usb-v1.14.0-9f1a3ea.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -10135,6 +10736,15 @@
                   "title": "Firmware update"
                 }
               ]
+            },
+            "v1.14.0": {
+              "files": [
+                {
+                  "type": "nrf-dfu-zip",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/ikoka_handheld_nrf_e22_30dbm_096_rotated_companion_radio_ble-v1.14.0-9f1a3ea.zip",
+                  "title": "Firmware update"
+                }
+              ]
             }
           }
         },
@@ -10194,6 +10804,15 @@
                 {
                   "type": "nrf-dfu-zip",
                   "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.1/ikoka_handheld_nrf_e22_30dbm_096_rotated_companion_radio_usb-v1.14.1-467959c.zip",
+                  "title": "Firmware update"
+                }
+              ]
+            },
+            "v1.14.0": {
+              "files": [
+                {
+                  "type": "nrf-dfu-zip",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/ikoka_handheld_nrf_e22_30dbm_096_rotated_companion_radio_usb-v1.14.0-9f1a3ea.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -10409,6 +11028,15 @@
                   "title": "Firmware update"
                 }
               ]
+            },
+            "v1.14.0": {
+              "files": [
+                {
+                  "type": "nrf-dfu-zip",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/ikoka_nano_nrf_22dbm_companion_radio_ble-v1.14.0-9f1a3ea.zip",
+                  "title": "Firmware update"
+                }
+              ]
             }
           }
         },
@@ -10468,6 +11096,15 @@
                 {
                   "type": "nrf-dfu-zip",
                   "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.1/ikoka_nano_nrf_22dbm_companion_radio_usb-v1.14.1-467959c.zip",
+                  "title": "Firmware update"
+                }
+              ]
+            },
+            "v1.14.0": {
+              "files": [
+                {
+                  "type": "nrf-dfu-zip",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/ikoka_nano_nrf_22dbm_companion_radio_usb-v1.14.0-9f1a3ea.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -10683,6 +11320,15 @@
                   "title": "Firmware update"
                 }
               ]
+            },
+            "v1.14.0": {
+              "files": [
+                {
+                  "type": "nrf-dfu-zip",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/ikoka_nano_nrf_30dbm_companion_radio_ble-v1.14.0-9f1a3ea.zip",
+                  "title": "Firmware update"
+                }
+              ]
             }
           }
         },
@@ -10742,6 +11388,15 @@
                 {
                   "type": "nrf-dfu-zip",
                   "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.1/ikoka_nano_nrf_30dbm_companion_radio_usb-v1.14.1-467959c.zip",
+                  "title": "Firmware update"
+                }
+              ]
+            },
+            "v1.14.0": {
+              "files": [
+                {
+                  "type": "nrf-dfu-zip",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/ikoka_nano_nrf_30dbm_companion_radio_usb-v1.14.0-9f1a3ea.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -10957,6 +11612,15 @@
                   "title": "Firmware update"
                 }
               ]
+            },
+            "v1.14.0": {
+              "files": [
+                {
+                  "type": "nrf-dfu-zip",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/ikoka_nano_nrf_33dbm_companion_radio_ble-v1.14.0-9f1a3ea.zip",
+                  "title": "Firmware update"
+                }
+              ]
             }
           }
         },
@@ -11016,6 +11680,15 @@
                 {
                   "type": "nrf-dfu-zip",
                   "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.1/ikoka_nano_nrf_33dbm_companion_radio_usb-v1.14.1-467959c.zip",
+                  "title": "Firmware update"
+                }
+              ]
+            },
+            "v1.14.0": {
+              "files": [
+                {
+                  "type": "nrf-dfu-zip",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/ikoka_nano_nrf_33dbm_companion_radio_usb-v1.14.0-9f1a3ea.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -11231,6 +11904,15 @@
                   "title": "Firmware update"
                 }
               ]
+            },
+            "v1.14.0": {
+              "files": [
+                {
+                  "type": "nrf-dfu-zip",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/ikoka_stick_nrf_22dbm_companion_radio_ble-v1.14.0-9f1a3ea.zip",
+                  "title": "Firmware update"
+                }
+              ]
             }
           }
         },
@@ -11290,6 +11972,15 @@
                 {
                   "type": "nrf-dfu-zip",
                   "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.1/ikoka_stick_nrf_22dbm_companion_radio_usb-v1.14.1-467959c.zip",
+                  "title": "Firmware update"
+                }
+              ]
+            },
+            "v1.14.0": {
+              "files": [
+                {
+                  "type": "nrf-dfu-zip",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/ikoka_stick_nrf_22dbm_companion_radio_usb-v1.14.0-9f1a3ea.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -11505,6 +12196,15 @@
                   "title": "Firmware update"
                 }
               ]
+            },
+            "v1.14.0": {
+              "files": [
+                {
+                  "type": "nrf-dfu-zip",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/ikoka_stick_nrf_30dbm_companion_radio_ble-v1.14.0-9f1a3ea.zip",
+                  "title": "Firmware update"
+                }
+              ]
             }
           }
         },
@@ -11564,6 +12264,15 @@
                 {
                   "type": "nrf-dfu-zip",
                   "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.1/ikoka_stick_nrf_30dbm_companion_radio_usb-v1.14.1-467959c.zip",
+                  "title": "Firmware update"
+                }
+              ]
+            },
+            "v1.14.0": {
+              "files": [
+                {
+                  "type": "nrf-dfu-zip",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/ikoka_stick_nrf_30dbm_companion_radio_usb-v1.14.0-9f1a3ea.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -11779,6 +12488,15 @@
                   "title": "Firmware update"
                 }
               ]
+            },
+            "v1.14.0": {
+              "files": [
+                {
+                  "type": "nrf-dfu-zip",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/ikoka_stick_nrf_33dbm_companion_radio_ble-v1.14.0-9f1a3ea.zip",
+                  "title": "Firmware update"
+                }
+              ]
             }
           }
         },
@@ -11838,6 +12556,15 @@
                 {
                   "type": "nrf-dfu-zip",
                   "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.1/ikoka_stick_nrf_33dbm_companion_radio_usb-v1.14.1-467959c.zip",
+                  "title": "Firmware update"
+                }
+              ]
+            },
+            "v1.14.0": {
+              "files": [
+                {
+                  "type": "nrf-dfu-zip",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/ikoka_stick_nrf_33dbm_companion_radio_usb-v1.14.0-9f1a3ea.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -12053,6 +12780,15 @@
                   "title": "Firmware update"
                 }
               ]
+            },
+            "v1.14.0": {
+              "files": [
+                {
+                  "type": "nrf-dfu-zip",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/KeepteenLT1_companion_radio_ble-v1.14.0-9f1a3ea.zip",
+                  "title": "Firmware update"
+                }
+              ]
             }
           }
         },
@@ -12112,6 +12848,15 @@
                 {
                   "type": "nrf-dfu-zip",
                   "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.1/KeepteenLT1_companion_radio_usb-v1.14.1-467959c.zip",
+                  "title": "Firmware update"
+                }
+              ]
+            },
+            "v1.14.0": {
+              "files": [
+                {
+                  "type": "nrf-dfu-zip",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/KeepteenLT1_companion_radio_usb-v1.14.0-9f1a3ea.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -12646,6 +13391,26 @@
                 }
               ],
               "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            },
+            "v1.14.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/LilyGo_TBeam_1W_companion_radio_ble-v1.14.0-9f1a3ea.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "v1.14.0 – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/LilyGo_TBeam_1W_companion_radio_ble-v1.14.0-9f1a3ea-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
             }
           }
         },
@@ -12771,6 +13536,26 @@
                 {
                   "type": "flash-wipe",
                   "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.1/LilyGo_TBeam_1W_companion_radio_usb-v1.14.1-467959c-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            },
+            "v1.14.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/LilyGo_TBeam_1W_companion_radio_usb-v1.14.0-9f1a3ea.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "v1.14.0 – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/LilyGo_TBeam_1W_companion_radio_usb-v1.14.0-9f1a3ea-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -13061,6 +13846,26 @@
                 }
               ],
               "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            },
+            "v1.14.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/LilyGo_TDeck_companion_radio_ble-v1.14.0-9f1a3ea.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "v1.14.0 – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/LilyGo_TDeck_companion_radio_ble-v1.14.0-9f1a3ea-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
             }
           }
         },
@@ -13186,6 +13991,26 @@
                 {
                   "type": "flash-wipe",
                   "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.1/LilyGo_TDeck_companion_radio_usb-v1.14.1-467959c-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            },
+            "v1.14.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/LilyGo_TDeck_companion_radio_usb-v1.14.0-9f1a3ea.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "v1.14.0 – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/LilyGo_TDeck_companion_radio_usb-v1.14.0-9f1a3ea-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -13402,6 +14227,15 @@
                   "title": "Firmware update"
                 }
               ]
+            },
+            "v1.14.0": {
+              "files": [
+                {
+                  "type": "nrf-dfu-zip",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/LilyGo_T-Echo_companion_radio_ble-v1.14.0-9f1a3ea.zip",
+                  "title": "Firmware update"
+                }
+              ]
             }
           }
         },
@@ -13461,6 +14295,15 @@
                 {
                   "type": "nrf-dfu-zip",
                   "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.1/LilyGo_T-Echo_companion_radio_usb-v1.14.1-467959c.zip",
+                  "title": "Firmware update"
+                }
+              ]
+            },
+            "v1.14.0": {
+              "files": [
+                {
+                  "type": "nrf-dfu-zip",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/LilyGo_T-Echo_companion_radio_usb-v1.14.0-9f1a3ea.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -13857,6 +14700,15 @@
                 {
                   "type": "nrf-dfu-zip",
                   "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.1/LilyGo_T-Echo-Lite_companion_radio_ble-v1.14.1-467959c.zip",
+                  "title": "Firmware update"
+                }
+              ]
+            },
+            "v1.14.0": {
+              "files": [
+                {
+                  "type": "nrf-dfu-zip",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/LilyGo_T-Echo-Lite_companion_radio_ble-v1.14.0-9f1a3ea.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -14752,6 +15604,26 @@
                 }
               ],
               "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            },
+            "v1.14.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/LilyGo_TLora_V2_1_1_6_companion_radio_ble-v1.14.0-9f1a3ea.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "v1.14.0 – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/LilyGo_TLora_V2_1_1_6_companion_radio_ble-v1.14.0-9f1a3ea-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
             }
           }
         },
@@ -14877,6 +15749,26 @@
                 {
                   "type": "flash-wipe",
                   "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.1/LilyGo_TLora_V2_1_1_6_companion_radio_usb-v1.14.1-467959c-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            },
+            "v1.14.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/LilyGo_TLora_V2_1_1_6_companion_radio_usb-v1.14.0-9f1a3ea.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "v1.14.0 – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/LilyGo_TLora_V2_1_1_6_companion_radio_usb-v1.14.0-9f1a3ea-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -15316,6 +16208,26 @@
                 }
               ],
               "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            },
+            "v1.14.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/LilyGo_T3S3_sx1262_companion_radio_ble-v1.14.0-9f1a3ea.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "v1.14.0 – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/LilyGo_T3S3_sx1262_companion_radio_ble-v1.14.0-9f1a3ea-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
             }
           }
         },
@@ -15441,6 +16353,26 @@
                 {
                   "type": "flash-wipe",
                   "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.1/LilyGo_T3S3_sx1262_companion_radio_usb-v1.14.1-467959c-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            },
+            "v1.14.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/LilyGo_T3S3_sx1262_companion_radio_usb-v1.14.0-9f1a3ea.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "v1.14.0 – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/LilyGo_T3S3_sx1262_companion_radio_usb-v1.14.0-9f1a3ea-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -15880,6 +16812,26 @@
                 }
               ],
               "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            },
+            "v1.14.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/LilyGo_T3S3_sx1276_companion_radio_ble-v1.14.0-9f1a3ea.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "v1.14.0 – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/LilyGo_T3S3_sx1276_companion_radio_ble-v1.14.0-9f1a3ea-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
             }
           }
         },
@@ -16005,6 +16957,26 @@
                 {
                   "type": "flash-wipe",
                   "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.1/LilyGo_T3S3_sx1276_companion_radio_usb-v1.14.1-467959c-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            },
+            "v1.14.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/LilyGo_T3S3_sx1276_companion_radio_usb-v1.14.0-9f1a3ea.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "v1.14.0 – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/LilyGo_T3S3_sx1276_companion_radio_usb-v1.14.0-9f1a3ea-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -16444,6 +17416,26 @@
                 }
               ],
               "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            },
+            "v1.14.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/M5Stack_Unit_C6L_companion_radio_ble-v1.14.0-9f1a3ea.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "v1.14.0 – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/M5Stack_Unit_C6L_companion_radio_ble-v1.14.0-9f1a3ea-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
             }
           }
         },
@@ -16569,6 +17561,26 @@
                 {
                   "type": "flash-wipe",
                   "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.1/M5Stack_Unit_C6L_companion_radio_usb-v1.14.1-467959c-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            },
+            "v1.14.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/M5Stack_Unit_C6L_companion_radio_usb-v1.14.0-9f1a3ea.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "v1.14.0 – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/M5Stack_Unit_C6L_companion_radio_usb-v1.14.0-9f1a3ea-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -16785,6 +17797,15 @@
                   "title": "Firmware update"
                 }
               ]
+            },
+            "v1.14.0": {
+              "files": [
+                {
+                  "type": "nrf-dfu-zip",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/Mesh_pocket_companion_radio_ble-v1.14.0-9f1a3ea.zip",
+                  "title": "Firmware update"
+                }
+              ]
             }
           }
         },
@@ -16844,6 +17865,15 @@
                 {
                   "type": "nrf-dfu-zip",
                   "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.1/Mesh_pocket_companion_radio_usb-v1.14.1-467959c.zip",
+                  "title": "Firmware update"
+                }
+              ]
+            },
+            "v1.14.0": {
+              "files": [
+                {
+                  "type": "nrf-dfu-zip",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/Mesh_pocket_companion_radio_usb-v1.14.0-9f1a3ea.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -17282,6 +18312,26 @@
                 }
               ],
               "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            },
+            "v1.14.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/Meshadventurer_sx1262_companion_radio_ble-v1.14.0-9f1a3ea.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "v1.14.0 – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/Meshadventurer_sx1262_companion_radio_ble-v1.14.0-9f1a3ea-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
             }
           }
         },
@@ -17407,6 +18457,26 @@
                 {
                   "type": "flash-wipe",
                   "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.1/Meshadventurer_sx1262_companion_radio_usb-v1.14.1-467959c-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            },
+            "v1.14.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/Meshadventurer_sx1262_companion_radio_usb-v1.14.0-9f1a3ea.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "v1.14.0 – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/Meshadventurer_sx1262_companion_radio_usb-v1.14.0-9f1a3ea-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -17846,6 +18916,26 @@
                 }
               ],
               "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            },
+            "v1.14.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/Meshadventurer_sx1268_companion_radio_ble-v1.14.0-9f1a3ea.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "v1.14.0 – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/Meshadventurer_sx1268_companion_radio_ble-v1.14.0-9f1a3ea-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
             }
           }
         },
@@ -17971,6 +19061,26 @@
                 {
                   "type": "flash-wipe",
                   "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.1/Meshadventurer_sx1268_companion_radio_usb-v1.14.1-467959c-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            },
+            "v1.14.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/Meshadventurer_sx1268_companion_radio_usb-v1.14.0-9f1a3ea.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "v1.14.0 – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/Meshadventurer_sx1268_companion_radio_usb-v1.14.0-9f1a3ea-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -18329,6 +19439,15 @@
                   "title": "Firmware update"
                 }
               ]
+            },
+            "v1.14.0": {
+              "files": [
+                {
+                  "type": "nrf-dfu-zip",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/Meshtiny_companion_radio_ble-v1.14.0-9f1a3ea.zip",
+                  "title": "Firmware update"
+                }
+              ]
             }
           }
         },
@@ -18388,6 +19507,15 @@
                 {
                   "type": "nrf-dfu-zip",
                   "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.1/Meshtiny_companion_radio_usb-v1.14.1-467959c.zip",
+                  "title": "Firmware update"
+                }
+              ]
+            },
+            "v1.14.0": {
+              "files": [
+                {
+                  "type": "nrf-dfu-zip",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/Meshtiny_companion_radio_usb-v1.14.0-9f1a3ea.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -18742,6 +19870,15 @@
                   "title": "Firmware update"
                 }
               ]
+            },
+            "v1.14.0": {
+              "files": [
+                {
+                  "type": "nrf-dfu-zip",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/Minewsemi_me25ls01_companion_radio_ble-v1.14.0-9f1a3ea.zip",
+                  "title": "Firmware update"
+                }
+              ]
             }
           }
         },
@@ -18801,6 +19938,15 @@
                 {
                   "type": "nrf-dfu-zip",
                   "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.1/Minewsemi_me25ls01_companion_radio_usb-v1.14.1-467959c.zip",
+                  "title": "Firmware update"
+                }
+              ]
+            },
+            "v1.14.0": {
+              "files": [
+                {
+                  "type": "nrf-dfu-zip",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/Minewsemi_me25ls01_companion_radio_usb-v1.14.0-9f1a3ea.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -19164,6 +20310,15 @@
                   "title": "Firmware update"
                 }
               ]
+            },
+            "v1.14.0": {
+              "files": [
+                {
+                  "type": "nrf-dfu-zip",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/Nano_G2_Ultra_companion_radio_ble-v1.14.0-9f1a3ea.zip",
+                  "title": "Firmware update"
+                }
+              ]
             }
           }
         },
@@ -19223,6 +20378,15 @@
                 {
                   "type": "nrf-dfu-zip",
                   "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.1/Nano_G2_Ultra_companion_radio_usb-v1.14.1-467959c.zip",
+                  "title": "Firmware update"
+                }
+              ]
+            },
+            "v1.14.0": {
+              "files": [
+                {
+                  "type": "nrf-dfu-zip",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/Nano_G2_Ultra_companion_radio_usb-v1.14.0-9f1a3ea.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -19561,6 +20725,15 @@
                   "title": "Firmware update"
                 }
               ]
+            },
+            "v1.14.0": {
+              "files": [
+                {
+                  "type": "uf2",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/PicoW_companion_radio_usb-v1.14.0-9f1a3ea.uf2",
+                  "title": "Firmware update"
+                }
+              ]
             }
           }
         }
@@ -19773,6 +20946,15 @@
                   "title": "Firmware update"
                 }
               ]
+            },
+            "v1.14.0": {
+              "files": [
+                {
+                  "type": "nrf-dfu-zip",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/ProMicro_companion_radio_ble-v1.14.0-9f1a3ea.zip",
+                  "title": "Firmware update"
+                }
+              ]
             }
           }
         },
@@ -19832,6 +21014,15 @@
                 {
                   "type": "nrf-dfu-zip",
                   "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.1/ProMicro_companion_radio_usb-v1.14.1-467959c.zip",
+                  "title": "Firmware update"
+                }
+              ]
+            },
+            "v1.14.0": {
+              "files": [
+                {
+                  "type": "nrf-dfu-zip",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/ProMicro_companion_radio_usb-v1.14.0-9f1a3ea.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -20240,6 +21431,15 @@
                   "title": "Firmware update"
                 }
               ]
+            },
+            "v1.14.0": {
+              "files": [
+                {
+                  "type": "uf2",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/RAK_11310_companion_radio_usb-v1.14.0-9f1a3ea.uf2",
+                  "title": "Firmware update"
+                }
+              ]
             }
           }
         }
@@ -20452,6 +21652,15 @@
                   "title": "Firmware update"
                 }
               ]
+            },
+            "v1.14.0": {
+              "files": [
+                {
+                  "type": "nrf-dfu-zip",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/RAK_3401_companion_radio_ble-v1.14.0-9f1a3ea.zip",
+                  "title": "Firmware update"
+                }
+              ]
             }
           }
         },
@@ -20511,6 +21720,15 @@
                 {
                   "type": "nrf-dfu-zip",
                   "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.1/RAK_3401_companion_radio_usb-v1.14.1-467959c.zip",
+                  "title": "Firmware update"
+                }
+              ]
+            },
+            "v1.14.0": {
+              "files": [
+                {
+                  "type": "nrf-dfu-zip",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/RAK_3401_companion_radio_usb-v1.14.0-9f1a3ea.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -20666,6 +21884,16 @@
                 {
                   "type": "flash-update",
                   "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.1/RAK_3x72_companion_radio_usb-v1.14.1-467959c.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "v1.14.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/RAK_3x72_companion_radio_usb-v1.14.0-9f1a3ea.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -20882,6 +22110,15 @@
                   "title": "Firmware update"
                 }
               ]
+            },
+            "v1.14.0": {
+              "files": [
+                {
+                  "type": "nrf-dfu-zip",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/RAK_WisMesh_Tag_companion_radio_ble-v1.14.0-9f1a3ea.zip",
+                  "title": "Firmware update"
+                }
+              ]
             }
           }
         },
@@ -20941,6 +22178,15 @@
                 {
                   "type": "nrf-dfu-zip",
                   "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.1/RAK_WisMesh_Tag_companion_radio_usb-v1.14.1-467959c.zip",
+                  "title": "Firmware update"
+                }
+              ]
+            },
+            "v1.14.0": {
+              "files": [
+                {
+                  "type": "nrf-dfu-zip",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/RAK_WisMesh_Tag_companion_radio_usb-v1.14.0-9f1a3ea.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -21379,6 +22625,26 @@
                 }
               ],
               "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            },
+            "v1.14.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/RAK_3112_companion_radio_ble-v1.14.0-9f1a3ea.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "v1.14.0 – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/RAK_3112_companion_radio_ble-v1.14.0-9f1a3ea-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
             }
           }
         },
@@ -21504,6 +22770,26 @@
                 {
                   "type": "flash-wipe",
                   "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.1/RAK_3112_companion_radio_usb-v1.14.1-467959c-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            },
+            "v1.14.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/RAK_3112_companion_radio_usb-v1.14.0-9f1a3ea.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "v1.14.0 – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/RAK_3112_companion_radio_usb-v1.14.0-9f1a3ea-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -21720,6 +23006,15 @@
                   "title": "Firmware update"
                 }
               ]
+            },
+            "v1.14.0": {
+              "files": [
+                {
+                  "type": "nrf-dfu-zip",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/RAK_4631_companion_radio_ble-v1.14.0-9f1a3ea.zip",
+                  "title": "Firmware update"
+                }
+              ]
             }
           }
         },
@@ -21779,6 +23074,15 @@
                 {
                   "type": "nrf-dfu-zip",
                   "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.1/RAK_4631_companion_radio_usb-v1.14.1-467959c.zip",
+                  "title": "Firmware update"
+                }
+              ]
+            },
+            "v1.14.0": {
+              "files": [
+                {
+                  "type": "nrf-dfu-zip",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/RAK_4631_companion_radio_usb-v1.14.0-9f1a3ea.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -21994,6 +23298,15 @@
                   "title": "Firmware update"
                 }
               ]
+            },
+            "v1.14.0": {
+              "files": [
+                {
+                  "type": "nrf-dfu-zip",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/SenseCap_Solar_companion_radio_ble-v1.14.0-9f1a3ea.zip",
+                  "title": "Firmware update"
+                }
+              ]
             }
           }
         },
@@ -22053,6 +23366,15 @@
                 {
                   "type": "nrf-dfu-zip",
                   "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.1/SenseCap_Solar_companion_radio_usb-v1.14.1-467959c.zip",
+                  "title": "Firmware update"
+                }
+              ]
+            },
+            "v1.14.0": {
+              "files": [
+                {
+                  "type": "nrf-dfu-zip",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/SenseCap_Solar_companion_radio_usb-v1.14.0-9f1a3ea.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -22491,6 +23813,26 @@
                 }
               ],
               "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            },
+            "v1.14.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/Station_G2_companion_radio_usb-v1.14.0-9f1a3ea.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "v1.14.0 – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/Station_G2_companion_radio_usb-v1.14.0-9f1a3ea-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
             }
           }
         },
@@ -22596,6 +23938,26 @@
                 {
                   "type": "flash-wipe",
                   "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.1/Station_G2_companion_radio_ble-v1.14.1-467959c-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            },
+            "v1.14.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/Station_G2_companion_radio_ble-v1.14.0-9f1a3ea.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "v1.14.0 – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/Station_G2_companion_radio_ble-v1.14.0-9f1a3ea-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -23633,6 +24995,26 @@
                 }
               ],
               "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            },
+            "v1.14.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/T_Beam_S3_Supreme_SX1262_companion_radio_ble-v1.14.0-9f1a3ea.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "v1.14.0 – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/T_Beam_S3_Supreme_SX1262_companion_radio_ble-v1.14.0-9f1a3ea-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
             }
           }
         }
@@ -24064,6 +25446,26 @@
                 {
                   "type": "flash-wipe",
                   "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.1/Tbeam_SX1262_companion_radio_ble-v1.14.1-467959c-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            },
+            "v1.14.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/Tbeam_SX1262_companion_radio_ble-v1.14.0-9f1a3ea.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "v1.14.0 – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/Tbeam_SX1262_companion_radio_ble-v1.14.0-9f1a3ea-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -24503,6 +25905,26 @@
                 }
               ],
               "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            },
+            "v1.14.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/Tbeam_SX1276_companion_radio_ble-v1.14.0-9f1a3ea.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "v1.14.0 – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/Tbeam_SX1276_companion_radio_ble-v1.14.0-9f1a3ea-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
             }
           }
         }
@@ -24715,6 +26137,15 @@
                   "title": "Firmware update"
                 }
               ]
+            },
+            "v1.14.0": {
+              "files": [
+                {
+                  "type": "nrf-dfu-zip",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/t1000e_companion_radio_ble-v1.14.0-9f1a3ea.zip",
+                  "title": "Firmware update"
+                }
+              ]
             }
           }
         },
@@ -24774,6 +26205,15 @@
                 {
                   "type": "nrf-dfu-zip",
                   "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.1/t1000e_companion_radio_usb-v1.14.1-467959c.zip",
+                  "title": "Firmware update"
+                }
+              ]
+            },
+            "v1.14.0": {
+              "files": [
+                {
+                  "type": "nrf-dfu-zip",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/t1000e_companion_radio_usb-v1.14.0-9f1a3ea.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -25143,6 +26583,15 @@
                   "title": "Firmware update"
                 }
               ]
+            },
+            "v1.14.0": {
+              "files": [
+                {
+                  "type": "nrf-dfu-zip",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/ThinkNode_M1_companion_radio_ble-v1.14.0-9f1a3ea.zip",
+                  "title": "Firmware update"
+                }
+              ]
             }
           }
         },
@@ -25202,6 +26651,15 @@
                 {
                   "type": "nrf-dfu-zip",
                   "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.1/ThinkNode_M1_companion_radio_usb-v1.14.1-467959c.zip",
+                  "title": "Firmware update"
+                }
+              ]
+            },
+            "v1.14.0": {
+              "files": [
+                {
+                  "type": "nrf-dfu-zip",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/ThinkNode_M1_companion_radio_usb-v1.14.0-9f1a3ea.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -25298,6 +26756,95 @@
                 {
                   "type": "flash-wipe",
                   "name": "https://github.com/meshcore-dev/MeshCore/releases/download/room-server-v1.16.0/ThinkNode_M2_room_server-v1.16.0-07a3ca9-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            }
+          }
+        },
+        {
+          "role": "repeater",
+          "tooltip": "App update keeps bootloader & settings. Full flash is for new or factory-reset devices.",
+          "icon": "📡",
+          "title": "Repeater",
+          "subTitle": "",
+          "version": {
+            "v1.18.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/repeater-v1.18.0/ThinkNode_M2_Repeater-v1.18.0-81dbae5.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "v1.18.0 – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/repeater-v1.18.0/ThinkNode_M2_Repeater-v1.18.0-81dbae5-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            },
+            "v1.17.1 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/repeater-v1.17.1/ThinkNode_M2_Repeater-v1.17.1-d929643.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "v1.17.1 – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/repeater-v1.17.1/ThinkNode_M2_Repeater-v1.17.1-d929643-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            },
+            "v1.17.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/repeater-v1.17.0/ThinkNode_M2_Repeater-v1.17.0-727fc05.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "v1.17.0 – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/repeater-v1.17.0/ThinkNode_M2_Repeater-v1.17.0-727fc05-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            },
+            "v1.16.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/repeater-v1.16.0/ThinkNode_M2_Repeater-v1.16.0-07a3ca9.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "v1.16.0 – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/repeater-v1.16.0/ThinkNode_M2_Repeater-v1.16.0-07a3ca9-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -25431,6 +26978,26 @@
                 }
               ],
               "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            },
+            "v1.14.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/ThinkNode_M2_companion_radio_ble-v1.14.0-9f1a3ea.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "v1.14.0 – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/ThinkNode_M2_companion_radio_ble-v1.14.0-9f1a3ea-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
             }
           }
         },
@@ -25556,6 +27123,26 @@
                 {
                   "type": "flash-wipe",
                   "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.1/ThinkNode_M2_companion_radio_usb-v1.14.1-467959c-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            },
+            "v1.14.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/ThinkNode_M2_companion_radio_usb-v1.14.0-9f1a3ea.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "v1.14.0 – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/ThinkNode_M2_companion_radio_usb-v1.14.0-9f1a3ea-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -25772,6 +27359,15 @@
                   "title": "Firmware update"
                 }
               ]
+            },
+            "v1.14.0": {
+              "files": [
+                {
+                  "type": "nrf-dfu-zip",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/ThinkNode_M3_companion_radio_ble-v1.14.0-9f1a3ea.zip",
+                  "title": "Firmware update"
+                }
+              ]
             }
           }
         },
@@ -25831,6 +27427,15 @@
                 {
                   "type": "nrf-dfu-zip",
                   "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.1/ThinkNode_M3_companion_radio_usb-v1.14.1-467959c.zip",
+                  "title": "Firmware update"
+                }
+              ]
+            },
+            "v1.14.0": {
+              "files": [
+                {
+                  "type": "nrf-dfu-zip",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/ThinkNode_M3_companion_radio_usb-v1.14.0-9f1a3ea.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -26031,6 +27636,155 @@
           }
         },
         {
+          "role": "repeater",
+          "tooltip": "App update keeps bootloader & settings. Full flash is for new or factory-reset devices.",
+          "icon": "📡",
+          "title": "Repeater",
+          "subTitle": "",
+          "version": {
+            "v1.18.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/repeater-v1.18.0/ThinkNode_M5_Repeater-v1.18.0-81dbae5.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "v1.18.0 – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/repeater-v1.18.0/ThinkNode_M5_Repeater-v1.18.0-81dbae5-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            },
+            "v1.17.1 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/repeater-v1.17.1/ThinkNode_M5_Repeater-v1.17.1-d929643.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "v1.17.1 – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/repeater-v1.17.1/ThinkNode_M5_Repeater-v1.17.1-d929643-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            },
+            "v1.17.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/repeater-v1.17.0/ThinkNode_M5_Repeater-v1.17.0-727fc05.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "v1.17.0 – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/repeater-v1.17.0/ThinkNode_M5_Repeater-v1.17.0-727fc05-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            },
+            "v1.16.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/repeater-v1.16.0/ThinkNode_M5_Repeater-v1.16.0-07a3ca9.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "v1.16.0 – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/repeater-v1.16.0/ThinkNode_M5_Repeater-v1.16.0-07a3ca9-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            },
+            "v1.15.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/repeater-v1.15.0/ThinkNode_M5_Repeater-v1.15.0-dee3e26.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "v1.15.0 – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/repeater-v1.15.0/ThinkNode_M5_Repeater-v1.15.0-dee3e26-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            },
+            "v1.14.1 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/repeater-v1.14.1/ThinkNode_M5_Repeater-v1.14.1-467959c.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "v1.14.1 – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/repeater-v1.14.1/ThinkNode_M5_Repeater-v1.14.1-467959c-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            },
+            "v1.14.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/repeater-v1.14.0/ThinkNode_M5_Repeater-v1.14.0-9f1a3ea.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "v1.14.0 – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/repeater-v1.14.0/ThinkNode_M5_Repeater-v1.14.0-9f1a3ea-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            }
+          }
+        },
+        {
           "role": "companion_radio_ble",
           "tooltip": "App update keeps bootloader & settings. Full flash is for new or factory-reset devices.",
           "icon": "📻",
@@ -26152,6 +27906,26 @@
                 {
                   "type": "flash-wipe",
                   "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.1/ThinkNode_M5_companion_radio_ble-v1.14.1-467959c-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            },
+            "v1.14.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/ThinkNode_M5_companion_radio_ble-v1.14.0-9f1a3ea.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "v1.14.0 – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/ThinkNode_M5_companion_radio_ble-v1.14.0-9f1a3ea-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -26281,6 +28055,26 @@
                 {
                   "type": "flash-wipe",
                   "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.1/ThinkNode_M5_companion_radio_usb-v1.14.1-467959c-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            },
+            "v1.14.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/ThinkNode_M5_companion_radio_usb-v1.14.0-9f1a3ea.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "v1.14.0 – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/ThinkNode_M5_companion_radio_usb-v1.14.0-9f1a3ea-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -26497,6 +28291,15 @@
                   "title": "Firmware update"
                 }
               ]
+            },
+            "v1.14.0": {
+              "files": [
+                {
+                  "type": "nrf-dfu-zip",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/ThinkNode_M6_companion_radio_ble-v1.14.0-9f1a3ea.zip",
+                  "title": "Firmware update"
+                }
+              ]
             }
           }
         },
@@ -26556,6 +28359,15 @@
                 {
                   "type": "nrf-dfu-zip",
                   "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.1/ThinkNode_M6_companion_radio_usb-v1.14.1-467959c.zip",
+                  "title": "Firmware update"
+                }
+              ]
+            },
+            "v1.14.0": {
+              "files": [
+                {
+                  "type": "nrf-dfu-zip",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/ThinkNode_M6_companion_radio_usb-v1.14.0-9f1a3ea.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -27075,6 +28887,16 @@
                 }
               ],
               "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "v1.14.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/Tiny_Relay_companion_radio_usb-v1.14.0-9f1a3ea.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
             }
           }
         }
@@ -27266,6 +29088,15 @@
                 {
                   "type": "uf2",
                   "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.16.0/waveshare_rp2040_lora_companion_radio_usb-v1.16.0-07a3ca9.uf2",
+                  "title": "Firmware update"
+                }
+              ]
+            },
+            "v1.14.0": {
+              "files": [
+                {
+                  "type": "uf2",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/waveshare_rp2040_lora_companion_radio_usb-v1.14.0-9f1a3ea.uf2",
                   "title": "Firmware update"
                 }
               ]
@@ -27605,6 +29436,15 @@
                   "title": "Firmware update"
                 }
               ]
+            },
+            "v1.14.0": {
+              "files": [
+                {
+                  "type": "uf2",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/wio_wm1110_companion_radio_ble-v1.14.0-9f1a3ea.uf2",
+                  "title": "Firmware update"
+                }
+              ]
             }
           }
         }
@@ -27761,6 +29601,16 @@
                 }
               ],
               "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "v1.14.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/wio-e5_companion_radio_usb-v1.14.0-9f1a3ea.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
             }
           }
         }
@@ -27913,6 +29763,16 @@
                 {
                   "type": "flash-update",
                   "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.1/wio-e5-mini_companion_radio_usb-v1.14.1-467959c.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "v1.14.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/wio-e5-mini_companion_radio_usb-v1.14.0-9f1a3ea.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -28129,6 +29989,15 @@
                   "title": "Firmware update"
                 }
               ]
+            },
+            "v1.14.0": {
+              "files": [
+                {
+                  "type": "nrf-dfu-zip",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/WioTrackerL1_companion_radio_ble-v1.14.0-9f1a3ea.zip",
+                  "title": "Firmware update"
+                }
+              ]
             }
           }
         },
@@ -28188,6 +30057,15 @@
                 {
                   "type": "nrf-dfu-zip",
                   "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.1/WioTrackerL1_companion_radio_usb-v1.14.1-467959c.zip",
+                  "title": "Firmware update"
+                }
+              ]
+            },
+            "v1.14.0": {
+              "files": [
+                {
+                  "type": "nrf-dfu-zip",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/WioTrackerL1_companion_radio_usb-v1.14.0-9f1a3ea.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -28334,6 +30212,15 @@
                 {
                   "type": "nrf-dfu-zip",
                   "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.1/WioTrackerL1Eink_companion_radio_ble-v1.14.1-467959c.zip",
+                  "title": "Firmware update"
+                }
+              ]
+            },
+            "v1.14.0": {
+              "files": [
+                {
+                  "type": "nrf-dfu-zip",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/WioTrackerL1Eink_companion_radio_ble-v1.14.0-9f1a3ea.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -28772,6 +30659,26 @@
                 }
               ],
               "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            },
+            "v1.14.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/Xiao_C3_companion_radio_ble-v1.14.0-9f1a3ea.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "v1.14.0 – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/Xiao_C3_companion_radio_ble-v1.14.0-9f1a3ea-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
             }
           }
         },
@@ -28897,6 +30804,26 @@
                 {
                   "type": "flash-wipe",
                   "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.1/Xiao_C3_companion_radio_usb-v1.14.1-467959c-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            },
+            "v1.14.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/Xiao_C3_companion_radio_usb-v1.14.0-9f1a3ea.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "v1.14.0 – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/Xiao_C3_companion_radio_usb-v1.14.0-9f1a3ea-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -29113,6 +31040,15 @@
                   "title": "Firmware update"
                 }
               ]
+            },
+            "v1.14.0": {
+              "files": [
+                {
+                  "type": "nrf-dfu-zip",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/Xiao_nrf52_companion_radio_ble-v1.14.0-9f1a3ea.zip",
+                  "title": "Firmware update"
+                }
+              ]
             }
           }
         },
@@ -29172,6 +31108,15 @@
                 {
                   "type": "nrf-dfu-zip",
                   "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.1/Xiao_nrf52_companion_radio_usb-v1.14.1-467959c.zip",
+                  "title": "Firmware update"
+                }
+              ]
+            },
+            "v1.14.0": {
+              "files": [
+                {
+                  "type": "nrf-dfu-zip",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/Xiao_nrf52_companion_radio_usb-v1.14.0-9f1a3ea.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -29366,6 +31311,15 @@
                 {
                   "type": "uf2",
                   "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.16.0/Xiao_rp2040_companion_radio_usb-v1.16.0-07a3ca9.uf2",
+                  "title": "Firmware update"
+                }
+              ]
+            },
+            "v1.14.0": {
+              "files": [
+                {
+                  "type": "uf2",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/Xiao_rp2040_companion_radio_usb-v1.14.0-9f1a3ea.uf2",
                   "title": "Firmware update"
                 }
               ]
@@ -30168,6 +32122,26 @@
                 }
               ],
               "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            },
+            "v1.14.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/Xiao_S3_WIO_companion_radio_ble-v1.14.0-9f1a3ea.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "v1.14.0 – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/Xiao_S3_WIO_companion_radio_ble-v1.14.0-9f1a3ea-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
             }
           }
         },
@@ -30293,6 +32267,26 @@
                 {
                   "type": "flash-wipe",
                   "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.1/Xiao_S3_WIO_companion_radio_usb-v1.14.1-467959c-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            },
+            "v1.14.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/Xiao_S3_WIO_companion_radio_usb-v1.14.0-9f1a3ea.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "v1.14.0 – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/meshcore-dev/MeshCore/releases/download/companion-v1.14.0/Xiao_S3_WIO_companion_radio_usb-v1.14.0-9f1a3ea-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
