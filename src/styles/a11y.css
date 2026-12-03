@@ -1,0 +1,155 @@
+/* Display preferences for accessibility (2026-12-03). The choices are attributes on <html>, set before first
+   paint by src/lib/a11y-prefs.js and changed on the Accessibility page (src/pages/AccessibilityPage.tsx).
+   With no choice made the page follows the operating system: reduced motion and more contrast apply when the
+   system asks for them. Loaded last (src/main.tsx). No raw colours: contrast works by pointing the muted
+   tokens at the strong ones (src/test/colourRatchet.test.ts). */
+
+/* ── Text size ──────────────────────────────────────────────────────────────────────────────────────
+   Every font size is in rem, so the browser's own font size setting counts and these steps scale it.
+   The shared shell (vendored, hash-locked) sizes its type in px: its tokens and its px sizes are
+   restated here in rem, at the same size at 100%. */
+:root[data-text-size="115"] { font-size: 115%; }
+:root[data-text-size="130"] { font-size: 130%; }
+:root[data-text-size="150"] { font-size: 150%; }
+
+:root { --fs-sm: .8125rem; --fs-md: .9375rem; --fs-lg: 1rem; --fs-xl: 1.125rem; --label-size: .75rem; }
+.brand-mark { font-size: 1.25rem; }
+.footer-mark .brand-mark { font-size: 1.125rem; }
+.brand-sub, .mega-head, .mega-eyebrow, .dd-label, .mega-ft small { font-size: .6875rem; }
+.caret { font-size: .625rem; }
+.mega-kpis span { font-size: .65625rem; }
+.mega-kpis b { font-size: 1.125rem; }
+.approw-name, .footer-title, .mega-date, .kpi-label, thead th { font-size: .75rem; }
+.footer-brand .footer-fine { font-size: var(--fs-xs, .75rem); }
+@media (max-width: 767px) { .footer-title { font-size: .6875rem; } }
+
+/* The shell moves the primary nav into the drawer below 1024px, the width the header needs at 100%. Larger
+   text needs a wider header, so the switch moves up with it: in em for the browser's own font size (a media
+   query em is the browser's default size), scaled by the chosen step for the toolbox setting. */
+@media (max-width: 63.99em) {
+  :root .primary-nav { display: none; }
+  :root .burger { display: inline-flex; }
+  :root body.drawer-open .drawer {
+    display: block; position: fixed; inset: var(--drawer-top, calc(var(--header-h) + 1px)) 0 0 0; z-index: 45;
+    overflow-y: auto; overscroll-behavior: contain; background: var(--drawer-bg); padding: 8px var(--gutter) 32px;
+  }
+}
+@media (max-width: 1177px) {
+  :root[data-text-size="115"] .primary-nav { display: none; }
+  :root[data-text-size="115"] .burger { display: inline-flex; }
+  :root[data-text-size="115"] body.drawer-open .drawer {
+    display: block; position: fixed; inset: var(--drawer-top, calc(var(--header-h) + 1px)) 0 0 0; z-index: 45;
+    overflow-y: auto; overscroll-behavior: contain; background: var(--drawer-bg); padding: 8px var(--gutter) 32px;
+  }
+}
+@media (max-width: 1331px) {
+  :root[data-text-size="130"] .primary-nav { display: none; }
+  :root[data-text-size="130"] .burger { display: inline-flex; }
+  :root[data-text-size="130"] body.drawer-open .drawer {
+    display: block; position: fixed; inset: var(--drawer-top, calc(var(--header-h) + 1px)) 0 0 0; z-index: 45;
+    overflow-y: auto; overscroll-behavior: contain; background: var(--drawer-bg); padding: 8px var(--gutter) 32px;
+  }
+}
+@media (max-width: 1535px) {
+  :root[data-text-size="150"] .primary-nav { display: none; }
+  :root[data-text-size="150"] .burger { display: inline-flex; }
+  :root[data-text-size="150"] body.drawer-open .drawer {
+    display: block; position: fixed; inset: var(--drawer-top, calc(var(--header-h) + 1px)) 0 0 0; z-index: 45;
+    overflow-y: auto; overscroll-behavior: contain; background: var(--drawer-bg); padding: 8px var(--gutter) 32px;
+  }
+}
+
+/* The footer puts its columns side by side; with larger text they wrap instead, under the brand. */
+:root[data-text-size] .footer-inner { grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); grid-auto-flow: row; }
+:root[data-text-size] .footer-brand { grid-column: 1 / -1; }
+
+/* ── Font ───────────────────────────────────────────────────────────────────────────────────────────
+   Two faces for readers who find them easier, dyslexic readers first: OpenDyslexic (weighted letter bottoms)
+   and Atkinson Hyperlegible Next (letters that look alike are drawn apart). Both SIL OFL 1.1, self-hosted
+   from the Fontsource packages (5.3.0), licences in public/fonts/. A browser fetches a face only when a page
+   uses it, so a visitor who keeps the brand font downloads nothing extra. Body text and headings switch; code and labels keep IBM Plex Mono, where columns and fixed widths matter. OpenDyslexic has Latin
+   only: other scripts fall back to IBM Plex Sans. */
+@font-face { font-family: 'OpenDyslexic'; src: url('/fonts/opendyslexic-latin-400-normal.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'OpenDyslexic'; src: url('/fonts/opendyslexic-latin-700-normal.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Atkinson Hyperlegible Next'; src: url('/fonts/atkinson-hyperlegible-next-latin-400-normal.woff2') format('woff2'); font-weight: 400; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Atkinson Hyperlegible Next'; src: url('/fonts/atkinson-hyperlegible-next-latin-ext-400-normal.woff2') format('woff2'); font-weight: 400; font-display: swap; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Atkinson Hyperlegible Next'; src: url('/fonts/atkinson-hyperlegible-next-latin-700-normal.woff2') format('woff2'); font-weight: 700; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Atkinson Hyperlegible Next'; src: url('/fonts/atkinson-hyperlegible-next-latin-ext-700-normal.woff2') format('woff2'); font-weight: 700; font-display: swap; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+:root[data-font="opendyslexic"] {
+  --font-sans: 'OpenDyslexic', 'IBM Plex Sans', 'Segoe UI', system-ui, sans-serif;
+  --font-display: var(--font-sans); --font-head: var(--font-sans);
+}
+:root[data-font="atkinson"] {
+  --font-sans: 'Atkinson Hyperlegible Next', 'IBM Plex Sans', 'Segoe UI', system-ui, sans-serif;
+  --font-display: var(--font-sans); --font-head: var(--font-sans);
+}
+
+/* ── Text spacing ───────────────────────────────────────────────────────────────────────────────────
+   Wider letters, words and lines for running text in the page and the footer, as dyslexia style guides
+   recommend. Line height and word spacing match or exceed WCAG 1.4.12; letter spacing is
+   gentler (.06em, not .12em) so headings and buttons still fit. Code keeps its own spacing. */
+:root[data-spacing="wide"] :is(main, .site-footer) { line-height: 1.8; letter-spacing: .06em; word-spacing: .16em; }
+:root[data-spacing="wide"] :is(main, .site-footer) :is(p, li, dd, td, th, label, .hint, .lead) { line-height: 1.8; }
+:root[data-spacing="wide"] main p { margin-block-end: 1em; }
+:root[data-spacing="wide"] :is(pre, code, kbd, samp) { letter-spacing: 0; word-spacing: 0; }
+
+/* ── Motion ─────────────────────────────────────────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+:root[data-motion="reduce"] *, :root[data-motion="reduce"] *::before, :root[data-motion="reduce"] *::after {
+  animation-duration: .001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: .001ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* ── Contrast ───────────────────────────────────────────────────────────────────────────────────────
+   Muted and faint text become full text colour, borders become the strong border. Works in dark and light,
+   because the tokens it points at are the mode's own. */
+:root[data-contrast="more"],
+:root[data-contrast="more"][data-theme="industrial"],
+:root[data-contrast="more"][data-theme="industrial-light"] {
+  --text-muted: var(--text); --text-faint: var(--text); --body-text: var(--text); --border: var(--border-strong);
+}
+@media (prefers-contrast: more) {
+  :root, :root[data-theme="industrial"], :root[data-theme="industrial-light"] {
+    --text-muted: var(--text); --text-faint: var(--text); --body-text: var(--text); --border: var(--border-strong);
+  }
+}
+
+/* ── Link underlines ────────────────────────────────────────────────────────────────────────────────
+   Links in the page and the footer are underlined, so they do not rely on colour alone. Links styled as
+   buttons, cards or tabs keep their own look. */
+:root[data-links="underline"] :is(main, .site-footer) a:not(.btn, .card, .tool-card, .quick-link, .mega-item, [role="tab"]) {
+  text-decoration: underline; text-decoration-thickness: from-font; text-underline-offset: .2em;
+}
+
+/* ── The Accessibility page ─────────────────────────────────────────────────────────────────────────── */
+.a11y-field { border: 0; margin: 0 0 1.25rem; padding: 0; min-width: 0; }
+.a11y-field legend { padding: 0; font-weight: var(--fw-semibold); color: var(--heading); }
+.a11y-field .hint { margin: .15rem 0 .6rem; }
+.a11y-choices { display: flex; flex-wrap: wrap; gap: .5rem; }
+.a11y-choice {
+  display: inline-flex; align-items: center; gap: .5rem; margin: 0; min-height: 44px; padding: .4rem .85rem;
+  border: 1px solid var(--border-strong); border-radius: var(--control-radius); background: var(--surface);
+  font-weight: var(--fw-medium); cursor: pointer;
+}
+.a11y-choice:hover { background: var(--surface-hover); }
+.a11y-choice:has(input:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.a11y-choice:has(input:focus-visible) { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--ring); }
+.a11y-choice input { margin: 0; accent-color: var(--accent); }
+.a11y-choice small { color: var(--text-muted); font-family: var(--font-mono); font-size: var(--fs-sm); }
+.a11y-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; }
+.a11y-actions .hint { margin: 0; }
+.a11y-list { margin: 0; padding-left: 1.2rem; line-height: 1.6; }
+/* Each font choice shows its label in its own face. */
+.a11y-face-plex { font-family: 'IBM Plex Sans', sans-serif; }
+.a11y-face-opendyslexic { font-family: 'OpenDyslexic', 'IBM Plex Sans', sans-serif; }
+.a11y-face-atkinson { font-family: 'Atkinson Hyperlegible Next', 'IBM Plex Sans', sans-serif; }

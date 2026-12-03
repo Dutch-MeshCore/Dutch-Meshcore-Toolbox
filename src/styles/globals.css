@@ -77,7 +77,7 @@ code, pre, kbd, samp {
 /* ── Section labels ── */
 .section-label,
 .section-title {
-  font-size: 11px;
+  font-size: .6875rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: .1em;
@@ -88,7 +88,7 @@ code, pre, kbd, samp {
 .mqtt-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 13px;
+  font-size: .8125rem;
   margin-top: .5rem;
 }
 
@@ -100,7 +100,7 @@ code, pre, kbd, samp {
   padding: 3px 0 6px;
   text-align: left;
   color: var(--heading-color);
-  font-size: 12px;
+  font-size: .75rem;
 }
 
 .mqtt-table td:first-child {
@@ -114,7 +114,7 @@ code, pre, kbd, samp {
   border: 1px solid var(--border);
   border-radius: 4px;
   padding: 1px 6px;
-  font-size: 12px;
+  font-size: .75rem;
   color: var(--accent-light);
 }
 
@@ -166,14 +166,14 @@ code, pre, kbd, samp {
   display: flex;
   align-items: center;
   gap: 0.3rem;
-  font-size: 13px;
+  font-size: .8125rem;
   cursor: pointer;
 }
 .custom-topic-details {
   margin-top: 8px;
 }
 .custom-topic-summary {
-  font-size: 12px;
+  font-size: .75rem;
   color: var(--muted);
   cursor: pointer;
   user-select: none;
@@ -193,7 +193,7 @@ code, pre, kbd, samp {
 }
 
 .info-strip-icon {
-  font-size: 24px;
+  font-size: 1.5rem;
   flex-shrink: 0;
 }
 
@@ -204,19 +204,19 @@ code, pre, kbd, samp {
 
 .info-strip-text strong {
   color: var(--accent-light);
-  font-size: 14px;
+  font-size: .875rem;
 }
 
 .info-strip-text p {
   color: var(--muted);
-  font-size: 12px;
+  font-size: .75rem;
   margin-top: 3px;
 }
 
 .info-strip a {
   color: var(--accent-light);
   text-decoration: none;
-  font-size: 13px;
+  font-size: .8125rem;
   font-weight: 600;
   white-space: nowrap;
 }
@@ -240,13 +240,13 @@ code, pre, kbd, samp {
 
 .firmware-panel h2 {
   color: var(--heading-color);
-  font-size: 18px;
+  font-size: 1.125rem;
   margin-bottom: 4px;
 }
 
 .firmware-panel p {
   color: var(--muted);
-  font-size: 13px;
+  font-size: .8125rem;
   line-height: 1.6;
 }
 
@@ -265,7 +265,7 @@ code, pre, kbd, samp {
 .firmware-form label span,
 .firmware-result span {
   color: var(--muted);
-  font-size: 11px;
+  font-size: .6875rem;
   font-weight: 700;
   letter-spacing: .07em;
   text-transform: uppercase;
@@ -284,7 +284,7 @@ code, pre, kbd, samp {
 .firmware-result strong {
   display: block;
   color: var(--heading-color);
-  font-size: 15px;
+  font-size: .9375rem;
   margin: 3px 0;
 }
 
@@ -313,7 +313,7 @@ code, pre, kbd, samp {
 
 .firmware-download h3 {
   color: var(--heading-color);
-  font-size: 14px;
+  font-size: .875rem;
   margin-bottom: 8px;
 }
 
@@ -321,7 +321,7 @@ code, pre, kbd, samp {
   margin: 0;
   padding-left: 18px;
   color: var(--text);
-  font-size: 13px;
+  font-size: .8125rem;
   line-height: 1.65;
 }
 
@@ -339,7 +339,7 @@ code, pre, kbd, samp {
 }
 
 .header h1 {
-  font-size: 22px;
+  font-size: 1.375rem;
   font-weight: 700;
   color: var(--heading-color);
   display: flex;
@@ -350,11 +350,11 @@ code, pre, kbd, samp {
 .header p {
   color: var(--muted);
   margin-top: 4px;
-  font-size: 13px;
+  font-size: .8125rem;
 }
 
 .header-left h1 {
-  font-size: 22px;
+  font-size: 1.375rem;
   font-weight: 700;
   color: var(--heading-color);
   display: flex;
@@ -365,7 +365,7 @@ code, pre, kbd, samp {
 .header-left p {
   color: var(--muted);
   margin-top: 4px;
-  font-size: 13px;
+  font-size: .8125rem;
 }
 
 /* ── MQTT CLI page ───────────────────────────────────────────────────────── */
@@ -391,7 +391,7 @@ code, pre, kbd, samp {
 }
 
 .fw-banner-icon {
-  font-size: 22px;
+  font-size: 1.375rem;
   flex-shrink: 0;
 }
 
@@ -402,12 +402,12 @@ code, pre, kbd, samp {
 
 .fw-banner-text strong {
   color: var(--accent-light);
-  font-size: 14px;
+  font-size: .875rem;
 }
 
 .fw-banner-text p {
   color: var(--muted);
-  font-size: 12px;
+  font-size: .75rem;
   margin-top: 2px;
 }
 
@@ -426,7 +426,7 @@ code, pre, kbd, samp {
 
 .privacy-box p {
   margin: 0;
-  font-size: 12px;
+  font-size: .75rem;
   color: var(--muted);
 }
 
@@ -465,13 +465,13 @@ code, pre, kbd, samp {
 
 .field-group label {
   color: var(--muted);
-  font-size: 12px;
+  font-size: .75rem;
   font-weight: 700;
 }
 
 .field-hint {
   color: var(--muted);
-  font-size: 11px;
+  font-size: .6875rem;
 }
 
 .field-hint a {
@@ -485,7 +485,7 @@ code, pre, kbd, samp {
   color: var(--text);
   border-radius: 6px;
   padding: 7px 10px;
-  font-size: 13px;
+  font-size: .8125rem;
   transition: border-color .15s;
   min-width: min(220px, 100%);
 }
@@ -515,7 +515,7 @@ code, pre, kbd, samp {
   color: var(--text);
   border-radius: 6px;
   padding: 6px 9px;
-  font-size: 13px;
+  font-size: .8125rem;
   transition: border-color .15s;
 }
 
@@ -549,19 +549,19 @@ code, pre, kbd, samp {
   padding: 3px 14px 3px 0;
   text-align: left;
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: .75rem;
 }
 
 .region-hint {
   margin-top: 6px;
-  font-size: 12px;
+  font-size: .75rem;
   opacity: 0.7;
 }
 
 .region-discover-msg {
   margin-top: 6px;
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: .75rem;
   color: var(--accent-light);
 }
 
@@ -610,7 +610,7 @@ code, pre, kbd, samp {
 
 .slot-badge,
 .badge {
-  font-size: 10px;
+  font-size: .625rem;
   font-weight: 700;
   padding: 2px 6px;
   border-radius: 4px;
@@ -683,7 +683,7 @@ code, pre, kbd, samp {
   display: block;
   color: var(--muted);
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: .75rem;
   margin: 8px 0 4px;
 }
 
@@ -702,7 +702,7 @@ code, pre, kbd, samp {
 .cmd-line code {
   color: var(--accent-light);
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: .75rem;
   overflow-wrap: anywhere;
 }
 
@@ -718,14 +718,14 @@ code, pre, kbd, samp {
 .cmd-block code {
   color: var(--accent-light);
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: .75rem;
   white-space: pre;
 }
 
 .btn-sm {
   min-height: 26px;
   padding: 3px 8px;
-  font-size: 11px;
+  font-size: .6875rem;
 }
 
 .btn.copied {
@@ -735,7 +735,7 @@ code, pre, kbd, samp {
 
 .empty-msg {
   color: var(--muted);
-  font-size: 13px;
+  font-size: .8125rem;
 }
 
 .help-overlay {
@@ -765,7 +765,7 @@ code, pre, kbd, samp {
 }
 
 .help-dialog-head h3 {
-  font-size: 15px;
+  font-size: .9375rem;
   color: var(--accent-light);
   margin: 0;
 }
@@ -774,7 +774,7 @@ code, pre, kbd, samp {
   background: none;
   border: none;
   color: var(--muted);
-  font-size: 20px;
+  font-size: 1.25rem;
   cursor: pointer;
   line-height: 1;
 }
@@ -786,7 +786,7 @@ code, pre, kbd, samp {
 .help-cmd-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 12px;
+  font-size: .75rem;
 }
 
 .help-cmd-table td {
@@ -848,7 +848,7 @@ code, pre, kbd, samp {
 .help-field-list dd {
   margin: 0;
   color: var(--muted);
-  font-size: 13px;
+  font-size: .8125rem;
   line-height: 1.5;
 }
 /* ── Stats ─────────────────────────────────────────────────────────────────── */
@@ -871,13 +871,13 @@ code, pre, kbd, samp {
 }
 
 .stat-value {
-  font-size: 22px;
+  font-size: 1.375rem;
   font-weight: 700;
   color: var(--accent-light);
 }
 
 .stat-label {
-  font-size: 11px;
+  font-size: .6875rem;
   color: var(--muted);
   text-transform: uppercase;
   letter-spacing: .05em;
@@ -924,7 +924,7 @@ textarea {
   color: var(--text);
   border-radius: 6px;
   padding: 7px 10px;
-  font-size: 13px;
+  font-size: .8125rem;
   transition: border-color .15s;
 }
 
@@ -996,7 +996,7 @@ select option {
 }
 
 .toggle-label {
-  font-size: 13px;
+  font-size: .8125rem;
 }
 
 .input-wrap {
@@ -1007,7 +1007,7 @@ select option {
 }
 
 .input-wrap label {
-  font-size: 13px;
+  font-size: .8125rem;
   color: var(--text);
 }
 
@@ -1040,7 +1040,7 @@ select option {
   border: none;
   color: var(--accent-light);
   cursor: pointer;
-  font-size: 12px;
+  font-size: .75rem;
   padding: 0 2px;
   text-decoration: underline;
   text-underline-offset: 2px;
@@ -1093,7 +1093,7 @@ select option {
   color: var(--muted);
   border-radius: 6px;
   padding: 4px 9px;
-  font-size: 13px;
+  font-size: .8125rem;
   font-weight: 600;
   cursor: pointer;
   transition: border-color .15s, color .15s;
@@ -1116,12 +1116,12 @@ select option {
   align-items: center;
   margin-bottom: 10px;
   color: var(--muted);
-  font-size: 12px;
+  font-size: .75rem;
   gap: 8px;
 }
 
 .local-edits-note {
-  font-size: 12px;
+  font-size: .75rem;
   color: var(--yellow);
   display: flex;
   align-items: center;
@@ -1145,13 +1145,13 @@ select option {
 .list-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 13px;
+  font-size: .8125rem;
 }
 
 .list-table th {
   background: var(--surf2);
   color: var(--muted);
-  font-size: 11px;
+  font-size: .6875rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: .05em;
@@ -1204,7 +1204,7 @@ select option {
 
 .lt-key {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: .6875rem;
   color: var(--muted);
   white-space: nowrap;
   cursor: pointer;
@@ -1216,17 +1216,17 @@ select option {
 
 .lt-cat {
   color: var(--accent-light);
-  font-size: 12px;
+  font-size: .75rem;
 }
 
 .lt-region {
   color: var(--text);
-  font-size: 12px;
+  font-size: .75rem;
 }
 
 .lt-scope {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: .6875rem;
   color: var(--scope-color);
 }
 
@@ -1253,7 +1253,7 @@ select option {
 }
 
 .lt-flags {
-  font-size: 12px;
+  font-size: .75rem;
   display: flex;
   gap: 4px;
   white-space: nowrap;
@@ -1267,11 +1267,11 @@ select option {
 
 .lt-country {
   color: var(--muted);
-  font-size: 12px;
+  font-size: .75rem;
 }
 
 .lt-date {
-  font-size: 11px;
+  font-size: .6875rem;
   color: var(--muted);
   white-space: nowrap;
 }
@@ -1284,14 +1284,14 @@ select option {
   margin-top: 4px;
 }
 .cd-item {
-  font-size: 11px;
+  font-size: .6875rem;
   color: var(--muted);
   display: flex;
   gap: 4px;
 }
 .cd-label {
   color: var(--text-faint);
-  font-size: 10px;
+  font-size: .625rem;
   text-transform: uppercase;
   letter-spacing: .04em;
   align-self: center;
@@ -1313,7 +1313,7 @@ select option {
 
 .list-table th.sort-asc::after {
   content: ' ▲';
-  font-size: 9px;
+  font-size: .5625rem;
 }
 
 .list-table th.sort-desc {
@@ -1322,7 +1322,7 @@ select option {
 
 .list-table th.sort-desc::after {
   content: ' ▼';
-  font-size: 9px;
+  font-size: .5625rem;
 }
 
 /* ── Card ──────────────────────────────────────────────────────────────────── */
@@ -1391,7 +1391,7 @@ select option {
 }
 
 .channel-name {
-  font-size: 15px;
+  font-size: .9375rem;
   font-weight: 700;
   color: var(--heading-color);
   font-family: var(--font-mono);
@@ -1406,7 +1406,7 @@ select option {
 .hex-key {
   cursor: pointer;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: .6875rem;
   color: var(--muted);
   margin-bottom: 8px;
   word-break: break-all;
@@ -1424,7 +1424,7 @@ select option {
 }
 
 .badge {
-  font-size: 10px;
+  font-size: .625rem;
   font-weight: 700;
   padding: 2px 6px;
   border-radius: 4px;
@@ -1454,7 +1454,7 @@ select option {
   display: grid;
   grid-template-columns: auto 1fr;
   gap: 3px 10px;
-  font-size: 12px;
+  font-size: .75rem;
 }
 
 .mk {
@@ -1477,7 +1477,7 @@ select option {
   color: var(--scope-color);
   border: 1px solid var(--scope-border);
   border-radius: 4px;
-  font-size: 11px;
+  font-size: .6875rem;
   font-family: var(--font-mono);
   padding: 1px 6px;
   margin: 2px 2px 0 0;
@@ -1494,12 +1494,12 @@ select option {
   background: var(--tag-bg);
   color: var(--muted);
   border-radius: 4px;
-  font-size: 11px;
+  font-size: .6875rem;
   padding: 1px 6px;
 }
 
 .notes-text {
-  font-size: 12px;
+  font-size: .75rem;
   color: var(--muted);
   margin-top: 6px;
   font-style: italic;
@@ -1520,7 +1520,7 @@ select option {
   flex-wrap: wrap;
   align-items: center;
   gap: 4px 10px;
-  font-size: 12px;
+  font-size: .75rem;
 }
 
 .card-countries {
@@ -1531,7 +1531,7 @@ select option {
 
 .cc {
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: .625rem;
   font-weight: 600;
   letter-spacing: .04em;
   padding: 1px 5px;
@@ -1564,13 +1564,13 @@ select option {
 
 /* Details modal: scopes grouped per country */
 .scope-reach {
-  font-size: 12px;
+  font-size: .75rem;
   color: var(--muted);
 }
 
 .scope-filter {
   width: 100%;
-  font-size: 12px;
+  font-size: .75rem;
   padding: 5px 8px;
   border-radius: 6px;
   border: 1px solid var(--border);
@@ -1591,7 +1591,7 @@ select option {
   justify-content: space-between;
   gap: 8px;
   cursor: pointer;
-  font-size: 12px;
+  font-size: .75rem;
   color: var(--text);
   padding: 3px 0;
 }
@@ -1599,7 +1599,7 @@ select option {
 .scope-group-count {
   color: var(--muted);
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: .6875rem;
 }
 
 .scope-group .scopes-row {
@@ -1614,7 +1614,7 @@ select option {
 }
 
 .act {
-  font-size: 11px;
+  font-size: .6875rem;
   padding: 4px 9px;
   background: var(--act-bg);
   border: 1px solid var(--border);
@@ -1651,7 +1651,7 @@ select option {
 }
 
 .empty h3 {
-  font-size: 18px;
+  font-size: 1.125rem;
   margin-bottom: 8px;
   color: var(--text);
 }
@@ -1694,14 +1694,14 @@ select option {
 }
 
 .modal-head h2 {
-  font-size: 16px;
+  font-size: 1rem;
   font-weight: 700;
   color: var(--heading-color);
 }
 
 .modal-head .channel-sub {
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: .8125rem;
   color: var(--accent-light);
   margin-top: 2px;
 }
@@ -1710,7 +1710,7 @@ select option {
   background: none;
   border: none;
   color: var(--muted);
-  font-size: 20px;
+  font-size: 1.25rem;
   cursor: pointer;
   padding: 2px 6px;
   border-radius: 4px;
@@ -1747,7 +1747,7 @@ select option {
 }
 
 .form-row label {
-  font-size: 12px;
+  font-size: .75rem;
   color: var(--muted);
   font-weight: 600;
   text-transform: uppercase;
@@ -1768,7 +1768,7 @@ select option {
 }
 
 .form-hint {
-  font-size: 11px;
+  font-size: .6875rem;
   color: var(--muted);
   margin-top: 2px;
 }
@@ -1783,7 +1783,7 @@ select option {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 13px;
+  font-size: .8125rem;
 }
 
 .checkbox-row input[type=checkbox] {
@@ -1810,7 +1810,7 @@ select option {
   border: 1px solid var(--border);
   border-radius: var(--r);
   padding: 10px 16px;
-  font-size: 13px;
+  font-size: .8125rem;
   box-shadow: var(--menu-shadow);
   opacity: 0;
   transform: translateY(8px);
@@ -1838,7 +1838,7 @@ select option {
   border-radius: var(--r);
   padding: 10px 16px;
   margin-bottom: 16px;
-  font-size: 13px;
+  font-size: .8125rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1868,7 +1868,7 @@ select option {
   background: var(--code-bg);
   padding: 2px 7px;
   border-radius: 4px;
-  font-size: 12px;
+  font-size: .75rem;
   font-family: var(--font-mono);
 }
 
@@ -1909,7 +1909,7 @@ select option {
 
 /* ── Local edits note ──────────────────────────────────────────────────────── */
 .local-edits-note {
-  font-size: 12px;
+  font-size: .75rem;
   color: var(--yellow);
   display: flex;
   align-items: center;
@@ -1964,7 +1964,7 @@ select option {
 
 .note h4 {
   margin: 0;
-  font-size: 14px;
+  font-size: .875rem;
   font-weight: 700;
 }
 
@@ -1972,7 +1972,7 @@ select option {
   margin: .45rem 0 0 0;
   color: var(--body-text);
   line-height: 1.6;
-  font-size: 13px;
+  font-size: .8125rem;
 }
 
 .note a {
@@ -2003,7 +2003,7 @@ select option {
   text-decoration: none;
   border-radius: 999px;
   padding: 6px 12px;
-  font-size: 12px;
+  font-size: .75rem;
   transition: all .15s ease;
 }
 
@@ -2035,7 +2035,7 @@ select option {
   display: flex;
   flex-direction: column;
   margin: 0 0 0.6rem 0;
-  font-size: 13px;
+  font-size: .8125rem;
   font-weight: 700;
   color: var(--accent-light);
 }
@@ -2053,14 +2053,14 @@ select option {
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 12px;
+  font-size: .75rem;
   line-height: 1.5;
 }
 
 .insights-rank {
   flex-shrink: 0;
   width: 16px;
-  font-size: 11px;
+  font-size: .6875rem;
   color: var(--muted);
   font-weight: 700;
   text-align: right;
@@ -2073,19 +2073,19 @@ select option {
   white-space: nowrap;
   color: var(--text);
   font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-size: .7188rem;
 }
 
 .insights-value {
   flex-shrink: 0;
-  font-size: 11px;
+  font-size: .6875rem;
   color: var(--muted);
   text-align: right;
   white-space: nowrap;
 }
 
 .insights-empty {
-  font-size: 12px;
+  font-size: .75rem;
   color: var(--muted);
   margin: 0;
 }
@@ -2101,7 +2101,7 @@ select option {
   border-radius: 999px;
   background: var(--primary);
   color: var(--primary-ink);
-  font-size: 22px;
+  font-size: 1.375rem;
   font-weight: 700;
   cursor: pointer;
   display: flex;
@@ -2169,7 +2169,7 @@ select option {
   flex-wrap: wrap;
 }
 .mcmqtt-version-label {
-  font-size: 13px;
+  font-size: .8125rem;
   font-weight: 600;
   color: var(--muted);
   white-space: nowrap;
@@ -2397,7 +2397,7 @@ select option {
 }
 
 .keygen-field > label {
-  font-size: 13px;
+  font-size: .8125rem;
   font-weight: 600;
   color: var(--text);
 }
@@ -2411,7 +2411,7 @@ select option {
 
 .keygen-input {
   font-family: var(--font-mono, monospace);
-  font-size: 18px;
+  font-size: 1.125rem;
   letter-spacing: 2px;
   text-transform: uppercase;
   width: 160px;
@@ -2427,18 +2427,18 @@ select option {
 }
 
 .keygen-difficulty {
-  font-size: 13px;
+  font-size: .8125rem;
   font-weight: 600;
 }
 
 .keygen-hint {
-  font-size: 12px;
+  font-size: .75rem;
   color: var(--muted);
   margin: 0;
 }
 
 .keygen-warn {
-  font-size: 12px;
+  font-size: .75rem;
   color: var(--warning);
   margin: 0;
 }
@@ -2473,7 +2473,7 @@ select option {
   display: flex;
   flex-wrap: wrap;
   gap: 16px;
-  font-size: 13px;
+  font-size: .8125rem;
   color: var(--muted);
 }
 
@@ -2489,14 +2489,14 @@ select option {
 
 .keygen-result h3 {
   margin: 0;
-  font-size: 16px;
+  font-size: 1rem;
   color: var(--success);
 }
 
 .keygen-result-stats {
   display: flex;
   gap: 16px;
-  font-size: 12px;
+  font-size: .75rem;
   color: var(--muted);
 }
 
@@ -2507,7 +2507,7 @@ select option {
 }
 
 .keygen-key-block > label {
-  font-size: 12px;
+  font-size: .75rem;
   font-weight: 600;
   color: var(--muted);
   text-transform: uppercase;
@@ -2523,7 +2523,7 @@ select option {
 
 .keygen-key {
   font-family: var(--font-mono, monospace);
-  font-size: 12px;
+  font-size: .75rem;
   letter-spacing: 1px;
   background: var(--bg);
   border: 1px solid var(--border);
@@ -2540,7 +2540,7 @@ select option {
 
 .keygen-copy-btn {
   flex-shrink: 0;
-  font-size: 12px;
+  font-size: .75rem;
   padding: 6px 10px;
 }
 
@@ -2551,7 +2551,7 @@ select option {
 }
 
 .keygen-validation {
-  font-size: 12px;
+  font-size: .75rem;
   color: var(--success);
   margin: 0;
 }
@@ -2561,7 +2561,7 @@ select option {
   align-items: center;
   gap: 8px;
   cursor: pointer;
-  font-size: 14px;
+  font-size: .875rem;
   font-weight: 600;
   color: var(--text);
 }
@@ -2580,7 +2580,7 @@ select option {
 }
 
 .keygen-faq h2 {
-  font-size: 18px;
+  font-size: 1.125rem;
   margin-bottom: 12px;
   color: var(--text);
 }
@@ -2601,7 +2601,7 @@ select option {
   background: var(--surf);
   border: none;
   cursor: pointer;
-  font-size: 14px;
+  font-size: .875rem;
   font-weight: 600;
   color: var(--text);
   text-align: left;
@@ -2613,14 +2613,14 @@ select option {
 }
 
 .keygen-faq-arrow {
-  font-size: 10px;
+  font-size: .625rem;
   color: var(--muted);
   flex-shrink: 0;
 }
 
 .keygen-faq-body {
   padding: 12px 16px;
-  font-size: 13px;
+  font-size: .8125rem;
   color: var(--muted);
   border-top: 1px solid var(--border);
   background: var(--bg);
@@ -2635,7 +2635,7 @@ select option {
 .keygen-perf-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 13px;
+  font-size: .8125rem;
   margin-top: 8px;
 }
 
@@ -2688,14 +2688,14 @@ select option {
 
 .keygen-modal-head h3 {
   margin: 0;
-  font-size: 16px;
+  font-size: 1rem;
   color: var(--text);
 }
 
 .keygen-modal-close {
   background: none;
   border: none;
-  font-size: 22px;
+  font-size: 1.375rem;
   cursor: pointer;
   color: var(--muted);
   line-height: 1;
@@ -2712,7 +2712,7 @@ select option {
 }
 
 .keygen-import-section h4 {
-  font-size: 14px;
+  font-size: .875rem;
   margin: 0 0 8px;
   color: var(--text);
 }
@@ -2720,7 +2720,7 @@ select option {
 .keygen-import-section ol {
   padding-left: 18px;
   margin: 0;
-  font-size: 13px;
+  font-size: .8125rem;
   color: var(--muted);
 }
 
@@ -2736,7 +2736,7 @@ select option {
   border: 1px solid var(--border);
   border-radius: 4px;
   padding: 1px 5px;
-  font-size: 12px;
+  font-size: .75rem;
 }
 
 /* ── Local-edited card highlight ──────────────────────────────────────────── */
@@ -2745,7 +2745,7 @@ select option {
   border: 1px solid color-mix(in srgb, var(--warning) 35%, transparent);
   border-radius: 6px;
   padding: 8px 12px;
-  font-size: 12px;
+  font-size: .75rem;
   color: var(--yellow);
 }
 
@@ -2761,7 +2761,7 @@ select option {
   }
 
   .stat-value {
-    font-size: 18px;
+    font-size: 1.125rem;
   }
 
   .grid {
@@ -2798,7 +2798,7 @@ select option {
     bottom: 16px;
     width: 42px;
     height: 42px;
-    font-size: 20px;
+    font-size: 1.25rem;
   }
 }
 
@@ -2830,8 +2830,8 @@ select option {
   flex-direction: column;
   gap: 10px;
 }
-.note h4 { font-size: 14px; font-weight: 700 }
-.note p { margin-top: 6px; font-size: 13px; color: var(--body-text) }
+.note h4 { font-size: .875rem; font-weight: 700 }
+.note p { margin-top: 6px; font-size: .8125rem; color: var(--body-text) }
 .note pre {
   margin-top: 6px;
   background: var(--bg);
@@ -2839,7 +2839,7 @@ select option {
   border-radius: 6px;
   padding: 8px 12px;
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: .75rem;
   color: var(--accent-light);
 }
 .how-to-intro {
@@ -2848,7 +2848,7 @@ select option {
   background: var(--surf);
   border: 1px solid var(--border);
   border-radius: var(--r);
-  font-size: 14px;
+  font-size: .875rem;
   line-height: 1.7;
 }
 .stats-bar-wrap {
@@ -2874,7 +2874,7 @@ select option {
   color: var(--muted);
   border-radius: 6px;
   padding: 5px 10px;
-  font-size: 13px;
+  font-size: .8125rem;
   cursor: pointer;
   transition: border-color .15s, color .15s, background .15s;
   min-width: 32px;
@@ -2883,14 +2883,14 @@ select option {
 .pg-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--text) }
 .pg-btn.active { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 700 }
 .pg-btn:disabled { opacity: .35; cursor: default }
-.pg-ellipsis { color: var(--muted); padding: 0 4px; font-size: 13px }
+.pg-ellipsis { color: var(--muted); padding: 0 4px; font-size: .8125rem }
 
 /* ── Channel info modal ──────────────────────────────────────────────────────── */
 .info-row {
   display: flex;
   align-items: baseline;
   gap: 10px;
-  font-size: 13px;
+  font-size: .8125rem;
   line-height: 1.5;
 }
 .info-row--block {
@@ -2900,7 +2900,7 @@ select option {
 .info-label {
   flex-shrink: 0;
   width: 88px;
-  font-size: 11px;
+  font-size: .6875rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: .04em;
@@ -2925,7 +2925,7 @@ select option {
   margin-bottom: 40px;
 }
 .brokers-section-title {
-  font-size: 16px;
+  font-size: 1rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: .06em;
@@ -2950,7 +2950,7 @@ select option {
   opacity: .65;
 }
 .broker-card-icon {
-  font-size: 28px;
+  font-size: 1.75rem;
   line-height: 1;
   flex-shrink: 0;
   margin-top: 2px;
@@ -2980,11 +2980,11 @@ select option {
 }
 .broker-card-name {
   font-weight: 700;
-  font-size: 16px;
+  font-size: 1rem;
   color: var(--text);
 }
 .broker-type-badge {
-  font-size: 11px;
+  font-size: .6875rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: .06em;
@@ -3000,7 +3000,7 @@ select option {
   border-color: color-mix(in srgb, var(--text) 12%, transparent);
 }
 .broker-card-desc {
-  font-size: 13px;
+  font-size: .8125rem;
   color: var(--muted);
   line-height: 1.55;
   margin: 0 0 12px;
@@ -3015,7 +3015,7 @@ select option {
 }
 .broker-visit-btn {
   display: inline-block;
-  font-size: 13px;
+  font-size: .8125rem;
   font-weight: 600;
   color: var(--accent-light);
   text-decoration: none;
@@ -3031,12 +3031,12 @@ select option {
   color: var(--text);
 }
 .brokers-private-note {
-  font-size: 13px;
+  font-size: .8125rem;
   color: var(--muted);
   margin: 0 0 16px;
 }
 .brokers-data-note {
-  font-size: 13px;
+  font-size: .8125rem;
   color: var(--muted);
   padding: 14px 16px;
   border: 1px solid var(--border);
@@ -3086,7 +3086,7 @@ select option {
   min-width: 0;
   resize: vertical;
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: .75rem;
   background: var(--input-bg);
   color: var(--text);
   border: 1px solid var(--border);

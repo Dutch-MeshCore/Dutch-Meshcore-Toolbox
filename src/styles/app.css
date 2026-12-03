@@ -156,7 +156,7 @@ main:focus-visible {
 
 /* The shell's display-size h1 is for a page-head; a legacy page title without its own size stays compact. */
 :where(.page, .device-page) h1 {
-  font-size: 22px;
+  font-size: 1.375rem;
   font-weight: 700;
   line-height: 1.25;
   letter-spacing: 0;

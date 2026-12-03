@@ -15,6 +15,7 @@ import UsbConfigPage from './pages/UsbConfigPage'
 import ChangelogPage from './pages/ChangelogPage'
 import CliWikiPage from './pages/CliWikiPage'
 import GettingStartedPage from './pages/GettingStartedPage'
+import AccessibilityPage from './pages/AccessibilityPage'
 
 /** Every page renders inside the shared DMC shell (header, drawer, main, footer). */
 export function AppRoutes() {
@@ -35,6 +36,7 @@ export function AppRoutes() {
         <Route path="/changelog" element={<ChangelogPage />} />
         <Route path="/cli-wiki" element={<CliWikiPage />} />
         <Route path="/getting-started" element={<GettingStartedPage />} />
+        <Route path="/accessibility" element={<AccessibilityPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>

@@ -12,6 +12,8 @@ import './styles/app.css'
 import './styles/pages.css'
 import './styles/globals.css'
 import './styles/devices.css'
+// Display preferences for accessibility (text size, motion, contrast, links): last, so it wins.
+import './styles/a11y.css'
 import 'leaflet/dist/leaflet.css'
 import App from './App'
 

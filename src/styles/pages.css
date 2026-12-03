@@ -336,18 +336,6 @@
   border-top: 1px solid var(--border);
 }
 
-/* ── Motion ──────────────────────────────────────────────────────────────────────────────────────── */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: .001ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: .001ms !important;
-    scroll-behavior: auto !important;
-  }
-}
-
 /* ── Small helpers that replace inline style attributes ──────────────────────────────────────────── */
 .mt-4 { margin-top: .4rem; }
 .mt-5 { margin-top: .5rem; }
@@ -389,8 +377,8 @@
 .region-indent { margin-left: 18px; }
 .kv-table { width: 100%; font-size: .85rem; border-collapse: collapse; }
 .kv-label { color: var(--text-muted); padding: .2rem .5rem; }
-.results-label { font-size: 12px; color: var(--text-muted); }
-.results-select { min-width: 0; padding: 3px 6px; font-size: 12px; }
+.results-label { font-size: .75rem; color: var(--text-muted); }
+.results-select { min-width: 0; padding: 3px 6px; font-size: .75rem; }
 .connect-hint { margin-top: .75rem; max-width: 36rem; }
 
 /* ── Keyboard focus ──────────────────────────────────────────────────────────────────────────────── */

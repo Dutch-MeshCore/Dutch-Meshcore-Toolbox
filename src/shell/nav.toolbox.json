@@ -187,6 +187,12 @@
     }
   ],
   "apps": {},
+  "extra": [
+    {
+      "id": "site-a11y", "page": "accessibility", "href": "#/accessibility",
+      "label": { "nl": "Toegankelijkheid", "en": "Accessibility", "de": "Barrierefreiheit" }
+    }
+  ],
   "footer": [
     {
       "title": { "nl": "Firmware", "en": "Firmware", "de": "Firmware" },
@@ -199,6 +205,10 @@
     {
       "title": { "nl": "Community", "en": "Community", "de": "Community" },
       "items": ["con-projects", "con-triangulator", "com-discord", "com-github", "com-meshwiki", "com-site"]
+    },
+    {
+      "title": { "nl": "Deze site", "en": "This site", "de": "Diese Seite" },
+      "items": ["site-a11y"]
     }
   ]
 }
