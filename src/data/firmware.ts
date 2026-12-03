@@ -22,8 +22,8 @@ export const FIRMWARE = {
    * it or keep it, and move this up.
    */
   reviewedUpTo: {
-    value: '1.18.0',
+    value: '1.19.0',
     source: 'https://github.com/meshcore-dev/MeshCore/releases',
-    lastChecked: '2026-12-01',
+    lastChecked: '2026-12-03',
   },
 } as const satisfies Record<string, Fact<string>>
