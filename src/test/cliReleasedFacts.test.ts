@@ -85,7 +85,8 @@ describe('CLI registry against the released firmware', () => {
       expect(localizedDesc(find('meshcore', 'set fan.hi '), lang)).toMatch(/(Default|Standaard|Standard) 36\./)
       expect(localizedDesc(find('dmc-mqtt', 'set mqtt1.token '), lang)).not.toMatch(/JWT/)
       expect(localizedDesc(find('dmc-comp-obs', 'set tz.offset '), lang)).toContain('5.5')
-      expect(localizedDesc(find('meshcore', 'set tz.offset '), lang)).not.toContain('5.5')
+      // Stock MeshCore truncated it to whole hours until v1.19.0 (7a0fde291, tz_offset as float).
+      expect(localizedDesc(find('meshcore', 'set tz.offset '), lang)).toContain('v1.19.0')
     }
   })
 

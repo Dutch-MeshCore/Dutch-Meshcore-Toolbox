@@ -89,6 +89,8 @@ describe('companion detection', () => {
     expect(COMPANION_VARS).toContain('radio')
     expect(COMPANION_VARS).not.toContain('guest.password')
     expect(COMPANION_VARS).not.toContain('advert.interval')
+    // companion-v1.19.0 MyMesh.cpp answers get/set adc.multiplier like CommonCLI.
+    expect(COMPANION_VARS).toContain('adc.multiplier')
   })
 })
 

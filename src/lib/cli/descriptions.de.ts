@@ -355,7 +355,7 @@ export const CLI_DESC_DE: Record<string, string> = {
   "set cad ": "Channel Activity Detection ein- oder ausschalten: on|off. Mit CAD wartet das Funkmodul, solange eine andere Übertragung läuft.",
   "set pin ": "Die BLE-Kopplungs-PIN einstellen (6 Ziffern). Antwortet mit der neuen PIN.",
   "get tz.offset": "Den UTC-Offset in Stunden anzeigen.",
-  "set tz.offset ": "Den UTC-Offset in ganzen Stunden einstellen (-12 bis +14).",
+  "set tz.offset ": "Den UTC-Offset in Stunden einstellen (-12 bis +14). Ab v1.19.0 sind Bruchteile erlaubt (z. B. 5.5); v1.18 speichert ganze Stunden.",
   "set wifi.clear": "WiFi-SSID und Passwort vergessen (neu starten, um anzuwenden).",
   "get wifi.enabled": "Anzeigen, ob WiFi aktiviert ist (1/0).",
   "set wifi.enabled ": "WiFi ein- oder ausschalten: 1|0 (neu starten, um anzuwenden).",

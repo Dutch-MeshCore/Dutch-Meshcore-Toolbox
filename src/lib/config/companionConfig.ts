@@ -10,11 +10,14 @@ import type { ReplyStyle } from './serialReply'
 /**
  * The USB Setup variables a companion can answer. Settings a build lacks (meshcomod
  * has no cad, int.thresh, agc.reset.interval, txdelay or direct.txdelay) answer
- * "Error: unsupported" and are skipped like on any other firmware.
+ * "Error: unsupported" and are skipped like on any other firmware. The ADC multiplier
+ * came to the stock companion in v1.19.0 (the DMC companions had it in v1.18.0.1);
+ * older companions do not answer it, so the field stays hidden there.
  */
 export const COMPANION_VARS: readonly (keyof DeviceVars)[] = [
   'name', 'radio', 'tx', 'af', 'rxdelay', 'txdelay', 'direct.txdelay',
   'int.thresh', 'agc.reset.interval', 'multi.acks', 'path.hash.mode', 'cad', 'radio.rxgain',
+  'adc.multiplier',
 ]
 
 /** The server CLI marks replies with `  -> `; only the companion console answers without it. */

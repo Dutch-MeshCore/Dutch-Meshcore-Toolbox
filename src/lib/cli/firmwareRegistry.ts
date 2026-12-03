@@ -246,7 +246,7 @@ const MESHCORE_V118_COMMANDS: CliCommand[] = [
   // USB serial, or as remote CLI from a contact allowed to use it.
   { cmd: 'set pin ',       category: 'security', deviceTypes: ['companion'], placeholder: 'set pin ', desc: 'Set the BLE pairing PIN (6 digits). Replies with the new PIN.', sinceVersion: 'v1.18' },
   { cmd: 'get tz.offset',  category: 'timezone', deviceTypes: ['companion'],                          desc: 'Show the UTC offset in hours.', sinceVersion: 'v1.18' },
-  { cmd: 'set tz.offset ', category: 'timezone', deviceTypes: ['companion'], placeholder: 'set tz.offset ', desc: 'Set the UTC offset in whole hours (-12 to +14).', sinceVersion: 'v1.18' },
+  { cmd: 'set tz.offset ', category: 'timezone', deviceTypes: ['companion'], placeholder: 'set tz.offset ', desc: 'Set the UTC offset in hours (-12 to +14). Since v1.19.0 fractions are allowed (e.g. 5.5); v1.18 keeps whole hours.', sinceVersion: 'v1.18' },
 
   // WiFi: the server roles have no runtime WiFi CLI in official MeshCore (build-time
   // `#ifdef WIFI_SSID` only; the DMC observer set below adds one). Since v1.18 WiFi companion

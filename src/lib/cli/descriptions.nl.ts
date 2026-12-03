@@ -356,7 +356,7 @@ export const CLI_DESC_NL: Record<string, string> = {
   "set cad ": "Zet channel activity detection aan of uit: on|off. Met CAD aan wacht de radio zolang een andere uitzending bezig is.",
   "set pin ": "Stel de BLE-koppelpincode in (6 cijfers). Antwoordt met de nieuwe pincode.",
   "get tz.offset": "Toon de UTC-offset in uren.",
-  "set tz.offset ": "Stel de UTC-offset in hele uren in (-12 tot +14).",
+  "set tz.offset ": "Stel de UTC-offset in uren in (-12 tot +14). Vanaf v1.19.0 mogen breuken (bijv. 5.5); v1.18 bewaart hele uren.",
   "set wifi.clear": "Vergeet de WiFi-SSID en het wachtwoord (herstart om toe te passen).",
   "get wifi.enabled": "Toon of WiFi is ingeschakeld (1/0).",
   "set wifi.enabled ": "Schakel WiFi in of uit: 1|0 (herstart om toe te passen).",
