@@ -145,7 +145,7 @@ describe('v1.17 region-gating / region-list / filter-interval registry entries',
   })
 })
 
-describe('v1.18 companion CLI', () => {
+describe('official companion CLI', () => {
   const companion = getCommandsForContext('meshcore', FW_DEVICE_TYPES.companion.id)
   const has = (cmd: string) => companion.some(c => c.cmd === cmd)
 
@@ -155,8 +155,17 @@ describe('v1.18 companion CLI', () => {
     }
   })
 
+  // examples/companion_radio/MyMesh.cpp at companion-v1.19.0: handleCommand passes to CommonGpsPrefs.
+  it('lists what the v1.19.0 companion added, tagged v1.19.0', () => {
+    for (const cmd of ['gps', 'gps diag', 'gps fix', 'gps once', 'gps period ', 'gps guard', 'set adc.multiplier ', 'set ble.name ', 'get buzzer', 'set ui.show_clock ', 'set ui.gps_action ']) {
+      const c = companion.find(x => x.cmd === cmd)
+      expect(c, cmd).toBeDefined()
+      expect(c!.deviceTypes === 'all' || c!.sinceVersion === 'v1.19.0', cmd).toBe(true)
+    }
+  })
+
   it('leaves out commands only the server CLI handles', () => {
-    for (const cmd of ['clock', 'advert', 'region put ', 'gps diag', 'set repeat on', 'start ota', 'set freq ']) {
+    for (const cmd of ['clock', 'advert', 'region put ', 'gps setloc', 'gps advert', 'set advert.loc ', 'set repeat on', 'start ota', 'set freq ', 'get mac']) {
       expect(has(cmd), cmd).toBe(false)
     }
   })

@@ -97,10 +97,47 @@ describe('CLI registry against the released firmware', () => {
   it('lists released commands the registry used to miss', () => {
     expect(on('meshcore', 'roomserver', 'room.post ')).toBe(true)
     expect(has('dmc-repeater', 'set advert.loc ')).toBe(true)
-    expect(has('meshcore', 'set advert.loc ')).toBe(false)
     expect(has('dmc-mqtt', 'start webconfig')).toBe(true)
     expect(has('dmc-mqtt', 'set mqtt6.extras ')).toBe(true)
     expect(has('dmc-comp-obs', 'start webconfig')).toBe(false)
+  })
+})
+
+// repeater-, room-server- and companion-v1.19.0 (2026-12-03): CommonCLI.cpp, CommonGpsPrefs.cpp,
+// simple_repeater and simple_sensor login code, companion_radio/MyMesh.cpp.
+describe('official v1.19.0', () => {
+  it('lists the commands the DMC builds brought upstream, as v1.19.0', () => {
+    for (const cmd of ['set advert.loc ', 'gps fix', 'gps once', 'gps period ', 'gps firstfix ', 'gps fix_stats']) {
+      for (const device of ['repeater', 'roomserver', 'sensor'] as const) expect(on('meshcore', device, cmd), `${cmd} ${device}`).toBe(true)
+      expect(find('meshcore', cmd).sinceVersion, cmd).toBe('v1.19.0')
+    }
+  })
+
+  it('keeps the DMC builds on what v1.18.0.1 has', () => {
+    for (const v of ['dmc-repeater', 'dmc-mqtt']) {
+      expect(find(v, 'gps fix').sinceVersion).toBe('v1.18.0.1')
+      for (const cmd of ['get ro.password', 'gps guard', 'gps fence ']) expect(has(v, cmd), `${v} ${cmd}`).toBe(false)
+    }
+    for (const v of ['dmc-companion', 'dmc-comp-obs', 'meshcomod']) {
+      expect(FIRMWARE_VARIANTS[v].commands.some(c => c.sinceVersion === 'v1.19.0'), v).toBe(false)
+    }
+  })
+
+  it('offers the read-only password where a login accepts it', () => {
+    for (const cmd of ['get ro.password', 'set ro.password ']) {
+      expect(on('meshcore', 'repeater', cmd)).toBe(true)
+      expect(on('meshcore', 'sensor', cmd)).toBe(true)
+      expect(on('meshcore', 'roomserver', cmd)).toBe(false)
+      expect(on('meshcore', 'companion', cmd)).toBe(false)
+    }
+  })
+
+  it('lists the GPS guard on every role, as build-dependent', () => {
+    for (const cmd of ['gps guard', 'gps guard on', 'gps guard off', 'gps guard accept', 'gps fence', 'gps fence ', 'gps ref']) {
+      const c = find('meshcore', cmd)
+      expect(c.deviceTypes, cmd).toBe('all')
+      expect(c.note, cmd).toBe('build-dependent')
+    }
   })
 })
 

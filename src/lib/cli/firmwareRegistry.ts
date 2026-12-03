@@ -91,8 +91,61 @@ export const FW_NOTE_LABEL_KEYS: Record<NonNullable<CliCommand['note']>, StringK
 // that only CommonCLI handles are therefore limited to these roles.
 const SERVER_ROLES: DeviceTypeKey[] = ['repeater', 'roomserver', 'sensor']
 
-// Baseline MeshCore command catalog, ported from meshcore.js/public/ui/firmware-registry.js
-export const MESHCORE_COMMANDS: CliCommand[] = [
+// A command whose roles and first version depend on the firmware that lists it: the DMC
+// builds had these in v1.18.0.1, upstream MeshCore released them in v1.19.0.
+type SharedCommand = Omit<CliCommand, 'deviceTypes' | 'sinceVersion'>
+function shared(list: SharedCommand[], deviceTypes: CliCommand['deviceTypes'], sinceVersion: string): CliCommand[] {
+  return list.map(c => ({ ...c, deviceTypes, sinceVersion }))
+}
+
+// Location in adverts (CommonCLI.cpp), on every role with the server CLI. Works without a GPS.
+const ADVERT_LOC_COMMANDS: SharedCommand[] = [
+  { cmd: 'get advert.loc', category: 'timing', desc: 'Show which location adverts carry (none, share or prefs). Works without a GPS.' },
+  { cmd: 'set advert.loc ', category: 'timing', placeholder: 'set advert.loc ', desc: 'Set which location adverts carry: none, share (GPS position) or prefs (set lat/lon). Default prefs.' },
+]
+
+// GPS fix control (CommonGpsPrefs.cpp), shared by the server CLI and the companion CLI.
+const GPS_FIX_COMMANDS: SharedCommand[] = [
+  { cmd: 'gps fix', category: 'gps', desc: 'Show the current or last GPS fix: satellites, position and age.', note: 'build-dependent' },
+  { cmd: 'gps once', category: 'gps', desc: 'Get one fix now. A GPS that was off is turned off again after the fix (5 minutes at most). Add -s to also sync the clock.', note: 'build-dependent' },
+  { cmd: 'gps period', category: 'gps', desc: 'Show the GPS period in seconds (0 = continuous).', note: 'build-dependent' },
+  { cmd: 'gps period ', category: 'gps', placeholder: 'gps period ', desc: 'Acquire a fix every N seconds (suffix s, m, h or d; 0 = continuous, default). Also turns the GPS on. Example: gps period 30m', note: 'build-dependent' },
+  { cmd: 'gps firstfix', category: 'gps', desc: 'Show the first-fix timeout in seconds (0 = no limit).', note: 'build-dependent' },
+  { cmd: 'gps firstfix ', category: 'gps', placeholder: 'gps firstfix ', desc: 'Set the first-fix timeout in seconds (suffix s, m, h or d; up to 1 day, 0 = no limit). Default 1 hour.', note: 'build-dependent' },
+  { cmd: 'gps fix_stats', category: 'gps', desc: 'Show the last and longest time to first fix, plus consecutive starts with and without a fix.', note: 'build-dependent' },
+]
+
+// Companion settings (examples/companion_radio/MyMesh.cpp): Bluetooth name, buzzer and display.
+const COMPANION_DEVICE_COMMANDS: SharedCommand[] = [
+  { cmd: 'get ble.name', category: 'system', desc: 'Show the Bluetooth name.', descKey: 'dmccomp:get ble.name' },
+  { cmd: 'set ble.name ', category: 'system', placeholder: 'set ble.name ', desc: 'Set the Bluetooth name (reboot to apply). Without a name it is reset to the default.', descKey: 'dmccomp:set ble.name ' },
+  { cmd: 'get buzzer', category: 'system', desc: 'Show whether the buzzer is on.', note: 'build-dependent', descKey: 'dmccomp:get buzzer' },
+  { cmd: 'set buzzer ', category: 'system', placeholder: 'set buzzer ', desc: 'Turn the buzzer on or off: on | off.', note: 'build-dependent', descKey: 'dmccomp:set buzzer ' },
+  { cmd: 'get ui.show_clock', category: 'system', desc: 'Show whether the clock is on the display (1 or 0).', note: 'build-dependent', descKey: 'dmccomp:get ui.show_clock' },
+  { cmd: 'set ui.show_clock ', category: 'system', placeholder: 'set ui.show_clock ', desc: 'Set whether the clock is on the display (1 or 0).', note: 'build-dependent', descKey: 'dmccomp:set ui.show_clock ' },
+  { cmd: 'get ui.auto_off_delay', category: 'system', desc: 'Show the display auto-off delay in seconds.', note: 'build-dependent', descKey: 'dmccomp:get ui.auto_off_delay' },
+  { cmd: 'set ui.auto_off_delay ', category: 'system', placeholder: 'set ui.auto_off_delay ', desc: 'Set the display auto-off delay in seconds.', note: 'build-dependent', descKey: 'dmccomp:set ui.auto_off_delay ' },
+  { cmd: 'get ui.backlight_delay', category: 'system', desc: 'Show the backlight delay in seconds (-1 = always on, below -1 = off).', note: 'build-dependent', descKey: 'dmccomp:get ui.backlight_delay' },
+  { cmd: 'set ui.backlight_delay ', category: 'system', placeholder: 'set ui.backlight_delay ', desc: 'Set the backlight delay in seconds (-1 = always on, below -1 = off).', note: 'build-dependent', descKey: 'dmccomp:set ui.backlight_delay ' },
+  { cmd: 'get ui.backlight_on_keys', category: 'system', desc: 'Show whether a key press turns on the backlight (1 or 0).', note: 'build-dependent', descKey: 'dmccomp:get ui.backlight_on_keys' },
+  { cmd: 'set ui.backlight_on_keys ', category: 'system', placeholder: 'set ui.backlight_on_keys ', desc: 'Set whether a key press turns on the backlight (1 or 0).', note: 'build-dependent', descKey: 'dmccomp:set ui.backlight_on_keys ' },
+  { cmd: 'get ui.backlight_on_msgs', category: 'system', desc: 'Show whether a message turns on the backlight (1 or 0).', note: 'build-dependent', descKey: 'dmccomp:get ui.backlight_on_msgs' },
+  { cmd: 'set ui.backlight_on_msgs ', category: 'system', placeholder: 'set ui.backlight_on_msgs ', desc: 'Set whether a message turns on the backlight (1 or 0).', note: 'build-dependent', descKey: 'dmccomp:set ui.backlight_on_msgs ' },
+  { cmd: 'get ui.auto_off_blank', category: 'system', desc: 'Show whether the screen is blanked at auto-off (1 or 0).', note: 'build-dependent', descKey: 'dmccomp:get ui.auto_off_blank' },
+  { cmd: 'set ui.auto_off_blank ', category: 'system', placeholder: 'set ui.auto_off_blank ', desc: 'Set whether the screen is blanked at auto-off (1 or 0).', note: 'build-dependent', descKey: 'dmccomp:set ui.auto_off_blank ' },
+  { cmd: 'get ui.auto_off_keep_msgs', category: 'system', desc: 'Show whether a message on screen is kept when the display blanks at auto-off (1 or 0).', note: 'build-dependent', descKey: 'dmccomp:get ui.auto_off_keep_msgs' },
+  { cmd: 'set ui.auto_off_keep_msgs ', category: 'system', placeholder: 'set ui.auto_off_keep_msgs ', desc: 'Set whether a message on screen is kept when the display blanks at auto-off (1 or 0).', note: 'build-dependent', descKey: 'dmccomp:set ui.auto_off_keep_msgs ' },
+  { cmd: 'get ui.max_partial', category: 'system', desc: 'Show the number of partial e-ink refreshes before a full one (0 = no limit).', note: 'build-dependent', descKey: 'dmccomp:get ui.max_partial' },
+  { cmd: 'set ui.max_partial ', category: 'system', placeholder: 'set ui.max_partial ', desc: 'Set the number of partial e-ink refreshes before a full one (0 = no limit).', note: 'build-dependent', descKey: 'dmccomp:set ui.max_partial ' },
+  { cmd: 'get ui.nd_name', category: 'system', desc: 'Show whether the discovery page shows names (1) or keys (0).', note: 'build-dependent', descKey: 'dmccomp:get ui.nd_name' },
+  { cmd: 'set ui.nd_name ', category: 'system', placeholder: 'set ui.nd_name ', desc: 'Set whether the discovery page shows names (1) or keys (0).', note: 'build-dependent', descKey: 'dmccomp:set ui.nd_name ' },
+  { cmd: 'get ui.gps_action', category: 'gps', desc: 'Show what the GPS key does: toggle or once.', note: 'build-dependent', descKey: 'dmccomp:get ui.gps_action' },
+  { cmd: 'set ui.gps_action ', category: 'gps', placeholder: 'set ui.gps_action ', desc: 'Set what the GPS key does: once (get one fix) or toggle (GPS on/off).', note: 'build-dependent', descKey: 'dmccomp:set ui.gps_action ' },
+]
+
+// Baseline MeshCore command catalog up to v1.18.0, ported from meshcore.js/public/ui/firmware-registry.js.
+// The DMC and Meshcomod builds are based on v1.18, so they take this list, not MESHCORE_COMMANDS.
+const MESHCORE_V118_COMMANDS: CliCommand[] = [
 
   // System
   { cmd: 'ver',             category: 'system',  deviceTypes: 'all',                      desc: 'Show firmware version string.' },
@@ -177,7 +230,7 @@ export const MESHCORE_COMMANDS: CliCommand[] = [
   { cmd: 'get acl',             category: 'security', deviceTypes: SERVER_ROLES,                       desc: 'Show access control list (local serial only).', note: 'serial-only' },
 
   // Statistics
-  { cmd: 'stats-core',    category: 'stats', deviceTypes: SERVER_ROLES, desc: 'Show battery, uptime, error flags and queue (local serial only).', note: 'serial-only' },
+  { cmd: 'stats-core',    category: 'stats', deviceTypes: SERVER_ROLES, desc: 'Show battery, uptime, error flags and queue (local serial only). Error flags: 1 = memory pool full, 2 = sent into a busy channel after waiting 4 s, 4 = radio out of receive for more than 8 s. They stay set until a reboot or clear stats.', note: 'serial-only' },
   { cmd: 'stats-radio',   category: 'stats', deviceTypes: SERVER_ROLES, desc: 'Show noise floor, RSSI/SNR and TX/RX airtime (local serial only).', note: 'serial-only' },
   { cmd: 'stats-packets', category: 'stats', deviceTypes: SERVER_ROLES, desc: 'Show packet RX/TX counters.', note: 'serial-only' },
   { cmd: 'clear stats',   category: 'stats', deviceTypes: SERVER_ROLES, desc: 'Clear statistics counters.' },
@@ -307,6 +360,38 @@ export const MESHCORE_COMMANDS: CliCommand[] = [
   { cmd: 'get bridge.secret', category: 'bridge', deviceTypes: SERVER_ROLES, desc: 'Show ESP-NOW bridge secret.', note: 'build-dependent' },
 ]
 
+// Released in v1.19.0 (repeater-, room-server- and companion-v1.19.0, 2026-12-03). Checked against
+// CommonCLI.cpp, CommonGpsPrefs.cpp, examples/companion_radio/MyMesh.cpp and docs/companion_cli.md.
+const V119 = 'v1.19.0'
+const MESHCORE_V119_COMMANDS: CliCommand[] = [
+  // Read-only logins: the CLI stores it on every server role, but only the repeater and the
+  // sensor accept it at login. Not saved to the ACL, so a new password locks them out after a reboot.
+  { cmd: 'get ro.password', category: 'security', deviceTypes: ['repeater', 'sensor'], desc: 'Show the read-only password (blank = read-only logins off).', sinceVersion: V119 },
+  { cmd: 'set ro.password ', category: 'security', deviceTypes: ['repeater', 'sensor'], placeholder: 'set ro.password ', desc: 'Set the read-only password, different from the admin and guest passwords; without a password it is cleared. Read-only logins get telemetry but are not saved to the access list. On a sensor they do not get the location.', sinceVersion: V119 },
+
+  ...shared(ADVERT_LOC_COMMANDS, SERVER_ROLES, V119),
+  ...shared(GPS_FIX_COMMANDS, 'all', V119),
+
+  // GPS anti-spoofing guard: only in builds with the GPS_GUARD flag (no official v1.19.0 build
+  // sets it, so these answer "Error, gps guard not supported" there).
+  { cmd: 'gps guard', category: 'gps', deviceTypes: 'all', desc: 'Show the GPS guard: whether the last fix passed the checks (satellites, HDOP, fence, speed) and whether GPS time may set the clock. Builds with GPS_GUARD only.', sinceVersion: V119, note: 'build-dependent' },
+  { cmd: 'gps guard on', category: 'gps', deviceTypes: 'all', desc: 'Check every fix before it is used for position, adverts or the clock (default, saved).', sinceVersion: V119, note: 'build-dependent' },
+  { cmd: 'gps guard off', category: 'gps', deviceTypes: 'all', desc: 'Accept every fix and GPS time without checks (saved).', sinceVersion: V119, note: 'build-dependent' },
+  { cmd: 'gps guard accept', category: 'gps', deviceTypes: 'all', desc: 'While a clock alert is shown, confirm that the GPS time is right and set the clock from it.', sinceVersion: V119, note: 'build-dependent' },
+  { cmd: 'gps fence', category: 'gps', deviceTypes: 'all', desc: 'Show the fence radius in metres around the set lat/lon (0 = off).', sinceVersion: V119, note: 'build-dependent' },
+  { cmd: 'gps fence ', category: 'gps', deviceTypes: 'all', placeholder: 'gps fence ', desc: 'Reject fixes further than N metres from the set lat/lon (0 = off, saved). Default 1000.', sinceVersion: V119, note: 'build-dependent' },
+  { cmd: 'gps ref', category: 'gps', deviceTypes: 'all', desc: 'Show the reference position of the fence. It follows set lat, set lon and gps setloc.', sinceVersion: V119, note: 'build-dependent' },
+
+  // The companion now runs the shared GPS commands too (not gps setloc and gps advert), and the
+  // ADC multiplier, Bluetooth name, buzzer and display settings.
+  ...MESHCORE_V118_COMMANDS
+    .filter(c => ['gps', 'gps on', 'gps off', 'gps sync', 'gps diag', 'get adc.multiplier', 'set adc.multiplier '].includes(c.cmd))
+    .map((c): CliCommand => ({ ...c, deviceTypes: ['companion'], sinceVersion: V119 })),
+  ...shared(COMPANION_DEVICE_COMMANDS, ['companion'], V119),
+]
+
+export const MESHCORE_COMMANDS: CliCommand[] = [...MESHCORE_V118_COMMANDS, ...MESHCORE_V119_COMMANDS]
+
 // DutchMeshCore repeater build: additions over the MeshCore baseline.
 // Tokens verified against the toolbox's own config code (src/lib/config/filterCommands.ts,
 // hardwareCommands.ts) and the source at tag dmc-repeater-v1.18.0.1
@@ -370,15 +455,8 @@ export const DMC_REPEATER_COMMANDS: CliCommand[] = [
   { cmd: 'get dc.gate.status',     category: 'radio', deviceTypes: ['repeater'],                    desc: 'Show the live true TX duty cycle (%) and the current gate level (level/max).', sinceVersion: 'v1.18.0.1' },
 
   // Location in adverts and GPS fix control (CommonCLI.cpp, CommonGpsPrefs.cpp)
-  { cmd: 'get advert.loc', category: 'timing', deviceTypes: ['repeater','roomserver'], desc: 'Show which location adverts carry (none, share or prefs). Works without a GPS.', sinceVersion: 'v1.18.0.1' },
-  { cmd: 'set advert.loc ', category: 'timing', deviceTypes: ['repeater','roomserver'], placeholder: 'set advert.loc ', desc: 'Set which location adverts carry: none, share (GPS position) or prefs (set lat/lon). Default prefs.', sinceVersion: 'v1.18.0.1' },
-  { cmd: 'gps fix', category: 'gps', deviceTypes: ['repeater','roomserver'], desc: 'Show the current or last GPS fix: satellites, position and age.', sinceVersion: 'v1.18.0.1', note: 'build-dependent' },
-  { cmd: 'gps once', category: 'gps', deviceTypes: ['repeater','roomserver'], desc: 'Get one fix now. A GPS that was off is turned off again after the fix (5 minutes at most). Add -s to also sync the clock.', sinceVersion: 'v1.18.0.1', note: 'build-dependent' },
-  { cmd: 'gps period', category: 'gps', deviceTypes: ['repeater','roomserver'], desc: 'Show the GPS period in seconds (0 = continuous).', sinceVersion: 'v1.18.0.1', note: 'build-dependent' },
-  { cmd: 'gps period ', category: 'gps', deviceTypes: ['repeater','roomserver'], placeholder: 'gps period ', desc: 'Acquire a fix every N seconds (suffix s, m, h or d; 0 = continuous, default). Also turns the GPS on. Example: gps period 30m', sinceVersion: 'v1.18.0.1', note: 'build-dependent' },
-  { cmd: 'gps firstfix', category: 'gps', deviceTypes: ['repeater','roomserver'], desc: 'Show the first-fix timeout in seconds (0 = no limit).', sinceVersion: 'v1.18.0.1', note: 'build-dependent' },
-  { cmd: 'gps firstfix ', category: 'gps', deviceTypes: ['repeater','roomserver'], placeholder: 'gps firstfix ', desc: 'Set the first-fix timeout in seconds (suffix s, m, h or d; up to 1 day, 0 = no limit). Default 1 hour.', sinceVersion: 'v1.18.0.1', note: 'build-dependent' },
-  { cmd: 'gps fix_stats', category: 'gps', deviceTypes: ['repeater','roomserver'], desc: 'Show the last and longest time to first fix, plus consecutive starts with and without a fix.', sinceVersion: 'v1.18.0.1', note: 'build-dependent' },
+  ...shared(ADVERT_LOC_COMMANDS, ['repeater', 'roomserver'], 'v1.18.0.1'),
+  ...shared(GPS_FIX_COMMANDS, ['repeater', 'roomserver'], 'v1.18.0.1'),
 ]
 
 // DutchMeshCore MQTT / observer build: additions ON TOP of the repeater build.
@@ -675,7 +753,7 @@ const MESHCOMOD_UNSUPPORTED = new Set([
   'get direct.txdelay', 'set direct.txdelay ', 'get tz.offset', 'set tz.offset ',
 ])
 
-const MESHCOMOD_BASE = MESHCORE_COMMANDS.filter(c =>
+const MESHCOMOD_BASE = MESHCORE_V118_COMMANDS.filter(c =>
   (c.deviceTypes === 'all' || c.deviceTypes.includes('companion')) &&
   c.category !== 'wifi' && !MESHCOMOD_UNSUPPORTED.has(c.cmd))
 
@@ -755,33 +833,10 @@ function dmcTzOffset(c: CliCommand): CliCommand {
 // Handled by both DMC companions (examples/companion_radio/MyMesh.cpp and CompanionNet.cpp
 // at dmc-companion-v1.18.0.1), on top of the stock companion CLI.
 const DMC_COMPANION_SHARED: CliCommand[] = [
-  { cmd: 'get ble.name', category: 'system', deviceTypes: ['companion'], desc: 'Show the Bluetooth name.', sinceVersion: 'v1.18.0.1', descKey: 'dmccomp:get ble.name' },
-  { cmd: 'set ble.name ', category: 'system', deviceTypes: ['companion'], placeholder: 'set ble.name ', desc: 'Set the Bluetooth name (reboot to apply). Without a name it is reset to the default.', sinceVersion: 'v1.18.0.1', descKey: 'dmccomp:set ble.name ' },
-  { cmd: 'get buzzer', category: 'system', deviceTypes: ['companion'], desc: 'Show whether the buzzer is on.', sinceVersion: 'v1.18.0.1', note: 'build-dependent', descKey: 'dmccomp:get buzzer' },
-  { cmd: 'set buzzer ', category: 'system', deviceTypes: ['companion'], placeholder: 'set buzzer ', desc: 'Turn the buzzer on or off: on | off.', sinceVersion: 'v1.18.0.1', note: 'build-dependent', descKey: 'dmccomp:set buzzer ' },
   { cmd: 'get mac', category: 'system', deviceTypes: ['companion'], desc: 'Show the WiFi and Bluetooth MAC addresses (ESP32; n/a elsewhere).', sinceVersion: 'v1.18.0.1', descKey: 'dmccomp:get mac' },
   { cmd: 'get wifi.mac', category: 'wifi', deviceTypes: ['companion'], desc: 'Show the WiFi MAC address (ESP32).', sinceVersion: 'v1.18.0.1', descKey: 'dmccomp:get wifi.mac' },
   { cmd: 'get ble.mac', category: 'system', deviceTypes: ['companion'], desc: 'Show the Bluetooth MAC address (ESP32).', sinceVersion: 'v1.18.0.1', descKey: 'dmccomp:get ble.mac' },
-  { cmd: 'get ui.show_clock', category: 'system', deviceTypes: ['companion'], desc: 'Show whether the clock is on the display (1 or 0).', sinceVersion: 'v1.18.0.1', note: 'build-dependent', descKey: 'dmccomp:get ui.show_clock' },
-  { cmd: 'set ui.show_clock ', category: 'system', deviceTypes: ['companion'], placeholder: 'set ui.show_clock ', desc: 'Set whether the clock is on the display (1 or 0).', sinceVersion: 'v1.18.0.1', note: 'build-dependent', descKey: 'dmccomp:set ui.show_clock ' },
-  { cmd: 'get ui.auto_off_delay', category: 'system', deviceTypes: ['companion'], desc: 'Show the display auto-off delay in seconds.', sinceVersion: 'v1.18.0.1', note: 'build-dependent', descKey: 'dmccomp:get ui.auto_off_delay' },
-  { cmd: 'set ui.auto_off_delay ', category: 'system', deviceTypes: ['companion'], placeholder: 'set ui.auto_off_delay ', desc: 'Set the display auto-off delay in seconds.', sinceVersion: 'v1.18.0.1', note: 'build-dependent', descKey: 'dmccomp:set ui.auto_off_delay ' },
-  { cmd: 'get ui.backlight_delay', category: 'system', deviceTypes: ['companion'], desc: 'Show the backlight delay in seconds (-1 = always on, below -1 = off).', sinceVersion: 'v1.18.0.1', note: 'build-dependent', descKey: 'dmccomp:get ui.backlight_delay' },
-  { cmd: 'set ui.backlight_delay ', category: 'system', deviceTypes: ['companion'], placeholder: 'set ui.backlight_delay ', desc: 'Set the backlight delay in seconds (-1 = always on, below -1 = off).', sinceVersion: 'v1.18.0.1', note: 'build-dependent', descKey: 'dmccomp:set ui.backlight_delay ' },
-  { cmd: 'get ui.backlight_on_keys', category: 'system', deviceTypes: ['companion'], desc: 'Show whether a key press turns on the backlight (1 or 0).', sinceVersion: 'v1.18.0.1', note: 'build-dependent', descKey: 'dmccomp:get ui.backlight_on_keys' },
-  { cmd: 'set ui.backlight_on_keys ', category: 'system', deviceTypes: ['companion'], placeholder: 'set ui.backlight_on_keys ', desc: 'Set whether a key press turns on the backlight (1 or 0).', sinceVersion: 'v1.18.0.1', note: 'build-dependent', descKey: 'dmccomp:set ui.backlight_on_keys ' },
-  { cmd: 'get ui.backlight_on_msgs', category: 'system', deviceTypes: ['companion'], desc: 'Show whether a message turns on the backlight (1 or 0).', sinceVersion: 'v1.18.0.1', note: 'build-dependent', descKey: 'dmccomp:get ui.backlight_on_msgs' },
-  { cmd: 'set ui.backlight_on_msgs ', category: 'system', deviceTypes: ['companion'], placeholder: 'set ui.backlight_on_msgs ', desc: 'Set whether a message turns on the backlight (1 or 0).', sinceVersion: 'v1.18.0.1', note: 'build-dependent', descKey: 'dmccomp:set ui.backlight_on_msgs ' },
-  { cmd: 'get ui.auto_off_blank', category: 'system', deviceTypes: ['companion'], desc: 'Show whether the screen is blanked at auto-off (1 or 0).', sinceVersion: 'v1.18.0.1', note: 'build-dependent', descKey: 'dmccomp:get ui.auto_off_blank' },
-  { cmd: 'set ui.auto_off_blank ', category: 'system', deviceTypes: ['companion'], placeholder: 'set ui.auto_off_blank ', desc: 'Set whether the screen is blanked at auto-off (1 or 0).', sinceVersion: 'v1.18.0.1', note: 'build-dependent', descKey: 'dmccomp:set ui.auto_off_blank ' },
-  { cmd: 'get ui.auto_off_keep_msgs', category: 'system', deviceTypes: ['companion'], desc: 'Show whether a message on screen is kept when the display blanks at auto-off (1 or 0).', sinceVersion: 'v1.18.0.1', note: 'build-dependent', descKey: 'dmccomp:get ui.auto_off_keep_msgs' },
-  { cmd: 'set ui.auto_off_keep_msgs ', category: 'system', deviceTypes: ['companion'], placeholder: 'set ui.auto_off_keep_msgs ', desc: 'Set whether a message on screen is kept when the display blanks at auto-off (1 or 0).', sinceVersion: 'v1.18.0.1', note: 'build-dependent', descKey: 'dmccomp:set ui.auto_off_keep_msgs ' },
-  { cmd: 'get ui.max_partial', category: 'system', deviceTypes: ['companion'], desc: 'Show the number of partial e-ink refreshes before a full one (0 = no limit).', sinceVersion: 'v1.18.0.1', note: 'build-dependent', descKey: 'dmccomp:get ui.max_partial' },
-  { cmd: 'set ui.max_partial ', category: 'system', deviceTypes: ['companion'], placeholder: 'set ui.max_partial ', desc: 'Set the number of partial e-ink refreshes before a full one (0 = no limit).', sinceVersion: 'v1.18.0.1', note: 'build-dependent', descKey: 'dmccomp:set ui.max_partial ' },
-  { cmd: 'get ui.nd_name', category: 'system', deviceTypes: ['companion'], desc: 'Show whether the discovery page shows names (1) or keys (0).', sinceVersion: 'v1.18.0.1', note: 'build-dependent', descKey: 'dmccomp:get ui.nd_name' },
-  { cmd: 'set ui.nd_name ', category: 'system', deviceTypes: ['companion'], placeholder: 'set ui.nd_name ', desc: 'Set whether the discovery page shows names (1) or keys (0).', sinceVersion: 'v1.18.0.1', note: 'build-dependent', descKey: 'dmccomp:set ui.nd_name ' },
-  { cmd: 'get ui.gps_action', category: 'gps', deviceTypes: ['companion'], desc: 'Show what the GPS key does: toggle or once.', sinceVersion: 'v1.18.0.1', note: 'build-dependent', descKey: 'dmccomp:get ui.gps_action' },
-  { cmd: 'set ui.gps_action ', category: 'gps', deviceTypes: ['companion'], placeholder: 'set ui.gps_action ', desc: 'Set what the GPS key does: once (get one fix) or toggle (GPS on/off).', sinceVersion: 'v1.18.0.1', note: 'build-dependent', descKey: 'dmccomp:set ui.gps_action ' },
+  ...shared(COMPANION_DEVICE_COMMANDS, ['companion'], 'v1.18.0.1'),
 ]
 
 // Server commands the DMC companion shares: GPS (CommonGpsPrefs), duty cycle (CommonRadioPrefs)
@@ -790,7 +845,7 @@ const DMC_COMPANION_FROM_SERVER = new Set([
   'gps', 'gps on', 'gps off', 'gps sync', 'gps diag', 'gps fix', 'gps once', 'gps period', 'gps period ',
   'gps firstfix', 'gps firstfix ', 'gps fix_stats', 'set dutycycle auto', 'get adc.multiplier', 'set adc.multiplier ',
 ])
-const DMC_COMPANION_SERVER = [...MESHCORE_COMMANDS, ...DMC_REPEATER_COMMANDS]
+const DMC_COMPANION_SERVER = [...MESHCORE_V118_COMMANDS, ...DMC_REPEATER_COMMANDS]
   .filter(c => DMC_COMPANION_FROM_SERVER.has(c.cmd) && c.deviceTypes !== 'all')
   .map((c): CliCommand => ({ ...c, deviceTypes: ['companion'], sinceVersion: 'v1.18.0.1' }))
 
@@ -809,7 +864,7 @@ const DMC_COMPANION_NET: CliCommand[] = [
   { cmd: 'set snmp.community ', category: 'snmp', deviceTypes: ['companion'], placeholder: 'set snmp.community ', desc: 'Set the SNMP community string (applies live). It travels in clear text.', sinceVersion: 'v1.18.0.1', note: 'build-dependent', descKey: 'dmccomp:set snmp.community ' },
 ]
 
-const COMP_OBS_BASE = MESHCORE_COMMANDS.filter(c =>
+const COMP_OBS_BASE = MESHCORE_V118_COMMANDS.filter(c =>
   (c.deviceTypes === 'all' || c.deviceTypes.includes('companion')) &&
   c.category !== 'wifi' && !COMP_OBS_LEFT_OUT.has(c.category))
   .map(dmcTzOffset)
@@ -826,11 +881,11 @@ const COMP_OBS_FILTER = MESHCOMOD_COMMANDS
     desc: 'Drop group text stamped more than N minutes in the past or the future (1-10080), or "off". Inactive until the clock is set, which the app usually does.',
   })
 
-const COMPANION_STOCK = MESHCORE_COMMANDS
+const COMPANION_STOCK = MESHCORE_V118_COMMANDS
   .filter(c => c.deviceTypes === 'all' || c.deviceTypes.includes('companion'))
   .map(dmcTzOffset)
 
-const COMP_OBS_WIFI_IP = MESHCORE_COMMANDS.filter(c => c.cmd === 'get wifi.ip')
+const COMP_OBS_WIFI_IP = MESHCORE_V118_COMMANDS.filter(c => c.cmd === 'get wifi.ip')
 
 export const FIRMWARE_VARIANTS: Record<string, FirmwareVariant> = {
   'meshcore': {
@@ -849,7 +904,7 @@ export const FIRMWARE_VARIANTS: Record<string, FirmwareVariant> = {
     fullDescKey: 'wiki_fw_dmcrep_full',
     source: 'https://github.com/Dutch-MeshCore/MeshCore',
     deviceTypes: ['repeater'], // no plain DMC room server build is released
-    commands: [...MESHCORE_COMMANDS, ...DMC_REPEATER_COMMANDS],
+    commands: [...MESHCORE_V118_COMMANDS, ...DMC_REPEATER_COMMANDS],
   },
   'dmc-mqtt': {
     id: 'dmc-mqtt',
@@ -862,7 +917,7 @@ export const FIRMWARE_VARIANTS: Record<string, FirmwareVariant> = {
       { labelKey: 'wiki_doc_snmp', href: 'https://github.com/Dutch-MeshCore/MeshCore/blob/dmc-observer-dev/MQTT_SNMP.md' },
     ],
     deviceTypes: ['repeater', 'roomserver'],
-    commands: [...MESHCORE_COMMANDS, ...DMC_REPEATER_COMMANDS, ...DMC_MQTT_COMMANDS],
+    commands: [...MESHCORE_V118_COMMANDS, ...DMC_REPEATER_COMMANDS, ...DMC_MQTT_COMMANDS],
   },
   'meshcomod': {
     id: 'meshcomod',
