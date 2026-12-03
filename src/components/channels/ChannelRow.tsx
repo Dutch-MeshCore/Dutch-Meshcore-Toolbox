@@ -4,6 +4,10 @@ import type { Channel } from '../../types'
 import { copyText } from '../../utils/clipboard'
 import { fmtDate, relativeTime } from '../../utils/formatDate'
 import { computeChannelHash } from '../../utils/channelHash'
+import { capList, countryCode } from '../../utils/channelReach'
+
+const MAX_COUNTRIES = 4
+const MAX_REGIONS = 2
 
 interface Props {
   channel: Channel
@@ -38,6 +42,10 @@ export default function ChannelRow({ channel: c, selected, onToggleSelect, onCop
     if (ok) { onCopy(t('copied_key')); setCopiedKey(true); setTimeout(() => setCopiedKey(false), 1500) }
   }
 
+  const countries = capList(c.countries, MAX_COUNTRIES)
+  const regions = capList(c.regions, MAX_REGIONS)
+  const scopeCount = c.scopes?.length ?? 0
+
   return (
     <tr>
       <td>
@@ -68,13 +76,28 @@ export default function ChannelRow({ channel: c, selected, onToggleSelect, onCop
         </span>
       </td>
       <td><span className="lt-hash">{channelHash}</span></td>
-      <td><span className="lt-country">{(c.countries || []).join(', ')}</span></td>
-      <td><span className="lt-region">{(c.regions || []).join(', ')}</span></td>
-		<td>
-		  <span className="lt-scope">
-			{c.scopes?.join(', ') || ''}
-		  </span>
-		</td>
+      <td>
+        <span className="lt-country" title={(c.countries || []).join(', ')}>
+          {countries.shown.map(countryCode).join(' ')}{countries.more ? ` +${countries.more}` : ''}
+        </span>
+      </td>
+      <td>
+        <span className="lt-region" title={(c.regions || []).join(', ')}>
+          {regions.shown.join(', ')}{regions.more ? ` +${regions.more}` : ''}
+        </span>
+      </td>
+      <td>
+        {scopeCount ? (
+          <button
+            type="button"
+            className="lt-scope lt-scope-count"
+            title={t('more_scopes_title').replace('{n}', scopeCount.toLocaleString())}
+            onClick={() => onInfo(c)}
+          >
+            {scopeCount === 1 ? c.scopes![0] : scopeCount.toLocaleString()}
+          </button>
+        ) : null}
+      </td>
       <td><span className="lt-date" title={fmtDate(c.last_seen)}>{relativeTime(c.last_seen)}</span></td>
       <td><span className="lt-count">{c.message_amount != null ? c.message_amount.toLocaleString() : '–'}</span></td>
       <td>

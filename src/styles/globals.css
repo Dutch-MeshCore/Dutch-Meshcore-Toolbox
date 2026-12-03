@@ -1133,6 +1133,8 @@ select option {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
   gap: 10px;
+  /* A card keeps its own height; one busy card no longer stretches its row. */
+  align-items: start;
 }
 
 /* ── List view ──────────────────────────────────────────────────────────────── */
@@ -1226,6 +1228,28 @@ select option {
   font-family: var(--font-mono);
   font-size: 11px;
   color: var(--scope-color);
+}
+
+.lt-scope-count {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+}
+
+.lt-scope-count:hover {
+  color: var(--accent-light);
+}
+
+/* Compact, always-visible numbers above the highlights panel */
+.channel-stats .stats {
+  margin: 0 0 .75rem 0;
+}
+
+.sort-select-label {
+  margin-right: 6px;
 }
 
 .lt-flags {
@@ -1479,6 +1503,107 @@ select option {
   color: var(--muted);
   margin-top: 6px;
   font-style: italic;
+}
+
+.notes-text.clamp-2 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  word-break: break-word;
+}
+
+/* Card place line: country codes, then Dutch provinces */
+.card-place {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  font-size: 12px;
+}
+
+.card-countries {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 3px;
+}
+
+.cc {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  padding: 1px 5px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.cc-more {
+  color: var(--muted);
+}
+
+.card-regions {
+  color: var(--muted);
+}
+
+.scope-more {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.scope-more:hover {
+  border-color: var(--accent);
+  color: var(--accent-light);
+}
+
+.cd-reach {
+  margin-left: auto;
+}
+
+/* Details modal: scopes grouped per country */
+.scope-reach {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.scope-filter {
+  width: 100%;
+  font-size: 12px;
+  padding: 5px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.scope-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 45vh;
+  overflow-y: auto;
+}
+
+.scope-group summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 12px;
+  color: var(--text);
+  padding: 3px 0;
+}
+
+.scope-group-count {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.scope-group .scopes-row {
+  margin: 0 0 6px 0;
 }
 
 .card-actions {

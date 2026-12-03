@@ -1,8 +1,13 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { useLang } from '../../hooks/useLang'
 import type { Channel } from '../../types'
 import { copyText } from '../../utils/clipboard'
 import { fmtDate } from '../../utils/formatDate'
+import { groupScopesByCountry } from '../../utils/channelReach'
+import ReachText from './ReachText'
+
+/** Open every country group when the list is this short; fold them otherwise. */
+const OPEN_ALL_BELOW = 40
 
 interface Props {
   channel: Channel
@@ -12,6 +17,14 @@ interface Props {
 export default function ChannelInfoModal({ channel: c, onClose }: Props) {
   const { t } = useLang()
   const [copiedKey, setCopiedKey] = useState(false)
+  const [scopeQuery, setScopeQuery] = useState('')
+  const scopeCount = c.scopes?.length ?? 0
+  const groups = useMemo(() => {
+    const q = scopeQuery.trim().toLowerCase()
+    const list = q ? (c.scopes ?? []).filter(s => s.toLowerCase().includes(q)) : c.scopes
+    return groupScopesByCountry(list)
+  }, [c.scopes, scopeQuery])
+  const openAll = scopeQuery.trim() !== '' || scopeCount < OPEN_ALL_BELOW
 
   async function handleCopyKey() {
     const ok = await copyText(c._key)
@@ -50,11 +63,38 @@ export default function ChannelInfoModal({ channel: c, onClose }: Props) {
             </div>
           ) : null}
 
-          {/* Scopes */}
-          {c.scopes && c.scopes.length > 0 && (
-            <div className="info-row">
+          {/* Scopes, grouped per country: global channels have over a thousand. */}
+          {scopeCount > 0 && (
+            <div className="info-row info-row--block">
               <span className="info-label">Scopes</span>
-              <span className="info-value">{c.scopes.join(', ')}</span>
+              <span className="scope-reach">
+                <ReachText countries={c.countries?.length ?? 0} scopes={scopeCount} />
+              </span>
+              {scopeCount >= OPEN_ALL_BELOW && (
+                <input
+                  type="search"
+                  className="scope-filter"
+                  placeholder={t('scopes_filter_placeholder')}
+                  value={scopeQuery}
+                  onChange={e => setScopeQuery(e.target.value)}
+                  autoComplete="off"
+                />
+              )}
+              <div className="scope-groups">
+                {groups.map((g, i) => (
+                  <details key={g.code || '_other'} className="scope-group" open={openAll || i === 0}>
+                    <summary>
+                      <span className="scope-group-name">
+                        {g.code ? `${g.code.toUpperCase()} · ${g.name}` : t('scopes_other')}
+                      </span>
+                      <span className="scope-group-count">{g.scopes.length.toLocaleString()}</span>
+                    </summary>
+                    <div className="scopes-row">
+                      {g.scopes.map(s => <span key={s} className="scope-tag">{s}</span>)}
+                    </div>
+                  </details>
+                ))}
+              </div>
             </div>
           )}
 

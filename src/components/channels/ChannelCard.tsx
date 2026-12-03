@@ -3,6 +3,13 @@ import type { Channel } from '../../types'
 import { copyText } from '../../utils/clipboard'
 import { fmtDate, relativeTime } from '../../utils/formatDate'
 import { useLang } from '../../hooks/useLang'
+import { capList, countryCode, summaryScopes } from '../../utils/channelReach'
+import ReachText from './ReachText'
+
+/** Cards stay a fixed shape: global channels have over a thousand scopes. */
+const MAX_SCOPES = 6
+const MAX_COUNTRIES = 5
+const MAX_REGIONS = 2
 
 interface Props {
   channel: Channel
@@ -31,6 +38,11 @@ export default function ChannelCard({ channel: c, selected, onToggleSelect, onCo
     if (ok) { onCopy(t('copied_key')); setCopiedKey(true); setTimeout(() => setCopiedKey(false), 1500) }
   }
 
+  const countries = capList(c.countries, MAX_COUNTRIES)
+  const regions = capList(c.regions, MAX_REGIONS)
+  const scopes = summaryScopes(c.scopes, MAX_SCOPES)
+  const scopeCount = c.scopes?.length ?? 0
+
   const cardClass = [
     'card',
     selected ? 'selected' : '',
@@ -57,46 +69,60 @@ export default function ChannelCard({ channel: c, selected, onToggleSelect, onCo
         {c.encrypted && <div className="badges"><span className="scope-tag">🔒 {t('card_encrypted')}</span></div>}
       </div>
 
-      <div
-        className="hex-key"
-        title={t('card_title_key')}
-        onClick={handleCopyKey}
-      >
-        {c._key}
+      {(countries.shown.length || regions.shown.length) ? (
+        <div className="card-place">
+          {countries.shown.length ? (
+            <span className="card-countries" title={(c.countries ?? []).join(', ')}>
+              {countries.shown.map(n => <span key={n} className="cc">{countryCode(n)}</span>)}
+              {countries.more ? <span className="cc cc-more">+{countries.more}</span> : null}
+            </span>
+          ) : null}
+          {regions.shown.length ? (
+            <span className="card-regions" title={(c.regions ?? []).join(', ')}>
+              {regions.shown.join(', ')}{regions.more ? ` +${regions.more}` : ''}
+            </span>
+          ) : null}
+        </div>
+      ) : null}
+
+      {scopeCount ? (
+        <div className="scopes-row">
+          {scopes.shown.map(s => <span key={s} className="scope-tag">{s}</span>)}
+          {scopes.more ? (
+            <button
+              type="button"
+              className="scope-tag scope-more"
+              title={t('more_scopes_title').replace('{n}', scopeCount.toLocaleString())}
+              onClick={() => onInfo(c)}
+            >
+              +{scopes.more.toLocaleString()}
+            </button>
+          ) : null}
+        </div>
+      ) : null}
+
+      <div className="card-dates">
+        {c.message_amount != null && (
+          <span className="cd-item">
+            <span className="cd-label">{t('card_messages')}</span>
+            {c.message_amount.toLocaleString()}
+          </span>
+        )}
+        {c.last_seen && (
+          <span className="cd-item" title={fmtDate(c.last_seen)}>
+            <span className="cd-label">{t('card_last_seen')}</span>
+            {relativeTime(c.last_seen)}
+          </span>
+        )}
+        {scopeCount ? (
+          <span className="cd-item cd-reach">
+            <ReachText countries={c.countries?.length ?? 0} scopes={scopeCount} />
+          </span>
+        ) : null}
       </div>
 
-      {(c.countries?.length || c.regions?.length) ? (
-        <div className="card-meta">
-          {c.countries?.length ? <><span className="mk">{t('card_country')}</span><span className="mv">{c.countries.join(', ')}</span></> : null}
-          {c.regions?.length   ? <><span className="mk">{t('card_region')}</span><span className="mv">{c.regions.join(', ')}</span></> : null}
-        </div>
-      ) : null}
-
-      {c.scopes?.length ? (
-        <div className="scopes-row">
-          {c.scopes.map(s => <span key={s} className="scope-tag">{s}</span>)}
-        </div>
-      ) : null}
-
-      {(c.last_seen || c.message_amount != null) && (
-        <div className="card-dates">
-          {c.last_seen && (
-            <span className="cd-item" title={fmtDate(c.last_seen)}>
-              <span className="cd-label">{t('card_last_seen')}</span>
-              {relativeTime(c.last_seen)}
-            </span>
-          )}
-          {c.message_amount != null && (
-            <span className="cd-item">
-              <span className="cd-label">{t('card_messages')}</span>
-              {c.message_amount.toLocaleString()}
-            </span>
-          )}
-        </div>
-      )}
-
       {c.last_message && (
-        <div className="notes-text" title={c.last_sender ? `${t('card_last_sender')}: ${c.last_sender}` : undefined}>
+        <div className="notes-text clamp-2" title={c.last_message}>
           {c.last_sender ? <strong>{c.last_sender}: </strong> : null}{c.last_message}
         </div>
       )}

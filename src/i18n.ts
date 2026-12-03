@@ -202,12 +202,9 @@ export const STRINGS = {
     loading: 'Kanalen laden…',
 
     // IndexPage header
-    index_sub: 'Live kanaaldata, Nederland eerst – via meshcore-analyzer.eu.',
+    index_sub: 'Live kanaaldata van meshcore-analyzer.eu, elke paar minuten ververst. Lokale kanalen eerst.',
 
     // Info panel
-    info_scope_guidelines: 'DutchMeshCore.nl Channel browser',
-    info_project_title: 'Bron',
-    info_project_body: 'Live data van meshcore-analyzer.eu, elke paar minuten ververst. Nederlandse kanalen staan bovenaan.',
 
     // Empty / error
     no_channels: 'Geen kanalen gevonden',
@@ -255,7 +252,7 @@ export const STRINGS = {
     stat_countries: 'Landen',
 
     // StatsInsights
-    insights_title: '📊 Kanaalstatistieken & hoogtepunten',
+    insights_title: '🏆 Hoogtepunten',
     insights_top10: '🏆 Top 10 Berichten',
     insights_no_msg: 'Nog geen berichtdata.',
     insights_countries: '🌍 Kanalen per Land',
@@ -263,10 +260,7 @@ export const STRINGS = {
     insights_no_seen: 'Nog geen laatste-gezien data.',
 
     // ChannelCard
-    card_country: 'Land',
-    card_region: 'Regio',
     card_encrypted: 'Versleuteld',
-    card_last_sender: 'Laatste afzender',
     card_last_seen: 'Laatste keer gezien',
     card_messages: 'Berichten',
     card_copy_name: '⎘ Naam kopiëren',
@@ -274,7 +268,20 @@ export const STRINGS = {
     card_copied: '✓ Gekopieerd',
     card_details: 'ℹ Details',
     card_title_name: 'Klik om kanaalnaam te kopiëren',
-    card_title_key: 'Klik om hex-sleutel te kopiëren',
+    reach_countries: '{n} landen',
+    reach_country_one: '1 land',
+    reach_scopes: '{n} scopes',
+    reach_scope_one: '1 scope',
+    more_scopes_title: 'Alle {n} scopes tonen',
+    sort_label: 'Sorteren',
+    sort_local: 'Lokaal eerst',
+    sort_messages: 'Meeste berichten',
+    sort_recent: 'Laatst actief',
+    sort_name: 'Naam A–Z',
+    sort_reach: 'Grootste bereik',
+    sort_custom: 'Kolomsortering',
+    scopes_filter_placeholder: 'Scopes filteren…',
+    scopes_other: 'Overig',
 
     // Navbar – Tools
 
@@ -614,12 +621,9 @@ export const STRINGS = {
     loading: 'Loading channels…',
 
     // IndexPage header
-    index_sub: 'Live channel data, Netherlands first – via meshcore-analyzer.eu.',
+    index_sub: 'Live channel data from meshcore-analyzer.eu, refreshed every few minutes. Local channels first.',
 
     // Info panel
-    info_scope_guidelines: 'DutchMeshCore.nl Channel browser',
-    info_project_title: 'Source',
-    info_project_body: 'Live data from meshcore-analyzer.eu, refreshed every few minutes. Dutch channels are listed first.',
 
     // Empty / error
     no_channels: 'No channels found',
@@ -667,7 +671,7 @@ export const STRINGS = {
     stat_countries: 'Countries',
 
     // StatsInsights
-    insights_title: '📊 Channel Stats & Highlights',
+    insights_title: '🏆 Highlights',
     insights_top10: '🏆 Top 10 Messages',
     insights_no_msg: 'No message data yet.',
     insights_countries: '🌍 Channels by Country',
@@ -675,10 +679,7 @@ export const STRINGS = {
     insights_no_seen: 'No last-seen data yet.',
 
     // ChannelCard
-    card_country: 'Country',
-    card_region: 'Region',
     card_encrypted: 'Encrypted',
-    card_last_sender: 'Last sender',
     card_last_seen: 'Last seen',
     card_messages: 'Messages',
     card_copy_name: '⎘ Copy name',
@@ -686,7 +687,20 @@ export const STRINGS = {
     card_copied: '✓ Copied',
     card_details: 'ℹ Details',
     card_title_name: 'Click to copy channel name',
-    card_title_key: 'Click to copy hex key',
+    reach_countries: '{n} countries',
+    reach_country_one: '1 country',
+    reach_scopes: '{n} scopes',
+    reach_scope_one: '1 scope',
+    more_scopes_title: 'Show all {n} scopes',
+    sort_label: 'Sort',
+    sort_local: 'Local first',
+    sort_messages: 'Most messages',
+    sort_recent: 'Recently active',
+    sort_name: 'Name A–Z',
+    sort_reach: 'Widest reach',
+    sort_custom: 'Column sort',
+    scopes_filter_placeholder: 'Filter scopes…',
+    scopes_other: 'Other',
 
     // Navbar – Tools
 
@@ -1026,12 +1040,9 @@ export const STRINGS = {
     loading: 'Kanäle werden geladen…',
 
     // IndexPage header
-    index_sub: 'Live-Kanaldaten, Niederlande zuerst – über meshcore-analyzer.eu.',
+    index_sub: 'Live-Kanaldaten von meshcore-analyzer.eu, alle paar Minuten aktualisiert. Lokale Kanäle zuerst.',
 
     // Info panel
-    info_scope_guidelines: 'DutchMeshCore.nl Kanal-Browser',
-    info_project_title: 'Quelle',
-    info_project_body: 'Live-Daten von meshcore-analyzer.eu, alle paar Minuten aktualisiert. Niederländische Kanäle stehen oben.',
 
     // Empty / error
     no_channels: 'Keine Kanäle gefunden',
@@ -1079,7 +1090,7 @@ export const STRINGS = {
     stat_countries: 'Länder',
 
     // StatsInsights
-    insights_title: '📊 Kanalstatistiken & Highlights',
+    insights_title: '🏆 Highlights',
     insights_top10: '🏆 Top 10 Nachrichten',
     insights_no_msg: 'Noch keine Nachrichtendaten.',
     insights_countries: '🌍 Kanäle nach Land',
@@ -1087,10 +1098,7 @@ export const STRINGS = {
     insights_no_seen: 'Noch keine Zuletzt-gesehen-Daten.',
 
     // ChannelCard
-    card_country: 'Land',
-    card_region: 'Region',
     card_encrypted: 'Verschlüsselt',
-    card_last_sender: 'Letzter Absender',
     card_last_seen: 'Zuletzt gesehen',
     card_messages: 'Nachrichten',
     card_copy_name: '⎘ Name kopieren',
@@ -1098,7 +1106,20 @@ export const STRINGS = {
     card_copied: '✓ Kopiert',
     card_details: 'ℹ Details',
     card_title_name: 'Klicken, um Kanalnamen zu kopieren',
-    card_title_key: 'Klicken, um Hex-Schlüssel zu kopieren',
+    reach_countries: '{n} Länder',
+    reach_country_one: '1 Land',
+    reach_scopes: '{n} Scopes',
+    reach_scope_one: '1 Scope',
+    more_scopes_title: 'Alle {n} Scopes anzeigen',
+    sort_label: 'Sortieren',
+    sort_local: 'Lokal zuerst',
+    sort_messages: 'Meiste Nachrichten',
+    sort_recent: 'Zuletzt aktiv',
+    sort_name: 'Name A–Z',
+    sort_reach: 'Größte Reichweite',
+    sort_custom: 'Spaltensortierung',
+    scopes_filter_placeholder: 'Scopes filtern…',
+    scopes_other: 'Sonstige',
 
     // Navbar – Tools
 

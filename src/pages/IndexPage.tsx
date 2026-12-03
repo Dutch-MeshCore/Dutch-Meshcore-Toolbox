@@ -39,6 +39,7 @@ export default function IndexPage() {
     sortBy,
     sortDir,
     setSort,
+    setSortExact,
   } = useChannelView(allChannels);
   const { page, setPage, pageSize, setPageSize, totalPages, paged } =
     usePagination(filtered);
@@ -91,19 +92,6 @@ export default function IndexPage() {
           </div>
         )}
 
-        <details className="info-panel" open>
-          <summary>
-            <span>{t('info_scope_guidelines')}</span>
-            <span className="arrow">▼</span>
-          </summary>
-          <div className="info-panel-body">
-            <div className="note">
-              <h4 className="text-accent">{t('info_project_title')}</h4>
-              <p>{t('info_project_body')}</p>
-            </div>
-          </div>
-        </details>
-
         <StatsInsights channels={allChannels} />
 
         <FilterControls
@@ -121,6 +109,7 @@ export default function IndexPage() {
           onClearFilters={clearFilters}
           pageSize={pageSize}
           onPageSizeChange={setPageSize}
+          sort={{ by: sortBy, dir: sortDir, onChange: setSortExact }}
         />
 
         {filtered.length === 0 ? (

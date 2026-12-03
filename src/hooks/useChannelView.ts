@@ -1,7 +1,7 @@
 import { useState, useMemo, useCallback } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import type { Channel, FilterState, SortField, SortDir } from '../types'
-import { isDutch } from '../utils/analyzerChannels'
+import { localTier } from '../utils/channelReach'
 
 const LS_SORT    = 'meshcore-sort'
 const LS_SORTDIR = 'meshcore-sortdir'
@@ -9,10 +9,12 @@ const LS_SORTDIR = 'meshcore-sortdir'
 function sortChannels(arr: Channel[], sortBy: SortField, sortDir: SortDir): Channel[] {
   const d = sortDir === 'asc' ? 1 : -1
   return [...arr].sort((a, b) => {
-    // Default view: Dutch-scoped channels first, then most recently active.
+    // Default view: local first. Dutch-only channels, then mostly-Dutch ones, then
+    // global channels that merely include NL, then the rest; most recently active
+    // first within each tier.
     if (sortBy === 'nl_activity') {
-      const da = isDutch(a) ? 0 : 1
-      const db = isDutch(b) ? 0 : 1
+      const da = localTier(a.scopes)
+      const db = localTier(b.scopes)
       if (da !== db) return da - db
       const la = a.last_seen || '', lb = b.last_seen || ''
       return la !== lb ? lb.localeCompare(la) : a.channel.localeCompare(b.channel)
@@ -22,12 +24,17 @@ function sortChannels(arr: Channel[], sortBy: SortField, sortDir: SortDir): Chan
       const nb = b.message_amount ?? -1
       return na !== nb ? d * (na - nb) : a.channel.localeCompare(b.channel)
     }
+    // Scopes sort by reach (how many scopes), not by the first scope's name.
+    if (sortBy === 'scope') {
+      const na = a.scopes?.length ?? 0
+      const nb = b.scopes?.length ?? 0
+      return na !== nb ? d * (na - nb) : a.channel.localeCompare(b.channel)
+    }
     let va = '', vb = ''
     switch (sortBy) {
       case 'alpha':       va = a.channel;              vb = b.channel;              break
       case 'country':     va = a.country     || '';    vb = b.country     || '';    break
       case 'region':      va = a.region      || '';    vb = b.region      || '';    break
-      case 'scope':       va = (a.scopes||[])[0]||''; vb = (b.scopes||[])[0]||''; break
       case 'last_seen':   va = a.last_seen   || '';    vb = b.last_seen   || '';    break
     }
     const cmp = va.localeCompare(vb, undefined, { sensitivity: 'base' })
@@ -87,6 +94,14 @@ export function useChannelView(allChannels: Channel[]) {
     })
   }, [sortBy])
 
+  /** Set field and direction at once (the sort dropdown), not the column toggle. */
+  const setSortExact = useCallback((field: SortField, dir: SortDir) => {
+    localStorage.setItem(LS_SORT, field)
+    localStorage.setItem(LS_SORTDIR, dir)
+    setSortByRaw(field)
+    setSortDirRaw(dir)
+  }, [])
+
   const isFiltered = Object.values(filters).some(v => v !== '' && v !== false && v !== 0)
 
   const filtered = useMemo(() => {
@@ -111,5 +126,5 @@ export function useChannelView(allChannels: Channel[]) {
     return sortChannels(base, sortBy, sortDir)
   }, [allChannels, filters, sortBy, sortDir])
 
-  return { filtered, filters, setFilter, clearFilters, isFiltered, sortBy, sortDir, setSort }
+  return { filtered, filters, setFilter, clearFilters, isFiltered, sortBy, sortDir, setSort, setSortExact }
 }
