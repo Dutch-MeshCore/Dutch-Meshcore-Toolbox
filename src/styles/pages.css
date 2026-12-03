@@ -413,3 +413,11 @@
 .page .tabs {
   margin-bottom: 20px;
 }
+
+/* The machine-translation line above the page (MtNotice, only in MT_LANGS). */
+.mt-notice {
+  margin-top: 0.75rem;
+  margin-bottom: 0;
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}

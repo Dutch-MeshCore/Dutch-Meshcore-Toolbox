@@ -23,13 +23,16 @@ export default defineConfig({
           // so a reload in light mode on a dark system (or the other way round) does not flash.
           // main.tsx removes the inline value once tokens.css has taken over.
           const pin = "document.documentElement.style.colorScheme=document.documentElement.getAttribute('data-theme')==='industrial-light'?'light':'dark';"
+          // Toolbox-only: a machine-translated language is pinned before prefs.js runs (src/lib/mtLangBoot.js).
+          const mt = fs.readFileSync(path.join(__dirname, 'src/lib/mtLangBoot.js'), 'utf8')
+          if (mt.includes('</script')) throw new Error('src/lib/mtLangBoot.js cannot be inlined: it contains </script')
           // The toolbox's own display preferences (text size, motion, contrast, links), the same way.
           const a11yMarker = /<!-- toolbox:a11y[^>]*-->/
           const a11y = fs.readFileSync(path.join(__dirname, 'src/lib/a11y-prefs.js'), 'utf8')
           if (!a11yMarker.test(html)) throw new Error('index.html: the "toolbox:a11y" marker is missing')
           if (a11y.includes('</script')) throw new Error('src/lib/a11y-prefs.js cannot be inlined: it contains </script')
           return html
-            .replace(marker, () => `<script>${source}\n${pin}</script>`)
+            .replace(marker, () => `<script>${mt}\n${source}\n${pin}</script>`)
             .replace(a11yMarker, () => `<script>${a11y}</script>`)
         },
       },

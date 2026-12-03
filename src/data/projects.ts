@@ -1,3 +1,4 @@
+import { defineLabels } from '../locales'
 import type { Sourced } from './source'
 
 export interface CommunityProject extends Sourced {
@@ -19,7 +20,7 @@ export interface CommunityProject extends Sourced {
 const project = (p: Omit<CommunityProject, 'source' | 'lastChecked'> & { source?: string; lastChecked?: string }): CommunityProject =>
   ({ ...p, source: p.source ?? p.url, lastChecked: p.lastChecked ?? '2026-12-01' })
 
-export const PROJECTS = {
+export const PROJECTS = defineLabels(({
   cornmeister: project({ name: 'Cornmeister.nl', url: 'https://cornmeister.nl', dmcFeed: true, homeAnalyzer: true }),
   kiekr: project({ name: 'KiekR', url: 'https://kiekr.app/', dmcFeed: true, homeAnalyzer: false }),
   mcradar: project({ name: 'MC-Radar by woodwar.com', shortName: 'MC-Radar', url: 'https://mc-radar.woodwar.com/', dmcFeed: true, homeAnalyzer: true }),
@@ -58,7 +59,7 @@ export const PROJECTS = {
       de: 'Nichtkommerzieller, quelloffener Community-Leitfaden zu MeshCore in Europa: Einstieg, Geräte, Einstellungen je Gebiet, lokale Gruppen und Treffen. Die Live-Zahlen, mit DutchMeshCore-Daten, kommen über meshcore-analyzer.eu.',
     },
   }),
-} as const
+}) as const)
 
 export type ProjectId = keyof typeof PROJECTS
 

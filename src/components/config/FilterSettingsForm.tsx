@@ -1,3 +1,4 @@
+import { defineCopy, pickCopy } from '../../locales'
 import { useState } from 'react'
 import {
   PAYLOAD_TYPES, cloneFilterSettings, isValidChannelName, isValidPathPrefix, ALL_FILTER_FEATURES,
@@ -14,7 +15,7 @@ interface Props {
   features?: FilterFeatures
 }
 
-const copy = {
+const copy = defineCopy('filterSettings', {
   en: {
     enable: 'Enable packet filter',
     dryrun: 'Dry-run: count drops but keep forwarding',
@@ -33,7 +34,7 @@ const copy = {
     colRate: 'Rate limit',
     colWindow: 'Window (s)',
     colSoft: 'Soft cutoff (0 = off)',
-    remove: (ch: string) => `Remove ${ch}`,
+    remove: 'Remove {ch}',
     advertHours: 'Advert window per origin (hours, 0 = off)',
     ageMins: 'Message age limit (minutes, 0 = off)',
     ageHint: 'Applies to the past and the future. Needs a set clock on the repeater; inactive until then.',
@@ -74,7 +75,7 @@ const copy = {
     colRate: 'Snelheidslimiet',
     colWindow: 'Venster (s)',
     colSoft: 'Zachte grens (0 = uit)',
-    remove: (ch: string) => `${ch} verwijderen`,
+    remove: '{ch} verwijderen',
     advertHours: 'Advertentievenster per afzender (uren, 0 = uit)',
     ageMins: 'Maximale berichtleeftijd (minuten, 0 = uit)',
     ageHint: 'Geldt voor verleden en toekomst. Werkt pas als de klok van de repeater is ingesteld.',
@@ -115,7 +116,7 @@ const copy = {
     colRate: 'Ratenlimit',
     colWindow: 'Fenster (s)',
     colSoft: 'Weiche Grenze (0 = aus)',
-    remove: (ch: string) => `${ch} entfernen`,
+    remove: '{ch} entfernen',
     advertHours: 'Advert-Fenster pro Absender (Stunden, 0 = aus)',
     ageMins: 'Maximales Nachrichtenalter (Minuten, 0 = aus)',
     ageHint: 'Gilt für Vergangenheit und Zukunft. Wirkt erst, wenn die Uhr des Repeaters gestellt ist.',
@@ -138,7 +139,7 @@ const copy = {
     cAgeHint: 'Wirkt erst, wenn die Uhr des Companions gestellt ist (meist durch die App).',
     cRulesHint: 'Regeln werden von oben nach unten geprüft; die erste Regel, die entscheidet, blendet die Nachricht aus.',
   },
-} as const
+} as const)
 
 type Copy = (typeof copy)[keyof typeof copy]
 
@@ -183,7 +184,7 @@ function ChipList({ label, items, max, placeholder, c, normalize, onChange, flag
               >{flag.label}</button>
             )}
             <button
-              type="button" className="chip-remove" aria-label={c.remove(it)}
+              type="button" className="chip-remove" aria-label={c.remove.replace('{ch}', it)}
               onClick={() => onChange(items.filter(x => x !== it))}
             >×</button>
           </span>
@@ -252,7 +253,7 @@ function RuleTable({ label, rules, maxLen, placeholder, c, onChange }: {
                 </td>
                 <td>
                   <button
-                    type="button" className="chip-remove" aria-label={c.remove(r.pattern)}
+                    type="button" className="chip-remove" aria-label={c.remove.replace('{ch}', r.pattern)}
                     onClick={() => onChange(rules.filter((_, j) => j !== i))}
                   >×</button>
                 </td>
@@ -279,7 +280,7 @@ function RuleTable({ label, rules, maxLen, placeholder, c, onChange }: {
 
 export default function FilterSettingsForm({ value, onChange, features = ALL_FILTER_FEATURES }: Props) {
   const { lang, t } = useLang()
-  const c = copy[lang]
+  const c = pickCopy(copy, lang)
   const [advancedOpen, setAdvancedOpen] = useState(false)
   const [rulesOpen, setRulesOpen] = useState(false)
   const hasRuleSection = features.path || features.rules

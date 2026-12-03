@@ -1,3 +1,4 @@
+import { defineCopy, pickCopy } from '../locales'
 import { Link } from 'react-router-dom'
 import { useLang } from '../hooks/useLang'
 import PageHead from '../components/page/PageHead'
@@ -6,7 +7,7 @@ import SectionHeading from '../components/page/SectionHeading'
 import OnThisPage, { type PageSection } from '../components/page/OnThisPage'
 import type { Lang } from '../i18n'
 
-const copy = {
+const copy = defineCopy('gettingStarted', {
   en: {
     intro: 'DutchMeshCore (DMC) firmware is a fork of the official meshcore.io firmware, tuned for the Dutch network. This guide explains what it adds and how to switch.',
     s1h: 'What is DutchMeshCore firmware?',
@@ -73,19 +74,19 @@ const copy = {
     goFlash: 'Flasher öffnen', goUsb: 'USB Setup', goMqtt: 'MQTT CLI',
     goFilter: 'Filter CLI', goWiki: 'CLI Wiki', goHome: 'Funkeinstellungen',
   },
-} as const
+} as const)
 
 /** The sections of the page: language-independent ids, titles in the chosen language (also used by the search). */
 const SECTION_KEYS = [['what', 's1h'], ['builds', 's2h'], ['choose', 's3h'], ['flash', 's4h'], ['configure', 's5h'], ['verify', 's6h']] as const
 
 export function pageSections(lang: Lang): PageSection[] {
-  const c = copy[lang]
+  const c = pickCopy(copy, lang)
   return SECTION_KEYS.map(([id, key]) => ({ id, title: c[key] }))
 }
 
 export default function GettingStartedPage() {
   const { lang } = useLang()
-  const c = copy[lang as 'en' | 'nl' | 'de'] ?? copy.en
+  const c = pickCopy(copy, lang)
   return (
     <>
       <PageLayout className="getting-started-page">

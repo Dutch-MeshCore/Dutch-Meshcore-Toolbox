@@ -8,5 +8,6 @@ Thumbs.db
 .env.local
 .env.*.local
 
-# Superpowers brainstorming/planning docs — keep them local, don't commit
+# Superpowers brainstorming/planning docs: keep them local, don't commit
 specs/
+src/locales/.todo/

@@ -7,11 +7,12 @@ import { useA11yPrefs, type A11yPrefs } from '../lib/a11yPrefs'
 import PageHead from '../components/page/PageHead'
 import PageLayout from '../components/page/PageLayout'
 import SectionHeading from '../components/page/SectionHeading'
-import type { Lang } from '../i18n'
+import type { BaseLang } from '../i18n'
+import { defineCopy, pickCopy } from '../locales'
 
 const ISSUES = 'https://github.com/Dutch-MeshCore/Dutch-Meshcore-Toolbox/issues'
 
-const copy = {
+const copy = defineCopy('accessibility', {
   nl: {
     intro: 'Pas de weergave aan je eigen behoefte aan. Je keuzes gelden meteen en worden alleen in deze browser bewaard.',
     settings: 'Weergave',
@@ -117,9 +118,9 @@ const copy = {
     problem: 'Funktioniert etwas nicht mit Tastatur, Screenreader oder Vergrößerung? Melde es als Issue auf GitHub, dann beheben wir es.',
     problemLink: 'Problem melden',
   },
-} as const
+} as const)
 
-type Copy = (typeof copy)[Lang]
+type Copy = (typeof copy)[BaseLang]
 
 /** Whether a media query matches now, kept up to date. */
 function useMedia(query: string): boolean {
@@ -159,7 +160,7 @@ function Options<K extends keyof A11yPrefs>({ name, legend, hint, choices, value
 
 export default function AccessibilityPage() {
   const { lang } = useLang()
-  const c: Copy = copy[lang] ?? copy.en
+  const c: Copy = pickCopy(copy, lang)
   const { prefs, set, reset } = useA11yPrefs()
   const systemReduce = useMedia('(prefers-reduced-motion: reduce)')
   const systemContrast = useMedia('(prefers-contrast: more)')

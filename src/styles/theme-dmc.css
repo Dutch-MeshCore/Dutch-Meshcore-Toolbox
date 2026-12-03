@@ -80,3 +80,9 @@
   --chart-1: #1f63d6; --chart-2: #12704a; --chart-3: #7a5500; --chart-4: #c0283f;
   --overlay-panel-bg: rgba(255,255,255,.92); --overlay-panel-border: rgba(255,255,255,.5);
 }
+
+/* Toolbox-only language menu (ShellHeader, MT_LANG_MENU): a machine-translated language pins <html lang> with
+   data-lang="fixed", which base.css does not know, so the trigger shows that language's own flag instead of
+   the three of nl, en and de; and the menu, sixteen languages long, scrolls on a short screen. */
+:root[data-lang="fixed"] .dd-trig > .flag:not(.mt-flag) { display: none; }
+#dmc-dd-lang { max-height: min(75vh, 40rem); overflow-y: auto; }

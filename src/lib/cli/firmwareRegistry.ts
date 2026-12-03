@@ -3,7 +3,8 @@
 // Ported and updated from meshcore.js/public/ui/firmware-registry.js.
 // Pure data + pure functions – no DOM, unit-testable in isolation.
 
-import type { StringKey } from '../../i18n'
+import { isLang, type StringKey } from '../../i18n'
+import { bundleFor } from '../../locales'
 import { CLI_DESC_NL } from './descriptions.nl'
 import { CLI_DESC_DE } from './descriptions.de'
 
@@ -997,5 +998,7 @@ export function descKeyOf(cmd: CliCommand): string {
 // back to English when no translation exists.
 export function localizedDesc(cmd: CliCommand, lang: string): string {
   const key = descKeyOf(cmd)
-  return lang === 'de' ? (CLI_DESC_DE[key] ?? cmd.desc) : lang === 'nl' ? (CLI_DESC_NL[key] ?? cmd.desc) : cmd.desc
+  if (lang === 'de') return CLI_DESC_DE[key] ?? cmd.desc
+  if (lang === 'nl') return CLI_DESC_NL[key] ?? cmd.desc
+  return (isLang(lang) && bundleFor(lang)?.cli?.[key]) || cmd.desc
 }

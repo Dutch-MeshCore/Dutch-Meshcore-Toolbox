@@ -1,3 +1,4 @@
+import { defineCopy, pickCopy } from '../../locales'
 import { useState } from 'react'
 import { useLang } from '../../hooks/useLang'
 import {
@@ -12,7 +13,7 @@ interface Props {
   onToast?: (msg: string, kind: 'ok' | 'err') => void
 }
 
-const copy = {
+const copy = defineCopy('regionShare', {
   en: {
     title: 'Share settings',
     hint: 'Export the current settings to share, or import a config someone shared with you.',
@@ -40,11 +41,11 @@ const copy = {
     imported: 'Einstellungen importiert. Prüfen, dann anwenden oder kopieren.',
     importErr: 'Diese Einstellungen konnten nicht gelesen werden. Prüfe Text oder Datei.',
   },
-} as const
+} as const)
 
 export default function RegionShareControls({ value, onImport, onToast }: Props) {
   const { lang } = useLang()
-  const c = copy[lang]
+  const c = pickCopy(copy, lang)
   const [pasteText, setPasteText] = useState('')
 
   function toast(msg: string, kind: 'ok' | 'err') { onToast?.(msg, kind) }

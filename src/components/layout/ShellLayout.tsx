@@ -9,6 +9,7 @@ import { SHELL_STRINGS, pageTitle } from '../../shell/strings'
 import ShellDrawer from './ShellDrawer'
 import ShellFooter from './ShellFooter'
 import ShellHeader from './ShellHeader'
+import MtNotice from './MtNotice'
 import CommandPalette from '../search/CommandPalette'
 
 export default function ShellLayout() {
@@ -87,6 +88,7 @@ export default function ShellLayout() {
       <ShellHeader page={page} section={section} drawerOpen={drawerOpen} onToggleDrawer={toggleDrawer} />
       <ShellDrawer ref={drawerRef} page={page} section={section} onNavigate={closeDrawer} />
       <main id="main" tabIndex={-1} ref={mainRef}>
+        <MtNotice />
         <Outlet />
       </main>
       <ShellFooter />

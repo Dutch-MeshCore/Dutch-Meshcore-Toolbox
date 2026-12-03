@@ -3,7 +3,7 @@
 // index.html runs prefs.js inline in <head> before first paint (vite.config.ts, inline-shell-prefs);
 // importing it here as well makes it available under vitest. Its boot is idempotent.
 import './prefs.js'
-import type { Lang } from '../i18n'
+import { isBaseLang, isLang, type Lang } from '../i18n'
 
 export type Mode = 'system' | 'dark' | 'light'
 export type Applied = 'industrial' | 'industrial-light'
@@ -21,15 +21,29 @@ export function getApplied(): Applied {
 }
 
 export function getLang(): Lang {
-  return globalThis.DMCPrefs.normLang(root().getAttribute('lang')) ?? 'nl'
+  const lang = root().getAttribute('lang')
+  return isLang(lang) ? lang : 'nl'
 }
 
 export function setMode(mode: Mode): void {
   globalThis.DMCPrefs.setMode(window, mode)
 }
 
+/**
+ * nl, en and de go through the shell's prefs.js. A machine-translated language is toolbox-only until the shell
+ * knows it: the same dmc-lang cookie, and <html lang> pinned with data-lang="fixed" so prefs.js boot leaves it
+ * alone on the next visit (src/lib/mtLangBoot.js).
+ */
 export function setLang(lang: Lang): void {
-  globalThis.DMCPrefs.setLang(window, lang)
+  if (isBaseLang(lang)) {
+    root().removeAttribute('data-lang')
+    globalThis.DMCPrefs.setLang(window, lang)
+    return
+  }
+  document.cookie = globalThis.DMCPrefs.cookieString('dmc-lang', lang, window.location)
+  root().setAttribute('lang', lang)
+  root().setAttribute('data-lang', 'fixed')
+  window.dispatchEvent(new CustomEvent('dmc:prefs', { detail: { lang } }))
 }
 
 /** Subscribe to mode and language changes (the shell's dmc:prefs event). Returns the unsubscribe. */

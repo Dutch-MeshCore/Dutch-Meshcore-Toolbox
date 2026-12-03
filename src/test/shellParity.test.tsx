@@ -15,7 +15,7 @@ import ShellFooter from '../components/layout/ShellFooter'
 
 interface Canon { tag: string; attrs: Record<string, string>; children: (Canon | string)[] }
 
-/** A tree reduced to what the stylesheet and assistive technology see. */
+/** A tree reduced to what the stylesheet and assistive technology see; toolbox-only parts (data-toolbox) left out. */
 function canon(el: Element): Canon {
   const attrs: Record<string, string> = {}
   for (const name of el.getAttributeNames().sort()) {
@@ -34,7 +34,7 @@ function canon(el: Element): Canon {
       const last = children[children.length - 1]
       if (typeof last === 'string') children[children.length - 1] = last + text
       else children.push(text)
-    } else if (node.nodeType === Node.ELEMENT_NODE) {
+    } else if (node.nodeType === Node.ELEMENT_NODE && !(node as Element).hasAttribute('data-toolbox')) {
       children.push(canon(node as Element))
     }
   }

@@ -1,4 +1,25 @@
-export type Lang = 'nl' | 'en' | 'de'
+/** The languages written by hand: every string and every page exists in each of them, in this file and inline. */
+export const BASE_LANGS = ['nl', 'en', 'de'] as const
+
+/**
+ * Machine-translated languages, the set of meshcore-info.eu. Each has one file, src/locales/<lang>.json, loaded
+ * when the language is picked (see src/locales/README.md). Anything a file leaves out is shown in English.
+ */
+export const MT_LANGS = ['fr', 'es', 'it', 'pl', 'pt', 'cs', 'sv', 'da', 'nb', 'fi', 'hu', 'ro', 'el'] as const
+
+export const LANGS = [...BASE_LANGS, ...MT_LANGS] as const
+
+export type BaseLang = (typeof BASE_LANGS)[number]
+export type MtLang = (typeof MT_LANGS)[number]
+export type Lang = (typeof LANGS)[number]
+
+export function isLang(v: unknown): v is Lang {
+  return typeof v === 'string' && (LANGS as readonly string[]).includes(v)
+}
+
+export function isBaseLang(v: unknown): v is BaseLang {
+  return typeof v === 'string' && (BASE_LANGS as readonly string[]).includes(v)
+}
 
 export const STRINGS = {
   nl: {
@@ -46,6 +67,9 @@ export const STRINGS = {
     busy_saving: 'Configuratie opslaan…',
     busy_reading_mqtt_backup: 'MQTT-instellingen lezen voor de back-up…',
     copied_name: 'Gekopieerd: {name}',
+    mt_notice: 'Deze taal is machinaal vertaald, dus een zin kan net verkeerd lopen. Engels is de bron.',
+    mt_report: 'Meld een fout',
+    mt_menu_label: 'Machinaal vertaald',
     copied_key: 'Sleutel gekopieerd',
     // pages-track:end
     // Navbar
@@ -465,6 +489,9 @@ export const STRINGS = {
     busy_saving: 'Saving configuration…',
     busy_reading_mqtt_backup: 'Reading MQTT settings for backup…',
     copied_name: 'Copied {name}',
+    mt_notice: 'This language was translated by machine, so a sentence may be slightly off. English is the source.',
+    mt_report: 'Report a mistake',
+    mt_menu_label: 'Machine-translated',
     copied_key: 'Key copied',
     // pages-track:end
     // Navbar
@@ -884,6 +911,9 @@ export const STRINGS = {
     busy_saving: 'Konfiguration wird gespeichert…',
     busy_reading_mqtt_backup: 'MQTT-Einstellungen für die Sicherung werden gelesen…',
     copied_name: 'Kopiert: {name}',
+    mt_notice: 'Diese Sprache wurde maschinell übersetzt, ein Satz kann also leicht danebenliegen. Englisch ist die Quelle.',
+    mt_report: 'Fehler melden',
+    mt_menu_label: 'Maschinell übersetzt',
     copied_key: 'Schlüssel kopiert',
     // pages-track:end
     // Navbar

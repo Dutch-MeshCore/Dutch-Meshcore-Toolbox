@@ -3,9 +3,11 @@
 // src/test/shellParity.test.tsx renders navmodel.js and the React shell side by side, so a copy here
 // that falls behind the vendored file fails that test.
 import navData from './nav.toolbox.json'
-import type { Lang } from '../i18n'
+import type { BaseLang, Lang } from '../i18n'
+import { sayLabel } from '../locales'
 
-export type Label = Record<Lang, string> & { key?: string }
+/** Written in nl, en and de; a machine-translated language looks it up in its locale file (src/locales/). */
+export type Label = Record<BaseLang, string> & Partial<Record<Lang, string>> & { key?: string }
 
 export interface NavItem {
   id: string
@@ -77,9 +79,12 @@ export function findItem(id: string, nav: Nav = NAV): NavPrimary | NavChild {
   return hit
 }
 
-/** The label in one language (navmodel.js `say` with ctx.lang): that language, then English, then Dutch. */
+/**
+ * The label in one language (navmodel.js `say` with ctx.lang): that language, then the locale file's
+ * translation of it, then English, then Dutch.
+ */
 export function say(label: Label | undefined, lang: Lang): string {
-  return label?.[lang] ?? label?.en ?? label?.nl ?? ''
+  return sayLabel(label, lang)
 }
 
 /** A toolbox route ("/flasher?console=1") for an item whose href is a hash route, else null. */
@@ -128,6 +133,26 @@ export const LANGS: [Lang, string, string][] = [
   ['nl', '\u{1F1F3}\u{1F1F1}', 'Nederlands'],
   ['en', '\u{1F1EC}\u{1F1E7}', 'English'],
   ['de', '\u{1F1E9}\u{1F1EA}', 'Deutsch'],
+]
+
+/**
+ * Toolbox-only (not in navmodel.js): the machine-translated languages, under a separator in the language
+ * menu. Their elements carry data-toolbox, which src/test/shellParity.test.tsx leaves out of the comparison.
+ */
+export const MT_LANG_MENU: [Lang, string, string][] = [
+  ['fr', '\u{1F1EB}\u{1F1F7}', 'Français'],
+  ['es', '\u{1F1EA}\u{1F1F8}', 'Español'],
+  ['it', '\u{1F1EE}\u{1F1F9}', 'Italiano'],
+  ['pl', '\u{1F1F5}\u{1F1F1}', 'Polski'],
+  ['pt', '\u{1F1F5}\u{1F1F9}', 'Português'],
+  ['cs', '\u{1F1E8}\u{1F1FF}', 'Čeština'],
+  ['sv', '\u{1F1F8}\u{1F1EA}', 'Svenska'],
+  ['da', '\u{1F1E9}\u{1F1F0}', 'Dansk'],
+  ['nb', '\u{1F1F3}\u{1F1F4}', 'Norsk bokmål'],
+  ['fi', '\u{1F1EB}\u{1F1EE}', 'Suomi'],
+  ['hu', '\u{1F1ED}\u{1F1FA}', 'Magyar'],
+  ['ro', '\u{1F1F7}\u{1F1F4}', 'Română'],
+  ['el', '\u{1F1EC}\u{1F1F7}', 'Ελληνικά'],
 ]
 
 export const MODES: ['system' | 'dark' | 'light', Label][] = [

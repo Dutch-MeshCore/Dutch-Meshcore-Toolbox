@@ -10,7 +10,7 @@ import { useLang } from '../../hooks/useLang'
 import { useTheme } from '../../hooks/useTheme'
 import type { Lang } from '../../i18n'
 import {
-  LANGS, MODES, MODE_ICONS, NAV, UI, findItem, say,
+  LANGS, MODES, MODE_ICONS, MT_LANG_MENU, NAV, UI, findItem, say,
   type NavCard, type NavChild, type NavItem, type NavPrimary,
 } from '../../shell/nav'
 import { BrandMark, MegaIcon, NavAnchor, StrokeIcon, currentState } from './shellParts'
@@ -27,7 +27,7 @@ interface ShellHeaderProps {
 const MENU_IDS = ['dmc-dd-theme', 'dmc-dd-lang']
 
 export default function ShellHeader({ page, section, drawerOpen, onToggleDrawer }: ShellHeaderProps) {
-  const { lang, setLang } = useLang()
+  const { lang, setLang, t } = useLang()
   const { theme, setTheme } = useTheme()
   const location = useLocation()
   const [openId, setOpenId] = useState<string | null>(null)
@@ -203,11 +203,21 @@ export default function ShellHeader({ page, section, drawerOpen, onToggleDrawer 
               aria-expanded={openId === 'dmc-dd-lang'} aria-controls="dmc-dd-lang" onClick={() => toggle('dmc-dd-lang')}
             >
               {LANGS.map(([code, flag]) => <span key={code} className={`${code} flag`} aria-hidden="true">{flag}</span>)}
+              {MT_LANG_MENU.filter(([code]) => code === lang).map(([code, flag]) => (
+                <span key={code} className="flag mt-flag" aria-hidden="true" data-toolbox="">{flag}</span>
+              ))}
               <span className="dd-text">{say(UI.language, lang)}</span>
             </button>
             <div className="dd-menu" id="dmc-dd-lang" role="menu" aria-labelledby="dmc-dd-lang-trig">
               {LANGS.map(([code, flag, name]) => (
                 <Radio key={code} attr="data-set-lang" value={code} checked={lang === code} onChoose={() => { setLang(code as Lang); chosen('dmc-dd-lang') }}>
+                  <span className="flag" aria-hidden="true">{flag}</span>{` ${name}`}
+                </Radio>
+              ))}
+              <div className="dd-sep" role="separator" data-toolbox="" />
+              <div className="dd-label" role="presentation" data-toolbox="">{t('mt_menu_label')}</div>
+              {MT_LANG_MENU.map(([code, flag, name]) => (
+                <Radio key={code} attr="data-set-lang" value={code} checked={lang === code} toolbox onChoose={() => { setLang(code); chosen('dmc-dd-lang') }}>
                   <span className="flag" aria-hidden="true">{flag}</span>{` ${name}`}
                 </Radio>
               ))}
@@ -226,11 +236,11 @@ export default function ShellHeader({ page, section, drawerOpen, onToggleDrawer 
   )
 }
 
-function Radio({ attr, value, checked, onChoose, children }: {
-  attr: 'data-set-mode' | 'data-set-lang'; value: string; checked: boolean; onChoose: () => void; children: ReactNode
+function Radio({ attr, value, checked, toolbox = false, onChoose, children }: {
+  attr: 'data-set-mode' | 'data-set-lang'; value: string; checked: boolean; toolbox?: boolean; onChoose: () => void; children: ReactNode
 }) {
   return (
-    <button type="button" role="menuitemradio" aria-checked={checked} tabIndex={-1} {...{ [attr]: value }} onClick={onChoose}>
+    <button type="button" role="menuitemradio" aria-checked={checked} tabIndex={-1} {...{ [attr]: value }} {...(toolbox ? { 'data-toolbox': '' } : {})} onClick={onChoose}>
       {children}<span className="chk" aria-hidden="true">{'✓'}</span>
     </button>
   )

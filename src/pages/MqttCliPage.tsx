@@ -1,3 +1,4 @@
+import { defineCopy, defineLabels, pickCopy, sayLabel } from '../locales'
 import { useMemo, useState } from 'react'
 import { useLang } from '../hooks/useLang'
 import PageHead from '../components/page/PageHead'
@@ -44,7 +45,7 @@ const AIRPORTS = [
   ['WOE', 'Woensdrecht Airbase'],
 ]
 
-const copy = {
+const copy = defineCopy('mqttCli', {
   nl: {
     sub: 'Stel je MQTT-slots in en krijg kant-en-klare CLI-opdrachten voor je node.',
     bannerTitle: 'DutchMeshCore Firmware',
@@ -177,7 +178,7 @@ const copy = {
     customTopic: 'Benutzerdefiniertes Topic (optional)',
     customTopicHint: 'Platzhalter: {iata} {device} {token} {type}',
   },
-}
+})
 
 function normalizeIata(value: string) {
   return value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 3)
@@ -196,15 +197,15 @@ function authBadge(auth: MqttCliPreset['auth']): [string, string] | null {
 const SECTION_KEYS = [['settings', 'global'], ['slots', 'slots'], ['commands', 'output']] as const
 
 /** Comment lines in the generated commands. */
-const COMMENTS = {
+const COMMENTS = defineLabels({
   iata: { nl: 'Stel je IATA-code in', en: 'Set your IATA code', de: 'IATA-Code festlegen' },
   email: { nl: 'Stel je e-mailadres in', en: 'Set your email address', de: 'E-Mail-Adresse festlegen' },
   recommended: { nl: 'Aanbevolen observer-instellingen', en: 'Recommended observer settings', de: 'Empfohlene Observer-Einstellungen' },
   reboot: { nl: 'Herstart om instellingen toe te passen', en: 'Reboot to apply settings', de: 'Neustart, um Einstellungen zu übernehmen' },
-}
+})
 
 /** The command reference of the help dialog. */
-const HELP_GROUPS: HelpGroup[] = [
+const HELP_GROUPS: HelpGroup[] = defineLabels([
   {
     title: { nl: 'Algemeen MQTT', en: 'Global MQTT', de: 'Globales MQTT' },
     rows: [
@@ -253,16 +254,16 @@ const HELP_GROUPS: HelpGroup[] = [
       { cmd: 'reboot', text: { nl: 'Herstart de node om instellingen toe te passen.', en: 'Reboot the node to apply settings.', de: 'Startet den Knoten neu, um Einstellungen zu übernehmen.' } },
     ],
   },
-]
+])
 
 export function pageSections(lang: Lang): PageSection[] {
-  const c = copy[lang]
+  const c = pickCopy(copy, lang)
   return SECTION_KEYS.map(([id, key]) => ({ id, title: c[key] }))
 }
 
 export default function MqttCliPage() {
   const { lang, t } = useLang()
-  const c = copy[lang]
+  const c = pickCopy(copy, lang)
   const [iataSelect, setIataSelect] = useState('')
   const [iataCustom, setIataCustom] = useState('')
   const [wifiSsid, setWifiSsid] = useState('')
@@ -299,17 +300,17 @@ export default function MqttCliPage() {
     }
 
     if (active.some(s => s.preset.needsIata)) {
-      lines.push({ type: 'comment', text: COMMENTS.iata[lang] })
+      lines.push({ type: 'comment', text: sayLabel(COMMENTS.iata, lang) })
       lines.push({ type: 'cmd', text: `set mqtt.iata ${iata || 'XXX'}` })
     }
 
     if (email.trim()) {
-      lines.push({ type: 'comment', text: COMMENTS.email[lang] })
+      lines.push({ type: 'comment', text: sayLabel(COMMENTS.email, lang) })
       lines.push({ type: 'cmd', text: `set mqtt.email ${email.trim()}` })
     }
 
     if (active.length > 0) {
-      lines.push({ type: 'comment', text: COMMENTS.recommended[lang] })
+      lines.push({ type: 'comment', text: sayLabel(COMMENTS.recommended, lang) })
       lines.push({ type: 'cmd', text: 'set mqtt.status on' })
       lines.push({ type: 'cmd', text: 'set mqtt.raw on' })
       lines.push({ type: 'cmd', text: 'set mqtt.interval 1' })
@@ -342,7 +343,7 @@ export default function MqttCliPage() {
       lines.push({ type: 'cmd', text: `set mqtt${idx + 1}.preset none` })
     }
 
-    lines.push({ type: 'comment', text: COMMENTS.reboot[lang] })
+    lines.push({ type: 'comment', text: sayLabel(COMMENTS.reboot, lang) })
     lines.push({ type: 'cmd', text: 'reboot' })
     return lines
   }, [c.wifiSection, credentials, customConfigs, email, iata, lang, presetMap, slots, wifiSsid, wifiPassword])

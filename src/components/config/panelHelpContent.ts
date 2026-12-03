@@ -1,4 +1,5 @@
-import type { Lang } from '../../i18n'
+import type { BaseLang } from '../../i18n'
+import { defineCopy } from '../../locales'
 
 export type PanelHelpId =
   | 'location' | 'access' | 'room' | 'radio' | 'advert' | 'owner'
@@ -20,7 +21,7 @@ export interface HelpContent {
   fields: HelpField[]
 }
 
-export const PANEL_HELP: Record<PanelHelpId, Record<Lang, HelpContent>> = {
+export const PANEL_HELP: Record<PanelHelpId, Record<BaseLang, HelpContent>> = {
   location: {
     nl: {
       title: 'Naam & Locatie',
@@ -438,3 +439,5 @@ export const PANEL_HELP: Record<PanelHelpId, Record<Lang, HelpContent>> = {
     },
   },
 }
+
+for (const [id, copy] of Object.entries(PANEL_HELP)) defineCopy(`panelHelp.${id}`, copy)

@@ -1,3 +1,4 @@
+import { defineCopy, pickCopy, sayLabel } from '../locales'
 import React from 'react'
 import { useLang } from '../hooks/useLang'
 import PageHead from '../components/page/PageHead'
@@ -6,7 +7,7 @@ import Freshness from '../components/page/Freshness'
 import { LINKS } from '../data/links'
 import { PROJECTS, type CommunityProject } from '../data/projects'
 
-const copy = {
+const copy = defineCopy('connectedProjects', {
   nl: {
     subtitle: 'Projecten en analyzers die momenteel live data ontvangen van DutchMeshCore subscriber-data.',
     publicTitle: 'Projecten verbonden met de DutchMeshCore servers',
@@ -85,7 +86,7 @@ const copy = {
     dataNoteLinkText: 'Antragsverfahrens',
     dataNote2: 'einsehen kannst (das Bereitstellen von MQTT-Daten ist ohne Konto möglich!).',
   },
-}
+})
 
 type CopyKey = keyof typeof copy.en
 
@@ -353,7 +354,7 @@ const PRIVATE_COUNT = 1
 
 export default function ConnectedProjectsPage() {
   const { lang } = useLang()
-  const c = copy[lang]
+  const c = pickCopy(copy, lang)
 
   return (
     <>
@@ -380,7 +381,7 @@ export default function ConnectedProjectsPage() {
                       <span key={tag} className="broker-type-badge">{c[tag]}</span>
                     ))}
                   </div>
-                  <p className="broker-card-desc">{b.desc?.[lang] ?? (b.descKey && c[b.descKey])}</p>
+                  <p className="broker-card-desc">{(b.desc ? sayLabel(b.desc, lang) : b.descKey && c[b.descKey])}</p>
                   <div className="broker-card-actions">
                     {b.links ? (
                       b.links.map(link => (

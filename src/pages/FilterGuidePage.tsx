@@ -1,3 +1,4 @@
+import { defineCopy, pickCopy } from '../locales'
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useLang } from '../hooks/useLang'
@@ -20,7 +21,7 @@ import {
   type FilterBlockedCounts,
 } from '../lib/config/filterCommands'
 
-const copy = {
+const copy = defineCopy('filterGuide', {
   en: {
     intro: 'The packet filter selectively blocks forwarded packets on a DutchMeshCore repeater, to keep the mesh clean. This page explains every setting and how to use it. It is available only in the custom DMC firmware.',
     bannerTitle: 'Custom DMC firmware',
@@ -103,7 +104,7 @@ const copy = {
     live_applied: 'Filter applied to device.',
     live_stats_h: 'Live blocked counts', live_stats_refresh: 'Refresh stats',
     live_stats_auto: 'Auto-refresh on connect',
-    live_stats_updated: (t: string) => `updated ${t}`,
+    live_stats_updated: 'updated {t}',
     live_stats_toast: 'Stats refreshed.', live_stats_error: 'Could not read stats from the device.',
     stat_hops: 'Hops', stat_rate: 'Rate', stat_channel: 'Channel', stat_hash: 'Hash', stat_malformed: 'Malformed',
   },
@@ -189,7 +190,7 @@ const copy = {
     live_applied: 'Filter toegepast op apparaat.',
     live_stats_h: 'Live geblokkeerde aantallen', live_stats_refresh: 'Statistieken verversen',
     live_stats_auto: 'Automatisch verversen bij verbinden',
-    live_stats_updated: (t: string) => `bijgewerkt om ${t}`,
+    live_stats_updated: 'bijgewerkt om {t}',
     live_stats_toast: 'Statistieken bijgewerkt.', live_stats_error: 'Kon statistieken niet van het apparaat lezen.',
     stat_hops: 'Hops', stat_rate: 'Snelheid', stat_channel: 'Kanaal', stat_hash: 'Hash', stat_malformed: 'Ongeldig',
   },
@@ -275,11 +276,11 @@ const copy = {
     live_applied: 'Filter auf das Gerät angewendet.',
     live_stats_h: 'Live blockierte Anzahlen', live_stats_refresh: 'Statistiken aktualisieren',
     live_stats_auto: 'Beim Verbinden automatisch aktualisieren',
-    live_stats_updated: (t: string) => `aktualisiert um ${t}`,
+    live_stats_updated: 'aktualisiert um {t}',
     live_stats_toast: 'Statistiken aktualisiert.', live_stats_error: 'Statistiken konnten nicht vom Gerät gelesen werden.',
     stat_hops: 'Hops', stat_rate: 'Rate', stat_channel: 'Kanal', stat_hash: 'Hash', stat_malformed: 'Fehlerhaft',
   },
-} as const
+} as const)
 
 const LS_AUTO_STATS = 'meshcore-filter-autostats'
 
@@ -293,13 +294,13 @@ const BUSY_CONFIG = 'filter on\nfilter hash 2\nfilter malformed on\nfilter rate 
 const SECTION_KEYS = [['live', 'live_h'], ['what', 's_what_h'], ['enable', 's_enable_h'], ['types', 's_types_h'], ['hops', 's_hops_h'], ['rate', 's_rate_h'], ['channel', 's_channel_h'], ['hash', 's_hash_h'], ['malformed', 's_malformed_h'], ['dry-run', 's_dryrun_h'], ['advert', 's_advert_h'], ['blocked-paths', 's_path_h'], ['rules', 's_rules_h'], ['age', 's_age_h'], ['stats', 's_stats_h'], ['persist', 's_persist_h'], ['companion', 's_comp_h'], ['recommended', 's_reco_h'], ['related', 'links_h']] as const
 
 export function pageSections(lang: Lang): PageSection[] {
-  const c = copy[lang]
+  const c = pickCopy(copy, lang)
   return SECTION_KEYS.map(([id, key]) => ({ id, title: c[key] }))
 }
 
 export default function FilterGuidePage() {
   const { lang } = useLang()
-  const c = copy[lang]
+  const c = pickCopy(copy, lang)
 
   const { supported, state, device, busy, connect, disconnect, setData, sendCommand, updateDevice, readFilter } = useSerialDevice()
   const { toasts, toast } = useToast()
@@ -399,7 +400,7 @@ export default function FilterGuidePage() {
               <div className="output-header mt-100">
                 <p className="section-title">
                   {c.live_stats_h}
-                  {statsAt && <span className="field-hint"> · {c.live_stats_updated(statsAt)}</span>}
+                  {statsAt && <span className="field-hint"> · {c.live_stats_updated.replace('{t}', statsAt)}</span>}
                 </p>
                 <button className="btn btn-sm" onClick={() => refreshStats()}>{c.live_stats_refresh}</button>
               </div>

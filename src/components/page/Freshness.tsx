@@ -3,7 +3,10 @@
 import { useLang } from '../../hooks/useLang'
 import type { Lang } from '../../i18n'
 
-const LOCALES: Record<Lang, string> = { nl: 'nl-NL', en: 'en-GB', de: 'de-DE' }
+const LOCALES: Record<Lang, string> = {
+  nl: 'nl-NL', en: 'en-GB', de: 'de-DE', fr: 'fr-FR', es: 'es-ES', it: 'it-IT', pl: 'pl-PL', pt: 'pt-PT', cs: 'cs-CZ',
+  sv: 'sv-SE', da: 'da-DK', nb: 'nb-NO', fi: 'fi-FI', hu: 'hu-HU', ro: 'ro-RO', el: 'el-GR',
+}
 
 export function formatDate(iso: string, lang: Lang): string {
   const d = new Date(`${iso.slice(0, 10)}T12:00:00Z`)

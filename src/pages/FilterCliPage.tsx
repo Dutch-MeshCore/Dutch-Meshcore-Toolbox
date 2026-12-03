@@ -1,3 +1,4 @@
+import { defineCopy, defineLabels, pickCopy } from '../locales'
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useLang } from '../hooks/useLang'
@@ -15,7 +16,7 @@ import {
   ALL_FILTER_FEATURES, COMPANION_FILTER_FEATURES,
 } from '../lib/config/filterCommands'
 
-const copy = {
+const copy = defineCopy('filterCli', {
   nl: {
     sub: 'Stel het pakketfilter in en krijg kant-en-klare CLI-opdrachten voor je repeater.',
     bannerTitle: 'Aangepaste DMC-firmware',
@@ -64,10 +65,10 @@ const copy = {
     companionIntro: 'Der Empfangsfilter der DMC-Companion-Filter- und Companion-Observer-Firmware (v1.18.0.1) und des Meshcomod (EV Fork)-Companions (Pre-Release). Füge die Befehle in die Befehlszeile der App ein; Hops, Rate, Kanäle, Hash und die Beobachtungsliste gibt es dort nicht.',
     repeaterOnly: 'nur Repeater',
   },
-}
+})
 
 /** The command reference of the help dialog. The last group is the payload type list. */
-const HELP_GROUPS: HelpGroup[] = [
+const HELP_GROUPS: HelpGroup[] = defineLabels([
   {
     rows: [
       { cmd: 'filter on', also: 'filter off', text: { nl: 'Filter in-/uitschakelen.', en: 'Enable/disable the filter.', de: 'Filter aktivieren/deaktivieren.' } },
@@ -90,11 +91,11 @@ const HELP_GROUPS: HelpGroup[] = [
     rows: [
     ],
   },
-]
+])
 
 export default function FilterCliPage() {
   const { lang, t } = useLang()
-  const c = copy[lang]
+  const c = pickCopy(copy, lang)
   const { toasts, toast } = useToast()
   const [settings, setSettings] = useState(defaultFilterSettings)
   const [helpOpen, setHelpOpen] = useState(false)

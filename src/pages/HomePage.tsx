@@ -1,3 +1,4 @@
+import { defineCopy, pickCopy } from '../locales'
 import { useLang } from '../hooks/useLang'
 import PageHead from '../components/page/PageHead'
 import PageLayout from '../components/page/PageLayout'
@@ -20,7 +21,7 @@ const FW = `v${FIRMWARE.recommended.value}`
 const FW_MIN = FIRMWARE.minimum.value
 const ADVERT_HOURS = NL_RADIO.floodAdvertHours.value
 
-const copy = {
+const copy = defineCopy('home', {
   nl: {
     url: 'Adres (URL)',
     port: 'Poort',
@@ -129,14 +130,14 @@ const copy = {
     topicFormat: 'Topic-Format',
     collector: 'Collector',
   },
-}
+})
 
 /** The menu sections the home page shows as cards. Community is the links panel further down. */
 const CARD_SECTIONS = NAV.primary.filter((p) => p.groups && p.id !== 'community')
 
 export default function HomePage() {
   const { lang, t } = useLang()
-  const c = copy[lang]
+  const c = pickCopy(copy, lang)
 
   return (
     <>

@@ -1,3 +1,4 @@
+import { defineCopy, pickCopy } from '../locales'
 import { useMemo, useRef, useState } from 'react'
 import { useLang } from '../hooks/useLang'
 import PageHead from '../components/page/PageHead'
@@ -53,7 +54,7 @@ const SEPARATOR = [
   ``,
 ].join('\n')
 
-const copy = {
+const copy = defineCopy('mctoMqtt', {
   nl: {
     merged: 'samengevoegd',
     sub: 'Genereer een MCtoMQTT-configuratiebestand voor de DutchMeshCore-collectors en meshcore-analyzer.eu.',
@@ -168,7 +169,7 @@ const copy = {
     outputTitleMergedLegacy: 'Kombinierte Konfiguration (.env.local)',
     download: 'Herunterladen',
   },
-}
+})
 
 function isValidHex64(val: string) {
   return /^[0-9a-fA-F]{64}$/.test(val)
@@ -273,13 +274,13 @@ function buildLegacy(
 const SECTION_KEYS = [['import', 'importTitle'], ['settings', 'settingsTitle'], ['brokers', 'brokersTitle'], ['output', 'outputTitleToml']] as const
 
 export function pageSections(lang: Lang): PageSection[] {
-  const c = copy[lang]
+  const c = pickCopy(copy, lang)
   return SECTION_KEYS.map(([id, key]) => ({ id, title: c[key] }))
 }
 
 export default function MctoMqttPage() {
   const { lang } = useLang()
-  const c = copy[lang]
+  const c = pickCopy(copy, lang)
   const fileInputRef = useRef<HTMLInputElement>(null)
 
   const [mode, setMode] = useState<ConfigMode>('toml')

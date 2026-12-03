@@ -1,4 +1,5 @@
-import type { Lang } from '../../i18n'
+import { defineCopy, pickCopy } from '../../locales'
+import type { BaseLang, Lang } from '../../i18n'
 import type { HelpContent } from '../config/panelHelpContent'
 
 // Help text behind the "?" next to each firmware group in the Flasher: what the
@@ -19,13 +20,13 @@ export const FIRMWARE_HELP_IDS: readonly FirmwareHelpId[] = [
   'dutchmeshcore_companion', 'dutchmeshcore_comp_obs', 'meshcomod', 'meshcore_dev',
 ]
 
-const LABELS: Record<Lang, { what: string; who: string; note: string }> = {
+const LABELS: Record<BaseLang, { what: string; who: string; note: string }> = {
   nl: { what: 'Wat doet het', who: 'Voor wie', note: 'Goed om te weten' },
   en: { what: 'What it does', who: 'Who is it for', note: 'Good to know' },
   de: { what: 'Was es macht', who: 'Für wen', note: 'Gut zu wissen' },
 }
 
-function entry(lang: Lang, title: string, intro: string, what: string, who: string, note?: string): HelpContent {
+function entry(lang: BaseLang, title: string, intro: string, what: string, who: string, note?: string): HelpContent {
   const l = LABELS[lang]
   const fields = [
     { label: l.what, body: what },
@@ -35,7 +36,7 @@ function entry(lang: Lang, title: string, intro: string, what: string, who: stri
   return { title, intro, fields }
 }
 
-export const FIRMWARE_HELP: Record<FirmwareHelpId, Record<Lang, HelpContent>> = {
+export const FIRMWARE_HELP: Record<FirmwareHelpId, Record<BaseLang, HelpContent>> = {
   dutchmeshcore_repeater: {
     nl: entry('nl', 'DutchMeshCore Firmware',
       'De DMC-repeater-build zonder MQTT: de officiële MeshCore-repeater, aangevuld met wat het Nederlandse netwerk schoon houdt.',
@@ -164,5 +165,8 @@ export const FIRMWARE_HELP: Record<FirmwareHelpId, Record<Lang, HelpContent>> = 
 }
 
 export function firmwareHelpFor(makerKey: string, lang: Lang): HelpContent | undefined {
-  return (FIRMWARE_HELP as Record<string, Record<Lang, HelpContent>>)[makerKey]?.[lang]
+  const help = (FIRMWARE_HELP as Record<string, Record<BaseLang, HelpContent>>)[makerKey]
+  return help && pickCopy(help, lang)
 }
+
+for (const [id, copy] of Object.entries(FIRMWARE_HELP)) defineCopy(`firmwareHelp.${id}`, copy)
