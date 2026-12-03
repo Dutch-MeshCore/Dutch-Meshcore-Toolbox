@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-03T18:25:17.835Z",
+  "generated": "2026-12-03T18:38:45.991Z",
   "staticPath": "",
   "role": {
     "companion_radio_ble": {
@@ -23375,21 +23375,21 @@
           "title": "DutchMeshCore Companion Observer",
           "subTitle": "Wi-Fi companion + MQTT observer",
           "version": {
-            "1.18.0.1-dev – App update": {
+            "1.19.0.1-dev – App update": {
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-companion-observer-dev/Heltec_v3_companion_observer_wifi-v1.18.0.1-f09ac79.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-companion-observer-dev/Heltec_v3_companion_observer_wifi-v1.19.0.1-a3ae684.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
               "notes": "Updates firmware only. Bootloader and saved settings are preserved."
             },
-            "1.18.0.1-dev – Full flash": {
+            "1.19.0.1-dev – Full flash": {
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-companion-observer-dev/Heltec_v3_companion_observer_wifi-v1.18.0.1-f09ac79-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-companion-observer-dev/Heltec_v3_companion_observer_wifi-v1.19.0.1-a3ae684-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -23432,21 +23432,21 @@
           "title": "DutchMeshCore Companion Observer",
           "subTitle": "Wi-Fi companion + MQTT observer",
           "version": {
-            "1.18.0.1-dev – App update": {
+            "1.19.0.1-dev – App update": {
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-companion-observer-dev/heltec_v4_companion_observer_wifi-v1.18.0.1-f09ac79.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-companion-observer-dev/heltec_v4_companion_observer_wifi-v1.19.0.1-a3ae684.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
               "notes": "Updates firmware only. Bootloader and saved settings are preserved."
             },
-            "1.18.0.1-dev – Full flash": {
+            "1.19.0.1-dev – Full flash": {
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-companion-observer-dev/heltec_v4_companion_observer_wifi-v1.18.0.1-f09ac79-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-companion-observer-dev/heltec_v4_companion_observer_wifi-v1.19.0.1-a3ae684-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -23489,21 +23489,21 @@
           "title": "DutchMeshCore Companion Observer",
           "subTitle": "Wi-Fi companion + MQTT observer",
           "version": {
-            "1.18.0.1-dev – App update": {
+            "1.19.0.1-dev – App update": {
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-companion-observer-dev/heltec_v4_expansionkit_companion_observer_wifi-v1.18.0.1-f09ac79.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-companion-observer-dev/heltec_v4_expansionkit_companion_observer_wifi-v1.19.0.1-a3ae684.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
               "notes": "Updates firmware only. Bootloader and saved settings are preserved."
             },
-            "1.18.0.1-dev – Full flash": {
+            "1.19.0.1-dev – Full flash": {
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-companion-observer-dev/heltec_v4_expansionkit_companion_observer_wifi-v1.18.0.1-f09ac79-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-companion-observer-dev/heltec_v4_expansionkit_companion_observer_wifi-v1.19.0.1-a3ae684-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -23546,21 +23546,21 @@
           "title": "DutchMeshCore Companion Observer",
           "subTitle": "Wi-Fi companion + MQTT observer",
           "version": {
-            "1.18.0.1-dev – App update": {
+            "1.19.0.1-dev – App update": {
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-companion-observer-dev/Waveshare_S3_LR1121_companion_observer_wifi-v1.18.0.1-f09ac79.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-companion-observer-dev/Waveshare_S3_LR1121_companion_observer_wifi-v1.19.0.1-a3ae684.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
               "notes": "Updates firmware only. Bootloader and saved settings are preserved."
             },
-            "1.18.0.1-dev – Full flash": {
+            "1.19.0.1-dev – Full flash": {
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-companion-observer-dev/Waveshare_S3_LR1121_companion_observer_wifi-v1.18.0.1-f09ac79-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-companion-observer-dev/Waveshare_S3_LR1121_companion_observer_wifi-v1.19.0.1-a3ae684-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -23603,21 +23603,21 @@
           "title": "DutchMeshCore Companion Observer",
           "subTitle": "Wi-Fi companion + MQTT observer",
           "version": {
-            "1.18.0.1-dev – App update": {
+            "1.19.0.1-dev – App update": {
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-companion-observer-dev/Xiao_S3_WIO_companion_observer_wifi-v1.18.0.1-f09ac79.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-companion-observer-dev/Xiao_S3_WIO_companion_observer_wifi-v1.19.0.1-a3ae684.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
               "notes": "Updates firmware only. Bootloader and saved settings are preserved."
             },
-            "1.18.0.1-dev – Full flash": {
+            "1.19.0.1-dev – Full flash": {
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-companion-observer-dev/Xiao_S3_WIO_companion_observer_wifi-v1.18.0.1-f09ac79-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-companion-observer-dev/Xiao_S3_WIO_companion_observer_wifi-v1.19.0.1-a3ae684-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
