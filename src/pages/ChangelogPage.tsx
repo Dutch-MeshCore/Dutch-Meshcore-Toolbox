@@ -38,6 +38,31 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
   en: {
     firmware: [
       {
+        version: 'v1.19.0.1 · dev',
+        date: '2026-12-03',
+        title: 'All DMC branches',
+        items: [
+          <>Merged upstream MeshCore <strong>v1.19.0</strong> into <code>dmc-dev</code>, <code>dmc-observer-dev</code> and <code>dmc-dev-packetlog</code>. The rolling dev builds have been rebuilt on it and show as <strong>1.19.0.1-dev</strong> in the Flasher. <Doc href="https://blog.meshcore.io/2026/12/03/release-1-19-0">Upstream release notes</Doc>.</>,
+          <>New from upstream: a <strong>read-only password</strong> for repeaters and sensors (<code>set ro.password</code>; with no value it clears the password). Guest and read-only logins are never saved and cannot push saved logins out of the list, and the admin, guest and read-only passwords must all differ. Sensors now also honour <code>guest.password</code>.</>,
+          <>Also from upstream: the companion CLI gains the GPS commands, <code>adc.multiplier</code>, <code>ble.name</code>, <code>buzzer</code> and the <code>ui.*</code> display settings. New board: <strong>Heltec MeshPocket V2</strong> in the repeater, PacketLog and companion filter builds.</>,
+          <>nRF52 companions and repeaters get a <strong>hardware watchdog</strong>: a node that hangs for 30 seconds resets itself instead of waiting for someone to press reset. A companion that hangs on a damaged <code>/adv_blobs</code> file recreates it; if that hangs again, it skips the file until a full power loss, so only sharing and exporting a contact's stored advert stops working. Merged on 3 December, after the dev builds of that day: it comes with the next dev build.</>,
+          <>Not yet tested on hardware.</>,
+        ],
+      },
+      {
+        version: 'v1.19.0.1 · dev',
+        date: '2026-12-03',
+        title: 'MQTT Observer',
+        items: [
+          <>Caught up with agessaman observer-firmware. Telemetry subscriptions are hardened: a short record can no longer read or write past its buffer, humidity is decoded at the right size (it shifted every value after it), and the 60-second sensor read no longer pauses when the clock is set back.</>,
+          <>The web config portal meets WCAG AA contrast in dark and light mode, with hint text at 12 px at least. ThinkNode M7: without an Ethernet cable the boot now falls back to WiFi after 0.75 s instead of 8 s.</>,
+          <>Two new broker presets (44 in total).</>,
+          <><strong>Fix:</strong> <code>set timezone.offset</code> stored 0 for a negative value such as <code>-5</code>, and turned 268 into 12. It now takes whole hours from -12 to +14 with an optional sign; other input gets an error and leaves the setting alone.</>,
+          <>The CLI docs give the right T-Beam 1W fan defaults: <code>fan.lo</code> 30 and <code>fan.hi</code> 36 °C (they said 45 and 60). <Doc href={DOCS.cli}>CLI commands</Doc>.</>,
+          <>Not yet tested on hardware.</>,
+        ],
+      },
+      {
         version: 'v1.18.0.1 · dev',
         date: '2026-12-01',
         title: 'Packet filter',
@@ -223,6 +248,65 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
     ],
     toolbox: [
       {
+        version: 'Toolbox: 13 more languages',
+        date: '2026-12-03',
+        items: [
+          <>The toolbox is also available in French, Spanish, Italian, Polish, Portuguese, Czech, Swedish, Danish, Norwegian, Finnish, Hungarian, Romanian and Greek, the same languages as meshcore-info.eu. They are machine-translated and listed under <strong>Machine-translated</strong> in the language menu. Each page shows a short notice with a link to report a mistake.</>,
+          <>Anything not yet translated shows in English, and so does this changelog.</>,
+        ],
+      },
+      {
+        version: 'Accessibility: display settings',
+        date: '2026-12-03',
+        items: [
+          <>New <strong>Accessibility</strong> page (footer, "This site"): text size up to 150%, a choice of font (IBM Plex Sans, OpenDyslexic or Atkinson Hyperlegible Next), wider text spacing, reduced motion, more contrast and always-underlined links. Choices apply at once and are kept in this browser.</>,
+          <>For everyone: text follows the browser's own font size setting, reduced motion and more contrast follow the operating system, and the header switches to the menu button sooner at larger text.</>,
+        ],
+      },
+      {
+        version: 'Channel browser: compact cards, local first',
+        date: '2026-12-03',
+        items: [
+          <>Cards show at most six scopes, Dutch first, with a <strong>+N</strong> chip that opens the details, and a reach line with the number of countries and scopes. The key moved to the details. A global channel with over a thousand scopes no longer makes its card thousands of pixels tall.</>,
+          <>List rows stay on one line with a clickable scope count; sorting by scopes sorts by that count. The details group the scopes per country, NL first, with a filter box.</>,
+          <>The default order is <strong>local first</strong>: Dutch-only channels, then mostly Dutch, global with NL, and the rest. A sort menu also offers recently active, most messages, widest reach and name.</>,
+          <>The source line moved into the page subtitle; the headline figures are always shown and the top-10 lists fold under Highlights.</>,
+        ],
+      },
+      {
+        version: 'CLI Wiki & flasher: MeshCore 1.19.0',
+        date: '2026-12-03',
+        items: [
+          <><strong>CLI Wiki</strong>, official MeshCore view: the commands new in v1.19.0, with a <strong>v1.19.0</strong> badge: <code>advert.loc</code> and the <code>gps fix</code> commands on every server role, the companion's GPS commands, <code>adc.multiplier</code>, <code>ble.name</code>, <code>buzzer</code> and the <code>ui.*</code> display settings, <code>get</code> / <code>set ro.password</code> for repeaters and sensors, and the <code>gps guard</code> commands of builds that have them. The DMC and Meshcomod views are unchanged.</>,
+          <><strong>Flasher</strong>: official v1.19.0 is offered. The recommended version stays 1.18.0 until DMC publishes a stable 1.19.0.x.</>,
+        ],
+      },
+      {
+        version: 'Flasher: stable or dev',
+        date: '2026-12-02',
+        items: [
+          <>The rolling <strong>dev builds</strong> are listed again. Every version in the dropdowns says which it is, e.g. <strong>1.18.0.1 (stable)</strong> and <strong>1.18.0.1-dev (dev)</strong>, and a group opens on the stable release rather than the dev build of the same version.</>,
+          <>The firmware lists are refreshed after each DMC firmware release, not only once a day.</>,
+        ],
+      },
+      {
+        version: 'MQTT & home page: DutchMeshCore destinations',
+        date: '2026-12-02',
+        items: [
+          <>The <strong>MQTT bridge</strong> and <strong>MQTT setup</strong> pages describe only the DutchMeshCore collectors (<code>dutchmeshcore-1</code>, <code>dutchmeshcore-2</code>) and <code>meshcore-analyzer-eu</code>. The preset picker lists every firmware preset by its firmware name, and the login fields follow what the firmware needs for the chosen preset.</>,
+          <>CLI Wiki descriptions no longer name other brokers; the commands are unchanged.</>,
+          <>Home page: the MeshCore Analyzers list only shows analyzers that get DutchMeshCore data (Cornmeister.nl, MC-Radar, MC Spam Detector and MeshCore Analyzer EU). MeshRank moved to the connected projects page.</>,
+        ],
+      },
+      {
+        version: 'Toolbox: DutchMeshCore colours',
+        date: '2026-12-02',
+        items: [
+          <>The toolbox now has the DutchMeshCore colours in dark and light mode: brand blue for links, buttons and focus, brand red only in the logo. meshcore-info.eu keeps its own look.</>,
+          <>Warnings are amber; red is kept for what can be lost or broken (erasing a device, replacing its identity, a private key) and for errors. Text and badges meet WCAG AA contrast in both modes.</>,
+        ],
+      },
+      {
         version: 'Toolbox: new look and easier to find things',
         date: '2026-12-01',
         items: [
@@ -351,6 +435,31 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
   },
   nl: {
     firmware: [
+      {
+        version: 'v1.19.0.1 · dev',
+        date: '2026-12-03',
+        title: 'Alle DMC-branches',
+        items: [
+          <>Upstream MeshCore <strong>v1.19.0</strong> samengevoegd in <code>dmc-dev</code>, <code>dmc-observer-dev</code> en <code>dmc-dev-packetlog</code>. De rollende dev-builds zijn erop opnieuw gebouwd en staan als <strong>1.19.0.1-dev</strong> in de Flasher. <Doc href="https://blog.meshcore.io/2026/12/03/release-1-19-0">Upstream release notes</Doc>.</>,
+          <>Nieuw van upstream: een <strong>alleen-lezen-wachtwoord</strong> voor repeaters en sensoren (<code>set ro.password</code>; zonder waarde wist het het wachtwoord). Gast- en alleen-lezen-logins worden nooit opgeslagen en kunnen opgeslagen logins niet uit de lijst drukken, en het admin-, gast- en alleen-lezen-wachtwoord moeten allemaal verschillen. Sensoren volgen nu ook <code>guest.password</code>.</>,
+          <>Ook van upstream: de companion-CLI krijgt de GPS-opdrachten, <code>adc.multiplier</code>, <code>ble.name</code>, <code>buzzer</code> en de <code>ui.*</code>-scherminstellingen. Nieuw bord: <strong>Heltec MeshPocket V2</strong> in de repeater-, PacketLog- en companion-filter-builds.</>,
+          <>nRF52-companions en -repeaters krijgen een <strong>hardware-watchdog</strong>: een node die 30 seconden hangt, herstart zichzelf in plaats van te wachten tot iemand op reset drukt. Een companion die vastloopt op een beschadigd <code>/adv_blobs</code>-bestand maakt het opnieuw aan; loopt hij daarna weer vast, dan slaat hij het bestand over tot de stroom er helemaal af is geweest, zodat alleen het delen en exporteren van de opgeslagen advertentie van een contact niet meer werkt. Samengevoegd op 3 december, na de dev-builds van die dag: het komt met de volgende dev-build.</>,
+          <>Nog niet op hardware getest.</>,
+        ],
+      },
+      {
+        version: 'v1.19.0.1 · dev',
+        date: '2026-12-03',
+        title: 'MQTT Observer',
+        items: [
+          <>Bijgewerkt met agessaman observer-firmware. Telemetrie-abonnementen zijn robuuster: een te kort record kan niet meer buiten zijn buffer lezen of schrijven, luchtvochtigheid wordt met de juiste grootte gelezen (die verschoof elke waarde erna), en de sensormeting van elke 60 seconden pauzeert niet meer als de klok wordt teruggezet.</>,
+          <>Het webconfiguratieportaal haalt WCAG AA-contrast in donkere en lichte weergave, met hulptekst van minstens 12 px. ThinkNode M7: zonder ethernetkabel valt het opstarten nu na 0,75 s terug op wifi in plaats van na 8 s.</>,
+          <>Twee nieuwe broker-presets (44 in totaal).</>,
+          <><strong>Fix:</strong> <code>set timezone.offset</code> sloeg 0 op voor een negatieve waarde als <code>-5</code>, en maakte van 268 een 12. Het neemt nu hele uren van -12 tot +14 met een optioneel teken; andere invoer geeft een foutmelding en laat de instelling ongemoeid.</>,
+          <>De CLI-documentatie geeft de juiste standaardwaarden voor de ventilator van de T-Beam 1W: <code>fan.lo</code> 30 en <code>fan.hi</code> 36 °C (er stond 45 en 60). <Doc href={DOCS.cli}>CLI-opdrachten</Doc>.</>,
+          <>Nog niet op hardware getest.</>,
+        ],
+      },
       {
         version: 'v1.18.0.1 · dev',
         date: '2026-12-01',
@@ -537,6 +646,65 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
     ],
     toolbox: [
       {
+        version: 'Toolbox: 13 extra talen',
+        date: '2026-12-03',
+        items: [
+          <>De toolbox is ook beschikbaar in het Frans, Spaans, Italiaans, Pools, Portugees, Tsjechisch, Zweeds, Deens, Noors, Fins, Hongaars, Roemeens en Grieks, dezelfde talen als meshcore-info.eu. Ze zijn machinaal vertaald en staan in het taalmenu onder <strong>Machinaal vertaald</strong>. Elke pagina toont een korte melding met een link om een fout te melden.</>,
+          <>Wat nog niet vertaald is, staat in het Engels, net als deze changelog.</>,
+        ],
+      },
+      {
+        version: 'Toegankelijkheid: weergave-instellingen',
+        date: '2026-12-03',
+        items: [
+          <>Nieuwe pagina <strong>Toegankelijkheid</strong> (voettekst, "Deze site"): tekstgrootte tot 150%, een keuze van lettertype (IBM Plex Sans, OpenDyslexic of Atkinson Hyperlegible Next), ruimere tekstafstand, minder beweging, meer contrast en altijd onderstreepte links. Keuzes werken meteen en blijven bewaard in deze browser.</>,
+          <>Voor iedereen: tekst volgt de lettergrootte die in de browser is ingesteld, minder beweging en meer contrast volgen het besturingssysteem, en de kop schakelt bij grotere tekst eerder over op de menuknop.</>,
+        ],
+      },
+      {
+        version: 'Kanalenbrowser: compacte kaarten, lokaal eerst',
+        date: '2026-12-03',
+        items: [
+          <>Kaarten tonen hoogstens zes scopes, Nederlandse eerst, met een <strong>+N</strong>-chip die de details opent, en een bereikregel met het aantal landen en scopes. De sleutel staat nu in de details. Een wereldwijd kanaal met meer dan duizend scopes maakt zijn kaart niet meer duizenden pixels hoog.</>,
+          <>Lijstregels blijven op één regel met een klikbaar aantal scopes; sorteren op scopes sorteert op dat aantal. De details groeperen de scopes per land, NL eerst, met een filtervak.</>,
+          <>De standaardvolgorde is <strong>lokaal eerst</strong>: alleen-Nederlandse kanalen, dan grotendeels Nederlands, wereldwijd met NL en de rest. Een sorteermenu biedt ook recent actief, meeste berichten, grootste bereik en naam.</>,
+          <>De bronregel staat nu in de ondertitel van de pagina; de kerncijfers zijn altijd zichtbaar en de top-10-lijsten klappen in onder Hoogtepunten.</>,
+        ],
+      },
+      {
+        version: 'CLI Wiki & flasher: MeshCore 1.19.0',
+        date: '2026-12-03',
+        items: [
+          <><strong>CLI Wiki</strong>, officiële MeshCore-weergave: de opdrachten die nieuw zijn in v1.19.0, met een <strong>v1.19.0</strong>-badge: <code>advert.loc</code> en de <code>gps fix</code>-opdrachten op elke serverrol, de GPS-opdrachten van de companion, <code>adc.multiplier</code>, <code>ble.name</code>, <code>buzzer</code> en de <code>ui.*</code>-scherminstellingen, <code>get</code> / <code>set ro.password</code> voor repeaters en sensoren, en de <code>gps guard</code>-opdrachten van builds die ze hebben. De DMC- en Meshcomod-weergaven zijn ongewijzigd.</>,
+          <><strong>Flasher</strong>: de officiële v1.19.0 wordt aangeboden. De aanbevolen versie blijft 1.18.0 tot DMC een stabiele 1.19.0.x uitbrengt.</>,
+        ],
+      },
+      {
+        version: 'Flasher: stabiel of dev',
+        date: '2026-12-02',
+        items: [
+          <>De rollende <strong>dev-builds</strong> staan weer in de lijst. Elke versie in de keuzelijsten zegt wat hij is, bijv. <strong>1.18.0.1 (stable)</strong> en <strong>1.18.0.1-dev (dev)</strong>, en een groep opent op de stabiele release in plaats van op de dev-build van dezelfde versie.</>,
+          <>De firmwarelijsten worden na elke DMC-firmwarerelease ververst, niet alleen eens per dag.</>,
+        ],
+      },
+      {
+        version: 'MQTT & startpagina: DutchMeshCore-bestemmingen',
+        date: '2026-12-02',
+        items: [
+          <>De pagina's <strong>MQTT-bridge</strong> en <strong>MQTT-instellingen</strong> beschrijven alleen de DutchMeshCore-collectors (<code>dutchmeshcore-1</code>, <code>dutchmeshcore-2</code>) en <code>meshcore-analyzer-eu</code>. De presetkeuze toont elke firmware-preset met zijn firmwarenaam, en de inlogvelden volgen wat de firmware voor de gekozen preset nodig heeft.</>,
+          <>De beschrijvingen in de CLI Wiki noemen geen andere brokers meer; de opdrachten zijn ongewijzigd.</>,
+          <>Startpagina: de lijst MeshCore Analyzers toont alleen analyzers die DutchMeshCore-gegevens krijgen (Cornmeister.nl, MC-Radar, MC Spam Detector en MeshCore Analyzer EU). MeshRank staat nu op de pagina met gekoppelde projecten.</>,
+        ],
+      },
+      {
+        version: 'Toolbox: DutchMeshCore-kleuren',
+        date: '2026-12-02',
+        items: [
+          <>De toolbox heeft nu de DutchMeshCore-kleuren in donkere en lichte weergave: merkblauw voor links, knoppen en focus, merkrood alleen in het logo. meshcore-info.eu houdt zijn eigen look.</>,
+          <>Waarschuwingen zijn oranjegeel; rood is voor wat verloren of kapot kan gaan (een apparaat wissen, zijn identiteit vervangen, een privésleutel) en voor fouten. Tekst en badges halen WCAG AA-contrast in beide weergaven.</>,
+        ],
+      },
+      {
         version: 'Toolbox: nieuwe look en makkelijker vinden',
         date: '2026-12-01',
         items: [
@@ -665,6 +833,31 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
   },
   de: {
     firmware: [
+      {
+        version: 'v1.19.0.1 · dev',
+        date: '2026-12-03',
+        title: 'Alle DMC-Branches',
+        items: [
+          <>Upstream MeshCore <strong>v1.19.0</strong> in <code>dmc-dev</code>, <code>dmc-observer-dev</code> und <code>dmc-dev-packetlog</code> zusammengeführt. Die rollenden Dev-Builds wurden darauf neu gebaut und erscheinen im Flasher als <strong>1.19.0.1-dev</strong>. <Doc href="https://blog.meshcore.io/2026/12/03/release-1-19-0">Upstream-Release-Notes</Doc>.</>,
+          <>Neu von Upstream: ein <strong>Nur-Lese-Passwort</strong> für Repeater und Sensoren (<code>set ro.password</code>; ohne Wert wird das Passwort gelöscht). Gast- und Nur-Lese-Logins werden nie gespeichert und können gespeicherte Logins nicht aus der Liste verdrängen, und Admin-, Gast- und Nur-Lese-Passwort müssen sich alle unterscheiden. Sensoren beachten jetzt auch <code>guest.password</code>.</>,
+          <>Ebenfalls von Upstream: die Companion-CLI bekommt die GPS-Befehle, <code>adc.multiplier</code>, <code>ble.name</code>, <code>buzzer</code> und die <code>ui.*</code>-Anzeigeeinstellungen. Neues Board: <strong>Heltec MeshPocket V2</strong> in den Repeater-, PacketLog- und Companion-Filter-Builds.</>,
+          <>nRF52-Companions und -Repeater bekommen einen <strong>Hardware-Watchdog</strong>: ein Knoten, der 30 Sekunden hängt, startet sich selbst neu, statt zu warten, bis jemand Reset drückt. Ein Companion, der an einer beschädigten Datei <code>/adv_blobs</code> hängt, legt sie neu an; hängt er danach wieder, überspringt er die Datei bis zu einem vollständigen Stromverlust, sodass nur das Teilen und Exportieren des gespeicherten Adverts eines Kontakts nicht mehr geht. Am 3. Dezember nach den Dev-Builds dieses Tages zusammengeführt: es kommt mit dem nächsten Dev-Build.</>,
+          <>Noch nicht auf Hardware getestet.</>,
+        ],
+      },
+      {
+        version: 'v1.19.0.1 · dev',
+        date: '2026-12-03',
+        title: 'MQTT Observer',
+        items: [
+          <>Auf den Stand von agessaman observer-firmware gebracht. Telemetrie-Abonnements sind robuster: ein zu kurzer Datensatz kann nicht mehr über seinen Puffer hinaus lesen oder schreiben, die Luftfeuchtigkeit wird in der richtigen Größe gelesen (sie verschob jeden folgenden Wert), und die Sensormessung alle 60 Sekunden pausiert nicht mehr, wenn die Uhr zurückgestellt wird.</>,
+          <>Das Web-Konfigurationsportal erreicht WCAG-AA-Kontrast im dunklen und hellen Modus, mit Hinweistext von mindestens 12 px. ThinkNode M7: ohne Ethernet-Kabel wechselt der Start jetzt nach 0,75 s statt nach 8 s auf WLAN.</>,
+          <>Zwei neue Broker-Presets (insgesamt 44).</>,
+          <><strong>Fix:</strong> <code>set timezone.offset</code> speicherte 0 für einen negativen Wert wie <code>-5</code> und machte aus 268 eine 12. Es nimmt jetzt ganze Stunden von -12 bis +14 mit optionalem Vorzeichen; andere Eingaben ergeben einen Fehler und lassen die Einstellung unverändert.</>,
+          <>Die CLI-Doku nennt die richtigen Lüfter-Standardwerte des T-Beam 1W: <code>fan.lo</code> 30 und <code>fan.hi</code> 36 °C (dort stand 45 und 60). <Doc href={DOCS.cli}>CLI-Befehle</Doc>.</>,
+          <>Noch nicht auf Hardware getestet.</>,
+        ],
+      },
       {
         version: 'v1.18.0.1 · dev',
         date: '2026-12-01',
@@ -850,6 +1043,65 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
       },
     ],
     toolbox: [
+      {
+        version: 'Toolbox: 13 weitere Sprachen',
+        date: '2026-12-03',
+        items: [
+          <>Die Toolbox gibt es auch auf Französisch, Spanisch, Italienisch, Polnisch, Portugiesisch, Tschechisch, Schwedisch, Dänisch, Norwegisch, Finnisch, Ungarisch, Rumänisch und Griechisch, denselben Sprachen wie meshcore-info.eu. Sie sind maschinell übersetzt und stehen im Sprachmenü unter <strong>Maschinell übersetzt</strong>. Jede Seite zeigt einen kurzen Hinweis mit einem Link, um einen Fehler zu melden.</>,
+          <>Was noch nicht übersetzt ist, erscheint auf Englisch, ebenso dieser Changelog.</>,
+        ],
+      },
+      {
+        version: 'Barrierefreiheit: Anzeigeeinstellungen',
+        date: '2026-12-03',
+        items: [
+          <>Neue Seite <strong>Barrierefreiheit</strong> (Fußzeile, „Diese Seite“): Textgröße bis 150 %, eine Schriftwahl (IBM Plex Sans, OpenDyslexic oder Atkinson Hyperlegible Next), weiterer Textabstand, weniger Bewegung, mehr Kontrast und immer unterstrichene Links. Die Auswahl wirkt sofort und bleibt in diesem Browser gespeichert.</>,
+          <>Für alle: Text folgt der Schriftgröße des Browsers, weniger Bewegung und mehr Kontrast folgen dem Betriebssystem, und der Header wechselt bei größerem Text früher zur Menü-Schaltfläche.</>,
+        ],
+      },
+      {
+        version: 'Kanal-Browser: kompakte Karten, lokal zuerst',
+        date: '2026-12-03',
+        items: [
+          <>Karten zeigen höchstens sechs Scopes, niederländische zuerst, mit einem <strong>+N</strong>-Chip, der die Details öffnet, und eine Reichweitenzeile mit der Zahl der Länder und Scopes. Der Schlüssel steht jetzt in den Details. Ein weltweiter Kanal mit über tausend Scopes macht seine Karte nicht mehr Tausende Pixel hoch.</>,
+          <>Listenzeilen bleiben einzeilig mit einer anklickbaren Scope-Zahl; Sortieren nach Scopes sortiert nach dieser Zahl. Die Details gruppieren die Scopes nach Land, NL zuerst, mit einem Filterfeld.</>,
+          <>Die Standardreihenfolge ist <strong>lokal zuerst</strong>: rein niederländische Kanäle, dann überwiegend niederländische, weltweite mit NL und der Rest. Ein Sortiermenü bietet außerdem zuletzt aktiv, meiste Nachrichten, größte Reichweite und Name.</>,
+          <>Die Quellenzeile steht jetzt im Untertitel der Seite; die Kennzahlen sind immer sichtbar, und die Top-10-Listen klappen unter Highlights ein.</>,
+        ],
+      },
+      {
+        version: 'CLI Wiki & Flasher: MeshCore 1.19.0',
+        date: '2026-12-03',
+        items: [
+          <><strong>CLI Wiki</strong>, offizielle MeshCore-Ansicht: die in v1.19.0 neuen Befehle, mit einem <strong>v1.19.0</strong>-Badge: <code>advert.loc</code> und die <code>gps fix</code>-Befehle auf jeder Server-Rolle, die GPS-Befehle des Companions, <code>adc.multiplier</code>, <code>ble.name</code>, <code>buzzer</code> und die <code>ui.*</code>-Anzeigeeinstellungen, <code>get</code> / <code>set ro.password</code> für Repeater und Sensoren sowie die <code>gps guard</code>-Befehle der Builds, die sie haben. Die DMC- und Meshcomod-Ansichten sind unverändert.</>,
+          <><strong>Flasher</strong>: das offizielle v1.19.0 wird angeboten. Die empfohlene Version bleibt 1.18.0, bis DMC ein stabiles 1.19.0.x veröffentlicht.</>,
+        ],
+      },
+      {
+        version: 'Flasher: Stable oder Dev',
+        date: '2026-12-02',
+        items: [
+          <>Die rollenden <strong>Dev-Builds</strong> sind wieder aufgeführt. Jede Version in den Auswahllisten sagt, was sie ist, z. B. <strong>1.18.0.1 (stable)</strong> und <strong>1.18.0.1-dev (dev)</strong>, und eine Gruppe öffnet auf dem stabilen Release statt auf dem Dev-Build derselben Version.</>,
+          <>Die Firmware-Listen werden nach jedem DMC-Firmware-Release aktualisiert, nicht nur einmal am Tag.</>,
+        ],
+      },
+      {
+        version: 'MQTT & Startseite: DutchMeshCore-Ziele',
+        date: '2026-12-02',
+        items: [
+          <>Die Seiten <strong>MQTT-Bridge</strong> und <strong>MQTT-Einrichtung</strong> beschreiben nur die DutchMeshCore-Collectors (<code>dutchmeshcore-1</code>, <code>dutchmeshcore-2</code>) und <code>meshcore-analyzer-eu</code>. Die Preset-Auswahl listet jedes Firmware-Preset unter seinem Firmware-Namen, und die Anmeldefelder folgen dem, was die Firmware für das gewählte Preset braucht.</>,
+          <>Die Beschreibungen im CLI Wiki nennen keine anderen Broker mehr; die Befehle sind unverändert.</>,
+          <>Startseite: die Liste MeshCore Analyzers zeigt nur Analyzer, die DutchMeshCore-Daten bekommen (Cornmeister.nl, MC-Radar, MC Spam Detector und MeshCore Analyzer EU). MeshRank steht jetzt auf der Seite der verbundenen Projekte.</>,
+        ],
+      },
+      {
+        version: 'Toolbox: DutchMeshCore-Farben',
+        date: '2026-12-02',
+        items: [
+          <>Die Toolbox trägt jetzt die DutchMeshCore-Farben im dunklen und hellen Modus: Markenblau für Links, Schaltflächen und Fokus, Markenrot nur im Logo. meshcore-info.eu behält sein eigenes Aussehen.</>,
+          <>Warnungen sind bernsteinfarben; Rot bleibt für das, was verloren gehen oder kaputtgehen kann (ein Gerät löschen, seine Identität ersetzen, ein privater Schlüssel), und für Fehler. Text und Badges erreichen WCAG-AA-Kontrast in beiden Modi.</>,
+        ],
+      },
       {
         version: 'Toolbox: neues Design und leichter zu finden',
         date: '2026-12-01',
