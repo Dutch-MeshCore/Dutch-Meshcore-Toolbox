@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { FlasherDevice, DeviceFirmware, FlasherConfig } from '../../types'
-import { getFirmwarePath, getRoleFwValue, sortVersionsDesc, versionOptionLabel, FLASHER_BASE_URL } from '../../utils/flasherUtils'
+import { getFirmwarePath, getRoleFwValue, sortVersionsDesc, versionOptionLabel, versionsInChannel, FLASHER_BASE_URL, type ChannelFilter } from '../../utils/flasherUtils'
 import { useLang } from '../../hooks/useLang'
 import FlashConfirmModal from './FlashConfirmModal'
 
@@ -16,6 +16,8 @@ interface Props {
   nrfEraserFlashing?: boolean
   onDfuMode?: () => void
   onNrfErase?: () => void
+  /** The channel picked on the device list; firmware with nothing in it offers every version. */
+  channel?: ChannelFilter
 }
 
 export default function FlashOptions({
@@ -23,10 +25,13 @@ export default function FlashOptions({
   onFlash, onBack,
   dfuComplete = false, nrfEraserPercent = 0, nrfEraserFlashing = false,
   onDfuMode, onNrfErase,
+  channel = 'all',
 }: Props) {
   const { t } = useLang()
   const channelNames = { stable: t('flasher_channel_stable'), dev: t('flasher_channel_dev') }
-  const versions = sortVersionsDesc(Object.keys(firmware.version ?? {}))
+  const allVersions = sortVersionsDesc(Object.keys(firmware.version ?? {}))
+  const inChannel = versionsInChannel(allVersions, channel)
+  const versions = inChannel.length > 0 ? inChannel : allVersions
   // A "Full flash" overwrites everything on the device, so when it is one of several choices
   // the user has to make that choice: nothing is preselected.
   const mustChoose = versions.length > 1 &&

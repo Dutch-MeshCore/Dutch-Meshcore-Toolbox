@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { createPortal } from 'react-dom'
 import type { FlasherDevice, FlasherMakerDef } from '../../types'
-import { groupDevicesByMaker, filterDevices, sortVersionsDesc, versionOptionLabel } from '../../utils/flasherUtils'
+import { groupDevicesByMaker, filterDevices, sortVersionsDesc, versionOptionLabel, versionsInChannel, CHANNEL_FILTERS, type ChannelFilter } from '../../utils/flasherUtils'
 import { deviceImageSrc } from '../../utils/deviceImage'
 import { useLang } from '../../hooks/useLang'
 import FirmwareHelp from './FirmwareHelp'
@@ -60,9 +60,19 @@ interface Props {
   devices: FlasherDevice[]
   makerNames: Record<string, FlasherMakerDef>
   onSelect: (device: FlasherDevice) => void
+  /** Offer every build, or only stable releases or only dev builds. */
+  channel?: ChannelFilter
+  /** Shows the channel toggle; without it the list offers every build. */
+  onChannelChange?: (channel: ChannelFilter) => void
 }
 
-export default function DeviceList({ devices, makerNames, onSelect }: Props) {
+const CHANNEL_FILTER_LABEL = {
+  all: 'flasher_channel_all',
+  stable: 'flasher_channel_only_stable',
+  dev: 'flasher_channel_only_dev',
+} as const
+
+export default function DeviceList({ devices, makerNames, onSelect, channel = 'all', onChannelChange }: Props) {
   const { t } = useLang()
   const channelNames = { stable: t('flasher_channel_stable'), dev: t('flasher_channel_dev') }
   const [query, setQuery] = useState('')
@@ -106,15 +116,32 @@ export default function DeviceList({ devices, makerNames, onSelect }: Props) {
 
   return (
     <div>
-      <div className="device-search">
-        <span className="device-search-icon">🔍</span>
-        <input
-          type="text"
-          placeholder={t('flasher_filter')}
-          value={query}
-          onChange={e => setQuery(e.target.value)}
-          autoFocus
-        />
+      <div className="device-toolbar">
+        <div className="device-search">
+          <span className="device-search-icon">🔍</span>
+          <input
+            type="text"
+            placeholder={t('flasher_filter')}
+            value={query}
+            onChange={e => setQuery(e.target.value)}
+            autoFocus
+          />
+        </div>
+        {onChannelChange && (
+          <div className="view-btns device-channel" role="group" aria-label={t('flasher_channel_filter')}>
+            {CHANNEL_FILTERS.map(c => (
+              <button
+                key={c}
+                type="button"
+                className={`view-btn${channel === c ? ' active' : ''}`}
+                aria-pressed={channel === c}
+                onClick={() => onChannelChange(c)}
+              >
+                {t(CHANNEL_FILTER_LABEL[c])}
+              </button>
+            ))}
+          </div>
+        )}
       </div>
 
       {makerKeys.map(makerKey => {
@@ -123,8 +150,12 @@ export default function DeviceList({ devices, makerNames, onSelect }: Props) {
         const maker = makerNames[makerKey]
         const makerName = maker?.name ?? makerKey
         const open = isSearching || expanded.has(makerKey)
-        const versions = getGroupVersions(group)
-        const selectedVersion = versionFilter[makerKey] ?? versions[0] ?? ''
+        const allVersions = getGroupVersions(group)
+        const versions = versionsInChannel(allVersions, channel)
+        // A group with versions, none of them in the chosen channel, has nothing to offer.
+        if (allVersions.length > 0 && versions.length === 0) return null
+        const picked = versionFilter[makerKey]
+        const selectedVersion = picked && versions.includes(picked) ? picked : versions[0] ?? ''
         const visibleDevices = selectedVersion
           ? group.filter(d => deviceHasVersion(d, selectedVersion))
           : group

@@ -89,6 +89,19 @@ export function versionChannel(label: string): VersionChannel | null {
   return m[2] ? 'dev' : 'stable'
 }
 
+/** Which builds the flasher offers: every version, or only stable releases or only dev builds. */
+export type ChannelFilter = 'all' | VersionChannel
+export const CHANNEL_FILTERS: ChannelFilter[] = ['all', 'stable', 'dev']
+
+/** The versions of one channel. A label that is not a version ("custom") stays in every channel. */
+export function versionsInChannel(versions: string[], channel: ChannelFilter): string[] {
+  if (channel === 'all') return versions
+  return versions.filter(v => {
+    const c = versionChannel(v)
+    return c === null || c === channel
+  })
+}
+
 /** The text of a version in a dropdown: the label followed by its channel, "1.18.0.1 (stable)". */
 export function versionOptionLabel(label: string, names: Record<VersionChannel, string>): string {
   const channel = versionChannel(label)
