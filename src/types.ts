@@ -148,6 +148,7 @@ export interface DeviceVars {
   'flood.advert.interval': number
   'advert.interval': number
   'guest.password': string
+  'ro.password': string
   lat: number | string
   lon: number | string
   'int.thresh': number
@@ -216,6 +217,14 @@ export const VAR_MIN_VERSION: Record<string, [number, number, number]> = {
   'owner.info':      [1, 12, 0],
   'path.hash.mode':  [1, 14, 0],
   'loop.detect':     [1, 14, 0],
+  'ro.password':     [1, 19, 0],
+}
+
+// Settings only some roles have. `ro.password` is stored by every server role, but
+// only the repeater (the MQTT observer reports `repeater` too) and the sensor check
+// it on login; on a room server it would do nothing.
+export const VAR_ROLES: Record<string, readonly string[]> = {
+  'ro.password': ['repeater', 'sensor'],
 }
 
 export const DEFAULT_DEVICE_VARS: DeviceVars = {
@@ -223,7 +232,7 @@ export const DEFAULT_DEVICE_VARS: DeviceVars = {
   radio: { freq: '0', bw: '0', sf: '0', cr: '0' },
   tx: 0, af: 0, rxdelay: 0, txdelay: 0, 'direct.txdelay': 0,
   'flood.max': 0, 'flood.advert.interval': 0, 'advert.interval': 0,
-  'guest.password': '', lat: 0, lon: 0, 'int.thresh': 0,
+  'guest.password': '', 'ro.password': '', lat: 0, lon: 0, 'int.thresh': 0,
   'agc.reset.interval': 0, 'multi.acks': '0', 'owner.info': '',
   'path.hash.mode': '0', 'loop.detect': 'off',
   cad: false, 'flood.max.unscoped': 64, 'flood.max.advert': 8,

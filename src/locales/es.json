@@ -608,6 +608,10 @@
           "body": "Repetidor: contraseña para el acceso de invitado (solo lectura); vacío = cualquiera puede entrar como invitado sin contraseña. Room server: la contraseña de la sala, que da acceso de lectura y escritura. Hasta 15 caracteres."
         },
         {
+          "label": "Contraseña de solo lectura",
+          "body": "Repeater y sensor, desde v1.19: contraseña para los inicios de sesión de solo lectura. Ese inicio de sesión recibe telemetría pero no se guarda en la lista de acceso; en un sensor no recibe la ubicación. Vacío = inicios de sesión de solo lectura desactivados. Debe ser distinta de las contraseñas de administrador y de invitado, o el firmware la rechaza. Hasta 15 caracteres."
+        },
+        {
           "label": "Contraseña de administrador",
           "body": "Contraseña para el acceso de gestión completo. Déjala vacía para mantener la actual; no se borra automáticamente."
         }

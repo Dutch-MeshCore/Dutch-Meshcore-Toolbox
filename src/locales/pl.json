@@ -608,6 +608,10 @@
           "body": "Przekaźnik: hasło do dostępu gościa (tylko odczyt); puste = każdy może zalogować się jako gość bez hasła. Room server: hasło pokoju, które daje dostęp do odczytu i zapisu. Do 15 znaków."
         },
         {
+          "label": "Hasło tylko do odczytu",
+          "body": "Repeater i sensor, od v1.19: hasło do logowania tylko do odczytu. Takie logowanie dostaje telemetrię, ale nie jest zapisywane na liście dostępu; na sensorze nie dostaje lokalizacji. Puste = logowanie tylko do odczytu wyłączone. Musi różnić się od hasła administratora i gościa, inaczej firmware je odrzuci. Maksymalnie 15 znaków."
+        },
+        {
           "label": "Hasło administratora",
           "body": "Hasło do pełnego dostępu zarządzającego. Zostaw puste, aby zachować obecne; nie jest ono czyszczone automatycznie."
         }

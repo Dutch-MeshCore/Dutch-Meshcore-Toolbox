@@ -595,6 +595,10 @@
           "body": "Repeater: password per l'accesso ospite (sola lettura); vuoto = chiunque può accedere come ospite senza password. Room server: la password della room, che concede accesso in lettura e scrittura. Fino a 15 caratteri."
         },
         {
+          "label": "Password sola lettura",
+          "body": "Repeater e sensore, da v1.19: password per gli accessi in sola lettura. Un accesso così riceve la telemetria ma non viene salvato nella lista di accesso; su un sensore non riceve la posizione. Vuoto = accessi in sola lettura disattivati. Deve essere diversa dalle password admin e ospite, altrimenti il firmware la rifiuta. Massimo 15 caratteri."
+        },
+        {
           "label": "Password admin",
           "body": "Password per l'accesso completo alla gestione. Lascia vuoto per mantenere quella attuale; non viene cancellata automaticamente."
         }

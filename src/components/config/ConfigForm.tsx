@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useLang } from '../../hooks/useLang'
 import type { SerialDeviceInfo, DeviceVars, RadioPreset } from '../../types'
-import { utf8ByteLength, nameMaxBytes, ownerInfoBytes, OWNER_INFO_MAX_BYTES, afToDutyCycle, dutyCycleToAf, matchPreset, parseFirmwareVersion, versionAtLeast } from '../../utils/configUtils'
+import { utf8ByteLength, nameMaxBytes, ownerInfoBytes, OWNER_INFO_MAX_BYTES, afToDutyCycle, dutyCycleToAf, matchPreset, parseFirmwareVersion, versionAtLeast, varSupported } from '../../utils/configUtils'
 import VanityKeyDialog from './VanityKeyDialog'
 import ConsoleDialog from './ConsoleDialog'
 import MapDialog from './MapDialog'
@@ -13,6 +13,7 @@ import MqttSettingsForm from './MqttSettingsForm'
 import HardwareSettingsForm from './HardwareSettingsForm'
 import PanelHelp from './PanelHelp'
 import { defaultFilterSettings } from '../../lib/config/filterCommands'
+import { RO_PASSWORD_MAX_LENGTH } from '../../lib/config/roPassword'
 
 interface Props {
   device: SerialDeviceInfo
@@ -208,6 +209,19 @@ export default function ConfigForm({
           placeholder={t('hint_blank_disable')}
         />
       </div>
+
+      {varSupported('ro.password', parseFirmwareVersion(device.version), device.role) && (
+        <div className="field-group">
+          <label htmlFor="cfg-ro-password">Read-only password</label>
+          <input
+            id="cfg-ro-password"
+            value={vars['ro.password']}
+            maxLength={RO_PASSWORD_MAX_LENGTH}
+            onChange={e => patchVars({ 'ro.password': e.target.value })}
+            placeholder={t('hint_blank_disable')}
+          />
+        </div>
+      )}
 
       <div className="field-group">
         <label>Admin password</label>

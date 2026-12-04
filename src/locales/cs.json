@@ -608,6 +608,10 @@
           "body": "Repeater: heslo pro přístup hosta (jen čtení); prázdné = kdokoli se může přihlásit jako host bez hesla. Room server: heslo místnosti, které dává přístup pro čtení i zápis. Až 15 znaků."
         },
         {
+          "label": "Heslo jen pro čtení",
+          "body": "Repeater a senzor, od v1.19: heslo pro přihlášení jen pro čtení. Takové přihlášení dostává telemetrii, ale neukládá se do seznamu přístupů; na senzoru nedostane polohu. Prázdné = přihlášení jen pro čtení vypnuto. Musí se lišit od hesla správce i hosta, jinak ho firmware odmítne. Nejvýše 15 znaků."
+        },
+        {
           "label": "Heslo správce",
           "body": "Heslo pro plný přístup ke správě. Nech prázdné pro zachování současného; automaticky se nemaže."
         }

@@ -1,4 +1,5 @@
 import type { RadioPreset } from '../types'
+import { VAR_MIN_VERSION, VAR_ROLES } from '../types'
 import { NL_RADIO } from '../data/radio'
 
 export function parseFirmwareVersion(verString: string): [number, number, number] {
@@ -16,6 +17,17 @@ export function versionAtLeast(
     if (current[i] < required[i]) return false
   }
   return true
+}
+
+/**
+ * Whether the connected node has this setting: its firmware is new enough
+ * (VAR_MIN_VERSION) and, for role-bound settings (VAR_ROLES), it runs that role.
+ */
+export function varSupported(key: string, fwVer: [number, number, number], role: string): boolean {
+  const req = VAR_MIN_VERSION[key]
+  if (req && !versionAtLeast(fwVer, req)) return false
+  const roles = VAR_ROLES[key]
+  return !roles || roles.includes(role)
 }
 
 export function afToDutyCycle(af: number): number {

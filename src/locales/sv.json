@@ -595,6 +595,10 @@
           "body": "Repeater: lösenord för gäståtkomst (skrivskyddad); tomt = vem som helst kan logga in som gäst utan lösenord. Room server: rummets lösenord, som ger läs- och skrivåtkomst. Upp till 15 tecken."
         },
         {
+          "label": "Läslösenord",
+          "body": "Repeater och sensor, från v1.19: lösenord för inloggningar med endast läsrätt. En sådan inloggning får telemetri men sparas inte i åtkomstlistan; på en sensor får den inte positionen. Tomt = inloggningar med endast läsrätt avstängda. Måste skilja sig från administratörs- och gästlösenordet, annars avvisar firmware det. Högst 15 tecken."
+        },
+        {
           "label": "Administratörslösenord",
           "body": "Lösenord för full hanteringsåtkomst. Lämna tomt för att behålla det nuvarande; det rensas inte automatiskt."
         }

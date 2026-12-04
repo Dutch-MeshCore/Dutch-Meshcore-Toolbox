@@ -62,6 +62,7 @@ export const PANEL_HELP: Record<PanelHelpId, Record<BaseLang, HelpContent>> = {
       fields: [
         { label: 'Alleen-lezen toegang toestaan', body: 'Alleen room server: laat clients zonder juist wachtwoord als gast meelezen. Heeft op een repeater geen effect.' },
         { label: 'Gastwachtwoord', body: 'Repeater: wachtwoord voor gasttoegang (alleen-lezen); leeg = iedereen kan zonder wachtwoord als gast inloggen. Room server: het roomwachtwoord, dat lees- en schrijftoegang geeft. Maximaal 15 tekens.' },
+        { label: 'Alleen-lezen-wachtwoord', body: 'Repeater en sensor, vanaf v1.19: wachtwoord voor alleen-lezen-logins. Wie zo inlogt krijgt telemetrie maar wordt niet in de toegangslijst bewaard; op een sensor krijgt hij de locatie niet. Leeg = alleen-lezen-logins uit. Moet verschillen van het beheerders- en gastwachtwoord, anders weigert de firmware het. Maximaal 15 tekens.' },
         { label: 'Beheerderswachtwoord', body: 'Wachtwoord voor volledige beheertoegang. Laat leeg om het huidige wachtwoord te behouden; wissen op het apparaat gebeurt niet automatisch.' },
       ],
     },
@@ -71,6 +72,7 @@ export const PANEL_HELP: Record<PanelHelpId, Record<BaseLang, HelpContent>> = {
       fields: [
         { label: 'Allow read-only access', body: 'Room server only: lets clients without a correct password read along as guest. No effect on a repeater.' },
         { label: 'Guest password', body: 'Repeater: password for guest (read-only) access; blank = anyone can log in as guest without a password. Room server: the room password, which grants read-write access. Up to 15 characters.' },
+        { label: 'Read-only password', body: 'Repeater and sensor, v1.19 and later: password for read-only logins. Such a login gets telemetry but is not saved to the access list; on a sensor it does not get the location. Blank = read-only logins off. Must differ from the admin and guest passwords, or the firmware refuses it. Up to 15 characters.' },
         { label: 'Admin password', body: 'Password for full management access. Leave blank to keep the current one; it is not cleared automatically.' },
       ],
     },
@@ -80,6 +82,7 @@ export const PANEL_HELP: Record<PanelHelpId, Record<BaseLang, HelpContent>> = {
       fields: [
         { label: 'Nur-Lese-Zugriff erlauben', body: 'Nur Room-Server: lässt Clients ohne korrektes Passwort als Gast mitlesen. Auf einem Repeater ohne Wirkung.' },
         { label: 'Gast-Passwort', body: 'Repeater: Passwort für den Gastzugriff (nur lesend); leer = jeder kann sich ohne Passwort als Gast anmelden. Room-Server: das Raumpasswort, das Lese- und Schreibzugriff gibt. Maximal 15 Zeichen.' },
+        { label: 'Nur-Lese-Passwort', body: 'Repeater und Sensor, ab v1.19: Passwort für Nur-Lese-Logins. Ein solcher Login erhält Telemetrie, wird aber nicht in der Zugriffsliste gespeichert; auf einem Sensor erhält er den Standort nicht. Leer = Nur-Lese-Logins aus. Muss sich vom Admin- und Gast-Passwort unterscheiden, sonst lehnt die Firmware es ab. Maximal 15 Zeichen.' },
         { label: 'Admin-Passwort', body: 'Passwort für den vollen Verwaltungszugriff. Leer lassen, um das aktuelle zu behalten; es wird nicht automatisch gelöscht.' },
       ],
     },

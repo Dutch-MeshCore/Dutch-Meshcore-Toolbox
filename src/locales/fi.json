@@ -595,6 +595,10 @@
           "body": "Toistin: salasana vieraskäyttöön (vain luku); tyhjä = kuka tahansa voi kirjautua vieraana ilman salasanaa. Room server: huoneen salasana, joka antaa luku- ja kirjoitusoikeuden. Enintään 15 merkkiä."
         },
         {
+          "label": "Vain luku -salasana",
+          "body": "Repeater ja sensori, v1.19:stä alkaen: salasana vain luku -kirjautumisille. Tällainen kirjautuminen saa telemetrian, mutta sitä ei tallenneta käyttöoikeusluetteloon; sensorilla se ei saa sijaintia. Tyhjä = vain luku -kirjautumiset pois päältä. Oltava eri kuin ylläpitäjän salasana ja vierassalasana, muuten firmware hylkää sen. Enintään 15 merkkiä."
+        },
+        {
           "label": "Ylläpitäjän salasana",
           "body": "Salasana täyteen hallintakäyttöön. Jätä tyhjäksi säilyttääksesi nykyisen; sitä ei tyhjennetä automaattisesti."
         }

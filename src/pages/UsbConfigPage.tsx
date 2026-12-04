@@ -32,7 +32,9 @@ export default function UsbConfigPage() {
   async function handleSave() {
     try {
       const result = await setData()
-      showToast(t('config_saved_toast'))
+      // A setting the firmware refused (say a read-only password equal to the guest
+      // one) is shown with the firmware's own reply instead of "saved".
+      showToast(result?.errors.length ? result.errors.join('; ') : t('config_saved_toast'))
       if (result?.needsReboot) {
         if (window.confirm(t('config_reboot_confirm'))) {
           await sendCommand('reboot')

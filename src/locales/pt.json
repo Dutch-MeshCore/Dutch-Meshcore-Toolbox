@@ -595,6 +595,10 @@
           "body": "Repetidor: palavra-passe para acesso de convidado (só de leitura); vazio = qualquer pessoa pode entrar como convidado sem palavra-passe. Room server: a palavra-passe da room, que dá acesso de leitura e escrita. Até 15 caracteres."
         },
         {
+          "label": "Palavra-passe só de leitura",
+          "body": "Repeater e sensor, a partir de v1.19: palavra-passe para inícios de sessão só de leitura. Esse início de sessão recebe telemetria mas não é guardado na lista de acesso; num sensor não recebe a localização. Vazio = inícios de sessão só de leitura desligados. Tem de ser diferente das palavras-passe de admin e de convidado, senão o firmware recusa-a. Até 15 caracteres."
+        },
+        {
           "label": "Palavra-passe de admin",
           "body": "Palavra-passe para acesso total à gestão. Deixa vazio para manter a atual; não é apagada automaticamente."
         }

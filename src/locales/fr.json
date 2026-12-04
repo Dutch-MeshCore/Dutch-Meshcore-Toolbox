@@ -608,6 +608,10 @@
           "body": "Repeater : mot de passe pour l'accès invité (lecture seule) ; vide = n'importe qui peut se connecter en invité sans mot de passe. Room server : le mot de passe du room, qui donne un accès en lecture-écriture. Jusqu'à 15 caractères."
         },
         {
+          "label": "Mot de passe lecture seule",
+          "body": "Repeater et sensor, à partir de v1.19 : mot de passe pour les connexions en lecture seule. Une telle connexion reçoit la télémétrie mais n'est pas enregistrée dans la liste d'accès ; sur un sensor, elle ne reçoit pas la position. Vide = connexions en lecture seule désactivées. Doit différer des mots de passe administrateur et invité, sinon le firmware le refuse. Jusqu'à 15 caractères."
+        },
+        {
           "label": "Mot de passe administrateur",
           "body": "Mot de passe pour l'accès complet à la gestion. Laissez vide pour conserver l'actuel ; il n'est pas effacé automatiquement."
         }

@@ -595,6 +595,10 @@
           "body": "Átjátszó: a vendég (csak olvasási) hozzáférés jelszava; üres = bárki bejelentkezhet vendégként jelszó nélkül. Room server: a szoba jelszava, amely olvasási-írási hozzáférést ad. Legfeljebb 15 karakter."
         },
         {
+          "label": "Csak olvasási jelszó",
+          "body": "Repeater és szenzor, v1.19-től: jelszó a csak olvasási bejelentkezésekhez. Az ilyen bejelentkezés telemetriát kap, de nem kerül a hozzáférési listába; szenzoron nem kapja meg a helyzetet. Üres = csak olvasási bejelentkezés kikapcsolva. Különböznie kell az admin és a vendég jelszótól, különben a firmware elutasítja. Legfeljebb 15 karakter."
+        },
+        {
           "label": "Admin jelszó",
           "body": "A teljes kezelői hozzáférés jelszava. Hagyja üresen a jelenlegi megtartásához; nem törlődik automatikusan."
         }

@@ -1,8 +1,9 @@
 import { useRef, useState, useCallback } from 'react'
 import { useLang } from './useLang'
 import type { SerialDeviceInfo, DeviceVars, ConnectionState } from '../types'
-import { DEFAULT_DEVICE_VARS, VAR_MIN_VERSION } from '../types'
-import { parseFirmwareVersion, versionAtLeast, dutyCycleCommand } from '../utils/configUtils'
+import { DEFAULT_DEVICE_VARS } from '../types'
+import { parseFirmwareVersion, varSupported, dutyCycleCommand } from '../utils/configUtils'
+import { roPasswordSetCommand, setReplyError } from '../lib/config/roPassword'
 import {
   buildFilterCommands,
   readFilterFromDevice,
@@ -109,8 +110,7 @@ export function useSerialDevice() {
     const keys = companion ? COMPANION_VARS : Object.keys(DEFAULT_DEVICE_VARS) as Array<keyof DeviceVars>
 
     for (const key of keys) {
-      const req = VAR_MIN_VERSION[key]
-      if (req && !versionAtLeast(fwVer, req)) continue
+      if (!varSupported(key, fwVer, role)) continue
       const resp = await cli.getVariable(key)
       let value = cli.parseVariableResponse(resp) as unknown
 
@@ -299,17 +299,27 @@ export function useSerialDevice() {
     const fwVer = parseFirmwareVersion(device.version)
     const rebootKeys = new Set(['radio'])
     let needsReboot = false
+    // Settings the firmware refused, as `key: <its reply>`, so the page can say so.
+    const errors: string[] = []
 
     try {
       for (const key of Object.keys(vars) as Array<keyof DeviceVars>) {
-        const req = VAR_MIN_VERSION[key]
-        if (req && !versionAtLeast(fwVer, req)) continue
+        if (!varSupported(key, fwVer, device.role)) continue
         if (JSON.stringify(vars[key]) === JSON.stringify(varsDevice[key])) continue
         if (!(key in varsDevice)) continue
         if (rebootKeys.has(key)) needsReboot = true
 
         if (key === 'af') {
           await cli.sendCommand(dutyCycleCommand(fwVer, vars.af))
+          continue
+        }
+        // Blank clears it with the bare command (a plain setVariable would send
+        // `set ro.password ` with a dangling space). The firmware refuses a value
+        // equal to the admin or guest password, and guest the other way round.
+        if (key === 'ro.password' || key === 'guest.password') {
+          const cmd = key === 'ro.password' ? roPasswordSetCommand(vars[key]) : `set ${key} ${vars[key]}`
+          const err = setReplyError(await cli.sendCommand(cmd))
+          if (err) errors.push(`${key}: ${err}`)
           continue
         }
         let value: unknown = vars[key]
@@ -360,7 +370,7 @@ export function useSerialDevice() {
 
       await _getData(cliRef.current as unknown as Parameters<typeof _getData>[0])
       setBusy('')
-      return { needsReboot }
+      return { needsReboot, errors }
     } catch (err) {
       setBusy('')
       throw err
@@ -391,8 +401,7 @@ export function useSerialDevice() {
 
     for (const key of Object.keys(vars) as Array<keyof DeviceVars>) {
       if (!(key in varsDevice)) continue
-      const req = VAR_MIN_VERSION[key]
-      if (req && !versionAtLeast(fwVer, req)) continue
+      if (!varSupported(key, fwVer, device.role)) continue
       const val = vars[key]
       plainVars[key] = typeof val === 'object' && val !== null ? { ...(val as object) } : val
     }
@@ -458,8 +467,7 @@ export function useSerialDevice() {
 
     for (const key of Object.keys(vars) as Array<keyof DeviceVars>) {
       if (!(key in data.vars)) continue
-      const req = VAR_MIN_VERSION[key]
-      if (req && !versionAtLeast(fwVer, req)) continue
+      if (!varSupported(key, fwVer, device.role)) continue
       const val = data.vars[key]
       ;(newVars as unknown as Record<string, unknown>)[key] =
         typeof val === 'object' && val !== null ? { ...(val as object) } : val

@@ -595,6 +595,10 @@
           "body": "Repetor: parola pentru acces guest (doar citire); gol = oricine se poate autentifica ca guest fără parolă. Room server: parola camerei, care dă acces de citire și scriere. Până la 15 caractere."
         },
         {
+          "label": "Parola doar citire",
+          "body": "Repeater și senzor, de la v1.19: parola pentru autentificările doar în citire. O astfel de autentificare primește telemetrie, dar nu este salvată în lista de acces; pe un senzor nu primește locația. Gol = autentificările doar în citire sunt oprite. Trebuie să difere de parolele de admin și de guest, altfel firmware-ul o refuză. Maximum 15 caractere."
+        },
+        {
           "label": "Parola de admin",
           "body": "Parola pentru acces complet de gestionare. Lasă gol pentru a o păstra pe cea curentă; nu este ștearsă automat."
         }

@@ -595,6 +595,10 @@
           "body": "Repeater: adgangskode til gæsteadgang (skrivebeskyttet); tom = alle kan logge ind som gæst uden adgangskode. Room server: rummets adgangskode, som giver læse- og skriveadgang. Op til 15 tegn."
         },
         {
+          "label": "Skrivebeskyttet adgangskode",
+          "body": "Repeater og sensor, fra v1.19: adgangskode til skrivebeskyttede logins. Et sådant login får telemetri, men gemmes ikke i adgangslisten; på en sensor får det ikke positionen. Tom = skrivebeskyttede logins slået fra. Skal være forskellig fra administrator- og gæsteadgangskoden, ellers afviser firmwaren den. Højst 15 tegn."
+        },
+        {
           "label": "Administratoradgangskode",
           "body": "Adgangskode til fuld administrationsadgang. Lad stå tom for at beholde den nuværende; den ryddes ikke automatisk."
         }

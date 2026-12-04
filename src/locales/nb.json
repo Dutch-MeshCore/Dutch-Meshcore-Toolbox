@@ -595,6 +595,10 @@
           "body": "Repeater: passord for gjestetilgang (skrivebeskyttet); tomt = hvem som helst kan logge inn som gjest uten passord. Room server: rompassordet, som gir lese- og skrivetilgang. Opptil 15 tegn."
         },
         {
+          "label": "Lesepassord",
+          "body": "Repeater og sensor, fra v1.19: passord for innlogging med bare lesetilgang. En slik innlogging får telemetri, men lagres ikke i tilgangslisten; på en sensor får den ikke posisjonen. Tomt = innlogging med bare lesetilgang av. Må være forskjellig fra administrator- og gjestepassordet, ellers avviser firmwaren det. Maks 15 tegn."
+        },
+        {
           "label": "Administratorpassord",
           "body": "Passord for full administrasjonstilgang. La stå tomt for å beholde gjeldende passord; det tømmes ikke automatisk."
         }
