@@ -86,15 +86,9 @@
 }
 
 /* Changelog page */
-.changelog-branch {
+.changelog-channel {
   display: flex;
   margin: -8px 0 16px;
-}
-.changelog-branch .view-btn {
-  padding: 6px 12px;
-  font: inherit;
-  font-size: .8125rem;
-  font-weight: 600;
 }
 .changelog-list {
   margin: .25rem 0 0;
@@ -313,7 +307,8 @@
   flex: 1 1 16rem;
 }
 
-.device-channel .view-btn {
+/* All / Stable only / Dev only (ChannelToggle), the same on the flasher and the changelog. */
+.channel-toggle .view-btn {
   padding: 6px 12px;
   font: inherit;
   font-size: .8125rem;

@@ -1,10 +1,13 @@
-import type { ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 import { useLang } from '../hooks/useLang'
 import PageHead from '../components/page/PageHead'
 import PageLayout from '../components/page/PageLayout'
 import SectionHeading from '../components/page/SectionHeading'
 import OnThisPage from '../components/page/OnThisPage'
 import { useQueryParam } from '../hooks/useQueryParam'
+import { useChannelParam } from '../hooks/useChannelParam'
+import ChannelToggle from '../components/ui/ChannelToggle'
+import type { ChannelFilter } from '../utils/flasherUtils'
 
 // Firmware docs live in the MeshCore repo. This points at the published observer
 // branch; update the ref here if/when dmc-observer-dev is renamed.
@@ -1442,19 +1445,24 @@ function withIds(entries: Entry[], prefix: string) {
   })
 }
 
-type Branch = 'all' | 'stable' | 'dev'
-const BRANCHES: Branch[] = ['all', 'stable', 'dev']
-const BRANCH_LABEL = { all: 'changelog_branch_all', stable: 'changelog_branch_stable', dev: 'changelog_branch_dev' } as const
 
 /** A firmware entry is a dev one when its version says so: "v1.18.0 · dev", "v1.17.1-dev". */
 const isDev = (e: Entry) => /\bdev\b/.test(e.version)
 
-function ChangeList({ entries, prefix, branch = 'all' }: { entries: Entry[]; prefix: string; branch?: Branch }) {
+interface ChangeListProps {
+  entries: Entry[]
+  prefix: string
+  channel?: ChannelFilter
+  tocOpen: boolean
+  onTocOpenChange: (open: boolean) => void
+}
+
+function ChangeList({ entries, prefix, channel = 'all', tocOpen, onTocOpenChange }: ChangeListProps) {
   // Ids come from the whole list before filtering, so an entry keeps its anchor in every branch view.
-  const sorted = withIds(entries, prefix).filter(({ entry }) => branch === 'all' || isDev(entry) === (branch === 'dev'))
+  const sorted = withIds(entries, prefix).filter(({ entry }) => channel === 'all' || isDev(entry) === (channel === 'dev'))
   return (
     <>
-      <OnThisPage sections={sorted.map(({ entry: e, id }) => ({ id, title: `${e.version}${e.title ? ` · ${e.title}` : ''} · ${e.date}` }))} />
+      <OnThisPage collapsible open={tocOpen} onOpenChange={onTocOpenChange} sections={sorted.map(({ entry: e, id }) => ({ id, title: `${e.version}${e.title ? ` · ${e.title}` : ''} · ${e.date}` }))} />
       {sorted.map(({ entry: e, id }) => (
         // version alone repeats (every dev entry is "v1.18.0 · dev"); duplicate keys made
         // React leave stale panels behind when the tab switched lists.
@@ -1478,9 +1486,10 @@ export default function ChangelogPage() {
   // The tab is in the URL (#/changelog?tab=toolbox), so a link opens the right list.
   const [tabParam, setTab] = useQueryParam('tab', 'firmware')
   const tab: 'firmware' | 'toolbox' = tabParam === 'toolbox' ? 'toolbox' : 'firmware'
-  // The firmware branch is in the URL too (#/changelog?branch=dev); the toolbox has no branches.
-  const [branchParam, setBranch] = useQueryParam('branch', 'all')
-  const branch: Branch = (BRANCHES as string[]).includes(branchParam) ? branchParam as Branch : 'all'
+  // The firmware channel is in the URL too (#/changelog?channel=dev), like on the flasher; the toolbox has none.
+  const [channel, setChannel] = useChannelParam()
+  // "On this page" stays open or closed across a channel or tab switch, though the list is rebuilt.
+  const [tocOpen, setTocOpen] = useState(false)
   const c = content[lang as LangKey] ?? content.en
 
   return (
@@ -1506,26 +1515,14 @@ export default function ChangelogPage() {
         </div>
 
         {tab === 'firmware' && (
-          <div className="changelog-branch">
-            <div className="view-btns" role="group" aria-label={t('changelog_branch')}>
-              {BRANCHES.map(b => (
-                <button
-                  key={b}
-                  type="button"
-                  className={`view-btn${branch === b ? ' active' : ''}`}
-                  aria-pressed={branch === b}
-                  onClick={() => setBranch(b)}
-                >
-                  {t(BRANCH_LABEL[b])}
-                </button>
-              ))}
-            </div>
+          <div className="changelog-channel">
+            <ChannelToggle value={channel} onChange={setChannel} />
           </div>
         )}
 
         {tab === 'firmware'
-          ? <ChangeList key={`fw-${branch}`} prefix="fw" entries={c.firmware} branch={branch} />
-          : <ChangeList key="tb" prefix="tb" entries={c.toolbox} />}
+          ? <ChangeList key={`fw-${channel}`} prefix="fw" entries={c.firmware} channel={channel} tocOpen={tocOpen} onTocOpenChange={setTocOpen} />
+          : <ChangeList key="tb" prefix="tb" entries={c.toolbox} tocOpen={tocOpen} onTocOpenChange={setTocOpen} />}
       </PageLayout>
     </>
   )

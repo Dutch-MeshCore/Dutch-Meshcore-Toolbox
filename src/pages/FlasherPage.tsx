@@ -8,8 +8,7 @@ import SerialConsole from '../components/flasher/SerialConsole'
 import { useFlasher } from '../hooks/useFlasher'
 import { useSerialConsole } from '../hooks/useSerialConsole'
 import { useLang } from '../hooks/useLang'
-import { useQueryParam } from '../hooks/useQueryParam'
-import { CHANNEL_FILTERS, type ChannelFilter } from '../utils/flasherUtils'
+import { useChannelParam } from '../hooks/useChannelParam'
 import PageHead from '../components/page/PageHead'
 import PageLayout from '../components/page/PageLayout'
 import { formatDate } from '../components/page/Freshness'
@@ -68,8 +67,7 @@ export default function FlasherPage() {
   const [generated, setGenerated] = useState<string | null>(null)
 
   // Stable only, dev only or all builds; in the URL (#/flasher?channel=dev) so a link opens on it.
-  const [channelParam, setChannel] = useQueryParam('channel', 'all')
-  const channel: ChannelFilter = (CHANNEL_FILTERS as string[]).includes(channelParam) ? channelParam as ChannelFilter : 'all'
+  const [channel, setChannel] = useChannelParam()
 
   const flasher = useFlasher()
   const console_ = useSerialConsole()
