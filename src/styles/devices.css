@@ -299,9 +299,26 @@
 }
 
 /* ── Device list ─────────────────────────────────────────────────────────────── */
+/* The search box and the stable / dev / all toggle share one row; the toggle wraps below on a narrow screen. */
+.device-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: .5rem;
+  margin-bottom: .75rem;
+}
+
 .device-search {
   position: relative;
-  margin-bottom: .75rem;
+  flex: 1 1 16rem;
+}
+
+.device-channel .view-btn {
+  padding: 6px 12px;
+  font: inherit;
+  font-size: .8125rem;
+  font-weight: 600;
+  white-space: nowrap;
 }
 
 .device-search input {
