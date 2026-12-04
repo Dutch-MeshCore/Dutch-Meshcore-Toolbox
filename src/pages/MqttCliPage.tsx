@@ -7,6 +7,7 @@ import Freshness from '../components/page/Freshness'
 import SectionHeading from '../components/page/SectionHeading'
 import CopyButton from '../components/page/CopyButton'
 import HelpCmdTables, { type HelpGroup } from '../components/page/HelpCmdTables'
+import MqttMessageExamples, { mqttMessagesTitle } from '../components/mqtt/MqttMessageExamples'
 import type { PageSection } from '../lib/siteSearch'
 import type { Lang } from '../i18n'
 import { parseServerUrl } from '../utils/mqttUtils'
@@ -218,6 +219,10 @@ const HELP_GROUPS: HelpGroup[] = defineLabels([
       { cmd: 'set mqtt.rx <on|off>', text: { nl: 'Uplink ontvangen (RX) pakketten.', en: 'Uplink received (RX) packets.', de: 'Empfangene (RX) Pakete per Uplink senden.' } },
       { cmd: 'set mqtt.tx <on|off|advert>', text: { nl: 'Uplink verzonden (TX) pakketten.', en: 'Uplink transmitted (TX) packets.', de: 'Gesendete (TX) Pakete per Uplink senden.' } },
       { cmd: 'set mqtt.interval <minutes>', text: { nl: 'Status publicatie-interval (1–60 min).', en: 'Status publish interval (1–60 min).', de: 'Intervall der Statusveröffentlichung (1–60 min).' } },
+      { cmd: 'set mqtt.filter.interval <secs>', text: { nl: 'Repeater: publicatie-interval van het filter-topic (60-600 s, 0 = uit). Dev-builds vanaf 4 december 2026 sturen daarin ook totals.snr, totals.allow, snr.min_db, allow[], watch_private[] (alleen namen, nooit de sleutel) en de blokken clock_mesh, radio2, fleet en battery_gate mee.', en: 'Repeater: publish interval of the filter topic (60-600 s, 0 = off). Dev builds from 4 December 2026 also send totals.snr, totals.allow, snr.min_db, allow[], watch_private[] (names only, never the key) and the clock_mesh, radio2, fleet and battery_gate blocks in it.', de: 'Repeater: Veröffentlichungsintervall des filter-Topics (60-600 s, 0 = aus). Dev-Builds ab dem 4. Dezember 2026 senden darin auch totals.snr, totals.allow, snr.min_db, allow[], watch_private[] (nur Namen, nie der Schlüssel) und die Blöcke clock_mesh, radio2, fleet und battery_gate.' } },
+      { cmd: 'set mqtt.config <on|off>', text: { nl: 'Instellingen van de node (zonder wachtwoorden of sleutels) op het config-topic publiceren. Dev-builds vanaf 4 december 2026 voegen radio.rxps, power.cpu_freq/cpu_mhz, clock_mesh, radio2, fleet.enabled en battery_gate toe; fleet-sleutels en het kanaalgeheim gaan nooit mee.', en: 'Publish the node\'s settings (no passwords or keys) on the config topic. Dev builds from 4 December 2026 add radio.rxps, power.cpu_freq/cpu_mhz, clock_mesh, radio2, fleet.enabled and battery_gate; fleet keys and the channel secret are never sent.', de: 'Die Einstellungen des Nodes (ohne Passwörter oder Schlüssel) auf dem config-Topic veröffentlichen. Dev-Builds ab dem 4. Dezember 2026 ergänzen radio.rxps, power.cpu_freq/cpu_mhz, clock_mesh, radio2, fleet.enabled und battery_gate; Fleet-Schlüssel und das Kanalgeheimnis werden nie gesendet.' } },
+      { cmd: 'set cpu.freq <default|160|240>', text: { nl: 'ESP32-klok. Observer-builds weigeren 80 MHz: wifi, TLS en de webconfig hebben 160 MHz of meer nodig.', en: 'ESP32 clock. Observer builds refuse 80 MHz: WiFi, TLS and the web config need 160 MHz or more.', de: 'ESP32-Takt. Observer-Builds lehnen 80 MHz ab: WLAN, TLS und die Web-Konfiguration brauchen 160 MHz oder mehr.' } },
+      { cmd: 'clock mesh', text: { nl: 'Mesh-kloksync. Op een observer zet NTP de klok: zodra een NTP-server antwoordt, staat mesh-sync op stand-by (NTP).', en: 'Mesh clock sync. On an observer NTP sets the clock: once an NTP server answers, mesh sync goes to standby (NTP).', de: 'Mesh-Uhrsync. Auf einem Observer stellt NTP die Uhr: sobald ein NTP-Server antwortet, geht der Mesh-Sync in Standby (NTP).' } },
     ],
   },
   {
@@ -258,7 +263,7 @@ const HELP_GROUPS: HelpGroup[] = defineLabels([
 
 export function pageSections(lang: Lang): PageSection[] {
   const c = pickCopy(copy, lang)
-  return SECTION_KEYS.map(([id, key]) => ({ id, title: c[key] }))
+  return [...SECTION_KEYS.map(([id, key]) => ({ id, title: c[key] })), { id: 'messages', title: mqttMessagesTitle(lang) }]
 }
 
 export default function MqttCliPage() {
@@ -624,6 +629,8 @@ export default function MqttCliPage() {
             ))}
           </div>
         </div>
+
+        <MqttMessageExamples />
 
       </PageLayout>
 

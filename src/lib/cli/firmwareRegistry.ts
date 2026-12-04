@@ -461,7 +461,7 @@ export const DMC_REPEATER_COMMANDS: CliCommand[] = [
 
   // DMC dev features of 4 December 2026: mesh clock sync, battery gate, rx power save + cpu.freq,
   // the second preset (radio2), fleet jobs and the filter's allow exceptions and minimum SNR.
-  { cmd: 'clock mesh', category: 'timing', deviceTypes: ['repeater'], desc: 'Show mesh clock sync: off, waiting (sources/quorum), synced (last sync and its step) or standby (clock already set, by an admin or by GPS), plus the node clock.', sinceVersion: 'v1.19.0.1-dev' },
+  { cmd: 'clock mesh', category: 'timing', deviceTypes: ['repeater'], desc: 'Show mesh clock sync: off, waiting (sources/quorum), synced (last sync and its step) or standby (clock already set, by an admin, by GPS or, on observers, by NTP), plus the node clock.', sinceVersion: 'v1.19.0.1-dev' },
   { cmd: 'clock mesh on', category: 'timing', deviceTypes: ['repeater'], desc: 'Set the clock from the timestamps in signed adverts when it is not set (no GPS, NTP or backed-up clock). Off by default.', sinceVersion: 'v1.19.0.1-dev' },
   { cmd: 'clock mesh off', category: 'timing', deviceTypes: ['repeater'], desc: 'Turn mesh clock sync off.', sinceVersion: 'v1.19.0.1-dev' },
   { cmd: 'clock mesh quorum ', category: 'timing', deviceTypes: ['repeater'], placeholder: 'clock mesh quorum ', desc: 'Distinct advert origins that must agree before the clock is set (3-16, default 5).', sinceVersion: 'v1.19.0.1-dev' },
@@ -470,7 +470,7 @@ export const DMC_REPEATER_COMMANDS: CliCommand[] = [
   { cmd: 'get radio.rxps', category: 'power', deviceTypes: ['repeater','roomserver'], desc: 'Show the receive duty cycle (rx power save): off, or the level with the listen share and listen/sleep times. "unsupported" on radios other than SX1262/SX1268/LLCC68.', sinceVersion: 'v1.19.0.1-dev' },
   { cmd: 'set radio.rxps ', category: 'power', deviceTypes: ['repeater','roomserver'], placeholder: 'set radio.rxps ', desc: 'Set receive power save: off, or 1 (most margin) to 3 (most saving). Applies immediately. Little or no saving at SF9 and above.', sinceVersion: 'v1.19.0.1-dev' },
   { cmd: 'get cpu.freq', category: 'power', deviceTypes: ['repeater','roomserver'], desc: 'Show the CPU clock in MHz, "(default)" when it is the build default. ESP32 only.', sinceVersion: 'v1.19.0.1-dev' },
-  { cmd: 'set cpu.freq ', category: 'power', deviceTypes: ['repeater','roomserver'], placeholder: 'set cpu.freq ', desc: 'Set the CPU clock: default, 80, 160 or 240 MHz (240 not on ESP32-C3/C6/H2). Applies immediately and at boot. ESP32 only.', sinceVersion: 'v1.19.0.1-dev' },
+  { cmd: 'set cpu.freq ', category: 'power', deviceTypes: ['repeater','roomserver'], placeholder: 'set cpu.freq ', desc: 'Set the CPU clock: default, 80, 160 or 240 MHz (240 not on ESP32-C3/C6/H2). Applies immediately and at boot. ESP32 only; observer (MQTT) builds refuse 80.', sinceVersion: 'v1.19.0.1-dev' },
   { cmd: 'get bat.gate', category: 'power', deviceTypes: ['repeater'], desc: 'Show whether the battery gate is on (stop relaying below the cut-off voltage).', sinceVersion: 'v1.19.0.1-dev' },
   { cmd: 'set bat.gate ', category: 'power', deviceTypes: ['repeater'], placeholder: 'set bat.gate ', desc: 'Battery gate on or off (default off). Below the cut-off the repeater stops relaying but stays reachable.', sinceVersion: 'v1.19.0.1-dev' },
   { cmd: 'get bat.gate.cut', category: 'power', deviceTypes: ['repeater'], desc: 'Show the cut-off voltage in mV.', sinceVersion: 'v1.19.0.1-dev' },

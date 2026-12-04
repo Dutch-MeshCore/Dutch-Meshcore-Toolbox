@@ -89,9 +89,9 @@ describe('On this page', () => {
   })
 
   it('is not shown on a page with fewer than four sections', async () => {
-    renderAt('/mqtt-cli')
+    renderAt('/keygen')
     await screen.findByRole('heading', { level: 1 })
-    expect(sectionsOf('/mqtt-cli', 'en').length).toBeLessThan(4)
+    expect(sectionsOf('/keygen', 'en').length).toBeLessThan(4)
     expect(screen.queryByRole('navigation', { name: 'On this page' })).toBeNull()
   })
 })

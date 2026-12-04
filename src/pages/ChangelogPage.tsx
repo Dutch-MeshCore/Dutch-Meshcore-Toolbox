@@ -19,6 +19,8 @@ const DOCS = {
   compObs: `${FW_REPO}/blob/${FW_REF}/MQTT_IMPLEMENTATION.md#companion-observer`,
   companionFilter: `${FW_REPO}/blob/${FW_REF}/docs/companion_filter_reference.md`,
   branch: `${FW_REPO}/tree/${FW_REF}`,
+  fleet: `${FW_REPO}/blob/${FW_REF}/docs/fleet_reference.md`,
+  rxps: `${FW_REPO}/blob/${FW_REF}/docs/rx_power_save.md`,
 }
 
 function Doc({ href, children }: { href: string; children: ReactNode }) {
@@ -37,6 +39,31 @@ type LangKey = 'en' | 'nl' | 'de'
 const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
   en: {
     firmware: [
+      {
+        version: 'v1.19.0.1 · dev',
+        date: '2026-12-04',
+        title: 'Repeater & PacketLog',
+        items: [
+          <><strong>Mesh clock sync</strong> (<code>clock mesh</code>, off by default): a repeater without GPS, NTP or a backed-up clock sets its clock from the timestamps in signed adverts once a quorum of distinct nodes agrees (<code>quorum</code> 3-16, <code>window</code> 10-3600 s, <code>timeout</code> 10-1440 min). A clock that was already set, set by an admin or by GPS is never overridden: the status shows <code>standby</code>. A mesh-synced clock is plausible, not authoritative. <Doc href={DOCS.cli}>CLI commands</Doc>.</>,
+          <><strong>Packet filter</strong>: the per-origin advert window now uses a fixed 4 KB Bloom cache sized for 2048 origins per window (<code>cache N/2048</code>) and never misses a repeat. New: <strong>private watch channels</strong> by key (<code>filter watch add &lt;name&gt; &lt;32|64 hex&gt;</code>; the key is never shown again), <strong>allow exceptions</strong> that let a sender past the sender and text rules (<code>filter allow add|remove|list</code>), a <strong>minimum SNR</strong> for relaying a flood (<code>filter snr &lt;dB&gt;|off</code>, quarter-dB steps), and a <strong>pattern syntax</strong> for sender and text rules (<code>[a-z]</code>, <code>x&#123;n,m&#125;</code>, <code>.&#123;n,m&#125;</code>, <code>a|b</code>, <code>$</code>, <code>\c</code>). New stats topics <code>allow</code> and <code>snr</code>. <Doc href={DOCS.packetFilter}>Packet filter reference</Doc>.</>,
+          <><strong>Receive power save</strong> (<code>set radio.rxps off|1|2|3</code>): on SX1262, SX1268 and LLCC68 the radio sleeps between listen windows sized so a preamble is always caught. <code>set cpu.freq default|80|160|240</code> sets the ESP32 clock. Other boards reply <code>unsupported</code>. <Doc href={DOCS.rxps}>RX power save</Doc>.</>,
+          <><strong>Second preset</strong> (<code>radio2</code>, off by default): a repeater with one LoRa chip visits a second preset in short scheduled windows to listen there and, by policy, carry adverts and group channels between the two networks. DMs, ACKs, paths and traces never cross. The home preset is not heard during a window, so not for a backbone hop.</>,
+          <><strong>Fleet jobs</strong> (<code>fleet</code>, off by default): one Ed25519-signed message on a private fleet channel runs a short CLI script on many enrolled repeaters at once, chosen by tags, with per-key levels, replay protection and optional acks. <Doc href={DOCS.fleet}>Fleet reference</Doc>.</>,
+          <><strong>Battery gate</strong> (<code>set bat.gate on</code>, off by default): below the cut-off voltage (default 3400 mV) the repeater stops relaying other nodes' traffic but stays reachable, and resumes at the resume voltage (default 3600 mV). Fleet acks are not sent while it is suspended.</>,
+          <>USB Setup in this toolbox has a panel for each of these. Not yet tested on hardware.</>,
+        ],
+      },
+      {
+        version: 'v1.19.0.1 · dev',
+        date: '2026-12-04',
+        title: 'MQTT Observer',
+        items: [
+          <>All repeater features of 4 December, published over MQTT. The <code>filter</code> topic gains <code>totals.snr</code>, <code>totals.allow</code>, <code>snr.min_db</code>, <code>allow[]</code>, <code>watch_private[]</code> (names only, never the key) and <code>clock_mesh</code>, <code>radio2</code>, <code>fleet</code> and <code>battery_gate</code> blocks. The <code>config</code> topic gains <code>radio.rxps</code>, <code>power.cpu_freq</code>/<code>cpu_mhz</code>, <code>clock_mesh</code>, <code>radio2</code>, <code>fleet.enabled</code> and <code>battery_gate</code>; fleet keys and the channel secret are never published. <Doc href={DOCS.packetFilter}>Packet filter reference</Doc>.</>,
+          <>SNMP: the battery gate under <code>.11.1</code>-<code>.11.7</code> (repeater only).</>,
+          <>Observer builds refuse <code>cpu.freq 80</code>: WiFi, TLS and the web config need 160 MHz or more. Once an NTP server has answered, mesh clock sync stands down (<code>standby (NTP)</code>).</>,
+          <>Not yet tested on hardware.</>,
+        ],
+      },
       {
         version: 'v1.19.0.1 · dev',
         date: '2026-12-03',
@@ -464,6 +491,31 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
     firmware: [
       {
         version: 'v1.19.0.1 · dev',
+        date: '2026-12-04',
+        title: 'Repeater & PacketLog',
+        items: [
+          <><strong>Mesh-kloksync</strong> (<code>clock mesh</code>, standaard uit): een repeater zonder GPS, NTP of klok met batterij zet zijn klok gelijk met de tijdstempels in ondertekende adverts zodra een quorum van verschillende nodes het eens is (<code>quorum</code> 3-16, <code>window</code> 10-3600 s, <code>timeout</code> 10-1440 min). Een klok die al goed stond, door een beheerder of door GPS is gezet, wordt nooit overschreven: de status toont <code>standby</code>. Een via de mesh gezette klok is aannemelijk, niet gezaghebbend. <Doc href={DOCS.cli}>CLI-commando's</Doc>.</>,
+          <><strong>Pakketfilter</strong>: het advertentievenster per afzender gebruikt nu een vaste Bloom-cache van 4 KB voor 2048 afzenders per venster (<code>cache N/2048</code>) en mist nooit een herhaling. Nieuw: <strong>privé-volgkanalen</strong> met sleutel (<code>filter watch add &lt;naam&gt; &lt;32|64 hex&gt;</code>; de sleutel wordt nooit meer getoond), <strong>uitzonderingen</strong> die een afzender langs de afzender- en tekstregels laten (<code>filter allow add|remove|list</code>), een <strong>minimale SNR</strong> om een flood door te sturen (<code>filter snr &lt;dB&gt;|off</code>, in stappen van een kwart dB) en een <strong>patroonsyntax</strong> voor afzender- en tekstregels (<code>[a-z]</code>, <code>x&#123;n,m&#125;</code>, <code>.&#123;n,m&#125;</code>, <code>a|b</code>, <code>$</code>, <code>\c</code>). Nieuwe statistiekonderwerpen <code>allow</code> en <code>snr</code>. <Doc href={DOCS.packetFilter}>Referentie pakketfilter</Doc>.</>,
+          <><strong>Stroombesparing bij ontvangen</strong> (<code>set radio.rxps off|1|2|3</code>): op SX1262, SX1268 en LLCC68 slaapt de radio tussen luistervensters die zo zijn gekozen dat een preamble altijd wordt opgevangen. <code>set cpu.freq default|80|160|240</code> stelt de ESP32-klok in. Andere boards antwoorden <code>unsupported</code>. <Doc href={DOCS.rxps}>RX power save</Doc>.</>,
+          <><strong>Tweede preset</strong> (<code>radio2</code>, standaard uit): een repeater met één LoRa-chip bezoekt in korte, geplande vensters een tweede preset om daar te luisteren en, naar keuze, adverts en groepskanalen tussen de twee netwerken door te geven. DM's, ACK's, paden en traces gaan nooit over. Tijdens een venster wordt de thuispreset niet gehoord, dus niet voor een backbone-hop.</>,
+          <><strong>Fleet-jobs</strong> (<code>fleet</code>, standaard uit): één met Ed25519 ondertekend bericht op een privé fleet-kanaal voert een kort CLI-script uit op veel aangemelde repeaters tegelijk, gekozen op tags, met niveaus per sleutel, bescherming tegen herhalen en optionele acks. <Doc href={DOCS.fleet}>Fleet-referentie</Doc>.</>,
+          <><strong>Batterijpoort</strong> (<code>set bat.gate on</code>, standaard uit): onder de afschakelspanning (standaard 3400 mV) stopt de repeater met het doorsturen van verkeer van anderen maar blijft bereikbaar, en hij gaat weer door bij de hervatspanning (standaard 3600 mV). Fleet-acks gaan niet uit zolang hij gestopt is.</>,
+          <>USB Setup in deze toolbox heeft voor elk hiervan een paneel. Nog niet op hardware getest.</>,
+        ],
+      },
+      {
+        version: 'v1.19.0.1 · dev',
+        date: '2026-12-04',
+        title: 'MQTT Observer',
+        items: [
+          <>Alle repeaterfuncties van 4 december, gepubliceerd over MQTT. Het <code>filter</code>-onderwerp krijgt <code>totals.snr</code>, <code>totals.allow</code>, <code>snr.min_db</code>, <code>allow[]</code>, <code>watch_private[]</code> (alleen namen, nooit de sleutel) en de blokken <code>clock_mesh</code>, <code>radio2</code>, <code>fleet</code> en <code>battery_gate</code>. Het <code>config</code>-onderwerp krijgt <code>radio.rxps</code>, <code>power.cpu_freq</code>/<code>cpu_mhz</code>, <code>clock_mesh</code>, <code>radio2</code>, <code>fleet.enabled</code> en <code>battery_gate</code>; fleet-sleutels en het kanaalgeheim worden nooit gepubliceerd. <Doc href={DOCS.packetFilter}>Referentie pakketfilter</Doc>.</>,
+          <>SNMP: de batterijpoort onder <code>.11.1</code>-<code>.11.7</code> (alleen repeater).</>,
+          <>Observer-builds weigeren <code>cpu.freq 80</code>: wifi, TLS en de webconfig hebben 160 MHz of meer nodig. Zodra een NTP-server heeft geantwoord, trekt mesh-kloksync zich terug (<code>standby (NTP)</code>).</>,
+          <>Nog niet op hardware getest.</>,
+        ],
+      },
+      {
+        version: 'v1.19.0.1 · dev',
         date: '2026-12-03',
         title: 'Alle DMC-branches',
         items: [
@@ -887,6 +939,31 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
   },
   de: {
     firmware: [
+      {
+        version: 'v1.19.0.1 · dev',
+        date: '2026-12-04',
+        title: 'Repeater & PacketLog',
+        items: [
+          <><strong>Mesh-Uhrsync</strong> (<code>clock mesh</code>, standardmäßig aus): ein Repeater ohne GPS, NTP oder gepufferte Uhr stellt seine Uhr nach den Zeitstempeln signierter Adverts, sobald ein Quorum verschiedener Nodes übereinstimmt (<code>quorum</code> 3-16, <code>window</code> 10-3600 s, <code>timeout</code> 10-1440 min). Eine Uhr, die schon gestellt war, von einem Admin oder per GPS gestellt wurde, wird nie überschrieben: der Status zeigt <code>standby</code>. Eine per Mesh gestellte Uhr ist plausibel, nicht verbindlich. <Doc href={DOCS.cli}>CLI-Befehle</Doc>.</>,
+          <><strong>Paketfilter</strong>: das Advert-Fenster pro Absender nutzt jetzt einen festen Bloom-Cache von 4 KB für 2048 Absender pro Fenster (<code>cache N/2048</code>) und verpasst nie eine Wiederholung. Neu: <strong>private beobachtete Kanäle</strong> per Schlüssel (<code>filter watch add &lt;name&gt; &lt;32|64 hex&gt;</code>; der Schlüssel wird nie wieder angezeigt), <strong>Ausnahmen</strong>, die einen Absender an den Absender- und Textregeln vorbeilassen (<code>filter allow add|remove|list</code>), ein <strong>Mindest-SNR</strong> zum Weiterleiten eines Floods (<code>filter snr &lt;dB&gt;|off</code>, in Viertel-dB-Schritten) und eine <strong>Mustersyntax</strong> für Absender- und Textregeln (<code>[a-z]</code>, <code>x&#123;n,m&#125;</code>, <code>.&#123;n,m&#125;</code>, <code>a|b</code>, <code>$</code>, <code>\c</code>). Neue Statistikthemen <code>allow</code> und <code>snr</code>. <Doc href={DOCS.packetFilter}>Paketfilter-Referenz</Doc>.</>,
+          <><strong>Stromsparen beim Empfang</strong> (<code>set radio.rxps off|1|2|3</code>): auf SX1262, SX1268 und LLCC68 schläft das Funkmodul zwischen Hörfenstern, die so bemessen sind, dass eine Präambel immer erkannt wird. <code>set cpu.freq default|80|160|240</code> setzt den ESP32-Takt. Andere Boards antworten <code>unsupported</code>. <Doc href={DOCS.rxps}>RX power save</Doc>.</>,
+          <><strong>Zweites Preset</strong> (<code>radio2</code>, standardmäßig aus): ein Repeater mit einem LoRa-Chip besucht in kurzen, geplanten Fenstern ein zweites Preset, um dort zu hören und, je nach Einstellung, Adverts und Gruppenkanäle zwischen den beiden Netzen zu übertragen. DMs, ACKs, Pfade und Traces gehen nie über. Während eines Fensters wird das Heimpreset nicht gehört, also nicht für einen Backbone-Hop.</>,
+          <><strong>Fleet-Jobs</strong> (<code>fleet</code>, standardmäßig aus): eine mit Ed25519 signierte Nachricht auf einem privaten Fleet-Kanal führt ein kurzes CLI-Skript auf vielen angemeldeten Repeatern zugleich aus, ausgewählt per Tags, mit Stufen pro Schlüssel, Schutz vor Wiederholung und optionalen Acks. <Doc href={DOCS.fleet}>Fleet-Referenz</Doc>.</>,
+          <><strong>Batteriesperre</strong> (<code>set bat.gate on</code>, standardmäßig aus): unter der Abschaltspannung (Standard 3400 mV) leitet der Repeater keinen fremden Verkehr mehr weiter, bleibt aber erreichbar, und setzt bei der Fortsetzungsspannung (Standard 3600 mV) wieder fort. Fleet-Acks werden nicht gesendet, solange er gesperrt ist.</>,
+          <>USB Setup in dieser Toolbox hat für jede dieser Funktionen ein Panel. Noch nicht auf Hardware getestet.</>,
+        ],
+      },
+      {
+        version: 'v1.19.0.1 · dev',
+        date: '2026-12-04',
+        title: 'MQTT Observer',
+        items: [
+          <>Alle Repeater-Funktionen vom 4. Dezember, per MQTT veröffentlicht. Das Thema <code>filter</code> bekommt <code>totals.snr</code>, <code>totals.allow</code>, <code>snr.min_db</code>, <code>allow[]</code>, <code>watch_private[]</code> (nur Namen, nie der Schlüssel) und die Blöcke <code>clock_mesh</code>, <code>radio2</code>, <code>fleet</code> und <code>battery_gate</code>. Das Thema <code>config</code> bekommt <code>radio.rxps</code>, <code>power.cpu_freq</code>/<code>cpu_mhz</code>, <code>clock_mesh</code>, <code>radio2</code>, <code>fleet.enabled</code> und <code>battery_gate</code>; Fleet-Schlüssel und das Kanalgeheimnis werden nie veröffentlicht. <Doc href={DOCS.packetFilter}>Paketfilter-Referenz</Doc>.</>,
+          <>SNMP: die Batteriesperre unter <code>.11.1</code>-<code>.11.7</code> (nur Repeater).</>,
+          <>Observer-Builds lehnen <code>cpu.freq 80</code> ab: WLAN, TLS und die Web-Konfiguration brauchen 160 MHz oder mehr. Sobald ein NTP-Server geantwortet hat, zieht sich der Mesh-Uhrsync zurück (<code>standby (NTP)</code>).</>,
+          <>Noch nicht auf Hardware getestet.</>,
+        ],
+      },
       {
         version: 'v1.19.0.1 · dev',
         date: '2026-12-03',
