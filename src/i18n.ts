@@ -75,6 +75,10 @@ export const STRINGS = {
     // Navbar
     changelog_tab_firmware: 'Firmware',
     changelog_tab_toolbox: 'Toolbox',
+    changelog_branch: 'Branch',
+    changelog_branch_all: 'Alle',
+    changelog_branch_stable: 'Stabiel',
+    changelog_branch_dev: 'Dev',
 
     // CliWikiPage
     wiki_intro: 'Blader door de CLI-commando’s per firmware en apparaattype.',
@@ -516,6 +520,10 @@ export const STRINGS = {
     // Navbar
     changelog_tab_firmware: 'Firmware',
     changelog_tab_toolbox: 'Toolbox',
+    changelog_branch: 'Branch',
+    changelog_branch_all: 'All',
+    changelog_branch_stable: 'Stable',
+    changelog_branch_dev: 'Dev',
 
     // CliWikiPage
     wiki_intro: 'Browse the plain-text CLI commands for each firmware and device type.',
@@ -957,6 +965,10 @@ export const STRINGS = {
     // Navbar
     changelog_tab_firmware: 'Firmware',
     changelog_tab_toolbox: 'Toolbox',
+    changelog_branch: 'Branch',
+    changelog_branch_all: 'Alle',
+    changelog_branch_stable: 'Stabil',
+    changelog_branch_dev: 'Dev',
 
     // CliWikiPage
     wiki_intro: 'Durchsuche die CLI-Befehle im Klartext für jede Firmware und jeden Gerätetyp.',

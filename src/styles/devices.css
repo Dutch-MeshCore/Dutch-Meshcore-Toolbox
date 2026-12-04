@@ -86,6 +86,16 @@
 }
 
 /* Changelog page */
+.changelog-branch {
+  display: flex;
+  margin: -8px 0 16px;
+}
+.changelog-branch .view-btn {
+  padding: 6px 12px;
+  font: inherit;
+  font-size: .8125rem;
+  font-weight: 600;
+}
 .changelog-list {
   margin: .25rem 0 0;
   padding-left: 1.25rem;
