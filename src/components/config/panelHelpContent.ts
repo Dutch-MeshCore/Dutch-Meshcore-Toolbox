@@ -408,7 +408,7 @@ export const PANEL_HELP: Record<PanelHelpId, Record<BaseLang, HelpContent>> = {
   meshClock: {
     nl: {
       title: 'Mesh-klok',
-      intro: 'DMC-repeaterfirmware met mesh-kloksync (clock mesh). Een repeater zonder GPS, NTP of klok met batterij zet zijn klok gelijk met de tijdstempels in ondertekende adverts die hij hoort. Standaard uit. Een klok die al goed stond, door een beheerder of door GPS is gezet, wordt nooit overschreven: de status toont dan stand-by.',
+      intro: 'DMC-repeaterfirmware met mesh-kloksync (clock mesh). Een repeater zonder GPS, NTP of klok met batterij zet zijn klok gelijk met de tijdstempels in ondertekende adverts die hij hoort. Standaard uit. Een klok die al goed stond, door een beheerder, door GPS of (op een observer) door NTP is gezet, wordt nooit overschreven: de status toont dan stand-by.',
       fields: [
         { label: 'Klok gelijkzetten met ondertekende adverts', body: 'Zet mesh-kloksync aan. Uit gedraagt de repeater zich precies als zonder deze functie. Zet hem uit en weer aan om opnieuw te laten kijken na een stand-by.' },
         { label: 'Quorum', body: 'Hoeveel verschillende nodes het eens moeten zijn (3-16, standaard 5). Ze moeten ook meer dan de helft van alle metingen zijn. Een quorum van 5 wordt op een gewone mesh binnen een paar uur gehaald.' },
@@ -419,7 +419,7 @@ export const PANEL_HELP: Record<PanelHelpId, Record<BaseLang, HelpContent>> = {
     },
     en: {
       title: 'Mesh clock',
-      intro: 'DMC repeater firmware with mesh clock sync (clock mesh). A repeater without GPS, NTP or a battery-backed clock sets its clock from the timestamps in the signed adverts it hears. Off by default. A clock that was already set, set by an admin or set by GPS is never overridden: the status then shows standby.',
+      intro: 'DMC repeater firmware with mesh clock sync (clock mesh). A repeater without GPS, NTP or a battery-backed clock sets its clock from the timestamps in the signed adverts it hears. Off by default. A clock that was already set, set by an admin, by GPS or (on an observer) by NTP is never overridden: the status then shows standby.',
       fields: [
         { label: 'Set the clock from signed adverts', body: 'Turns mesh clock sync on. When off, the repeater behaves exactly as without this feature. Turn it off and on again to have it look again after a standby.' },
         { label: 'Quorum', body: 'How many distinct nodes must agree (3-16, default 5). They must also be more than half of all samples. A quorum of 5 is reached within a few hours on a typical mesh.' },
@@ -430,7 +430,7 @@ export const PANEL_HELP: Record<PanelHelpId, Record<BaseLang, HelpContent>> = {
     },
     de: {
       title: 'Mesh-Uhr',
-      intro: 'DMC-Repeater-Firmware mit Mesh-Uhrsync (clock mesh). Ein Repeater ohne GPS, NTP oder gepufferte Uhr stellt seine Uhr nach den Zeitstempeln in signierten Adverts, die er hört. Standardmäßig aus. Eine Uhr, die schon gestellt war, von einem Admin oder per GPS gestellt wurde, wird nie überschrieben: der Status zeigt dann Standby.',
+      intro: 'DMC-Repeater-Firmware mit Mesh-Uhrsync (clock mesh). Ein Repeater ohne GPS, NTP oder gepufferte Uhr stellt seine Uhr nach den Zeitstempeln in signierten Adverts, die er hört. Standardmäßig aus. Eine Uhr, die schon gestellt war, von einem Admin, per GPS oder (auf einem Observer) per NTP gestellt wurde, wird nie überschrieben: der Status zeigt dann Standby.',
       fields: [
         { label: 'Uhr aus signierten Adverts stellen', body: 'Schaltet den Mesh-Uhrsync ein. Aus verhält sich der Repeater genau wie ohne diese Funktion. Aus- und wieder einschalten, damit er nach einem Standby erneut schaut.' },
         { label: 'Quorum', body: 'Wie viele verschiedene Nodes übereinstimmen müssen (3-16, Standard 5). Sie müssen auch mehr als die Hälfte aller Messungen sein. Ein Quorum von 5 wird in einem üblichen Mesh in ein paar Stunden erreicht.' },
@@ -448,7 +448,7 @@ export const PANEL_HELP: Record<PanelHelpId, Record<BaseLang, HelpContent>> = {
       fields: [
         { label: 'Stroombesparing bij ontvangen (radio.rxps)', body: 'De radio slaapt tussen korte luistervensters, berekend uit SF, bandbreedte en preamble zodat een preamble altijd wordt opgevangen. Alleen SX1262, SX1268 en LLCC68. Uit, of 1 (meeste marge) tot 3 (meeste besparing). Vanaf SF9 is er weinig of geen ruimte om te slapen.' },
         { label: 'Ontvangst-dutycycle lezen', body: 'Toont hoeveel procent van de tijd de radio luistert en hoe lang hij luistert en slaapt, of dat het niveau inactief is omdat de preamble te kort is.' },
-        { label: 'CPU-klok (cpu.freq)', body: 'Alleen ESP32: standaard van de firmware, 80, 160 of 240 MHz (240 niet op ESP32-C3, C6 en H2). Een lagere klok bespaart stroom. Wordt direct en bij elke start toegepast.' },
+        { label: 'CPU-klok (cpu.freq)', body: 'Alleen ESP32: standaard van de firmware, 80, 160 of 240 MHz (240 niet op ESP32-C3, C6 en H2; observer-builds weigeren 80). Een lagere klok bespaart stroom. Wordt direct en bij elke start toegepast.' },
       ],
     },
     en: {
@@ -457,7 +457,7 @@ export const PANEL_HELP: Record<PanelHelpId, Record<BaseLang, HelpContent>> = {
       fields: [
         { label: 'Receive power save (radio.rxps)', body: 'The radio sleeps between short listen windows, computed from SF, bandwidth and preamble so a preamble is always caught. SX1262, SX1268 and LLCC68 only. Off, or 1 (most margin) to 3 (most saving). At SF9 and above there is little or no room to sleep.' },
         { label: 'Read receive duty cycle', body: 'Shows the share of time the radio listens and how long it listens and sleeps, or that the level is inactive because the preamble is too short.' },
-        { label: 'CPU clock (cpu.freq)', body: 'ESP32 only: firmware default, 80, 160 or 240 MHz (240 not on ESP32-C3, C6 and H2). A lower clock saves power. Applies right away and at every boot.' },
+        { label: 'CPU clock (cpu.freq)', body: 'ESP32 only: firmware default, 80, 160 or 240 MHz (240 not on ESP32-C3, C6 and H2; observer builds refuse 80). A lower clock saves power. Applies right away and at every boot.' },
       ],
     },
     de: {
@@ -466,7 +466,7 @@ export const PANEL_HELP: Record<PanelHelpId, Record<BaseLang, HelpContent>> = {
       fields: [
         { label: 'Stromsparen beim Empfang (radio.rxps)', body: 'Das Funkmodul schläft zwischen kurzen Hörfenstern, berechnet aus SF, Bandbreite und Präambel, damit eine Präambel immer erkannt wird. Nur SX1262, SX1268 und LLCC68. Aus, oder 1 (meiste Reserve) bis 3 (meiste Ersparnis). Ab SF9 bleibt wenig oder kein Raum zum Schlafen.' },
         { label: 'Empfangs-Duty-Cycle lesen', body: 'Zeigt, welchen Anteil der Zeit das Funkmodul hört und wie lange es hört und schläft, oder dass die Stufe inaktiv ist, weil die Präambel zu kurz ist.' },
-        { label: 'CPU-Takt (cpu.freq)', body: 'Nur ESP32: Standard der Firmware, 80, 160 oder 240 MHz (240 nicht auf ESP32-C3, C6 und H2). Ein niedrigerer Takt spart Strom. Gilt sofort und bei jedem Start.' },
+        { label: 'CPU-Takt (cpu.freq)', body: 'Nur ESP32: Standard der Firmware, 80, 160 oder 240 MHz (240 nicht auf ESP32-C3, C6 und H2; Observer-Builds lehnen 80 ab). Ein niedrigerer Takt spart Strom. Gilt sofort und bei jedem Start.' },
       ],
     },
   },
