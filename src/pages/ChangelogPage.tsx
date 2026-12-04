@@ -1403,8 +1403,16 @@ function withIds(entries: Entry[], prefix: string) {
   })
 }
 
-function ChangeList({ entries, prefix }: { entries: Entry[]; prefix: string }) {
-  const sorted = withIds(entries, prefix)
+type Branch = 'all' | 'stable' | 'dev'
+const BRANCHES: Branch[] = ['all', 'stable', 'dev']
+const BRANCH_LABEL = { all: 'changelog_branch_all', stable: 'changelog_branch_stable', dev: 'changelog_branch_dev' } as const
+
+/** A firmware entry is a dev one when its version says so: "v1.18.0 · dev", "v1.17.1-dev". */
+const isDev = (e: Entry) => /\bdev\b/.test(e.version)
+
+function ChangeList({ entries, prefix, branch = 'all' }: { entries: Entry[]; prefix: string; branch?: Branch }) {
+  // Ids come from the whole list before filtering, so an entry keeps its anchor in every branch view.
+  const sorted = withIds(entries, prefix).filter(({ entry }) => branch === 'all' || isDev(entry) === (branch === 'dev'))
   return (
     <>
       <OnThisPage sections={sorted.map(({ entry: e, id }) => ({ id, title: `${e.version}${e.title ? ` · ${e.title}` : ''} · ${e.date}` }))} />
@@ -1431,6 +1439,9 @@ export default function ChangelogPage() {
   // The tab is in the URL (#/changelog?tab=toolbox), so a link opens the right list.
   const [tabParam, setTab] = useQueryParam('tab', 'firmware')
   const tab: 'firmware' | 'toolbox' = tabParam === 'toolbox' ? 'toolbox' : 'firmware'
+  // The firmware branch is in the URL too (#/changelog?branch=dev); the toolbox has no branches.
+  const [branchParam, setBranch] = useQueryParam('branch', 'all')
+  const branch: Branch = (BRANCHES as string[]).includes(branchParam) ? branchParam as Branch : 'all'
   const c = content[lang as LangKey] ?? content.en
 
   return (
@@ -1455,7 +1466,27 @@ export default function ChangelogPage() {
           </button>
         </div>
 
-        <ChangeList key={tab} prefix={tab === 'firmware' ? 'fw' : 'tb'} entries={tab === 'firmware' ? c.firmware : c.toolbox} />
+        {tab === 'firmware' && (
+          <div className="changelog-branch">
+            <div className="view-btns" role="group" aria-label={t('changelog_branch')}>
+              {BRANCHES.map(b => (
+                <button
+                  key={b}
+                  type="button"
+                  className={`view-btn${branch === b ? ' active' : ''}`}
+                  aria-pressed={branch === b}
+                  onClick={() => setBranch(b)}
+                >
+                  {t(BRANCH_LABEL[b])}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {tab === 'firmware'
+          ? <ChangeList key={`fw-${branch}`} prefix="fw" entries={c.firmware} branch={branch} />
+          : <ChangeList key="tb" prefix="tb" entries={c.toolbox} />}
       </PageLayout>
     </>
   )
