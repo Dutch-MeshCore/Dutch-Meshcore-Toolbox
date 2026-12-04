@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-04T00:07:47.079Z",
+  "generated": "2026-12-04T00:08:22.650Z",
   "staticPath": "",
   "role": {
     "companion_radio_ble": {
@@ -8871,6 +8871,26 @@
               ],
               "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
             },
+            "1.19.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/Ebyte_EoRa-S3_Repeater-v1.19.0-packetlog-78cd194.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "1.19.0 – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/Ebyte_EoRa-S3_Repeater-v1.19.0-packetlog-78cd194-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            },
             "1.18.0.1 – App update": {
               "files": [
                 {
@@ -8936,6 +8956,15 @@
                 }
               ]
             },
+            "1.19.0": {
+              "files": [
+                {
+                  "type": "nrf-dfu-zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/GAT562_30S_Mesh_Kit_repeater-v1.19.0-packetlog-78cd194.zip",
+                  "title": "Firmware update"
+                }
+              ]
+            },
             "1.18.0.1": {
               "files": [
                 {
@@ -8979,6 +9008,15 @@
                 }
               ]
             },
+            "1.19.0": {
+              "files": [
+                {
+                  "type": "nrf-dfu-zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/GAT562_Mesh_EVB_Pro_repeater-v1.19.0-packetlog-78cd194.zip",
+                  "title": "Firmware update"
+                }
+              ]
+            },
             "1.18.0.1": {
               "files": [
                 {
@@ -9018,6 +9056,15 @@
                 {
                   "type": "nrf-dfu-zip",
                   "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-dev/GAT562_Mesh_Tracker_Pro_repeater-v1.19.0.1-packetlog-b198f8f.zip",
+                  "title": "Firmware update"
+                }
+              ]
+            },
+            "1.19.0": {
+              "files": [
+                {
+                  "type": "nrf-dfu-zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/GAT562_Mesh_Tracker_Pro_repeater-v1.19.0-packetlog-78cd194.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -9072,6 +9119,26 @@
                 {
                   "type": "flash-wipe",
                   "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-dev/Generic_E22_sx1262_repeater-v1.19.0.1-packetlog-b198f8f-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            },
+            "1.19.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/Generic_E22_sx1262_repeater-v1.19.0-packetlog-78cd194.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "1.19.0 – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/Generic_E22_sx1262_repeater-v1.19.0-packetlog-78cd194-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -9154,6 +9221,26 @@
               ],
               "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
             },
+            "1.19.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/Generic_E22_sx1268_repeater-v1.19.0-packetlog-78cd194.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "1.19.0 – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/Generic_E22_sx1268_repeater-v1.19.0-packetlog-78cd194-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            },
             "1.18.0.1 – App update": {
               "files": [
                 {
@@ -9226,6 +9313,26 @@
                 {
                   "type": "flash-wipe",
                   "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-dev/Heltec_ct62_repeater-v1.19.0.1-packetlog-b198f8f-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            },
+            "1.19.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/Heltec_ct62_repeater-v1.19.0-packetlog-78cd194.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "1.19.0 – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/Heltec_ct62_repeater-v1.19.0-packetlog-78cd194-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -9308,6 +9415,26 @@
               ],
               "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
             },
+            "1.19.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/Heltec_E213_repeater-v1.19.0-packetlog-78cd194.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "1.19.0 – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/Heltec_E213_repeater-v1.19.0-packetlog-78cd194-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            },
             "1.18.0.1 – App update": {
               "files": [
                 {
@@ -9385,6 +9512,26 @@
               ],
               "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
             },
+            "1.19.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/Heltec_E290_repeater-v1.19.0-packetlog-78cd194.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "1.19.0 – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/Heltec_E290_repeater-v1.19.0-packetlog-78cd194-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            },
             "1.18.0.1 – App update": {
               "files": [
                 {
@@ -9450,6 +9597,15 @@
                 }
               ]
             },
+            "1.19.0": {
+              "files": [
+                {
+                  "type": "nrf-dfu-zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/Heltec_mesh_solar_repeater-v1.19.0-packetlog-78cd194.zip",
+                  "title": "Firmware update"
+                }
+              ]
+            },
             "1.18.0.1": {
               "files": [
                 {
@@ -9492,6 +9648,15 @@
                   "title": "Firmware update"
                 }
               ]
+            },
+            "1.19.0": {
+              "files": [
+                {
+                  "type": "nrf-dfu-zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/heltec_meshpocket_v2_repeater-v1.19.0-packetlog-78cd194.zip",
+                  "title": "Firmware update"
+                }
+              ]
             }
           }
         }
@@ -9525,6 +9690,26 @@
                 {
                   "type": "flash-wipe",
                   "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-dev/heltec_rc32_repeater-v1.19.0.1-packetlog-b198f8f-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            },
+            "1.19.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/heltec_rc32_repeater-v1.19.0-packetlog-78cd194.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "1.19.0 – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/heltec_rc32_repeater-v1.19.0-packetlog-78cd194-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -9607,6 +9792,26 @@
               ],
               "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
             },
+            "1.19.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/heltec_rc32_without_display_repeater-v1.19.0-packetlog-78cd194.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "1.19.0 – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/heltec_rc32_without_display_repeater-v1.19.0-packetlog-78cd194-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            },
             "1.18.0.1 – App update": {
               "files": [
                 {
@@ -9672,6 +9877,15 @@
                 }
               ]
             },
+            "1.19.0": {
+              "files": [
+                {
+                  "type": "nrf-dfu-zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/heltec_rc52_repeater-v1.19.0-packetlog-78cd194.zip",
+                  "title": "Firmware update"
+                }
+              ]
+            },
             "1.18.0.1": {
               "files": [
                 {
@@ -9706,6 +9920,15 @@
                 }
               ]
             },
+            "1.19.0": {
+              "files": [
+                {
+                  "type": "nrf-dfu-zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/heltec_rc52_without_display_repeater-v1.19.0-packetlog-78cd194.zip",
+                  "title": "Firmware update"
+                }
+              ]
+            },
             "1.18.0.1": {
               "files": [
                 {
@@ -9736,6 +9959,15 @@
                 {
                   "type": "nrf-dfu-zip",
                   "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-dev/Heltec_t096_repeater-v1.19.0.1-packetlog-b198f8f.zip",
+                  "title": "Firmware update"
+                }
+              ]
+            },
+            "1.19.0": {
+              "files": [
+                {
+                  "type": "nrf-dfu-zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/Heltec_t096_repeater-v1.19.0-packetlog-78cd194.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -9783,6 +10015,15 @@
                 }
               ]
             },
+            "1.19.0": {
+              "files": [
+                {
+                  "type": "nrf-dfu-zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/Heltec_t1_repeater-v1.19.0-packetlog-78cd194.zip",
+                  "title": "Firmware update"
+                }
+              ]
+            },
             "1.18.0.1": {
               "files": [
                 {
@@ -9822,6 +10063,15 @@
                 {
                   "type": "nrf-dfu-zip",
                   "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-dev/Heltec_t114_repeater-v1.19.0.1-packetlog-b198f8f.zip",
+                  "title": "Firmware update"
+                }
+              ]
+            },
+            "1.19.0": {
+              "files": [
+                {
+                  "type": "nrf-dfu-zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/Heltec_t114_repeater-v1.19.0-packetlog-78cd194.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -9869,6 +10119,15 @@
                 }
               ]
             },
+            "1.19.0": {
+              "files": [
+                {
+                  "type": "nrf-dfu-zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/Heltec_t114_without_display_repeater-v1.19.0-packetlog-78cd194.zip",
+                  "title": "Firmware update"
+                }
+              ]
+            },
             "1.18.0.1": {
               "files": [
                 {
@@ -9908,6 +10167,15 @@
                 {
                   "type": "nrf-dfu-zip",
                   "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-dev/Heltec_tower_v2_repeater-v1.19.0.1-packetlog-b198f8f.zip",
+                  "title": "Firmware update"
+                }
+              ]
+            },
+            "1.19.0": {
+              "files": [
+                {
+                  "type": "nrf-dfu-zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/Heltec_tower_v2_repeater-v1.19.0-packetlog-78cd194.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -9962,6 +10230,26 @@
                 {
                   "type": "flash-wipe",
                   "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-dev/heltec_tracker_v2_repeater-v1.19.0.1-packetlog-b198f8f-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            },
+            "1.19.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/heltec_tracker_v2_repeater-v1.19.0-packetlog-78cd194.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "1.19.0 – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/heltec_tracker_v2_repeater-v1.19.0-packetlog-78cd194-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -10044,6 +10332,26 @@
               ],
               "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
             },
+            "1.19.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/Heltec_v2_repeater-v1.19.0-packetlog-78cd194.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "1.19.0 – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/Heltec_v2_repeater-v1.19.0-packetlog-78cd194-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            },
             "1.18.0.1 – App update": {
               "files": [
                 {
@@ -10116,6 +10424,26 @@
                 {
                   "type": "flash-wipe",
                   "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-dev/Heltec_v3_repeater-v1.19.0.1-packetlog-b198f8f-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            },
+            "1.19.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/Heltec_v3_repeater-v1.19.0-packetlog-78cd194.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "1.19.0 – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/Heltec_v3_repeater-v1.19.0-packetlog-78cd194-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -10198,6 +10526,26 @@
               ],
               "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
             },
+            "1.19.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/heltec_v4_repeater-v1.19.0-packetlog-78cd194.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "1.19.0 – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/heltec_v4_repeater-v1.19.0-packetlog-78cd194-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            },
             "1.18.0.1 – App update": {
               "files": [
                 {
@@ -10270,6 +10618,26 @@
                 {
                   "type": "flash-wipe",
                   "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-dev/heltec_v4_expansionkit_repeater-v1.19.0.1-packetlog-b198f8f-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            },
+            "1.19.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/heltec_v4_expansionkit_repeater-v1.19.0-packetlog-78cd194.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "1.19.0 – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/heltec_v4_expansionkit_repeater-v1.19.0-packetlog-78cd194-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -10352,6 +10720,26 @@
               ],
               "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
             },
+            "1.19.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/heltec_v4_r8_repeater-v1.19.0-packetlog-78cd194.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "1.19.0 – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/heltec_v4_r8_repeater-v1.19.0-packetlog-78cd194-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            },
             "1.18.0.1 – App update": {
               "files": [
                 {
@@ -10424,6 +10812,26 @@
                 {
                   "type": "flash-wipe",
                   "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-dev/heltec_v4_r8_tft_repeater-v1.19.0.1-packetlog-b198f8f-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            },
+            "1.19.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/heltec_v4_r8_tft_repeater-v1.19.0-packetlog-78cd194.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "1.19.0 – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/heltec_v4_r8_tft_repeater-v1.19.0-packetlog-78cd194-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -10506,6 +10914,26 @@
               ],
               "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
             },
+            "1.19.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/heltec_v4_tft_repeater-v1.19.0-packetlog-78cd194.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "1.19.0 – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/heltec_v4_tft_repeater-v1.19.0-packetlog-78cd194-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            },
             "1.18.0.1 – App update": {
               "files": [
                 {
@@ -10578,6 +11006,26 @@
                 {
                   "type": "flash-wipe",
                   "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-dev/Heltec_Wireless_Paper_repeater-v1.19.0.1-packetlog-b198f8f-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            },
+            "1.19.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/Heltec_Wireless_Paper_repeater-v1.19.0-packetlog-78cd194.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "1.19.0 – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/Heltec_Wireless_Paper_repeater-v1.19.0-packetlog-78cd194-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -10660,6 +11108,26 @@
               ],
               "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
             },
+            "1.19.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/Heltec_Wireless_Tracker_repeater-v1.19.0-packetlog-78cd194.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "1.19.0 – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/Heltec_Wireless_Tracker_repeater-v1.19.0-packetlog-78cd194-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            },
             "1.18.0.1 – App update": {
               "files": [
                 {
@@ -10737,6 +11205,26 @@
               ],
               "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
             },
+            "1.19.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/Heltec_WSL3_repeater-v1.19.0-packetlog-78cd194.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "1.19.0 – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/Heltec_WSL3_repeater-v1.19.0-packetlog-78cd194-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            },
             "1.18.0.1 – App update": {
               "files": [
                 {
@@ -10802,6 +11290,15 @@
                 }
               ]
             },
+            "1.19.0": {
+              "files": [
+                {
+                  "type": "nrf-dfu-zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/ikoka_handheld_nrf_e22_30dbm_repeater-v1.19.0-packetlog-78cd194.zip",
+                  "title": "Firmware update"
+                }
+              ]
+            },
             "1.18.0.1": {
               "files": [
                 {
@@ -10841,6 +11338,15 @@
                 {
                   "type": "nrf-dfu-zip",
                   "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-dev/ikoka_nano_nrf_22dbm_repeater-v1.19.0.1-packetlog-b198f8f.zip",
+                  "title": "Firmware update"
+                }
+              ]
+            },
+            "1.19.0": {
+              "files": [
+                {
+                  "type": "nrf-dfu-zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/ikoka_nano_nrf_22dbm_repeater-v1.19.0-packetlog-78cd194.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -10888,6 +11394,15 @@
                 }
               ]
             },
+            "1.19.0": {
+              "files": [
+                {
+                  "type": "nrf-dfu-zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/ikoka_nano_nrf_30dbm_repeater-v1.19.0-packetlog-78cd194.zip",
+                  "title": "Firmware update"
+                }
+              ]
+            },
             "1.18.0.1": {
               "files": [
                 {
@@ -10927,6 +11442,15 @@
                 {
                   "type": "nrf-dfu-zip",
                   "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-dev/ikoka_nano_nrf_33dbm_repeater-v1.19.0.1-packetlog-b198f8f.zip",
+                  "title": "Firmware update"
+                }
+              ]
+            },
+            "1.19.0": {
+              "files": [
+                {
+                  "type": "nrf-dfu-zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/ikoka_nano_nrf_33dbm_repeater-v1.19.0-packetlog-78cd194.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -10974,6 +11498,15 @@
                 }
               ]
             },
+            "1.19.0": {
+              "files": [
+                {
+                  "type": "nrf-dfu-zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/ikoka_stick_nrf_22dbm_repeater-v1.19.0-packetlog-78cd194.zip",
+                  "title": "Firmware update"
+                }
+              ]
+            },
             "1.18.0.1": {
               "files": [
                 {
@@ -11013,6 +11546,15 @@
                 {
                   "type": "nrf-dfu-zip",
                   "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-dev/ikoka_stick_nrf_30dbm_repeater-v1.19.0.1-packetlog-b198f8f.zip",
+                  "title": "Firmware update"
+                }
+              ]
+            },
+            "1.19.0": {
+              "files": [
+                {
+                  "type": "nrf-dfu-zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/ikoka_stick_nrf_30dbm_repeater-v1.19.0-packetlog-78cd194.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -11060,6 +11602,15 @@
                 }
               ]
             },
+            "1.19.0": {
+              "files": [
+                {
+                  "type": "nrf-dfu-zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/ikoka_stick_nrf_33dbm_repeater-v1.19.0-packetlog-78cd194.zip",
+                  "title": "Firmware update"
+                }
+              ]
+            },
             "1.18.0.1": {
               "files": [
                 {
@@ -11103,6 +11654,15 @@
                 }
               ]
             },
+            "1.19.0": {
+              "files": [
+                {
+                  "type": "nrf-dfu-zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/KeepteenLT1_repeater-v1.19.0-packetlog-78cd194.zip",
+                  "title": "Firmware update"
+                }
+              ]
+            },
             "1.18.0.1": {
               "files": [
                 {
@@ -11142,6 +11702,15 @@
                 {
                   "type": "nrf-dfu-zip",
                   "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-dev/LilyGo_T_Impulse_Plus_repeater-v1.19.0.1-packetlog-b198f8f.zip",
+                  "title": "Firmware update"
+                }
+              ]
+            },
+            "1.19.0": {
+              "files": [
+                {
+                  "type": "nrf-dfu-zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/LilyGo_T_Impulse_Plus_repeater-v1.19.0-packetlog-78cd194.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -11196,6 +11765,26 @@
                 {
                   "type": "flash-wipe",
                   "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-dev/LilyGo_TBeam_1W_repeater-v1.19.0.1-packetlog-b198f8f-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            },
+            "1.19.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/LilyGo_TBeam_1W_repeater-v1.19.0-packetlog-78cd194.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "1.19.0 – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/LilyGo_TBeam_1W_repeater-v1.19.0-packetlog-78cd194-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -11278,6 +11867,26 @@
               ],
               "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
             },
+            "1.19.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/LilyGo_TDeck_repeater-v1.19.0-packetlog-78cd194.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "1.19.0 – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/LilyGo_TDeck_repeater-v1.19.0-packetlog-78cd194-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            },
             "1.18.0.1 – App update": {
               "files": [
                 {
@@ -11343,6 +11952,15 @@
                 }
               ]
             },
+            "1.19.0": {
+              "files": [
+                {
+                  "type": "nrf-dfu-zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/LilyGo_T-Echo_repeater-v1.19.0-packetlog-78cd194.zip",
+                  "title": "Firmware update"
+                }
+              ]
+            },
             "1.18.0.1": {
               "files": [
                 {
@@ -11386,6 +12004,15 @@
                 }
               ]
             },
+            "1.19.0": {
+              "files": [
+                {
+                  "type": "nrf-dfu-zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/LilyGo_T-Echo_Card_repeater-v1.19.0-packetlog-78cd194.zip",
+                  "title": "Firmware update"
+                }
+              ]
+            },
             "1.18.0.1": {
               "files": [
                 {
@@ -11425,6 +12052,15 @@
                 {
                   "type": "nrf-dfu-zip",
                   "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-dev/LilyGo_T-Echo-Lite_repeater-v1.19.0.1-packetlog-b198f8f.zip",
+                  "title": "Firmware update"
+                }
+              ]
+            },
+            "1.19.0": {
+              "files": [
+                {
+                  "type": "nrf-dfu-zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/LilyGo_T-Echo-Lite_repeater-v1.19.0-packetlog-78cd194.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -11479,6 +12115,26 @@
                 {
                   "type": "flash-wipe",
                   "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-dev/LilyGo_TETH_Elite_sx1262_repeater-v1.19.0.1-packetlog-b198f8f-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            },
+            "1.19.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/LilyGo_TETH_Elite_sx1262_repeater-v1.19.0-packetlog-78cd194.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "1.19.0 – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/LilyGo_TETH_Elite_sx1262_repeater-v1.19.0-packetlog-78cd194-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -11561,6 +12217,26 @@
               ],
               "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
             },
+            "1.19.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/LilyGo_TLora_V2_1_1_6_repeater-v1.19.0-packetlog-78cd194.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "1.19.0 – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/LilyGo_TLora_V2_1_1_6_repeater-v1.19.0-packetlog-78cd194-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            },
             "1.18.0.1 – App update": {
               "files": [
                 {
@@ -11633,6 +12309,26 @@
                 {
                   "type": "flash-wipe",
                   "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-dev/LilyGo_T3S3_sx1262_repeater-v1.19.0.1-packetlog-b198f8f-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            },
+            "1.19.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/LilyGo_T3S3_sx1262_repeater-v1.19.0-packetlog-78cd194.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "1.19.0 – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/LilyGo_T3S3_sx1262_repeater-v1.19.0-packetlog-78cd194-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -11715,6 +12411,26 @@
               ],
               "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
             },
+            "1.19.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/LilyGo_T3S3_sx1276_repeater-v1.19.0-packetlog-78cd194.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "1.19.0 – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/LilyGo_T3S3_sx1276_repeater-v1.19.0-packetlog-78cd194-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            },
             "1.18.0.1 – App update": {
               "files": [
                 {
@@ -11792,6 +12508,26 @@
               ],
               "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
             },
+            "1.19.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/M5Stack_Unit_C6L_repeater-v1.19.0-packetlog-78cd194.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "1.19.0 – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/M5Stack_Unit_C6L_repeater-v1.19.0-packetlog-78cd194-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            },
             "1.18.0.1 – App update": {
               "files": [
                 {
@@ -11857,6 +12593,15 @@
                 }
               ]
             },
+            "1.19.0": {
+              "files": [
+                {
+                  "type": "nrf-dfu-zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/Mesh_pocket_repeater-v1.19.0-packetlog-78cd194.zip",
+                  "title": "Firmware update"
+                }
+              ]
+            },
             "1.18.0.1": {
               "files": [
                 {
@@ -11907,6 +12652,26 @@
                 {
                   "type": "flash-wipe",
                   "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-dev/Meshadventurer_sx1262_repeater-v1.19.0.1-packetlog-b198f8f-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            },
+            "1.19.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/Meshadventurer_sx1262_repeater-v1.19.0-packetlog-78cd194.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "1.19.0 – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/Meshadventurer_sx1262_repeater-v1.19.0-packetlog-78cd194-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -11989,6 +12754,26 @@
               ],
               "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
             },
+            "1.19.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/Meshadventurer_sx1268_repeater-v1.19.0-packetlog-78cd194.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "1.19.0 – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/Meshadventurer_sx1268_repeater-v1.19.0-packetlog-78cd194-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            },
             "1.18.0.1 – App update": {
               "files": [
                 {
@@ -12066,6 +12851,26 @@
               ],
               "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
             },
+            "1.19.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/meshnology_w12_repeater-v1.19.0-packetlog-78cd194.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "1.19.0 – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/meshnology_w12_repeater-v1.19.0-packetlog-78cd194-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            },
             "1.18.0.1 – App update": {
               "files": [
                 {
@@ -12131,6 +12936,15 @@
                 }
               ]
             },
+            "1.19.0": {
+              "files": [
+                {
+                  "type": "nrf-dfu-zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/MeshTracker_X1_repeater-v1.19.0-packetlog-78cd194.zip",
+                  "title": "Firmware update"
+                }
+              ]
+            },
             "1.18.0.1": {
               "files": [
                 {
@@ -12170,6 +12984,15 @@
                 {
                   "type": "nrf-dfu-zip",
                   "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-dev/Minewsemi_me25ls01_repeater-v1.19.0.1-packetlog-b198f8f.zip",
+                  "title": "Firmware update"
+                }
+              ]
+            },
+            "1.19.0": {
+              "files": [
+                {
+                  "type": "nrf-dfu-zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/Minewsemi_me25ls01_repeater-v1.19.0-packetlog-78cd194.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -12217,6 +13040,15 @@
                 }
               ]
             },
+            "1.19.0": {
+              "files": [
+                {
+                  "type": "nrf-dfu-zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/muzi_base_duo_repeater-v1.19.0-packetlog-78cd194.zip",
+                  "title": "Firmware update"
+                }
+              ]
+            },
             "1.18.0.1": {
               "files": [
                 {
@@ -12251,6 +13083,15 @@
                 }
               ]
             },
+            "1.19.0": {
+              "files": [
+                {
+                  "type": "nrf-dfu-zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/muzi_base_uno_repeater-v1.19.0-packetlog-78cd194.zip",
+                  "title": "Firmware update"
+                }
+              ]
+            },
             "1.18.0.1": {
               "files": [
                 {
@@ -12281,6 +13122,15 @@
                 {
                   "type": "nrf-dfu-zip",
                   "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-dev/Nano_G2_Ultra_repeater-v1.19.0.1-packetlog-b198f8f.zip",
+                  "title": "Firmware update"
+                }
+              ]
+            },
+            "1.19.0": {
+              "files": [
+                {
+                  "type": "nrf-dfu-zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/Nano_G2_Ultra_repeater-v1.19.0-packetlog-78cd194.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -12330,6 +13180,16 @@
               ],
               "notes": "Updates firmware only. Bootloader and saved settings are preserved."
             },
+            "1.19.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/nucleo_wl55jc_repeater-v1.19.0-packetlog-78cd194.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
             "1.18.0.1 – App update": {
               "files": [
                 {
@@ -12365,6 +13225,15 @@
                 }
               ]
             },
+            "1.19.0": {
+              "files": [
+                {
+                  "type": "uf2",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/Pico2W_repeater-v1.19.0-packetlog-78cd194.uf2",
+                  "title": "Firmware update"
+                }
+              ]
+            },
             "1.18.0.1": {
               "files": [
                 {
@@ -12395,6 +13264,15 @@
                 {
                   "type": "uf2",
                   "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-dev/PicoW_repeater-v1.19.0.1-packetlog-b198f8f.uf2",
+                  "title": "Firmware update"
+                }
+              ]
+            },
+            "1.19.0": {
+              "files": [
+                {
+                  "type": "uf2",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/PicoW_repeater-v1.19.0-packetlog-78cd194.uf2",
                   "title": "Firmware update"
                 }
               ]
@@ -12442,6 +13320,15 @@
                 }
               ]
             },
+            "1.19.0": {
+              "files": [
+                {
+                  "type": "nrf-dfu-zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/ProMicro_repeater-v1.19.0-packetlog-78cd194.zip",
+                  "title": "Firmware update"
+                }
+              ]
+            },
             "1.18.0.1": {
               "files": [
                 {
@@ -12481,6 +13368,15 @@
                 {
                   "type": "nrf-dfu-zip",
                   "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-dev/R1Neo_repeater-v1.19.0.1-packetlog-b198f8f.zip",
+                  "title": "Firmware update"
+                }
+              ]
+            },
+            "1.19.0": {
+              "files": [
+                {
+                  "type": "nrf-dfu-zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/R1Neo_repeater-v1.19.0-packetlog-78cd194.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -12528,6 +13424,15 @@
                 }
               ]
             },
+            "1.19.0": {
+              "files": [
+                {
+                  "type": "uf2",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/RAK_11310_repeater-v1.19.0-packetlog-78cd194.uf2",
+                  "title": "Firmware update"
+                }
+              ]
+            },
             "1.18.0.1": {
               "files": [
                 {
@@ -12567,6 +13472,15 @@
                 {
                   "type": "nrf-dfu-zip",
                   "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-dev/RAK_3401_repeater-v1.19.0.1-packetlog-b198f8f.zip",
+                  "title": "Firmware update"
+                }
+              ]
+            },
+            "1.19.0": {
+              "files": [
+                {
+                  "type": "nrf-dfu-zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/RAK_3401_repeater-v1.19.0-packetlog-78cd194.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -12616,6 +13530,16 @@
               ],
               "notes": "Updates firmware only. Bootloader and saved settings are preserved."
             },
+            "1.19.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/RAK_3x72_repeater-v1.19.0-packetlog-78cd194.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
             "1.18.0.1 – App update": {
               "files": [
                 {
@@ -12657,6 +13581,15 @@
                 {
                   "type": "nrf-dfu-zip",
                   "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-dev/RAK_WisMesh_Tag_repeater-v1.19.0.1-packetlog-b198f8f.zip",
+                  "title": "Firmware update"
+                }
+              ]
+            },
+            "1.19.0": {
+              "files": [
+                {
+                  "type": "nrf-dfu-zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/RAK_WisMesh_Tag_repeater-v1.19.0-packetlog-78cd194.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -12711,6 +13644,26 @@
                 {
                   "type": "flash-wipe",
                   "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-dev/RAK_3112_repeater-v1.19.0.1-packetlog-b198f8f-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            },
+            "1.19.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/RAK_3112_repeater-v1.19.0-packetlog-78cd194.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "1.19.0 – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/RAK_3112_repeater-v1.19.0-packetlog-78cd194-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -12781,6 +13734,15 @@
                 }
               ]
             },
+            "1.19.0": {
+              "files": [
+                {
+                  "type": "nrf-dfu-zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/RAK_4631_repeater-v1.19.0-packetlog-78cd194.zip",
+                  "title": "Firmware update"
+                }
+              ]
+            },
             "1.18.0.1": {
               "files": [
                 {
@@ -12820,6 +13782,15 @@
                 {
                   "type": "nrf-dfu-zip",
                   "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-dev/SenseCap_Solar_repeater-v1.19.0.1-packetlog-b198f8f.zip",
+                  "title": "Firmware update"
+                }
+              ]
+            },
+            "1.19.0": {
+              "files": [
+                {
+                  "type": "nrf-dfu-zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/SenseCap_Solar_repeater-v1.19.0-packetlog-78cd194.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -12874,6 +13845,26 @@
                 {
                   "type": "flash-wipe",
                   "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-dev/Station_G2_repeater-v1.19.0.1-packetlog-b198f8f-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            },
+            "1.19.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/Station_G2_repeater-v1.19.0-packetlog-78cd194.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "1.19.0 – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/Station_G2_repeater-v1.19.0-packetlog-78cd194-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -12956,6 +13947,26 @@
               ],
               "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
             },
+            "1.19.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/Station_G2_logging_repeater-v1.19.0-packetlog-78cd194.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "1.19.0 – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/Station_G2_logging_repeater-v1.19.0-packetlog-78cd194-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            },
             "1.18.0.1 – App update": {
               "files": [
                 {
@@ -13028,6 +14039,26 @@
                 {
                   "type": "flash-wipe",
                   "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-dev/Station_G3_ESP32_repeater-v1.19.0.1-packetlog-b198f8f-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            },
+            "1.19.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/Station_G3_ESP32_repeater-v1.19.0-packetlog-78cd194.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "1.19.0 – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/Station_G3_ESP32_repeater-v1.19.0-packetlog-78cd194-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -13110,6 +14141,26 @@
               ],
               "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
             },
+            "1.19.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/Station_G3_ESP32_logging_repeater-v1.19.0-packetlog-78cd194.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "1.19.0 – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/Station_G3_ESP32_logging_repeater-v1.19.0-packetlog-78cd194-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            },
             "1.18.0.1 – App update": {
               "files": [
                 {
@@ -13182,6 +14233,26 @@
                 {
                   "type": "flash-wipe",
                   "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-dev/T_Beam_S3_Supreme_SX1262_repeater-v1.19.0.1-packetlog-b198f8f-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            },
+            "1.19.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/T_Beam_S3_Supreme_SX1262_repeater-v1.19.0-packetlog-78cd194.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "1.19.0 – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/T_Beam_S3_Supreme_SX1262_repeater-v1.19.0-packetlog-78cd194-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -13264,6 +14335,26 @@
               ],
               "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
             },
+            "1.19.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/Tbeam_SX1262_repeater-v1.19.0-packetlog-78cd194.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "1.19.0 – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/Tbeam_SX1262_repeater-v1.19.0-packetlog-78cd194-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            },
             "1.18.0.1 – App update": {
               "files": [
                 {
@@ -13341,6 +14432,26 @@
               ],
               "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
             },
+            "1.19.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/Tbeam_SX1276_repeater-v1.19.0-packetlog-78cd194.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "1.19.0 – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/Tbeam_SX1276_repeater-v1.19.0-packetlog-78cd194-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            },
             "1.18.0.1 – App update": {
               "files": [
                 {
@@ -13406,6 +14517,15 @@
                 }
               ]
             },
+            "1.19.0": {
+              "files": [
+                {
+                  "type": "nrf-dfu-zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/t1000e_repeater-v1.19.0-packetlog-78cd194.zip",
+                  "title": "Firmware update"
+                }
+              ]
+            },
             "1.18.0.1": {
               "files": [
                 {
@@ -13456,6 +14576,26 @@
                 {
                   "type": "flash-wipe",
                   "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-dev/Tenstar_C3_sx1262_repeater-v1.19.0.1-packetlog-b198f8f-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            },
+            "1.19.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/Tenstar_C3_sx1262_repeater-v1.19.0-packetlog-78cd194.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "1.19.0 – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/Tenstar_C3_sx1262_repeater-v1.19.0-packetlog-78cd194-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -13538,6 +14678,26 @@
               ],
               "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
             },
+            "1.19.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/Tenstar_C3_sx1268_repeater-v1.19.0-packetlog-78cd194.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "1.19.0 – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/Tenstar_C3_sx1268_repeater-v1.19.0-packetlog-78cd194-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            },
             "1.18.0.1 – App update": {
               "files": [
                 {
@@ -13603,6 +14763,15 @@
                 }
               ]
             },
+            "1.19.0": {
+              "files": [
+                {
+                  "type": "nrf-dfu-zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/ThinkNode_M1_repeater-v1.19.0-packetlog-78cd194.zip",
+                  "title": "Firmware update"
+                }
+              ]
+            },
             "1.18.0.1": {
               "files": [
                 {
@@ -13653,6 +14822,26 @@
                 {
                   "type": "flash-wipe",
                   "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-dev/ThinkNode_M2_Repeater-v1.19.0.1-packetlog-b198f8f-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            },
+            "1.19.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/ThinkNode_M2_Repeater-v1.19.0-packetlog-78cd194.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "1.19.0 – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/ThinkNode_M2_Repeater-v1.19.0-packetlog-78cd194-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -13723,6 +14912,15 @@
                 }
               ]
             },
+            "1.19.0": {
+              "files": [
+                {
+                  "type": "nrf-dfu-zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/ThinkNode_M3_repeater-v1.19.0-packetlog-78cd194.zip",
+                  "title": "Firmware update"
+                }
+              ]
+            },
             "1.18.0.1": {
               "files": [
                 {
@@ -13762,6 +14960,15 @@
                 {
                   "type": "nrf-dfu-zip",
                   "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-dev/ThinkNode_M4_repeater-v1.19.0.1-packetlog-b198f8f.zip",
+                  "title": "Firmware update"
+                }
+              ]
+            },
+            "1.19.0": {
+              "files": [
+                {
+                  "type": "nrf-dfu-zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/ThinkNode_M4_repeater-v1.19.0-packetlog-78cd194.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -13807,6 +15014,26 @@
                 {
                   "type": "flash-wipe",
                   "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-dev/ThinkNode_M5_Repeater-v1.19.0.1-packetlog-b198f8f-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            },
+            "1.19.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/ThinkNode_M5_Repeater-v1.19.0-packetlog-78cd194.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "1.19.0 – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/ThinkNode_M5_Repeater-v1.19.0-packetlog-78cd194-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -13877,6 +15104,15 @@
                 }
               ]
             },
+            "1.19.0": {
+              "files": [
+                {
+                  "type": "nrf-dfu-zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/ThinkNode_M6_repeater-v1.19.0-packetlog-78cd194.zip",
+                  "title": "Firmware update"
+                }
+              ]
+            },
             "1.18.0.1": {
               "files": [
                 {
@@ -13927,6 +15163,26 @@
                 {
                   "type": "flash-wipe",
                   "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-dev/ThinkNode_M7_repeater-v1.19.0.1-packetlog-b198f8f-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            },
+            "1.19.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/ThinkNode_M7_repeater-v1.19.0-packetlog-78cd194.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "1.19.0 – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/ThinkNode_M7_repeater-v1.19.0-packetlog-78cd194-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -13997,6 +15253,15 @@
                 }
               ]
             },
+            "1.19.0": {
+              "files": [
+                {
+                  "type": "nrf-dfu-zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/ThinkNode_M8_repeater-v1.19.0-packetlog-78cd194.zip",
+                  "title": "Firmware update"
+                }
+              ]
+            },
             "1.18.0.1": {
               "files": [
                 {
@@ -14028,6 +15293,16 @@
                 {
                   "type": "flash-update",
                   "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-dev/Tiny_Relay_repeater-v1.19.0.1-packetlog-b198f8f.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "1.19.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/Tiny_Relay_repeater-v1.19.0-packetlog-78cd194.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -14074,6 +15349,15 @@
                 {
                   "type": "uf2",
                   "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-dev/waveshare_rp2040_lora_repeater-v1.19.0.1-packetlog-b198f8f.uf2",
+                  "title": "Firmware update"
+                }
+              ]
+            },
+            "1.19.0": {
+              "files": [
+                {
+                  "type": "uf2",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/waveshare_rp2040_lora_repeater-v1.19.0-packetlog-78cd194.uf2",
                   "title": "Firmware update"
                 }
               ]
@@ -14133,6 +15417,26 @@
               ],
               "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
             },
+            "1.19.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/Waveshare_S3_LR1121_repeater-v1.19.0-packetlog-78cd194.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "1.19.0 – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/Waveshare_S3_LR1121_repeater-v1.19.0-packetlog-78cd194-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            },
             "1.18.0.1 – App update": {
               "files": [
                 {
@@ -14178,6 +15482,15 @@
                 }
               ]
             },
+            "1.19.0": {
+              "files": [
+                {
+                  "type": "uf2",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/wio_wm1110_repeater-v1.19.0-packetlog-78cd194.uf2",
+                  "title": "Firmware update"
+                }
+              ]
+            },
             "1.18.0.1": {
               "files": [
                 {
@@ -14218,6 +15531,16 @@
                 {
                   "type": "flash-update",
                   "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-dev/wio-e5_repeater-v1.19.0.1-packetlog-b198f8f.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "1.19.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/wio-e5_repeater-v1.19.0-packetlog-78cd194.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -14270,6 +15593,16 @@
               ],
               "notes": "Updates firmware only. Bootloader and saved settings are preserved."
             },
+            "1.19.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/wio-e5-mini_repeater-v1.19.0-packetlog-78cd194.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
             "1.18.0.1 – App update": {
               "files": [
                 {
@@ -14311,6 +15644,15 @@
                 {
                   "type": "nrf-dfu-zip",
                   "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-dev/WioTrackerL1_repeater-v1.19.0.1-packetlog-b198f8f.zip",
+                  "title": "Firmware update"
+                }
+              ]
+            },
+            "1.19.0": {
+              "files": [
+                {
+                  "type": "nrf-dfu-zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/WioTrackerL1_repeater-v1.19.0-packetlog-78cd194.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -14358,6 +15700,15 @@
                 }
               ]
             },
+            "1.19.0": {
+              "files": [
+                {
+                  "type": "nrf-dfu-zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/WioTrackerL1-1W_repeater-v1.19.0-packetlog-78cd194.zip",
+                  "title": "Firmware update"
+                }
+              ]
+            },
             "1.18.0.1": {
               "files": [
                 {
@@ -14388,6 +15739,15 @@
                 {
                   "type": "nrf-dfu-zip",
                   "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-dev/WioTrackerL1Eink_repeater-v1.19.0.1-packetlog-b198f8f.zip",
+                  "title": "Firmware update"
+                }
+              ]
+            },
+            "1.19.0": {
+              "files": [
+                {
+                  "type": "nrf-dfu-zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/WioTrackerL1Eink_repeater-v1.19.0-packetlog-78cd194.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -14433,6 +15793,26 @@
                 {
                   "type": "flash-wipe",
                   "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-dev/Xiao_C3_repeater-v1.19.0.1-packetlog-b198f8f-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            },
+            "1.19.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/Xiao_C3_repeater-v1.19.0-packetlog-78cd194.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "1.19.0 – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/Xiao_C3_repeater-v1.19.0-packetlog-78cd194-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -14503,6 +15883,15 @@
                 }
               ]
             },
+            "1.19.0": {
+              "files": [
+                {
+                  "type": "nrf-dfu-zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/Xiao_nrf52_repeater-v1.19.0-packetlog-78cd194.zip",
+                  "title": "Firmware update"
+                }
+              ]
+            },
             "1.18.0.1": {
               "files": [
                 {
@@ -14542,6 +15931,15 @@
                 {
                   "type": "uf2",
                   "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-dev/Xiao_rp2040_repeater-v1.19.0.1-packetlog-b198f8f.uf2",
+                  "title": "Firmware update"
+                }
+              ]
+            },
+            "1.19.0": {
+              "files": [
+                {
+                  "type": "uf2",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/Xiao_rp2040_repeater-v1.19.0-packetlog-78cd194.uf2",
                   "title": "Firmware update"
                 }
               ]
@@ -14596,6 +15994,26 @@
                 {
                   "type": "flash-wipe",
                   "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-dev/Xiao_S3_repeater-v1.19.0.1-packetlog-b198f8f-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            },
+            "1.19.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/Xiao_S3_repeater-v1.19.0-packetlog-78cd194.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "1.19.0 – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/Xiao_S3_repeater-v1.19.0-packetlog-78cd194-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -14673,6 +16091,26 @@
                 {
                   "type": "flash-wipe",
                   "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-dev/Xiao_S3_WIO_repeater-v1.19.0.1-packetlog-b198f8f-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            },
+            "1.19.0 – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/Xiao_S3_WIO_repeater-v1.19.0-packetlog-78cd194.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "1.19.0 – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-packetlog-v1.19.0/Xiao_S3_WIO_repeater-v1.19.0-packetlog-78cd194-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
