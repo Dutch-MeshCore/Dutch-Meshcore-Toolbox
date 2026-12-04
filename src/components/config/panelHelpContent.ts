@@ -474,7 +474,7 @@ export const PANEL_HELP: Record<PanelHelpId, Record<BaseLang, HelpContent>> = {
   radio2: {
     nl: {
       title: 'Tweede preset (radio2)',
-      intro: 'DMC-repeaterfirmware met radio2: een repeater met één LoRa-chip bezoekt in korte, geplande vensters een tweede preset om daar te luisteren en, naar keuze, adverts en groepskanalen tussen de twee netwerken door te geven (bijvoorbeeld aan een landsgrens). De gewone preset blijft thuis. Standaard uit. DM\'s, ACK\'s, padantwoorden en traces gaan nooit over.',
+      intro: 'DMC-repeaterfirmware met radio2: een repeater met één LoRa-chip bezoekt in korte, geplande vensters een tweede preset om daar te luisteren en, naar keuze, adverts en groepskanalen tussen de twee netwerken door te geven (bijvoorbeeld aan een landsgrens). De gewone preset blijft thuis. Standaard uit. DM\'s, ACK\'s, padantwoorden en traces gaan nooit over. Het is geen brug: met één radio hoort hij de tweede preset alleen tijdens zijn vensters (zo\'n 5% van de tijd), dus adverts komen meestal over maar losse kanaalberichten meestal niet.',
       fields: [
         { label: 'Tweede preset bezoeken', body: 'Zet radio2 aan. Kan pas als de tweede preset is ingesteld. Tijdens een venster hoort de repeater zijn thuispreset niet (5% van de tijd met de standaardwaarden): niet gebruiken op een backbone-hop.' },
         { label: 'Tweede preset', body: 'Frequentie (150-2500 MHz), bandbreedte, spreading factor (5-12) en coding rate (5-8) van het andere netwerk.' },
@@ -486,7 +486,7 @@ export const PANEL_HELP: Record<PanelHelpId, Record<BaseLang, HelpContent>> = {
     },
     en: {
       title: 'Second preset (radio2)',
-      intro: 'DMC repeater firmware with radio2: a repeater with one LoRa chip visits a second preset in short, scheduled windows to listen there and, by policy, to carry adverts and group channels between the two networks (for example at a border). The normal preset stays home. Off by default. DMs, ACKs, path returns and traces never cross.',
+      intro: 'DMC repeater firmware with radio2: a repeater with one LoRa chip visits a second preset in short, scheduled windows to listen there and, by policy, to carry adverts and group channels between the two networks (for example at a border). The normal preset stays home. Off by default. DMs, ACKs, path returns and traces never cross. It is not a bridge: with one radio it hears the second preset only during its windows (about 5% of the time), so adverts usually get across but one-off channel messages mostly do not.',
       fields: [
         { label: 'Visit the second preset', body: 'Turns radio2 on. Needs the second preset first. During a window the repeater cannot hear its home preset (5% of the time with the defaults): do not use it on a backbone hop.' },
         { label: 'Second preset', body: 'Frequency (150-2500 MHz), bandwidth, spreading factor (5-12) and coding rate (5-8) of the other network.' },
@@ -498,7 +498,7 @@ export const PANEL_HELP: Record<PanelHelpId, Record<BaseLang, HelpContent>> = {
     },
     de: {
       title: 'Zweites Preset (radio2)',
-      intro: 'DMC-Repeater-Firmware mit radio2: ein Repeater mit einem LoRa-Chip besucht in kurzen, geplanten Fenstern ein zweites Preset, um dort zu hören und, je nach Einstellung, Adverts und Gruppenkanäle zwischen den beiden Netzen zu übertragen (zum Beispiel an einer Grenze). Das normale Preset bleibt daheim. Standardmäßig aus. DMs, ACKs, Pfadantworten und Traces gehen nie über.',
+      intro: 'DMC-Repeater-Firmware mit radio2: ein Repeater mit einem LoRa-Chip besucht in kurzen, geplanten Fenstern ein zweites Preset, um dort zu hören und, je nach Einstellung, Adverts und Gruppenkanäle zwischen den beiden Netzen zu übertragen (zum Beispiel an einer Grenze). Das normale Preset bleibt daheim. Standardmäßig aus. DMs, ACKs, Pfadantworten und Traces gehen nie über. Es ist keine Brücke: mit einem Funkmodul hört er das zweite Preset nur während seiner Fenster (etwa 5% der Zeit), daher kommen Adverts meist durch, einzelne Kanalnachrichten meist nicht.',
       fields: [
         { label: 'Zweites Preset besuchen', body: 'Schaltet radio2 ein. Geht erst, wenn das zweite Preset gesetzt ist. Während eines Fensters hört der Repeater sein Heimpreset nicht (5% der Zeit mit den Standardwerten): nicht auf einem Backbone-Hop verwenden.' },
         { label: 'Zweites Preset', body: 'Frequenz (150-2500 MHz), Bandbreite, Spreading Factor (5-12) und Coding Rate (5-8) des anderen Netzes.' },
