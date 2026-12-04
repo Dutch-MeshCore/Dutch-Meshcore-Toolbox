@@ -2,6 +2,7 @@ import type { FilterSettings, FilterFeatures } from './lib/config/filterCommands
 import type { RegionSettings } from './lib/config/regionCommands'
 import type { MqttSettings } from './lib/config/mqttCommands'
 import type { HardwareSettings } from './lib/config/hardwareCommands'
+import type { BatteryGateSettings } from './lib/config/batteryGateCommands'
 
 export interface ChannelMeta {
   channel: string
@@ -201,6 +202,11 @@ export interface SerialDeviceInfo {
   // snapshot the save diff is computed against.
   hardware?: HardwareSettings
   hardwareDevice?: HardwareSettings
+  // DMC repeater battery gate (`bat.gate`), read on connect and only set when the
+  // firmware answers `get bat.gate` with on/off. batGate is the editable copy;
+  // batGateDevice is the snapshot the save diff is computed against.
+  batGate?: BatteryGateSettings
+  batGateDevice?: BatteryGateSettings
 }
 
 export interface RadioPreset {

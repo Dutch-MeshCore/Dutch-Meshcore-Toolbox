@@ -36,6 +36,14 @@ import {
   sanitizeImportedHardware,
   type HardwareSettings,
 } from '../lib/config/hardwareCommands'
+import {
+  isBatteryGateSupportedReply,
+  parseBatteryGate,
+  cloneBatteryGateSettings,
+  buildBatteryGateCommands,
+  sanitizeImportedBatteryGate,
+  type BatteryGateSettings,
+} from '../lib/config/batteryGateCommands'
 import { COMPANION_VARS, isCompanionConsole } from '../lib/config/companionConfig'
 
 export function useSerialDevice() {
@@ -215,6 +223,24 @@ export function useSerialDevice() {
       }
     } catch { /* region is optional; ignore if unsupported or unresponsive */ }
 
+    // Battery gate (bat.gate) is a DMC repeater feature: firmware without it does not
+    // answer `get bat.gate` with on/off, and the panel stays hidden.
+    let batGate: BatteryGateSettings | undefined
+    let batGateDevice: BatteryGateSettings | undefined
+    if (!companion) {
+      try {
+        const enabled = await cli.sendCommand('get bat.gate')
+        if (isBatteryGateSupportedReply(enabled)) {
+          batGate = parseBatteryGate({
+            enabled,
+            cut: await cli.sendCommand('get bat.gate.cut'),
+            resume: await cli.sendCommand('get bat.gate.resume'),
+          })
+          batGateDevice = cloneBatteryGateSettings(batGate)
+        }
+      } catch { /* optional */ }
+    }
+
     setDevice(prev => ({
       version: vers, clock, role, pubKey, prvKey, password: '', vars, varsDevice, companion,
       filter, filterDevice, filterFeatures, mqttCapable,
@@ -224,6 +250,7 @@ export function useSerialDevice() {
       mqtt: prev?.mqtt,
       mqttDevice: prev?.mqtt ? cloneMqttSettings(prev.mqtt) : undefined,
       hardware, hardwareDevice,
+      batGate, batGateDevice,
     }))
     setBusy('')
   }
@@ -356,6 +383,12 @@ export function useSerialDevice() {
         }
       }
 
+      if (device.batGate && device.batGateDevice) {
+        for (const cmd of buildBatteryGateCommands(device.batGate, device.batGateDevice)) {
+          await cli.sendCommand(cmd)
+        }
+      }
+
       if (device.mqtt && device.mqttDevice) {
         const { cmds, needsReboot: rb } = buildMqttCommands(device.mqtt, device.mqttDevice)
         for (const cmd of cmds) await cli.sendCommand(cmd)
@@ -418,6 +451,7 @@ export function useSerialDevice() {
       region?: RegionBackup
       mqtt?: MqttSettings
       hardware?: HardwareSettings
+      batGate?: BatteryGateSettings
     } = {
       vars: plainVars,
     }
@@ -430,6 +464,9 @@ export function useSerialDevice() {
 
     // Base bridge / FEM / LR2021 settings - only present when the device has them.
     if (device.hardwareDevice) out.hardware = device.hardwareDevice
+
+    // DMC repeater battery gate - only present on firmware that has it.
+    if (device.batGateDevice) out.batGate = device.batGateDevice
 
     // DMC MQTT observer settings - read fresh so the backup is complete even if the
     // panel was never opened. Only on MQTT-capable firmware. Secrets (broker
@@ -509,6 +546,12 @@ export function useSerialDevice() {
     if (data.hardware && device.hardware && device.hardwareDevice) {
       patch.hardware = sanitizeImportedHardware(data.hardware, device.hardwareDevice)
       patch.hardwareDevice = device.hardwareDevice
+    }
+
+    // DMC repeater battery gate - restore only on firmware that has it. A threshold
+    // pair the firmware would refuse keeps the device's current thresholds.
+    if (data.batGate && device.batGate && device.batGateDevice) {
+      patch.batGate = sanitizeImportedBatteryGate(data.batGate, device.batGateDevice)
     }
 
     setDevice(d => d ? { ...d, ...patch } : d)

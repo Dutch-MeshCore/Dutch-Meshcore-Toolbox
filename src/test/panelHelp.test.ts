@@ -4,10 +4,10 @@ import { PANEL_HELP, PANEL_HELP_IDS } from '../components/config/panelHelpConten
 const LANGS = ['nl', 'en', 'de'] as const
 
 describe('panelHelp content', () => {
-  it('exposes exactly the 12 expected panel ids', () => {
+  it('exposes exactly the 13 expected panel ids', () => {
     expect([...PANEL_HELP_IDS].sort()).toEqual(
       [
-        'access', 'advanced', 'advert', 'filter', 'hardware', 'location',
+        'access', 'advanced', 'advert', 'batteryGate', 'filter', 'hardware', 'location',
         'mqtt', 'owner', 'radio', 'region', 'regionGating', 'room',
       ].sort(),
     )

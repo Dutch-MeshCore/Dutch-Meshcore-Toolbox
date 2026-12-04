@@ -248,6 +248,14 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
     ],
     toolbox: [
       {
+        version: 'USB Setup: battery gate',
+        date: '2026-12-04',
+        items: [
+          <>New <strong>Battery gate</strong> panel for the repeater <code>bat.gate</code>: switch it on or off and set the cut-off and resume voltage (mV), plus a live status read (forwarding or suspended, battery voltage or "no battery reading", time in that state, how often it suspended and how many packets it held back). Shown only on DMC repeater firmware that answers <code>get bat.gate</code> with on/off.</>,
+          <>The panel checks that resume is above cut-off and in range (2000-30000 mV), and sends the two values in the order the firmware accepts: resume first when raising both, cut-off first when lowering both. Backups carry the setting.</>,
+        ],
+      },
+      {
         version: 'Toolbox: 13 more languages',
         date: '2026-12-03',
         items: [
@@ -646,6 +654,14 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
     ],
     toolbox: [
       {
+        version: 'USB Setup: batterijpoort',
+        date: '2026-12-04',
+        items: [
+          <>Nieuw <strong>Batterijpoort</strong>-paneel voor de repeater-<code>bat.gate</code>: aan- of uitzetten en de afschakel- en hervatspanning (mV) instellen, plus live status uitlezen (stuurt door of gestopt, batterijspanning of "geen batterijmeting", tijd in die toestand, hoe vaak hij stopte en hoeveel pakketten hij tegenhield). Alleen getoond op DMC-repeaterfirmware die <code>get bat.gate</code> met on/off beantwoordt.</>,
+          <>Het paneel controleert dat hervatten boven afschakelen ligt en binnen het bereik (2000-30000 mV) valt, en stuurt de twee waarden in de volgorde die de firmware accepteert: eerst hervatten als beide omhoog gaan, eerst afschakelen als beide omlaag gaan. Back-ups nemen de instelling mee.</>,
+        ],
+      },
+      {
         version: 'Toolbox: 13 extra talen',
         date: '2026-12-03',
         items: [
@@ -1043,6 +1059,14 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
       },
     ],
     toolbox: [
+      {
+        version: 'USB Setup: Batteriesperre',
+        date: '2026-12-04',
+        items: [
+          <>Neues <strong>Batteriesperre</strong>-Panel für die Repeater-<code>bat.gate</code>: ein- oder ausschalten und Abschalt- und Fortsetzungsspannung (mV) setzen, plus Live-Status-Abfrage (leitet weiter oder gesperrt, Batteriespannung oder "keine Batteriemessung", Zeit in diesem Zustand, wie oft gesperrt wurde und wie viele Pakete zurückgehalten wurden). Nur auf DMC-Repeater-Firmware angezeigt, die <code>get bat.gate</code> mit on/off beantwortet.</>,
+          <>Das Panel prüft, dass Fortsetzen über Abschalten liegt und im Bereich (2000-30000 mV) ist, und sendet die beiden Werte in der Reihenfolge, die die Firmware annimmt: zuerst Fortsetzen, wenn beide steigen, zuerst Abschalten, wenn beide sinken. Backups enthalten die Einstellung.</>,
+        ],
+      },
       {
         version: 'Toolbox: 13 weitere Sprachen',
         date: '2026-12-03',

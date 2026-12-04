@@ -3,11 +3,11 @@ import { defineCopy } from '../../locales'
 
 export type PanelHelpId =
   | 'location' | 'access' | 'room' | 'radio' | 'advert' | 'owner'
-  | 'advanced' | 'filter' | 'region' | 'regionGating' | 'mqtt' | 'hardware'
+  | 'advanced' | 'filter' | 'region' | 'regionGating' | 'batteryGate' | 'mqtt' | 'hardware'
 
 export const PANEL_HELP_IDS: readonly PanelHelpId[] = [
   'location', 'access', 'room', 'radio', 'advert', 'owner',
-  'advanced', 'filter', 'region', 'regionGating', 'mqtt', 'hardware',
+  'advanced', 'filter', 'region', 'regionGating', 'batteryGate', 'mqtt', 'hardware',
 ]
 
 export interface HelpField {
@@ -366,6 +366,39 @@ export const PANEL_HELP: Record<PanelHelpId, Record<BaseLang, HelpContent>> = {
         { label: 'dc.gate aktivieren', body: 'Schaltet das Duty-Cycle-Regionen-Gating ein (standardmäßig aus). Ein Repeater ohne benannte Regionen gated nie.' },
         { label: 'Schwelle', body: 'Echter TX-Duty-Cycle: der Anteil der Uhrzeit, in dem der Repeater in den letzten 60 s gesendet hat. Nicht das Duty-Cycle-Limit (set dutycycle), das pro Stunde gilt. Mit dutycycle 10 bleibt normaler Verkehr deutlich unter 35 %; auf einem 1-%-Subband ist 10-15 besser. Standard 35. Frühere DMC-Builds maßen einen % des Budgets (Standard 70); nach dem Update beginnt die Schwelle bei 35.' },
         { label: 'Hysterese', body: 'Erholungsspanne in Prozentpunkten: Regionen öffnen wieder, sobald der Duty-Cycle unter Schwelle minus Hysterese fällt (Standard 10, also unter 25 %). Verhindert Flattern.' },
+      ],
+    },
+  },
+
+  batteryGate: {
+    nl: {
+      title: 'Batterijpoort',
+      intro: 'DMC-repeaterfirmware met batterijpoort (bat.gate). Zakt de batterij onder de afschakelspanning, dan stopt de repeater met het doorsturen van verkeer van andere nodes, maar hij blijft bereikbaar: adverts, beheerlogins, CLI, status en telemetrie werken gewoon. Hij gaat vanzelf weer door zodra de batterij op of boven de hervatspanning zit. Een wisseling vraagt een minuut aan metingen voorbij de grens, dus een korte dip tijdens zenden telt niet.',
+      fields: [
+        { label: 'Batterijpoort inschakelen', body: 'Zet de batterijpoort aan (standaard uit). Uit gedraagt de repeater zich precies als zonder deze functie.' },
+        { label: 'Afschakelen (mV)', body: 'Onder deze spanning stopt het doorsturen. Minimaal 2000 en lager dan hervatten. Standaard 3400.' },
+        { label: 'Hervatten (mV)', body: 'Op of boven deze spanning gaat het doorsturen weer door. Hoger dan afschakelen en maximaal 30000. Standaard 3600. De toolbox stuurt de twee waarden in de juiste volgorde, zodat de firmware nooit een ongeldig paar ziet.' },
+        { label: 'Live status', body: 'Toont of de repeater doorstuurt of is gestopt, de laatste batterijspanning, hoe lang hij al in die toestand is, hoe vaak hij is gestopt en hoeveel pakketten hij heeft tegengehouden. Geen batterijmeting betekent dat het board zijn batterij niet kan meten: dan stopt hij nooit.' },
+      ],
+    },
+    en: {
+      title: 'Battery gate',
+      intro: 'DMC repeater firmware with the battery gate (bat.gate). When the battery drops below the cut-off voltage, the repeater stops relaying other nodes\' traffic but stays reachable: adverts, admin logins, CLI, status and telemetry keep working. It resumes by itself once the battery is at or above the resume voltage. A change takes a minute of readings past the threshold, so a short sag while transmitting does not count.',
+      fields: [
+        { label: 'Enable battery gate', body: 'Turns the battery gate on (off by default). When off, the repeater behaves exactly as without this feature.' },
+        { label: 'Cut-off (mV)', body: 'Below this voltage relaying stops. At least 2000 and lower than resume. Default 3400.' },
+        { label: 'Resume (mV)', body: 'At or above this voltage relaying resumes. Higher than cut-off and at most 30000. Default 3600. The toolbox sends the two values in the right order, so the firmware never sees an invalid pair.' },
+        { label: 'Live status', body: 'Shows whether the repeater is forwarding or suspended, the last battery voltage, how long it has been in that state, how often it suspended and how many packets it held back. No battery reading means the board cannot measure its battery: it then never suspends.' },
+      ],
+    },
+    de: {
+      title: 'Batteriesperre',
+      intro: 'DMC-Repeater-Firmware mit Batteriesperre (bat.gate). Fällt die Batterie unter die Abschaltspannung, leitet der Repeater keinen Verkehr anderer Nodes mehr weiter, bleibt aber erreichbar: Adverts, Admin-Logins, CLI, Status und Telemetrie funktionieren weiter. Er setzt von selbst fort, sobald die Batterie auf oder über der Fortsetzungsspannung liegt. Ein Wechsel braucht eine Minute an Messungen jenseits der Schwelle, ein kurzer Einbruch beim Senden zählt also nicht.',
+      fields: [
+        { label: 'Batteriesperre aktivieren', body: 'Schaltet die Batteriesperre ein (standardmäßig aus). Aus verhält sich der Repeater genau wie ohne diese Funktion.' },
+        { label: 'Abschalten (mV)', body: 'Unter dieser Spannung stoppt das Weiterleiten. Mindestens 2000 und niedriger als Fortsetzen. Standard 3400.' },
+        { label: 'Fortsetzen (mV)', body: 'Auf oder über dieser Spannung wird wieder weitergeleitet. Höher als Abschalten und höchstens 30000. Standard 3600. Die Toolbox sendet die beiden Werte in der richtigen Reihenfolge, damit die Firmware nie ein ungültiges Paar sieht.' },
+        { label: 'Live-Status', body: 'Zeigt, ob der Repeater weiterleitet oder gesperrt ist, die letzte Batteriespannung, wie lange er schon in diesem Zustand ist, wie oft er gesperrt hat und wie viele Pakete er zurückgehalten hat. Keine Batteriemessung heißt, dass das Board seine Batterie nicht messen kann: dann sperrt es nie.' },
       ],
     },
   },

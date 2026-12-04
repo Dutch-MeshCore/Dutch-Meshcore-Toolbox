@@ -9,6 +9,7 @@ import { useVanityKey } from '../../hooks/useVanityKey'
 import FilterSettingsForm from './FilterSettingsForm'
 import RegionSettingsForm from './RegionSettingsForm'
 import RegionGatingForm from './RegionGatingForm'
+import BatteryGateForm from './BatteryGateForm'
 import MqttSettingsForm from './MqttSettingsForm'
 import HardwareSettingsForm from './HardwareSettingsForm'
 import PanelHelp from './PanelHelp'
@@ -46,6 +47,7 @@ export default function ConfigForm({
   const [showDmc, setShowDmc] = useState(false)
   const [showRegion, setShowRegion] = useState(false)
   const [showRegionGating, setShowRegionGating] = useState(false)
+  const [showBatGate, setShowBatGate] = useState(false)
   const [showMqtt, setShowMqtt] = useState(false)
   const [mqttLoaded, setMqttLoaded] = useState(false)
   const [advertZeroHop, setAdvertZeroHop] = useState(false)
@@ -622,6 +624,26 @@ export default function ConfigForm({
           <RegionGatingForm
             value={device.region}
             onChange={r => onUpdate({ region: r })}
+            onSendCommand={onSendCommand}
+          />
+        </div>
+      )}
+
+      {/* Battery gate (bat.gate): DMC repeater firmware that answers `get bat.gate` with on/off. */}
+      {device.batGate && (
+        <button className="btn mb-75" onClick={() => setShowBatGate(v => !v)}>
+          {showBatGate ? '▲' : '▼'} {t('config_show_batgate')}
+        </button>
+      )}
+      {showBatGate && device.batGate && (
+        <div className="panel">
+          <div className="panel-legend panel-legend--help">
+            <span>{t('config_show_batgate')}</span>
+            <PanelHelp id="batteryGate" />
+          </div>
+          <BatteryGateForm
+            value={device.batGate}
+            onChange={batGate => onUpdate({ batGate })}
             onSendCommand={onSendCommand}
           />
         </div>
