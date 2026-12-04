@@ -1,10 +1,11 @@
 import { useState } from 'react'
 import { createPortal } from 'react-dom'
 import type { FlasherDevice, FlasherMakerDef } from '../../types'
-import { groupDevicesByMaker, filterDevices, sortVersionsDesc, versionOptionLabel, versionsInChannel, CHANNEL_FILTERS, type ChannelFilter } from '../../utils/flasherUtils'
+import { groupDevicesByMaker, filterDevices, sortVersionsDesc, versionOptionLabel, versionsInChannel, type ChannelFilter } from '../../utils/flasherUtils'
 import { deviceImageSrc } from '../../utils/deviceImage'
 import { useLang } from '../../hooks/useLang'
 import FirmwareHelp from './FirmwareHelp'
+import ChannelToggle from '../ui/ChannelToggle'
 
 interface Preview {
   src: string
@@ -66,12 +67,6 @@ interface Props {
   onChannelChange?: (channel: ChannelFilter) => void
 }
 
-const CHANNEL_FILTER_LABEL = {
-  all: 'flasher_channel_all',
-  stable: 'flasher_channel_only_stable',
-  dev: 'flasher_channel_only_dev',
-} as const
-
 export default function DeviceList({ devices, makerNames, onSelect, channel = 'all', onChannelChange }: Props) {
   const { t } = useLang()
   const channelNames = { stable: t('flasher_channel_stable'), dev: t('flasher_channel_dev') }
@@ -127,21 +122,7 @@ export default function DeviceList({ devices, makerNames, onSelect, channel = 'a
             autoFocus
           />
         </div>
-        {onChannelChange && (
-          <div className="view-btns device-channel" role="group" aria-label={t('flasher_channel_filter')}>
-            {CHANNEL_FILTERS.map(c => (
-              <button
-                key={c}
-                type="button"
-                className={`view-btn${channel === c ? ' active' : ''}`}
-                aria-pressed={channel === c}
-                onClick={() => onChannelChange(c)}
-              >
-                {t(CHANNEL_FILTER_LABEL[c])}
-              </button>
-            ))}
-          </div>
-        )}
+        {onChannelChange && <ChannelToggle value={channel} onChange={onChannelChange} />}
       </div>
 
       {makerKeys.map(makerKey => {

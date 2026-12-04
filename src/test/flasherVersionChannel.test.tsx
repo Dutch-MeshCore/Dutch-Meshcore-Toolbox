@@ -1,12 +1,13 @@
 // Stable and dev builds are both offered, and every version in a dropdown says which it is.
 import { describe, it, expect, vi } from 'vitest'
+import { useState } from 'react'
 import { render, screen, within, fireEvent } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import DeviceList from '../components/flasher/DeviceList'
 import FlashOptions from '../components/flasher/FlashOptions'
 import type { DeviceFirmware, FlasherConfig, FlasherDevice } from '../types'
 import { LangProvider } from '../hooks/useLang'
-import { versionChannel, versionOptionLabel, versionsInChannel } from '../utils/flasherUtils'
+import { versionChannel, versionOptionLabel, versionsInChannel, type ChannelFilter } from '../utils/flasherUtils'
 
 const NAMES = { stable: 'stable', dev: 'dev' }
 
@@ -187,5 +188,32 @@ describe('FlashOptions channel', () => {
   it('offers every version when the firmware has none in that channel', () => {
     const firmware: DeviceFirmware = { role: 'repeater', version: { 'v1.18.0': zip('a.zip'), 'v1.17.1': zip('b.zip') } }
     expect(renderOptions(firmware, 'dev')).toEqual(['v1.18.0 (stable)', 'v1.17.1 (stable)'])
+  })
+})
+
+describe('DeviceList keeps open groups across a channel switch', () => {
+  const devices: FlasherDevice[] = [{
+    maker: 'dutchmeshcore_repeater', class: 'community', name: 'Heltec V3', type: 'esp32',
+    firmware: [{ role: 'repeater', version: {
+      '1.18.0.1-dev': { files: [file('b.bin')] },
+      '1.18.0.1': { files: [file('c.bin')] },
+    } }],
+  }]
+
+  function Harness() {
+    const [channel, setChannel] = useState<ChannelFilter>('all')
+    return <DeviceList devices={devices} makerNames={{ dutchmeshcore_repeater: { name: 'DMC Repeater' } }} onSelect={vi.fn()} channel={channel} onChannelChange={setChannel} />
+  }
+
+  it('leaves an expanded group expanded', () => {
+    render(<LangProvider><Harness /></LangProvider>)
+    const header = () => screen.getByText('DMC Repeater').closest('button') as HTMLButtonElement
+    fireEvent.click(header())
+    expect(header()).toHaveAttribute('aria-expanded', 'true')
+    fireEvent.click(screen.getByRole('button', { name: 'Dev only' }))
+    expect(header()).toHaveAttribute('aria-expanded', 'true')
+    expect(screen.getByText('Heltec V3')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'All' }))
+    expect(header()).toHaveAttribute('aria-expanded', 'true')
   })
 })
