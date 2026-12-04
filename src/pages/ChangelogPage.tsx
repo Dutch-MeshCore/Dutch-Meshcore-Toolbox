@@ -248,6 +248,33 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
     ],
     toolbox: [
       {
+        version: 'USB Setup: DMC features of 4 December',
+        date: '2026-12-04',
+        items: [
+          <>New <strong>Mesh clock</strong> panel for <code>clock mesh</code>: on/off, quorum (3-16), window (10-3600 s) and sample timeout (10-1440 min), plus a live status (waiting or synced, sources, last sync and its step, standby reason, node clock).</>,
+          <>New <strong>Power</strong> panel for <code>radio.rxps</code> (receive power save, off or 1-3, with a read-out of the listen share) and <code>cpu.freq</code> (default, 80, 160 or 240 MHz). Each control only shows when the node does not reply <code>unsupported</code>.</>,
+          <>New <strong>Second preset (radio2)</strong> panel: the preset (frequency, bandwidth, SF, CR), period, window, wait, TTL, transmit, what may cross and the direction, plus <code>radio2 status</code> and <code>radio2 stats</code> read-outs. Parsing copes with replies cut at 160 bytes.</>,
+          <>New <strong>Fleet jobs</strong> panel to enrol a repeater: channel, the two admin key slots, tags, highest level, ack spread, on/off, status and counters. These are sent right away and are not in a backup, since the node never shows the channel secret or keys again.</>,
+          <>Packet filter: <strong>private watch channels</strong> by key (masked input; the key is never shown again and never put in a backup or shared file), <strong>allow exceptions</strong> (<code>filter allow</code>), a <strong>minimum SNR</strong> (<code>filter snr</code>, quarter-dB steps), the advert cache fill as the node reports it (<code>cache N/M</code>), and a short pattern-syntax hint for sender and text rules.</>,
+          <>Every panel only appears on firmware that answers its command. Backups carry the mesh clock, power and second-preset settings. <Doc href={DOCS.cli}>CLI commands</Doc> · <Doc href={DOCS.packetFilter}>Packet filter reference</Doc>.</>,
+        ],
+      },
+      {
+        version: 'Toolbox: fleet jobs page',
+        date: '2026-12-04',
+        items: [
+          <>New <strong>Fleet jobs</strong> page (Guides): make or load an admin key, sign a job, send it through a USB companion and check acks, all in the browser. Jobs are byte-identical to the firmware's <code>dmc_fleet.py</code>; job numbers run 1, 2, 3 per key and the last one is remembered in the browser. The private key is never uploaded or stored.</>,
+        ],
+      },
+      {
+        version: 'USB Setup: battery gate',
+        date: '2026-12-04',
+        items: [
+          <>New <strong>Battery gate</strong> panel for the repeater <code>bat.gate</code>: switch it on or off and set the cut-off and resume voltage (mV), plus a live status read (forwarding or suspended, battery voltage or "no battery reading", time in that state, how often it suspended and how many packets it held back). Shown only on DMC repeater firmware that answers <code>get bat.gate</code> with on/off.</>,
+          <>The panel checks that resume is above cut-off and in range (2000-30000 mV), and sends the two values in the order the firmware accepts: resume first when raising both, cut-off first when lowering both. Backups carry the setting.</>,
+        ],
+      },
+      {
         version: 'Toolbox: 13 more languages',
         date: '2026-12-03',
         items: [
@@ -646,6 +673,33 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
     ],
     toolbox: [
       {
+        version: 'USB Setup: DMC-functies van 4 december',
+        date: '2026-12-04',
+        items: [
+          <>Nieuw <strong>Mesh-klok</strong>-paneel voor <code>clock mesh</code>: aan/uit, quorum (3-16), venster (10-3600 s) en verlooptijd van een meting (10-1440 min), plus live status (wacht of gelijkgezet, bronnen, laatste sync en zijn stap, reden van stand-by, klok van de node).</>,
+          <>Nieuw <strong>Stroom</strong>-paneel voor <code>radio.rxps</code> (stroombesparing bij ontvangen, uit of 1-3, met uitlezing van het luisteraandeel) en <code>cpu.freq</code> (standaard, 80, 160 of 240 MHz). Elke instelling verschijnt alleen als de node niet <code>unsupported</code> antwoordt.</>,
+          <>Nieuw paneel <strong>Tweede preset (radio2)</strong>: de preset (frequentie, bandbreedte, SF, CR), periode, venster, wachten, TTL, zenden, wat mag oversteken en de richting, plus uitlezing van <code>radio2 status</code> en <code>radio2 stats</code>. Het inlezen kan tegen antwoorden die op 160 bytes zijn afgekapt.</>,
+          <>Nieuw <strong>Fleet-jobs</strong>-paneel om een repeater aan te melden: kanaal, de twee sleutelplaatsen, tags, hoogste niveau, ack-spreiding, aan/uit, status en tellers. Dit gaat direct naar de node en zit niet in een back-up, omdat de node het kanaalgeheim en de sleutels nooit meer laat zien.</>,
+          <>Pakketfilter: <strong>privé-volgkanalen</strong> met sleutel (afgeschermde invoer; de sleutel wordt nooit meer getoond en komt nooit in een back-up of gedeeld bestand), <strong>uitzonderingen</strong> (<code>filter allow</code>), een <strong>minimale SNR</strong> (<code>filter snr</code>, in stappen van een kwart dB), de vulling van de advert-cache zoals de node die meldt (<code>cache N/M</code>), en een korte uitleg van de patroonsyntax voor afzender- en tekstregels.</>,
+          <>Elk paneel verschijnt alleen op firmware die zijn commando beantwoordt. Back-ups nemen de instellingen van mesh-klok, stroom en tweede preset mee. <Doc href={DOCS.cli}>CLI-commando's</Doc> · <Doc href={DOCS.packetFilter}>Referentie pakketfilter</Doc>.</>,
+        ],
+      },
+      {
+        version: 'Toolbox: pagina fleet-jobs',
+        date: '2026-12-04',
+        items: [
+          <>Nieuwe pagina <strong>Fleet-jobs</strong> (Handleidingen): maak of laad een beheersleutel, onderteken een job, verstuur hem via een USB-companion en controleer acks, allemaal in de browser. Jobs zijn byte voor byte gelijk aan die van <code>dmc_fleet.py</code> uit de firmware; jobnummers lopen per sleutel 1, 2, 3 en de browser onthoudt het laatste. De privésleutel wordt nooit geüpload of opgeslagen.</>,
+        ],
+      },
+      {
+        version: 'USB Setup: batterijpoort',
+        date: '2026-12-04',
+        items: [
+          <>Nieuw <strong>Batterijpoort</strong>-paneel voor de repeater-<code>bat.gate</code>: aan- of uitzetten en de afschakel- en hervatspanning (mV) instellen, plus live status uitlezen (stuurt door of gestopt, batterijspanning of "geen batterijmeting", tijd in die toestand, hoe vaak hij stopte en hoeveel pakketten hij tegenhield). Alleen getoond op DMC-repeaterfirmware die <code>get bat.gate</code> met on/off beantwoordt.</>,
+          <>Het paneel controleert dat hervatten boven afschakelen ligt en binnen het bereik (2000-30000 mV) valt, en stuurt de twee waarden in de volgorde die de firmware accepteert: eerst hervatten als beide omhoog gaan, eerst afschakelen als beide omlaag gaan. Back-ups nemen de instelling mee.</>,
+        ],
+      },
+      {
         version: 'Toolbox: 13 extra talen',
         date: '2026-12-03',
         items: [
@@ -1043,6 +1097,33 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
       },
     ],
     toolbox: [
+      {
+        version: 'USB Setup: DMC-Funktionen vom 4. Dezember',
+        date: '2026-12-04',
+        items: [
+          <>Neues <strong>Mesh-Uhr</strong>-Panel für <code>clock mesh</code>: ein/aus, Quorum (3-16), Fenster (10-3600 s) und Verfall einer Messung (10-1440 min), plus Live-Status (wartet oder gestellt, Quellen, letzter Sync und sein Schritt, Grund für Standby, Uhr des Nodes).</>,
+          <>Neues <strong>Strom</strong>-Panel für <code>radio.rxps</code> (Stromsparen beim Empfang, aus oder 1-3, mit Anzeige des Höranteils) und <code>cpu.freq</code> (Standard, 80, 160 oder 240 MHz). Jede Einstellung erscheint nur, wenn der Node nicht <code>unsupported</code> antwortet.</>,
+          <>Neues Panel <strong>Zweites Preset (radio2)</strong>: das Preset (Frequenz, Bandbreite, SF, CR), Periode, Fenster, Warten, TTL, Senden, was übergehen darf und die Richtung, plus Anzeige von <code>radio2 status</code> und <code>radio2 stats</code>. Das Einlesen verkraftet Antworten, die bei 160 Bytes abgeschnitten sind.</>,
+          <>Neues <strong>Fleet-Jobs</strong>-Panel zum Anmelden eines Repeaters: Kanal, die zwei Schlüsselplätze, Tags, höchste Stufe, Ack-Streuung, ein/aus, Status und Zähler. Das geht sofort an den Node und ist nicht im Backup, da der Node Kanalgeheimnis und Schlüssel nie wieder anzeigt.</>,
+          <>Paketfilter: <strong>private beobachtete Kanäle</strong> per Schlüssel (verdeckte Eingabe; der Schlüssel wird nie wieder angezeigt und landet nie in einem Backup oder einer geteilten Datei), <strong>Ausnahmen</strong> (<code>filter allow</code>), ein <strong>Mindest-SNR</strong> (<code>filter snr</code>, in Viertel-dB-Schritten), die Belegung des Advert-Caches, wie der Node sie meldet (<code>cache N/M</code>), und ein kurzer Hinweis zur Mustersyntax für Absender- und Textregeln.</>,
+          <>Jedes Panel erscheint nur auf Firmware, die seinen Befehl beantwortet. Backups enthalten die Einstellungen von Mesh-Uhr, Strom und zweitem Preset. <Doc href={DOCS.cli}>CLI-Befehle</Doc> · <Doc href={DOCS.packetFilter}>Paketfilter-Referenz</Doc>.</>,
+        ],
+      },
+      {
+        version: 'Toolbox: Seite Fleet-Jobs',
+        date: '2026-12-04',
+        items: [
+          <>Neue Seite <strong>Fleet-Jobs</strong> (Anleitungen): einen Admin-Schlüssel erzeugen oder laden, einen Job signieren, über einen USB-Companion senden und Acks prüfen, alles im Browser. Jobs sind Byte für Byte gleich mit denen von <code>dmc_fleet.py</code> aus der Firmware; Jobnummern laufen pro Schlüssel 1, 2, 3 und der Browser merkt sich die letzte. Der private Schlüssel wird nie hochgeladen oder gespeichert.</>,
+        ],
+      },
+      {
+        version: 'USB Setup: Batteriesperre',
+        date: '2026-12-04',
+        items: [
+          <>Neues <strong>Batteriesperre</strong>-Panel für die Repeater-<code>bat.gate</code>: ein- oder ausschalten und Abschalt- und Fortsetzungsspannung (mV) setzen, plus Live-Status-Abfrage (leitet weiter oder gesperrt, Batteriespannung oder "keine Batteriemessung", Zeit in diesem Zustand, wie oft gesperrt wurde und wie viele Pakete zurückgehalten wurden). Nur auf DMC-Repeater-Firmware angezeigt, die <code>get bat.gate</code> mit on/off beantwortet.</>,
+          <>Das Panel prüft, dass Fortsetzen über Abschalten liegt und im Bereich (2000-30000 mV) ist, und sendet die beiden Werte in der Reihenfolge, die die Firmware annimmt: zuerst Fortsetzen, wenn beide steigen, zuerst Abschalten, wenn beide sinken. Backups enthalten die Einstellung.</>,
+        ],
+      },
       {
         version: 'Toolbox: 13 weitere Sprachen',
         date: '2026-12-03',

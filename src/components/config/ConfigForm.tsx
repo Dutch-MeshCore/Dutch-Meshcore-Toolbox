@@ -9,6 +9,11 @@ import { useVanityKey } from '../../hooks/useVanityKey'
 import FilterSettingsForm from './FilterSettingsForm'
 import RegionSettingsForm from './RegionSettingsForm'
 import RegionGatingForm from './RegionGatingForm'
+import BatteryGateForm from './BatteryGateForm'
+import MeshClockForm from './MeshClockForm'
+import PowerForm from './PowerForm'
+import Radio2Form from './Radio2Form'
+import FleetForm from './FleetForm'
 import MqttSettingsForm from './MqttSettingsForm'
 import HardwareSettingsForm from './HardwareSettingsForm'
 import PanelHelp from './PanelHelp'
@@ -46,6 +51,11 @@ export default function ConfigForm({
   const [showDmc, setShowDmc] = useState(false)
   const [showRegion, setShowRegion] = useState(false)
   const [showRegionGating, setShowRegionGating] = useState(false)
+  const [showBatGate, setShowBatGate] = useState(false)
+  const [showMeshClock, setShowMeshClock] = useState(false)
+  const [showPower, setShowPower] = useState(false)
+  const [showRadio2, setShowRadio2] = useState(false)
+  const [showFleet, setShowFleet] = useState(false)
   const [showMqtt, setShowMqtt] = useState(false)
   const [mqttLoaded, setMqttLoaded] = useState(false)
   const [advertZeroHop, setAdvertZeroHop] = useState(false)
@@ -551,6 +561,7 @@ export default function ConfigForm({
         value={device.filter}
         onChange={f => onUpdate({ filter: f })}
         features={device.filterFeatures}
+        advertCache={device.filterAdvertCache}
       />
       <button
         className="btn mt-6"
@@ -624,6 +635,102 @@ export default function ConfigForm({
             onChange={r => onUpdate({ region: r })}
             onSendCommand={onSendCommand}
           />
+        </div>
+      )}
+
+      {/* Battery gate (bat.gate): DMC repeater firmware that answers `get bat.gate` with on/off. */}
+      {device.batGate && (
+        <button className="btn mb-75" onClick={() => setShowBatGate(v => !v)}>
+          {showBatGate ? '▲' : '▼'} {t('config_show_batgate')}
+        </button>
+      )}
+      {showBatGate && device.batGate && (
+        <div className="panel">
+          <div className="panel-legend panel-legend--help">
+            <span>{t('config_show_batgate')}</span>
+            <PanelHelp id="batteryGate" />
+          </div>
+          <BatteryGateForm
+            value={device.batGate}
+            onChange={batGate => onUpdate({ batGate })}
+            onSendCommand={onSendCommand}
+          />
+        </div>
+      )}
+
+      {/* Mesh clock sync (clock mesh): DMC repeater firmware that answers with a status line. */}
+      {device.meshClock && (
+        <button className="btn mb-75" onClick={() => setShowMeshClock(v => !v)}>
+          {showMeshClock ? '▲' : '▼'} {t('config_show_meshclock')}
+        </button>
+      )}
+      {showMeshClock && device.meshClock && (
+        <div className="panel">
+          <div className="panel-legend panel-legend--help">
+            <span>{t('config_show_meshclock')}</span>
+            <PanelHelp id="meshClock" />
+          </div>
+          <MeshClockForm
+            value={device.meshClock}
+            onChange={meshClock => onUpdate({ meshClock })}
+            onSendCommand={onSendCommand}
+          />
+        </div>
+      )}
+
+      {/* Power (radio.rxps, cpu.freq): only when the node supports at least one. */}
+      {device.power && (
+        <button className="btn mb-75" onClick={() => setShowPower(v => !v)}>
+          {showPower ? '▲' : '▼'} {t('config_show_power')}
+        </button>
+      )}
+      {showPower && device.power && (
+        <div className="panel">
+          <div className="panel-legend panel-legend--help">
+            <span>{t('config_show_power')}</span>
+            <PanelHelp id="power" />
+          </div>
+          <PowerForm
+            value={device.power}
+            onChange={power => onUpdate({ power })}
+            onSendCommand={onSendCommand}
+          />
+        </div>
+      )}
+
+      {/* Second preset (radio2): DMC repeater firmware that answers `radio2` with its settings. */}
+      {device.radio2 && (
+        <button className="btn mb-75" onClick={() => setShowRadio2(v => !v)}>
+          {showRadio2 ? '▲' : '▼'} {t('config_show_radio2')}
+        </button>
+      )}
+      {showRadio2 && device.radio2 && (
+        <div className="panel">
+          <div className="panel-legend panel-legend--help">
+            <span>{t('config_show_radio2')}</span>
+            <PanelHelp id="radio2" />
+          </div>
+          <Radio2Form
+            value={device.radio2}
+            onChange={radio2 => onUpdate({ radio2 })}
+            onSendCommand={onSendCommand}
+          />
+        </div>
+      )}
+
+      {/* Fleet jobs enrolment: DMC repeater firmware that answers `fleet status`. */}
+      {device.fleet && (
+        <button className="btn mb-75" onClick={() => setShowFleet(v => !v)}>
+          {showFleet ? '▲' : '▼'} {t('config_show_fleet')}
+        </button>
+      )}
+      {showFleet && device.fleet && (
+        <div className="panel">
+          <div className="panel-legend panel-legend--help">
+            <span>{t('config_show_fleet')}</span>
+            <PanelHelp id="fleet" />
+          </div>
+          <FleetForm initial={device.fleet} onSendCommand={onSendCommand} />
         </div>
       )}
 

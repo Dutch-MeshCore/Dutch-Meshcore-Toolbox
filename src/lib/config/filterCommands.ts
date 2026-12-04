@@ -36,6 +36,9 @@ export const FILTER_SENDER_LEN = 15
 export const FILTER_TEXT_LEN = 23
 export const FILTER_ADVERT_MAX_HOURS = 720
 export const FILTER_AGE_MAX_MINS = 10080
+export const FILTER_ALLOW_MAX = 8
+export const FILTER_SNR_MIN = -30
+export const FILTER_SNR_MAX = 20
 
 export interface PerTypePrefs {
   hops: number
@@ -70,8 +73,27 @@ export interface FilterSettings {
   paths: string[]
   senders: FilterRule[]
   texts: FilterRule[]
-  /** Extra `#channels` the sender/text rules and age limit may read (Public is implicit). */
+  /**
+   * Extra channels the sender/text rules and age limit may read (Public is implicit):
+   * `#name` channels, and private channels by the name they were added under (no `#`).
+   */
   watch: string[]
+  /**
+   * Keys (32/64 hex) for private watch channels added in this session. The node never
+   * shows a key again, so a private channel read from a node has no entry here; one
+   * without a key can be removed but not added.
+   */
+  watchKeys: Record<string, string>
+  /** Allow exceptions: senders that skip the sender/text rules, per channel ('' = any). */
+  allows: FilterAllow[]
+  /** Minimum SNR (dB, quarter-dB steps) for relaying a flood; null = off. */
+  snrMin: number | null
+}
+
+/** `filter allow add <sender> [channel]`; channel '' means every channel the rules read. */
+export interface FilterAllow {
+  sender: string
+  channel: string
 }
 
 /**
@@ -88,6 +110,10 @@ export interface FilterFeatures {
   age: boolean
   path: boolean
   rules: boolean
+  /** Allow exceptions and private (keyed) watch channels. */
+  allow: boolean
+  /** `filter snr` minimum SNR. */
+  snr: boolean
   /**
    * The companion receive filter (meshcomod, `Filter on: Hidden [...]`): it hides
    * messages from the app instead of dropping traffic, and has no hops, rate,
@@ -97,12 +123,14 @@ export interface FilterFeatures {
 }
 
 export const ALL_FILTER_FEATURES: FilterFeatures = {
-  soft: true, channelHash: true, dryrun: true, advert: true, age: true, path: true, rules: true, companion: false,
+  soft: true, channelHash: true, dryrun: true, advert: true, age: true, path: true, rules: true,
+  allow: true, snr: true, companion: false,
 }
 
 /** What the companion receive filter supports (meshcomod companion-v1.18.0.1-pre2). */
 export const COMPANION_FILTER_FEATURES: FilterFeatures = {
-  soft: false, channelHash: false, dryrun: false, advert: false, age: true, path: true, rules: true, companion: true,
+  soft: false, channelHash: false, dryrun: false, advert: false, age: true, path: true, rules: true,
+  allow: false, snr: false, companion: true,
 }
 
 const DEFAULT_HOPS = 8
@@ -138,6 +166,9 @@ export function defaultFilterSettings(): FilterSettings {
     senders: [],
     texts: [],
     watch: [],
+    watchKeys: {},
+    allows: [],
+    snrMin: null,
   }
 }
 
@@ -156,8 +187,39 @@ export function cloneFilterSettings(s: FilterSettings): FilterSettings {
     senders: s.senders.map(r => ({ ...r })),
     texts: s.texts.map(r => ({ ...r })),
     watch: [...s.watch],
+    watchKeys: { ...(s.watchKeys ?? {}) },
+    allows: (s.allows ?? []).map(a => ({ ...a })),
+    snrMin: s.snrMin ?? null,
   }
 }
+
+/** A private watch channel: listed by its own name, not a `#name`. */
+export function isPrivateWatch(name: string): boolean {
+  return !name.startsWith('#')
+}
+
+/** 32 or 64 hex digits, as `filter watch add <name> <key>` takes it. */
+export function isValidWatchKey(key: string): boolean {
+  return /^(?:[0-9a-fA-F]{32}|[0-9a-fA-F]{64})$/.test(key)
+}
+
+/** A name for a private watch channel: no spaces or commas, not `#...`, not Public. */
+export function isValidPrivateWatchName(name: string): boolean {
+  return isValidChannelName(name) && !name.includes(',') && !name.startsWith('#') && name.toLowerCase() !== 'public'
+}
+
+/** Snap a minimum SNR to the radio's quarter-dB steps within -30..20; null if not a number. */
+export function normalizeSnr(v: number): number | null {
+  if (!Number.isFinite(v)) return null
+  return Math.min(FILTER_SNR_MAX, Math.max(FILTER_SNR_MIN, Math.round(v * 4) / 4))
+}
+
+/** The `<sender> [channel]` arguments of an allow exception. */
+function allowArgs(a: FilterAllow): string {
+  return a.channel ? `${a.sender} ${a.channel}` : a.sender
+}
+
+const allowKey = (a: FilterAllow) => `${a.sender}@${a.channel || 'any'}`
 
 /** The `[secs] [prob]` tail of a rule, omitting trailing defaults. */
 function ruleArgs(r: FilterRule): string {
@@ -235,7 +297,14 @@ export function buildFilterCommands(
       if (!next.watch.includes(w)) cmds.push(`filter watch remove ${w}`)
     }
     for (const w of repeater ? next.watch : []) {
-      if (!base.watch.includes(w)) cmds.push(`filter watch add ${w}`)
+      if (base.watch.includes(w)) continue
+      if (!isPrivateWatch(w)) {
+        cmds.push(`filter watch add ${w}`)
+      } else {
+        // A private channel needs its key; one without (e.g. from a backup) is skipped.
+        const key = next.watchKeys?.[w]
+        if (features.allow && key && isValidWatchKey(key)) cmds.push(`filter watch add ${w} ${key}`)
+      }
     }
     // Rules are evaluated in order and `add` of an existing pattern fails, so any
     // change rebuilds the whole list.
@@ -246,6 +315,20 @@ export function buildFilterCommands(
       for (const r of b) cmds.push(`filter ${kind} remove ${r.pattern}`)
       for (const r of n) cmds.push(`filter ${kind} add ${r.pattern}${ruleArgs(r)}`)
     }
+  }
+  if (features.allow && repeater) {
+    const nextKeys = new Set((next.allows ?? []).map(allowKey))
+    const baseKeys = new Set((base.allows ?? []).map(allowKey))
+    for (const a of base.allows ?? []) {
+      if (!nextKeys.has(allowKey(a))) cmds.push(`filter allow remove ${allowArgs(a)}`)
+    }
+    for (const a of next.allows ?? []) {
+      if (!baseKeys.has(allowKey(a))) cmds.push(`filter allow add ${allowArgs(a)}`)
+    }
+  }
+  if (features.snr && repeater && (next.snrMin ?? null) !== (base.snrMin ?? null)) {
+    const v = next.snrMin === null ? null : normalizeSnr(next.snrMin)
+    cmds.push(`filter snr ${v === null ? 'off' : v}`)
   }
   if (features.age && next.ageMins !== base.ageMins) {
     cmds.push(`filter age ${next.ageMins > 0 ? next.ageMins : 'off'}`)
@@ -304,10 +387,10 @@ function listItems(reply: string): string[] {
   return body.split(',').map(s => s.trim()).filter(Boolean)
 }
 
-/** The names in a list reply, dropping `(hex)` / `(hex hash)` / `: count` suffixes. */
+/** The names in a list reply, dropping `(hex)` / `(hex hash)` / `(hex key)` / `: count` suffixes. */
 function parseNameList(reply: string): string[] {
   return listItems(reply)
-    .map(s => s.replace(/\s*:\s*\d+.*$/, '').replace(/\s*\([0-9a-fA-F]{1,2}(?: hash)?\)$/, '').trim())
+    .map(s => s.replace(/\s*:\s*\d+.*$/, '').replace(/\s*\([0-9a-fA-F]{1,2}(?: hash| key)?\)$/, '').trim())
     .filter(Boolean)
 }
 
@@ -336,10 +419,49 @@ export function parseFilterDryrun(reply: string): boolean | null {
   return m ? m[1].toLowerCase() === 'on' : null
 }
 
-/** `> Filter: advert origin window 48h (cache 87/256)`; null when unsupported. */
+/** `> Filter: advert origin window 48h (cache 87/2048)`; null when unsupported. */
 export function parseFilterAdvert(reply: string): number | null {
   const m = reply.match(/advert origin window\s+(\d+)h/i)
   return m ? parseInt(m[1], 10) : null
+}
+
+export interface AdvertCache {
+  used: number
+  /** Origins per window the cache is sized for (256 on early builds, 2048 now). */
+  capacity: number
+}
+
+/** The `(cache N/M)` part of `filter advert`; null when absent. */
+export function parseFilterAdvertCache(reply: string): AdvertCache | null {
+  const m = reply.match(/cache\s+(\d+)\s*\/\s*(\d+)/i)
+  return m ? { used: parseInt(m[1], 10), capacity: parseInt(m[2], 10) } : null
+}
+
+/**
+ * `filter snr`: `> Filter: min SNR off` (null) or `> Min SNR: -7.5dB, dropped 204`.
+ * Returns undefined when the firmware has no minimum SNR.
+ */
+export function parseFilterSnr(reply: string): number | null | undefined {
+  if (/min SNR off/i.test(reply)) return null
+  const m = reply.match(/Min SNR:\s*(-?\d+(?:\.\d+)?)\s*dB/i)
+  return m ? parseFloat(m[1]) : undefined
+}
+
+/**
+ * `filter allow list`: `PA1XYZ@Public,Bot*@any` or `None`; null when unsupported.
+ * The channel is after the last `@`; `any` (every channel) becomes ''.
+ */
+export function parseFilterAllows(reply: string): FilterAllow[] | null {
+  if (!isListReply(reply)) return null
+  const out: FilterAllow[] = []
+  for (const item of listItems(reply)) {
+    const s = item.replace(/\s*:\s*\d+.*$/, '')
+    const at = s.lastIndexOf('@')
+    if (at <= 0) continue
+    const channel = s.slice(at + 1)
+    out.push({ sender: s.slice(0, at), channel: channel.toLowerCase() === 'any' ? '' : channel })
+  }
+  return out
 }
 
 /**
@@ -382,7 +504,7 @@ export function parseFilterRules(reply: string): FilterRule[] | null {
   return out
 }
 
-/** `filter watch list`: `Public (11),#bots (a3)`; Public is implicit and dropped. */
+/** `filter watch list`: `Public (11),#bots (a3),ops (5f key)`; Public is implicit and dropped. */
 export function parseFilterWatch(reply: string): string[] | null {
   if (!isListReply(reply)) return null
   return parseNameList(reply).filter(n => n !== 'Public')
@@ -404,6 +526,8 @@ export interface FilterReplies {
   senders?: string
   texts?: string
   watch?: string
+  allows?: string
+  snr?: string
 }
 
 /** Build a full FilterSettings from raw device replies, overlaying onto defaults. */
@@ -432,6 +556,8 @@ export function assembleFilterSettings(replies: FilterReplies): FilterSettings {
   s.senders = parseFilterRules(replies.senders ?? '') ?? []
   s.texts = parseFilterRules(replies.texts ?? '') ?? []
   s.watch = parseFilterWatch(replies.watch ?? '') ?? []
+  s.allows = parseFilterAllows(replies.allows ?? '') ?? []
+  s.snrMin = parseFilterSnr(replies.snr ?? '') ?? null
   return s
 }
 
@@ -445,6 +571,8 @@ export function detectFilterFeatures(replies: FilterReplies): FilterFeatures {
     age: parseFilterAge(replies.age ?? '') !== null,
     path: parseFilterPaths(replies.paths ?? '') !== null,
     rules: parseFilterRules(replies.senders ?? '') !== null,
+    allow: parseFilterAllows(replies.allows ?? '') !== null,
+    snr: parseFilterSnr(replies.snr ?? '') !== undefined,
     companion: isCompanionFilterReply(replies.status),
   }
 }
@@ -456,7 +584,7 @@ export function detectFilterFeatures(replies: FilterReplies): FilterFeatures {
  */
 export async function readFilterFromDevice(
   send: (cmd: string) => Promise<string>,
-): Promise<{ settings: FilterSettings; features: FilterFeatures } | null> {
+): Promise<{ settings: FilterSettings; features: FilterFeatures; advertCache: AdvertCache | null } | null> {
   const status = await send('filter')
   if (!isFilterStatusReply(status)) return null
   if (isCompanionFilterReply(status)) {
@@ -469,7 +597,7 @@ export async function readFilterFromDevice(
       senders: await send('filter sender list'),
       texts: await send('filter text list'),
     }
-    return { settings: assembleFilterSettings(replies), features: detectFilterFeatures(replies) }
+    return { settings: assembleFilterSettings(replies), features: detectFilterFeatures(replies), advertCache: null }
   }
   const replies: FilterReplies = {
     status,
@@ -486,16 +614,27 @@ export async function readFilterFromDevice(
     senders: await send('filter sender list'),
     texts: await send('filter text list'),
     watch: await send('filter watch list'),
+    allows: await send('filter allow list'),
+    snr: await send('filter snr'),
   }
-  return { settings: assembleFilterSettings(replies), features: detectFilterFeatures(replies) }
+  return {
+    settings: assembleFilterSettings(replies),
+    features: detectFilterFeatures(replies),
+    advertCache: parseFilterAdvertCache(replies.advert ?? ''),
+  }
 }
 
 const SHARE_TYPE = 'dmc-filter'
 const SHARE_VERSION = 1
 
-/** Serialize filter settings into a shareable, tagged JSON string. */
+/**
+ * Serialize filter settings into a shareable, tagged JSON string. Private watch keys
+ * are left out: a shared file must not hand out a channel key.
+ */
 export function serializeFilterSettings(s: FilterSettings): string {
-  return JSON.stringify({ type: SHARE_TYPE, version: SHARE_VERSION, settings: s }, null, 2)
+  const { watchKeys: _keys, ...shared } = s
+  void _keys
+  return JSON.stringify({ type: SHARE_TYPE, version: SHARE_VERSION, settings: { ...shared, watchKeys: {} } }, null, 2)
 }
 
 function clampInt(v: unknown, min: number, max: number): number | null {
@@ -532,6 +671,35 @@ function cleanRules(v: unknown, maxLen: number): FilterRule[] {
     if (out.length >= FILTER_RULE_MAX) break
   }
   return out
+}
+
+function cleanAllows(v: unknown): FilterAllow[] {
+  if (!Array.isArray(v)) return []
+  const out: FilterAllow[] = []
+  const seen = new Set<string>()
+  for (const a of v) {
+    if (!a || typeof a !== 'object') continue
+    const r = a as Record<string, unknown>
+    const sender = typeof r.sender === 'string' ? r.sender : ''
+    const channel = typeof r.channel === 'string' ? r.channel : ''
+    if (!isValidAllowSender(sender) || (channel && !isValidAllowChannel(channel))) continue
+    const k = allowKey({ sender, channel })
+    if (seen.has(k)) continue
+    seen.add(k)
+    out.push({ sender, channel })
+    if (out.length >= FILTER_ALLOW_MAX) break
+  }
+  return out
+}
+
+/** An allow exception sender: a sender pattern, no spaces or commas, at most 15 chars. */
+export function isValidAllowSender(s: string): boolean {
+  return s.length > 0 && s.length <= FILTER_SENDER_LEN && !/[\s,]/.test(s)
+}
+
+/** An allow exception channel: Public, a `#name` or a private watch name ('' = any). */
+export function isValidAllowChannel(c: string): boolean {
+  return c === '' || c === 'Public' || (isValidChannelName(c) && !c.includes(',') && c.toLowerCase() !== 'any')
 }
 
 /** True for a channel name the firmware stores whole: no spaces, at most 31 bytes. */
@@ -590,7 +758,15 @@ export function parseSharedFilterSettings(text: string): FilterSettings | null {
   s.hashOnly = cleanNames(
     [...(Array.isArray(raw.hashOnly) ? raw.hashOnly : []), ...marked], FILTER_CHANNEL_MAX, n => s.channels.includes(n))
   s.paths = cleanNames(raw.paths, FILTER_PATH_MAX, isValidPathPrefix).map(p => p.toUpperCase())
-  s.watch = cleanNames(raw.watch, FILTER_WATCH_MAX, w => w.startsWith('#'))
+  // A private channel only comes along when the file carries its key.
+  const rawKeys = (raw.watchKeys && typeof raw.watchKeys === 'object' ? raw.watchKeys : {}) as Record<string, unknown>
+  const keyOf = (w: string) => (typeof rawKeys[w] === 'string' && isValidWatchKey(rawKeys[w] as string) ? rawKeys[w] as string : null)
+  s.watch = cleanNames(raw.watch, FILTER_WATCH_MAX,
+    w => (w.startsWith('#') ? isValidChannelName(w) : isValidPrivateWatchName(w) && keyOf(w) !== null))
+  for (const w of s.watch) if (isPrivateWatch(w)) s.watchKeys[w] = keyOf(w)!
+  s.allows = cleanAllows(raw.allows)
+  const snr = typeof raw.snrMin === 'number' ? normalizeSnr(raw.snrMin) : null
+  s.snrMin = snr
   s.senders = cleanRules(raw.senders, FILTER_SENDER_LEN)
   s.texts = cleanRules(raw.texts, FILTER_TEXT_LEN)
 

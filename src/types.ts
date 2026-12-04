@@ -1,7 +1,12 @@
-import type { FilterSettings, FilterFeatures } from './lib/config/filterCommands'
+import type { FilterSettings, FilterFeatures, AdvertCache } from './lib/config/filterCommands'
 import type { RegionSettings } from './lib/config/regionCommands'
 import type { MqttSettings } from './lib/config/mqttCommands'
 import type { HardwareSettings } from './lib/config/hardwareCommands'
+import type { BatteryGateSettings } from './lib/config/batteryGateCommands'
+import type { MeshClockSettings } from './lib/config/meshClockCommands'
+import type { PowerSettings } from './lib/config/powerCommands'
+import type { Radio2Settings } from './lib/config/radio2Commands'
+import type { FleetStatus } from './lib/config/fleetCommands'
 
 export interface ChannelMeta {
   channel: string
@@ -201,6 +206,26 @@ export interface SerialDeviceInfo {
   // snapshot the save diff is computed against.
   hardware?: HardwareSettings
   hardwareDevice?: HardwareSettings
+  // DMC repeater battery gate (`bat.gate`), read on connect and only set when the
+  // firmware answers `get bat.gate` with on/off. batGate is the editable copy;
+  // batGateDevice is the snapshot the save diff is computed against.
+  batGate?: BatteryGateSettings
+  batGateDevice?: BatteryGateSettings
+  // The advert window's cache fill (`cache N/M` of `filter advert`), when the filter has it.
+  filterAdvertCache?: AdvertCache | null
+  // DMC repeater mesh clock sync (`clock mesh`), only set when the firmware answers
+  // with a status line. meshClockDevice is the snapshot the save diff is computed against.
+  meshClock?: MeshClockSettings
+  meshClockDevice?: MeshClockSettings
+  // radio.rxps (SX126x) and cpu.freq (ESP32); only set when the node supports one of them.
+  power?: PowerSettings
+  powerDevice?: PowerSettings
+  // DMC repeater second preset (`radio2`), only set when the firmware answers with its settings.
+  radio2?: Radio2Settings
+  radio2Device?: Radio2Settings
+  // DMC repeater fleet enrolment status, only set when the firmware answers `fleet status`.
+  // Enrolment is sent directly by its panel, not diffed on save.
+  fleet?: FleetStatus
 }
 
 export interface RadioPreset {
