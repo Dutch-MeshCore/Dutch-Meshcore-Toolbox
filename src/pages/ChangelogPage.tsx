@@ -65,6 +65,19 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
         ],
       },
       {
+        version: 'v1.19.0',
+        date: '2026-12-04',
+        title: 'All DMC branches',
+        items: [
+          <>Stable release on upstream MeshCore <strong>v1.19.0</strong>: Repeater, PacketLog Repeater, MQTT Repeater, MQTT Room Server and Companion Filter. Companion Observer v1.19.0 is a pre-release. In the Flasher they show as <strong>1.19.0 (stable)</strong>.</>,
+          <>Boards: Repeater and PacketLog 103 each, MQTT Repeater and MQTT Room Server 35 each, Companion Filter 115, Companion Observer 5.</>,
+          <>It contains the dev changes of 1 to 3 December: upstream v1.19.0 (read-only password, the companion's GPS and display commands, Heltec MeshPocket V2), the packet filter matching blocked channels by key with its fixes, and the <strong>nRF52 hardware watchdog</strong> that the 3 December dev builds missed. The MQTT builds also have the observer changes of 1 and 3 December: the pull OTA address check, <code>radio.watchdog</code> on room servers, the <code>timezone.offset</code> fix and the catch-up with agessaman observer-firmware.</>,
+          <>Not in this release: the dev features of 4 December (mesh clock sync, the packet filter additions, receive power save, second preset, fleet jobs, battery gate). They stay on the dev channel for now.</>,
+          <>Companion Filter: the receive filter is off until <code>filter on</code>. Coming from Meshcomod, flash the App update rather than the Full flash, so the settings are kept.</>,
+          <>Releases: <Doc href="https://github.com/Dutch-MeshCore/MeshCore/releases/tag/dmc-repeater-v1.19.0">Repeater</Doc> · <Doc href="https://github.com/Dutch-MeshCore/MeshCore/releases/tag/dmc-repeater-packetlog-v1.19.0">PacketLog</Doc> · <Doc href="https://github.com/Dutch-MeshCore/MeshCore/releases/tag/dmc-repeater-mqtt-v1.19.0">Repeater MQTT</Doc> · <Doc href="https://github.com/Dutch-MeshCore/MeshCore/releases/tag/dmc-room-server-mqtt-v1.19.0">Room Server MQTT</Doc> · <Doc href="https://github.com/Dutch-MeshCore/MeshCore/releases/tag/dmc-companion-v1.19.0">Companion Filter</Doc> · <Doc href="https://github.com/Dutch-MeshCore/MeshCore/releases/tag/dmc-companion-observer-v1.19.0">Companion Observer</Doc>.</>,
+        ],
+      },
+      {
         version: 'v1.19.0.1 · dev',
         date: '2026-12-03',
         title: 'All DMC branches',
@@ -515,6 +528,19 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
         ],
       },
       {
+        version: 'v1.19.0',
+        date: '2026-12-04',
+        title: 'Alle DMC-branches',
+        items: [
+          <>Stabiele release op upstream MeshCore <strong>v1.19.0</strong>: Repeater, PacketLog-repeater, MQTT-repeater, MQTT-room-server en companion-filter. Companion Observer v1.19.0 is een pre-release. In de Flasher staan ze als <strong>1.19.0 (stabiel)</strong>.</>,
+          <>Boards: Repeater en PacketLog elk 103, MQTT-repeater en MQTT-room-server elk 35, companion-filter 115, Companion Observer 5.</>,
+          <>De dev-wijzigingen van 1 tot en met 3 december zitten erin: upstream v1.19.0 (alleen-lezen-wachtwoord, de GPS- en schermcommando's van de companion, Heltec MeshPocket V2), het pakketfilter dat geblokkeerde kanalen aan hun sleutel herkent met de bijbehorende fixes, en de <strong>hardware-watchdog voor nRF52</strong> die de dev-builds van 3 december nog misten. De MQTT-builds hebben daarnaast de observer-wijzigingen van 1 en 3 december: de adrescontrole bij pull-OTA, <code>radio.watchdog</code> op room-servers, de fix voor <code>timezone.offset</code> en de inhaalslag met agessaman observer-firmware.</>,
+          <>Niet in deze release: de dev-functies van 4 december (mesh-kloksync, de uitbreidingen van het pakketfilter, stroombesparing bij ontvangen, tweede preset, fleet-jobs, batterijpoort). Die blijven voorlopig in het dev-kanaal.</>,
+          <>Companion-filter: het ontvangstfilter staat uit tot <code>filter on</code>. Kom je van Meshcomod, flash dan de App update in plaats van de Full flash, zodat de instellingen blijven staan.</>,
+          <>Releases: <Doc href="https://github.com/Dutch-MeshCore/MeshCore/releases/tag/dmc-repeater-v1.19.0">Repeater</Doc> · <Doc href="https://github.com/Dutch-MeshCore/MeshCore/releases/tag/dmc-repeater-packetlog-v1.19.0">PacketLog</Doc> · <Doc href="https://github.com/Dutch-MeshCore/MeshCore/releases/tag/dmc-repeater-mqtt-v1.19.0">Repeater MQTT</Doc> · <Doc href="https://github.com/Dutch-MeshCore/MeshCore/releases/tag/dmc-room-server-mqtt-v1.19.0">Room Server MQTT</Doc> · <Doc href="https://github.com/Dutch-MeshCore/MeshCore/releases/tag/dmc-companion-v1.19.0">Companion Filter</Doc> · <Doc href="https://github.com/Dutch-MeshCore/MeshCore/releases/tag/dmc-companion-observer-v1.19.0">Companion Observer</Doc>.</>,
+        ],
+      },
+      {
         version: 'v1.19.0.1 · dev',
         date: '2026-12-03',
         title: 'Alle DMC-branches',
@@ -962,6 +988,19 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
           <>SNMP: die Batteriesperre unter <code>.11.1</code>-<code>.11.7</code> (nur Repeater).</>,
           <>Observer-Builds lehnen <code>cpu.freq 80</code> ab: WLAN, TLS und die Web-Konfiguration brauchen 160 MHz oder mehr. Sobald ein NTP-Server geantwortet hat, zieht sich der Mesh-Uhrsync zurück (<code>standby (NTP)</code>).</>,
           <>Noch nicht auf Hardware getestet.</>,
+        ],
+      },
+      {
+        version: 'v1.19.0',
+        date: '2026-12-04',
+        title: 'Alle DMC-Branches',
+        items: [
+          <>Stabiles Release auf Upstream-MeshCore <strong>v1.19.0</strong>: Repeater, PacketLog-Repeater, MQTT-Repeater, MQTT-Room-Server und Companion-Filter. Companion Observer v1.19.0 ist ein Pre-Release. Im Flasher erscheinen sie als <strong>1.19.0 (stabil)</strong>.</>,
+          <>Boards: Repeater und PacketLog je 103, MQTT-Repeater und MQTT-Room-Server je 35, Companion-Filter 115, Companion Observer 5.</>,
+          <>Enthalten sind die Dev-Änderungen vom 1. bis 3. Dezember: Upstream v1.19.0 (Nur-Lese-Passwort, die GPS- und Anzeigebefehle des Companions, Heltec MeshPocket V2), der Paketfilter, der blockierte Kanäle am Schlüssel erkennt, samt seinen Korrekturen, und der <strong>Hardware-Watchdog für nRF52</strong>, der den Dev-Builds vom 3. Dezember noch fehlte. Die MQTT-Builds haben dazu die Observer-Änderungen vom 1. und 3. Dezember: die Adressprüfung beim Pull-OTA, <code>radio.watchdog</code> auf Room-Servern, die Korrektur von <code>timezone.offset</code> und den Abgleich mit agessaman observer-firmware.</>,
+          <>Nicht in diesem Release: die Dev-Funktionen vom 4. Dezember (Mesh-Uhrsync, die Erweiterungen des Paketfilters, Stromsparen beim Empfang, zweites Preset, Fleet-Jobs, Batteriesperre). Sie bleiben vorerst im Dev-Kanal.</>,
+          <>Companion-Filter: der Empfangsfilter ist aus, bis <code>filter on</code> gesetzt ist. Wer von Meshcomod kommt, flasht das App update statt des Full flash, damit die Einstellungen erhalten bleiben.</>,
+          <>Releases: <Doc href="https://github.com/Dutch-MeshCore/MeshCore/releases/tag/dmc-repeater-v1.19.0">Repeater</Doc> · <Doc href="https://github.com/Dutch-MeshCore/MeshCore/releases/tag/dmc-repeater-packetlog-v1.19.0">PacketLog</Doc> · <Doc href="https://github.com/Dutch-MeshCore/MeshCore/releases/tag/dmc-repeater-mqtt-v1.19.0">Repeater MQTT</Doc> · <Doc href="https://github.com/Dutch-MeshCore/MeshCore/releases/tag/dmc-room-server-mqtt-v1.19.0">Room Server MQTT</Doc> · <Doc href="https://github.com/Dutch-MeshCore/MeshCore/releases/tag/dmc-companion-v1.19.0">Companion Filter</Doc> · <Doc href="https://github.com/Dutch-MeshCore/MeshCore/releases/tag/dmc-companion-observer-v1.19.0">Companion Observer</Doc>.</>,
         ],
       },
       {
