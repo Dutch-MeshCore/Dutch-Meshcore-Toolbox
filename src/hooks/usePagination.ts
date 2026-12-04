@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react'
+import { useState } from 'react'
 
 const LS_KEY = 'meshcore-page-size'
 const PAGE_SIZE_OPTIONS = [25, 50, 100, 250, 0] // 0 = All
@@ -12,14 +12,14 @@ export function usePagination<T>(items: T[]) {
   })
   const [page, setPage] = useState(1)
 
-  // Reset to page 1 whenever the items array identity changes (filter applied)
-  const prevItems = useRef(items)
-  useEffect(() => {
-    if (prevItems.current !== items) {
-      setPage(1)
-      prevItems.current = items
-    }
-  })
+  // Reset to page 1 whenever the items array identity changes (filter applied). This happens during render,
+  // not in an effect: an effect runs after the new list has been drawn on the old page, and when it runs
+  // late it undoes a page click made in between (seen as a flaky pagination test).
+  const [prevItems, setPrevItems] = useState(items)
+  if (prevItems !== items) {
+    setPrevItems(items)
+    setPage(1)
+  }
 
   const setPageSize = (size: number) => {
     setPageSizeRaw(size)
