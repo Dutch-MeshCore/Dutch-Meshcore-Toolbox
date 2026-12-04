@@ -8,6 +8,7 @@ import MqttCliPage from './pages/MqttCliPage'
 import FilterCliPage from './pages/FilterCliPage'
 import FilterGuidePage from './pages/FilterGuidePage'
 import KeygenPage from './pages/KeygenPage'
+import FleetJobsPage from './pages/FleetJobsPage'
 import MctoMqttPage from './pages/MctoMqttPage'
 import ConnectedProjectsPage from './pages/ConnectedProjectsPage'
 import FlasherPage from './pages/FlasherPage'
@@ -31,6 +32,7 @@ export function AppRoutes() {
         <Route path="/connected-projects" element={<ConnectedProjectsPage />} />
         <Route path="/connected-brokers" element={<Navigate to="/connected-projects" replace />} />
         <Route path="/keygen" element={<KeygenPage />} />
+        <Route path="/fleet-jobs" element={<FleetJobsPage />} />
         <Route path="/flasher" element={<FlasherPage />} />
         <Route path="/usb-config" element={<UsbConfigPage />} />
         <Route path="/changelog" element={<ChangelogPage />} />

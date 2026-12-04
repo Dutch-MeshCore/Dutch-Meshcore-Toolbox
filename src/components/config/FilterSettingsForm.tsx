@@ -4,7 +4,9 @@ import {
   PAYLOAD_TYPES, cloneFilterSettings, isValidChannelName, isValidPathPrefix, ALL_FILTER_FEATURES,
   FILTER_CHANNEL_MAX, FILTER_PATH_MAX, FILTER_RULE_MAX, FILTER_WATCH_MAX,
   FILTER_SENDER_LEN, FILTER_TEXT_LEN, FILTER_ADVERT_MAX_HOURS, FILTER_AGE_MAX_MINS,
-  type FilterSettings, type FilterFeatures, type FilterRule,
+  FILTER_ALLOW_MAX, FILTER_SNR_MIN, FILTER_SNR_MAX,
+  isValidWatchKey, isValidPrivateWatchName, isValidAllowSender, isValidAllowChannel, isPrivateWatch, normalizeSnr,
+  type FilterSettings, type FilterFeatures, type FilterRule, type AdvertCache,
 } from '../../lib/config/filterCommands'
 import { useLang } from '../../hooks/useLang'
 
@@ -13,6 +15,8 @@ interface Props {
   onChange: (next: FilterSettings) => void
   /** Features the connected firmware supports; omit for the generator (all features). */
   features?: FilterFeatures
+  /** The advert window's cache fill as the node reported it. */
+  advertCache?: AdvertCache | null
 }
 
 const copy = defineCopy('filterSettings', {
@@ -56,6 +60,20 @@ const copy = defineCopy('filterSettings', {
     cMalformed: 'Drop malformed group text (bad timestamp, empty, invalid UTF-8) on every channel',
     cAgeHint: 'Needs a set clock on the companion (the app usually sets it); inactive until then.',
     cRulesHint: 'Rules are checked top to bottom; the first rule that decides hides the message.',
+    snr: 'Min SNR to relay a flood (dB, -30 to 20, empty = off)',
+    snrHint: 'Quarter-dB steps. A repeater at the edge of the mesh may be the only one that hears a weak node: try it in dry-run first.',
+    advertCache: 'Cache: {n} of {m} origins this window',
+    privateTitle: 'Private channel (by key)',
+    privateName: 'Name',
+    privateKey: 'Key (32 or 64 hex)',
+    privateAdd: 'Add private channel',
+    privateHint: 'The key goes to the node on Save and is never shown again. It is stored on the node like a companion stores its channel keys; it is not in a backup or a shared file.',
+    privateMark: 'key',
+    allows: 'Allow exceptions',
+    allowSender: 'Sender pattern',
+    allowChannel: 'Channel (empty = any)',
+    allowHint: 'An exception lets a sender past every sender and text rule, on one channel or all. Rate limits, the age limit and channel blocking still apply.',
+    patternHint: 'Patterns: [a-z] or [^0-9] one character from a set, x{2,4} a count, .{0,6} any characters, a|b either, $ at the end of a text rule, \\c the character c literally.',
   },
   nl: {
     enable: 'Pakketfilter inschakelen',
@@ -97,6 +115,20 @@ const copy = defineCopy('filterSettings', {
     cMalformed: 'Onjuiste groepstekst (foute tijdstempel, leeg, ongeldige UTF-8) op elk kanaal laten vallen',
     cAgeHint: 'Werkt pas als de klok van de companion is ingesteld (meestal door de app).',
     cRulesHint: 'Regels worden van boven naar beneden gecontroleerd; de eerste regel die beslist, verbergt het bericht.',
+    snr: 'Min. SNR om een flood door te sturen (dB, -30 tot 20, leeg = uit)',
+    snrHint: 'In stappen van een kwart dB. Een repeater aan de rand van de mesh is soms de enige die een zwakke node hoort: probeer het eerst in dry-run.',
+    advertCache: 'Cache: {n} van {m} afzenders dit venster',
+    privateTitle: 'Privékanaal (met sleutel)',
+    privateName: 'Naam',
+    privateKey: 'Sleutel (32 of 64 hex)',
+    privateAdd: 'Privékanaal toevoegen',
+    privateHint: 'De sleutel gaat bij Opslaan naar de node en wordt nooit meer getoond. De node bewaart hem zoals een companion zijn kanaalsleutels; hij zit niet in een back-up of gedeeld bestand.',
+    privateMark: 'sleutel',
+    allows: 'Uitzonderingen',
+    allowSender: 'Afzenderpatroon',
+    allowChannel: 'Kanaal (leeg = alle)',
+    allowHint: 'Een uitzondering laat een afzender langs alle afzender- en tekstregels, op één kanaal of alle. Snelheidslimieten, de leeftijdsgrens en kanaalblokkades gelden nog wel.',
+    patternHint: 'Patronen: [a-z] of [^0-9] één teken uit een set, x{2,4} een aantal, .{0,6} willekeurige tekens, a|b het een of het ander, $ aan het eind van een tekstregel, \\c het teken c letterlijk.',
   },
   de: {
     enable: 'Paketfilter aktivieren',
@@ -138,6 +170,20 @@ const copy = defineCopy('filterSettings', {
     cMalformed: 'Fehlerhaften Gruppentext (falscher Zeitstempel, leer, ungültiges UTF-8) auf jedem Kanal verwerfen',
     cAgeHint: 'Wirkt erst, wenn die Uhr des Companions gestellt ist (meist durch die App).',
     cRulesHint: 'Regeln werden von oben nach unten geprüft; die erste Regel, die entscheidet, blendet die Nachricht aus.',
+    snr: 'Min. SNR zum Weiterleiten eines Floods (dB, -30 bis 20, leer = aus)',
+    snrHint: 'In Viertel-dB-Schritten. Ein Repeater am Rand des Mesh ist manchmal der einzige, der einen schwachen Node hört: erst im Dry-Run testen.',
+    advertCache: 'Cache: {n} von {m} Absendern in diesem Fenster',
+    privateTitle: 'Privater Kanal (per Schlüssel)',
+    privateName: 'Name',
+    privateKey: 'Schlüssel (32 oder 64 Hex)',
+    privateAdd: 'Privaten Kanal hinzufügen',
+    privateHint: 'Der Schlüssel geht beim Speichern an den Node und wird nie wieder angezeigt. Der Node speichert ihn wie ein Companion seine Kanalschlüssel; er ist nicht im Backup oder in einer geteilten Datei.',
+    privateMark: 'Schlüssel',
+    allows: 'Ausnahmen',
+    allowSender: 'Absendermuster',
+    allowChannel: 'Kanal (leer = alle)',
+    allowHint: 'Eine Ausnahme lässt einen Absender an allen Absender- und Textregeln vorbei, auf einem Kanal oder allen. Ratenlimits, die Altersgrenze und Kanalsperren gelten weiter.',
+    patternHint: 'Muster: [a-z] oder [^0-9] ein Zeichen aus einer Menge, x{2,4} eine Anzahl, .{0,6} beliebige Zeichen, a|b das eine oder andere, $ am Ende einer Textregel, \\c das Zeichen c wörtlich.',
   },
 } as const)
 
@@ -150,7 +196,7 @@ function clampInt(v: string, min: number, max: number): number {
 }
 
 /** Removable chips plus an add box; `normalize` returns null to reject the input. */
-function ChipList({ label, items, max, placeholder, c, normalize, onChange, flag }: {
+function ChipList({ label, items, max, placeholder, c, normalize, onChange, flag, display = it => it }: {
   label: string
   items: string[]
   max: number
@@ -160,6 +206,8 @@ function ChipList({ label, items, max, placeholder, c, normalize, onChange, flag
   onChange: (next: string[]) => void
   /** Optional on/off switch per chip. */
   flag?: { label: string; title: string; items: string[]; toggle: (item: string) => void }
+  /** How a chip shows its item. */
+  display?: (item: string) => string
 }) {
   const [input, setInput] = useState('')
   function add() {
@@ -175,7 +223,7 @@ function ChipList({ label, items, max, placeholder, c, normalize, onChange, flag
         {items.length === 0 && <span className="field-hint">{c.none}</span>}
         {items.map(it => (
           <span key={it} className="filter-channel-chip">
-            <span>{it}</span>
+            <span>{display(it)}</span>
             {flag && (
               <button
                 type="button" className="chip-flag" title={flag.title}
@@ -278,7 +326,86 @@ function RuleTable({ label, rules, maxLen, placeholder, c, onChange }: {
   )
 }
 
-export default function FilterSettingsForm({ value, onChange, features = ALL_FILTER_FEATURES }: Props) {
+/** Private watch channel: a name and its key, added to the watch list on Save. */
+function PrivateWatchAdd({ c, disabled, onAdd }: {
+  c: Copy
+  disabled: boolean
+  onAdd: (name: string, key: string) => void
+}) {
+  const [name, setName] = useState('')
+  const [key, setKey] = useState('')
+  const ok = isValidPrivateWatchName(name.trim()) && isValidWatchKey(key.trim())
+  return (
+    <div className="field-group mt-5">
+      <label>{c.privateTitle}</label>
+      <div className="filter-channel-add">
+        <input aria-label={c.privateName} placeholder={c.privateName} value={name} onChange={e => setName(e.target.value)} />
+        <input
+          aria-label={c.privateKey} placeholder={c.privateKey} type="password" autoComplete="off" spellCheck={false}
+          value={key} onChange={e => setKey(e.target.value)}
+        />
+        <button
+          type="button" className="btn" disabled={disabled || !ok}
+          onClick={() => { onAdd(name.trim(), key.trim().toLowerCase()); setName(''); setKey('') }}
+        >
+          {c.privateAdd}
+        </button>
+      </div>
+      <span className="field-hint">{c.privateHint}</span>
+    </div>
+  )
+}
+
+/** Allow exceptions: sender pattern plus an optional channel. */
+function AllowList({ c, value, onChange }: {
+  c: Copy
+  value: FilterSettings['allows']
+  onChange: (next: FilterSettings['allows']) => void
+}) {
+  const [sender, setSender] = useState('')
+  const [channel, setChannel] = useState('')
+  const label = (a: { sender: string; channel: string }) => `${a.sender}@${a.channel || 'any'}`
+  function add() {
+    const a = { sender: sender.trim(), channel: channel.trim() }
+    if (!isValidAllowSender(a.sender) || !isValidAllowChannel(a.channel) || value.length >= FILTER_ALLOW_MAX) return
+    if (!value.some(x => label(x) === label(a))) onChange([...value, a])
+    setSender('')
+    setChannel('')
+  }
+  return (
+    <div className="field-group mt-5">
+      <label>{c.allows} ({value.length}/{FILTER_ALLOW_MAX})</label>
+      <div className="filter-channel-list">
+        {value.length === 0 && <span className="field-hint">{c.none}</span>}
+        {value.map(a => (
+          <span key={label(a)} className="filter-channel-chip">
+            <span>{label(a)}</span>
+            <button
+              type="button" className="chip-remove" aria-label={c.remove.replace('{ch}', label(a))}
+              onClick={() => onChange(value.filter(x => label(x) !== label(a)))}
+            >×</button>
+          </span>
+        ))}
+      </div>
+      <div className="filter-channel-add">
+        <input
+          aria-label={c.allowSender} placeholder={c.allowSender} maxLength={FILTER_SENDER_LEN}
+          value={sender} onChange={e => setSender(e.target.value)}
+          onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); add() } }}
+        />
+        <input
+          aria-label={c.allowChannel} placeholder={c.allowChannel}
+          value={channel} onChange={e => setChannel(e.target.value)}
+          onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); add() } }}
+        />
+        <button type="button" className="btn" onClick={add} disabled={value.length >= FILTER_ALLOW_MAX}>{c.add}</button>
+      </div>
+      <span className="field-hint">{c.allowHint}</span>
+    </div>
+  )
+}
+
+export default function FilterSettingsForm({ value, onChange, features = ALL_FILTER_FEATURES, advertCache }: Props) {
   const { lang, t } = useLang()
   const c = pickCopy(copy, lang)
   const [advancedOpen, setAdvancedOpen] = useState(false)
@@ -359,6 +486,11 @@ export default function FilterSettingsForm({ value, onChange, features = ALL_FIL
                 value={value.advertHours}
                 onChange={e => patch(s => { s.advertHours = clampInt(e.target.value, 0, FILTER_ADVERT_MAX_HOURS) })}
               />
+              {advertCache && (
+                <span className="field-hint">
+                  {c.advertCache.replace('{n}', String(advertCache.used)).replace('{m}', String(advertCache.capacity))}
+                </span>
+              )}
             </div>
           )}
           {features.age && (
@@ -373,6 +505,18 @@ export default function FilterSettingsForm({ value, onChange, features = ALL_FIL
               <span className="field-hint">{repeater ? c.ageHint : c.cAgeHint}</span>
             </div>
           )}
+        </div>
+      )}
+
+      {repeater && features.snr && (
+        <div className="field-group mt-5">
+          <label htmlFor="filter-snr">{c.snr}</label>
+          <input
+            id="filter-snr" type="number" min={FILTER_SNR_MIN} max={FILTER_SNR_MAX} step={0.25}
+            value={value.snrMin ?? ''}
+            onChange={e => patch(s => { s.snrMin = e.target.value === '' ? null : normalizeSnr(Number(e.target.value)) })}
+          />
+          <span className="field-hint">{c.snrHint}</span>
         </div>
       )}
 
@@ -494,10 +638,25 @@ export default function FilterSettingsForm({ value, onChange, features = ALL_FIL
                   label={c.watch} items={value.watch} max={FILTER_WATCH_MAX}
                   placeholder={c.watchPlaceholder} c={c}
                   normalize={v => (/^#\S+$/.test(v) && v.length < 32 ? v : null)}
-                  onChange={watch => patch(s => { s.watch = watch })}
+                  onChange={watch => patch(s => {
+                    s.watch = watch
+                    for (const k of Object.keys(s.watchKeys)) if (!watch.includes(k)) delete s.watchKeys[k]
+                  })}
+                  display={w => (isPrivateWatch(w) ? `${w} (${c.privateMark})` : w)}
+                />
+              )}
+              {repeater && features.allow && (
+                <PrivateWatchAdd
+                  c={c}
+                  disabled={value.watch.length >= FILTER_WATCH_MAX}
+                  onAdd={(name, key) => patch(s => {
+                    if (!s.watch.includes(name)) s.watch.push(name)
+                    s.watchKeys[name] = key
+                  })}
                 />
               )}
               <p className="field-hint mt-5">{repeater ? c.rulesHint : c.cRulesHint}</p>
+              {features.allow && <p className="field-hint">{c.patternHint}</p>}
               <RuleTable
                 label={c.senders} rules={value.senders} maxLen={FILTER_SENDER_LEN}
                 placeholder={c.senderPlaceholder} c={c}
@@ -508,6 +667,9 @@ export default function FilterSettingsForm({ value, onChange, features = ALL_FIL
                 placeholder={c.textPlaceholder} c={c}
                 onChange={texts => patch(s => { s.texts = texts })}
               />
+              {repeater && features.allow && (
+                <AllowList c={c} value={value.allows} onChange={allows => patch(s => { s.allows = allows })} />
+              )}
             </>
           )}
         </div>

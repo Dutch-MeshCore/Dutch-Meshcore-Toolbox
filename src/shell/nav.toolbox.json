@@ -63,7 +63,7 @@
       "groups": [
         { "title": { "nl": "Beginnen", "en": "Getting started", "de": "Einstieg" }, "items": ["guide-start"] },
         { "title": { "nl": "Je node instellen", "en": "Set up your node", "de": "Deinen Node einrichten" }, "items": ["guide-repeater", "guide-keygen", "guide-channels"] },
-        { "title": { "nl": "Verdieping", "en": "Going deeper", "de": "Vertiefung" }, "items": ["guide-filter", "guide-filter-cli", "guide-mqtt", "guide-bridge", "guide-cli"] }
+        { "title": { "nl": "Verdieping", "en": "Going deeper", "de": "Vertiefung" }, "items": ["guide-filter", "guide-filter-cli", "guide-mqtt", "guide-bridge", "guide-fleet", "guide-cli"] }
       ],
       "card": {
         "eyebrow": { "nl": "Kennisbank", "en": "Knowledge base", "de": "Wissensbasis" },
@@ -112,6 +112,11 @@
           "id": "guide-bridge", "icon": "file", "page": "mcmqtt-toml", "href": "#/mcmqtt-toml",
           "label": { "nl": "Bridge-config", "en": "Bridge config", "de": "Bridge-Konfiguration" },
           "sub": { "nl": "MCtoMQTT op je computer", "en": "MCtoMQTT on your computer", "de": "MCtoMQTT auf deinem Computer" }
+        },
+        {
+          "id": "guide-fleet", "icon": "key", "page": "fleet-jobs", "href": "#/fleet-jobs",
+          "label": { "nl": "Fleet-jobs", "en": "Fleet jobs", "de": "Fleet-Jobs" },
+          "sub": { "nl": "Ondertekende jobs voor je repeaters", "en": "Signed jobs for your repeaters", "de": "Signierte Jobs für deine Repeater" }
         },
         {
           "id": "guide-cli", "icon": "book", "page": "cli-wiki", "href": "#/cli-wiki",
@@ -200,7 +205,7 @@
     },
     {
       "title": { "nl": "Handleidingen", "en": "Guides", "de": "Anleitungen" },
-      "items": ["guide-start", "guide-repeater", "guide-keygen", "guide-channels", "guide-filter", "guide-filter-cli", "guide-mqtt", "guide-bridge", "guide-cli"]
+      "items": ["guide-start", "guide-repeater", "guide-keygen", "guide-channels", "guide-filter", "guide-filter-cli", "guide-mqtt", "guide-bridge", "guide-fleet", "guide-cli"]
     },
     {
       "title": { "nl": "Community", "en": "Community", "de": "Community" },

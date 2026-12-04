@@ -44,6 +44,31 @@ import {
   sanitizeImportedBatteryGate,
   type BatteryGateSettings,
 } from '../lib/config/batteryGateCommands'
+import {
+  parseMeshClockStatus,
+  meshClockSettingsFromStatus,
+  cloneMeshClockSettings,
+  buildMeshClockCommands,
+  sanitizeImportedMeshClock,
+  type MeshClockSettings,
+} from '../lib/config/meshClockCommands'
+import {
+  assemblePowerSettings,
+  hasAnyPower,
+  clonePowerSettings,
+  buildPowerCommands,
+  sanitizeImportedPower,
+  type PowerSettings,
+} from '../lib/config/powerCommands'
+import {
+  isRadio2SupportedReply,
+  parseRadio2,
+  cloneRadio2Settings,
+  buildRadio2Commands,
+  sanitizeImportedRadio2,
+  type Radio2Settings,
+} from '../lib/config/radio2Commands'
+import { parseFleetStatus, type FleetStatus } from '../lib/config/fleetCommands'
 import { COMPANION_VARS, isCompanionConsole } from '../lib/config/companionConfig'
 
 export function useSerialDevice() {
@@ -156,6 +181,7 @@ export function useSerialDevice() {
     let filter: FilterSettings | undefined
     let filterDevice: FilterSettings | undefined
     let filterFeatures: FilterFeatures | undefined
+    let filterAdvertCache: SerialDeviceInfo['filterAdvertCache']
     try {
       const read = await readFilterFromDevice(async cmd => {
         if (cmd !== 'filter') setBusy(tr('busy_reading_filter'))
@@ -165,6 +191,7 @@ export function useSerialDevice() {
         filter = read.settings
         filterDevice = cloneFilterSettings(read.settings)
         filterFeatures = read.features
+        filterAdvertCache = read.advertCache
       }
     } catch { /* filter is optional; ignore if unsupported or unresponsive */ }
 
@@ -241,9 +268,36 @@ export function useSerialDevice() {
       } catch { /* optional */ }
     }
 
+    // DMC repeater features from 4 December 2026, each detected by its own reply so
+    // older firmware (which answers with an unknown-command marker) hides the panel.
+    let meshClock: MeshClockSettings | undefined
+    let power: PowerSettings | undefined
+    let radio2: Radio2Settings | undefined
+    let fleet: FleetStatus | undefined
+    if (!companion) {
+      try {
+        const st = parseMeshClockStatus(await cli.sendCommand('clock mesh'))
+        if (st) meshClock = meshClockSettingsFromStatus(st)
+      } catch { /* optional */ }
+      try {
+        const p = assemblePowerSettings({
+          rxps: await cli.sendCommand('get radio.rxps'),
+          cpuFreq: await cli.sendCommand('get cpu.freq'),
+        })
+        if (hasAnyPower(p)) power = p
+      } catch { /* optional */ }
+      try {
+        const r = await cli.sendCommand('radio2')
+        if (isRadio2SupportedReply(r)) radio2 = parseRadio2(r)
+      } catch { /* optional */ }
+      try {
+        fleet = parseFleetStatus(await cli.sendCommand('fleet status')) ?? undefined
+      } catch { /* optional */ }
+    }
+
     setDevice(prev => ({
       version: vers, clock, role, pubKey, prvKey, password: '', vars, varsDevice, companion,
-      filter, filterDevice, filterFeatures, mqttCapable,
+      filter, filterDevice, filterFeatures, filterAdvertCache, mqttCapable,
       region, regionDevice, dcGateSupported,
       // Preserve already-loaded MQTT settings across re-reads (e.g. after save) and
       // resync the base snapshot to the current values so the diff stays clean.
@@ -251,6 +305,10 @@ export function useSerialDevice() {
       mqttDevice: prev?.mqtt ? cloneMqttSettings(prev.mqtt) : undefined,
       hardware, hardwareDevice,
       batGate, batGateDevice,
+      meshClock, meshClockDevice: meshClock ? cloneMeshClockSettings(meshClock) : undefined,
+      power, powerDevice: power ? clonePowerSettings(power) : undefined,
+      radio2, radio2Device: radio2 ? cloneRadio2Settings(radio2) : undefined,
+      fleet,
     }))
     setBusy('')
   }
@@ -281,6 +339,7 @@ export function useSerialDevice() {
       const filter = read.settings
       setDevice(d => (d ? {
         ...d, filter, filterDevice: cloneFilterSettings(filter), filterFeatures: read.features,
+        filterAdvertCache: read.advertCache,
       } : d))
     } finally {
       setBusy('')
@@ -389,6 +448,18 @@ export function useSerialDevice() {
         }
       }
 
+      if (device.meshClock && device.meshClockDevice) {
+        for (const cmd of buildMeshClockCommands(device.meshClock, device.meshClockDevice)) await cli.sendCommand(cmd)
+      }
+
+      if (device.power && device.powerDevice) {
+        for (const cmd of buildPowerCommands(device.power, device.powerDevice)) await cli.sendCommand(cmd)
+      }
+
+      if (device.radio2 && device.radio2Device) {
+        for (const cmd of buildRadio2Commands(device.radio2, device.radio2Device)) await cli.sendCommand(cmd)
+      }
+
       if (device.mqtt && device.mqttDevice) {
         const { cmds, needsReboot: rb } = buildMqttCommands(device.mqtt, device.mqttDevice)
         for (const cmd of cmds) await cli.sendCommand(cmd)
@@ -452,6 +523,9 @@ export function useSerialDevice() {
       mqtt?: MqttSettings
       hardware?: HardwareSettings
       batGate?: BatteryGateSettings
+      meshClock?: MeshClockSettings
+      power?: PowerSettings
+      radio2?: Radio2Settings
     } = {
       vars: plainVars,
     }
@@ -467,6 +541,12 @@ export function useSerialDevice() {
 
     // DMC repeater battery gate - only present on firmware that has it.
     if (device.batGateDevice) out.batGate = device.batGateDevice
+
+    // DMC mesh clock, power and second preset - only on firmware that has them. Fleet
+    // enrolment is not backed up: the node never shows its channel secret or keys.
+    if (device.meshClockDevice) out.meshClock = device.meshClockDevice
+    if (device.powerDevice) out.power = device.powerDevice
+    if (device.radio2Device) out.radio2 = device.radio2Device
 
     // DMC MQTT observer settings - read fresh so the backup is complete even if the
     // panel was never opened. Only on MQTT-capable firmware. Secrets (broker
@@ -552,6 +632,17 @@ export function useSerialDevice() {
     // pair the firmware would refuse keeps the device's current thresholds.
     if (data.batGate && device.batGate && device.batGateDevice) {
       patch.batGate = sanitizeImportedBatteryGate(data.batGate, device.batGateDevice)
+    }
+
+    // DMC mesh clock, power and second preset - restore only what the node has.
+    if (data.meshClock && device.meshClock && device.meshClockDevice) {
+      patch.meshClock = sanitizeImportedMeshClock(data.meshClock, device.meshClockDevice)
+    }
+    if (data.power && device.power && device.powerDevice) {
+      patch.power = sanitizeImportedPower(data.power, device.powerDevice)
+    }
+    if (data.radio2 && device.radio2 && device.radio2Device) {
+      patch.radio2 = sanitizeImportedRadio2(data.radio2, device.radio2Device)
     }
 
     setDevice(d => d ? { ...d, ...patch } : d)

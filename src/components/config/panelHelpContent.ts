@@ -3,11 +3,13 @@ import { defineCopy } from '../../locales'
 
 export type PanelHelpId =
   | 'location' | 'access' | 'room' | 'radio' | 'advert' | 'owner'
-  | 'advanced' | 'filter' | 'region' | 'regionGating' | 'batteryGate' | 'mqtt' | 'hardware'
+  | 'advanced' | 'filter' | 'region' | 'regionGating' | 'batteryGate'
+  | 'meshClock' | 'power' | 'radio2' | 'fleet' | 'mqtt' | 'hardware'
 
 export const PANEL_HELP_IDS: readonly PanelHelpId[] = [
   'location', 'access', 'room', 'radio', 'advert', 'owner',
-  'advanced', 'filter', 'region', 'regionGating', 'batteryGate', 'mqtt', 'hardware',
+  'advanced', 'filter', 'region', 'regionGating', 'batteryGate',
+  'meshClock', 'power', 'radio2', 'fleet', 'mqtt', 'hardware',
 ]
 
 export interface HelpField {
@@ -399,6 +401,153 @@ export const PANEL_HELP: Record<PanelHelpId, Record<BaseLang, HelpContent>> = {
         { label: 'Abschalten (mV)', body: 'Unter dieser Spannung stoppt das Weiterleiten. Mindestens 2000 und niedriger als Fortsetzen. Standard 3400.' },
         { label: 'Fortsetzen (mV)', body: 'Auf oder über dieser Spannung wird wieder weitergeleitet. Höher als Abschalten und höchstens 30000. Standard 3600. Die Toolbox sendet die beiden Werte in der richtigen Reihenfolge, damit die Firmware nie ein ungültiges Paar sieht.' },
         { label: 'Live-Status', body: 'Zeigt, ob der Repeater weiterleitet oder gesperrt ist, die letzte Batteriespannung, wie lange er schon in diesem Zustand ist, wie oft er gesperrt hat und wie viele Pakete er zurückgehalten hat. Keine Batteriemessung heißt, dass das Board seine Batterie nicht messen kann: dann sperrt es nie.' },
+      ],
+    },
+  },
+
+  meshClock: {
+    nl: {
+      title: 'Mesh-klok',
+      intro: 'DMC-repeaterfirmware met mesh-kloksync (clock mesh). Een repeater zonder GPS, NTP of klok met batterij zet zijn klok gelijk met de tijdstempels in ondertekende adverts die hij hoort. Standaard uit. Een klok die al goed stond, door een beheerder of door GPS is gezet, wordt nooit overschreven: de status toont dan stand-by.',
+      fields: [
+        { label: 'Klok gelijkzetten met ondertekende adverts', body: 'Zet mesh-kloksync aan. Uit gedraagt de repeater zich precies als zonder deze functie. Zet hem uit en weer aan om opnieuw te laten kijken na een stand-by.' },
+        { label: 'Quorum', body: 'Hoeveel verschillende nodes het eens moeten zijn (3-16, standaard 5). Ze moeten ook meer dan de helft van alle metingen zijn. Een quorum van 5 wordt op een gewone mesh binnen een paar uur gehaald.' },
+        { label: 'Venster', body: 'Hoe ver (in seconden) de tijden rond de mediaan mogen liggen om als eens te tellen (10-3600, standaard 300).' },
+        { label: 'Verlooptijd meting', body: 'Na zoveel minuten valt een meting uit de verzameling (10-1440, standaard 360).' },
+        { label: 'Live status', body: 'Toont of de node wacht of al is gelijkgezet, hoeveel bronnen er zijn, de laatste sync met zijn stap en de klok van de node. De node meldt quorum, venster en verlooptijd alleen terwijl sync loopt.' },
+      ],
+    },
+    en: {
+      title: 'Mesh clock',
+      intro: 'DMC repeater firmware with mesh clock sync (clock mesh). A repeater without GPS, NTP or a battery-backed clock sets its clock from the timestamps in the signed adverts it hears. Off by default. A clock that was already set, set by an admin or set by GPS is never overridden: the status then shows standby.',
+      fields: [
+        { label: 'Set the clock from signed adverts', body: 'Turns mesh clock sync on. When off, the repeater behaves exactly as without this feature. Turn it off and on again to have it look again after a standby.' },
+        { label: 'Quorum', body: 'How many distinct nodes must agree (3-16, default 5). They must also be more than half of all samples. A quorum of 5 is reached within a few hours on a typical mesh.' },
+        { label: 'Window', body: 'How far (in seconds) the times may lie around the median to count as agreeing (10-3600, default 300).' },
+        { label: 'Sample timeout', body: 'After this many minutes a sample drops out of the batch (10-1440, default 360).' },
+        { label: 'Live status', body: 'Shows whether the node is waiting or synced, how many sources it has, the last sync with its step and the node clock. The node only reports quorum, window and timeout while sync is running.' },
+      ],
+    },
+    de: {
+      title: 'Mesh-Uhr',
+      intro: 'DMC-Repeater-Firmware mit Mesh-Uhrsync (clock mesh). Ein Repeater ohne GPS, NTP oder gepufferte Uhr stellt seine Uhr nach den Zeitstempeln in signierten Adverts, die er hört. Standardmäßig aus. Eine Uhr, die schon gestellt war, von einem Admin oder per GPS gestellt wurde, wird nie überschrieben: der Status zeigt dann Standby.',
+      fields: [
+        { label: 'Uhr aus signierten Adverts stellen', body: 'Schaltet den Mesh-Uhrsync ein. Aus verhält sich der Repeater genau wie ohne diese Funktion. Aus- und wieder einschalten, damit er nach einem Standby erneut schaut.' },
+        { label: 'Quorum', body: 'Wie viele verschiedene Nodes übereinstimmen müssen (3-16, Standard 5). Sie müssen auch mehr als die Hälfte aller Messungen sein. Ein Quorum von 5 wird in einem üblichen Mesh in ein paar Stunden erreicht.' },
+        { label: 'Fenster', body: 'Wie weit (in Sekunden) die Zeiten um den Median liegen dürfen, um als übereinstimmend zu gelten (10-3600, Standard 300).' },
+        { label: 'Verfall einer Messung', body: 'Nach so vielen Minuten fällt eine Messung aus der Sammlung (10-1440, Standard 360).' },
+        { label: 'Live-Status', body: 'Zeigt, ob der Node wartet oder gestellt ist, wie viele Quellen er hat, den letzten Sync mit seinem Schritt und die Uhr des Nodes. Quorum, Fenster und Verfall meldet der Node nur, solange der Sync läuft.' },
+      ],
+    },
+  },
+
+  power: {
+    nl: {
+      title: 'Stroom (ontvangen en CPU)',
+      intro: 'Stroombesparing voor DMC-firmware. Elke instelling verschijnt alleen als de node hem ondersteunt, en werkt direct.',
+      fields: [
+        { label: 'Stroombesparing bij ontvangen (radio.rxps)', body: 'De radio slaapt tussen korte luistervensters, berekend uit SF, bandbreedte en preamble zodat een preamble altijd wordt opgevangen. Alleen SX1262, SX1268 en LLCC68. Uit, of 1 (meeste marge) tot 3 (meeste besparing). Vanaf SF9 is er weinig of geen ruimte om te slapen.' },
+        { label: 'Ontvangst-dutycycle lezen', body: 'Toont hoeveel procent van de tijd de radio luistert en hoe lang hij luistert en slaapt, of dat het niveau inactief is omdat de preamble te kort is.' },
+        { label: 'CPU-klok (cpu.freq)', body: 'Alleen ESP32: standaard van de firmware, 80, 160 of 240 MHz (240 niet op ESP32-C3, C6 en H2). Een lagere klok bespaart stroom. Wordt direct en bij elke start toegepast.' },
+      ],
+    },
+    en: {
+      title: 'Power (receive and CPU)',
+      intro: 'Power saving for DMC firmware. Each setting only appears when the node supports it, and applies right away.',
+      fields: [
+        { label: 'Receive power save (radio.rxps)', body: 'The radio sleeps between short listen windows, computed from SF, bandwidth and preamble so a preamble is always caught. SX1262, SX1268 and LLCC68 only. Off, or 1 (most margin) to 3 (most saving). At SF9 and above there is little or no room to sleep.' },
+        { label: 'Read receive duty cycle', body: 'Shows the share of time the radio listens and how long it listens and sleeps, or that the level is inactive because the preamble is too short.' },
+        { label: 'CPU clock (cpu.freq)', body: 'ESP32 only: firmware default, 80, 160 or 240 MHz (240 not on ESP32-C3, C6 and H2). A lower clock saves power. Applies right away and at every boot.' },
+      ],
+    },
+    de: {
+      title: 'Strom (Empfang und CPU)',
+      intro: 'Stromsparen für DMC-Firmware. Jede Einstellung erscheint nur, wenn der Node sie unterstützt, und gilt sofort.',
+      fields: [
+        { label: 'Stromsparen beim Empfang (radio.rxps)', body: 'Das Funkmodul schläft zwischen kurzen Hörfenstern, berechnet aus SF, Bandbreite und Präambel, damit eine Präambel immer erkannt wird. Nur SX1262, SX1268 und LLCC68. Aus, oder 1 (meiste Reserve) bis 3 (meiste Ersparnis). Ab SF9 bleibt wenig oder kein Raum zum Schlafen.' },
+        { label: 'Empfangs-Duty-Cycle lesen', body: 'Zeigt, welchen Anteil der Zeit das Funkmodul hört und wie lange es hört und schläft, oder dass die Stufe inaktiv ist, weil die Präambel zu kurz ist.' },
+        { label: 'CPU-Takt (cpu.freq)', body: 'Nur ESP32: Standard der Firmware, 80, 160 oder 240 MHz (240 nicht auf ESP32-C3, C6 und H2). Ein niedrigerer Takt spart Strom. Gilt sofort und bei jedem Start.' },
+      ],
+    },
+  },
+
+  radio2: {
+    nl: {
+      title: 'Tweede preset (radio2)',
+      intro: 'DMC-repeaterfirmware met radio2: een repeater met één LoRa-chip bezoekt in korte, geplande vensters een tweede preset om daar te luisteren en, naar keuze, adverts en groepskanalen tussen de twee netwerken door te geven (bijvoorbeeld aan een landsgrens). De gewone preset blijft thuis. Standaard uit. DM\'s, ACK\'s, padantwoorden en traces gaan nooit over.',
+      fields: [
+        { label: 'Tweede preset bezoeken', body: 'Zet radio2 aan. Kan pas als de tweede preset is ingesteld. Tijdens een venster hoort de repeater zijn thuispreset niet (5% van de tijd met de standaardwaarden): niet gebruiken op een backbone-hop.' },
+        { label: 'Tweede preset', body: 'Frequentie (150-2500 MHz), bandbreedte, spreading factor (5-12) en coding rate (5-8) van het andere netwerk.' },
+        { label: 'Periode, venster, wachten', body: 'Elke periode (10-3600 s, standaard 60) gaat de radio één venster (500-60000 ms, standaard 3000, maximaal een kwart van de periode) naar de tweede preset, maar alleen als thuis stil is; hij wacht daar tot "wachten" ms op (standaard 2000) en slaat het venster anders over.' },
+        { label: 'Pakket-TTL', body: 'Hoe lang een pakket op de tweede preset mag wachten (0-7200 s, 0 = twee periodes). De node meldt de effectieve waarde.' },
+        { label: 'Zenden, oversteken, richting', body: 'Zenden uit = alleen luisteren op de tweede preset. "Wat mag oversteken" kiest geen, adverts, groepskanalen of beide; "richting" in (tweede naar thuis), uit (thuis naar tweede) of beide.' },
+        { label: 'Status en statistieken', body: 'Status toont de toestand, tijd tot het volgende venster, de wachtrij, vensters gedaan/overgeslagen/afgebroken en weggegooide pakketten; WARN betekent dat het venster korter is dan twee keer het langste pakket op de tweede preset. Statistieken tonen ontvangst, verzending en zendtijd per preset en wat er overstak.' },
+      ],
+    },
+    en: {
+      title: 'Second preset (radio2)',
+      intro: 'DMC repeater firmware with radio2: a repeater with one LoRa chip visits a second preset in short, scheduled windows to listen there and, by policy, to carry adverts and group channels between the two networks (for example at a border). The normal preset stays home. Off by default. DMs, ACKs, path returns and traces never cross.',
+      fields: [
+        { label: 'Visit the second preset', body: 'Turns radio2 on. Needs the second preset first. During a window the repeater cannot hear its home preset (5% of the time with the defaults): do not use it on a backbone hop.' },
+        { label: 'Second preset', body: 'Frequency (150-2500 MHz), bandwidth, spreading factor (5-12) and coding rate (5-8) of the other network.' },
+        { label: 'Period, window, wait', body: 'Every period (10-3600 s, default 60) the radio spends one window (500-60000 ms, default 3000, at most a quarter of the period) on the second preset, but only when home is quiet; it waits up to "wait" ms for that (default 2000) and skips the window otherwise.' },
+        { label: 'Packet TTL', body: 'How long a packet may wait for the second preset (0-7200 s, 0 = two periods). The node reports the effective value.' },
+        { label: 'Transmit, cross, direction', body: 'Transmit off = listen only on the second preset. "What may cross" picks none, adverts, group channels or both; "direction" in (second to home), out (home to second) or both.' },
+        { label: 'Status and statistics', body: 'Status shows the state, time to the next window, the queue, windows run/skipped/cut and dropped packets; WARN means the window is shorter than twice the longest packet on the second preset. Statistics show receive, transmit and airtime per preset and what crossed.' },
+      ],
+    },
+    de: {
+      title: 'Zweites Preset (radio2)',
+      intro: 'DMC-Repeater-Firmware mit radio2: ein Repeater mit einem LoRa-Chip besucht in kurzen, geplanten Fenstern ein zweites Preset, um dort zu hören und, je nach Einstellung, Adverts und Gruppenkanäle zwischen den beiden Netzen zu übertragen (zum Beispiel an einer Grenze). Das normale Preset bleibt daheim. Standardmäßig aus. DMs, ACKs, Pfadantworten und Traces gehen nie über.',
+      fields: [
+        { label: 'Zweites Preset besuchen', body: 'Schaltet radio2 ein. Geht erst, wenn das zweite Preset gesetzt ist. Während eines Fensters hört der Repeater sein Heimpreset nicht (5% der Zeit mit den Standardwerten): nicht auf einem Backbone-Hop verwenden.' },
+        { label: 'Zweites Preset', body: 'Frequenz (150-2500 MHz), Bandbreite, Spreading Factor (5-12) und Coding Rate (5-8) des anderen Netzes.' },
+        { label: 'Periode, Fenster, Warten', body: 'Jede Periode (10-3600 s, Standard 60) verbringt das Funkmodul ein Fenster (500-60000 ms, Standard 3000, höchstens ein Viertel der Periode) auf dem zweiten Preset, aber nur wenn daheim Ruhe ist; es wartet bis zu "Warten" ms darauf (Standard 2000) und überspringt das Fenster sonst.' },
+        { label: 'Paket-TTL', body: 'Wie lange ein Paket auf das zweite Preset warten darf (0-7200 s, 0 = zwei Perioden). Der Node meldet den wirksamen Wert.' },
+        { label: 'Senden, Übergehen, Richtung', body: 'Senden aus = auf dem zweiten Preset nur hören. "Was übergehen darf" wählt nichts, Adverts, Gruppenkanäle oder beides; "Richtung" rein (zweites nach Hause), raus (Heim zum zweiten) oder beide.' },
+        { label: 'Status und Statistik', body: 'Status zeigt den Zustand, die Zeit bis zum nächsten Fenster, die Warteschlange, gelaufene/übersprungene/abgebrochene Fenster und verworfene Pakete; WARN heißt, das Fenster ist kürzer als zweimal das längste Paket auf dem zweiten Preset. Die Statistik zeigt Empfang, Senden und Sendezeit pro Preset und was übergegangen ist.' },
+      ],
+    },
+  },
+
+  fleet: {
+    nl: {
+      title: 'Fleet-jobs',
+      intro: 'DMC-repeaterfirmware met fleet-jobs: één ondertekend bericht op een privé fleet-kanaal voert een kort CLI-script uit op veel repeaters tegelijk. De repeater controleert de handtekening met de beheersleutels die hij bij aanmelding kreeg, kijkt of de job voor hem is (tags) en voert hem één keer uit. Standaard uit. Deze instellingen gaan direct naar de node, niet met Opslaan, en zitten niet in een back-up.',
+      fields: [
+        { label: 'Aanzetten / uitzetten', body: 'Fleet-jobs aan of uit. Aanzetten kan pas als er een kanaal is ingesteld. Uit negeert de repeater al het fleet-verkeer.' },
+        { label: 'Fleet-kanaal', body: '#naam (de sleutel volgt uit de naam) of een geheim van 32/64 hex-tekens. Alleen lokaal of via een beheerlogin, nooit via een fleet-job. De node laat het geheim nooit meer zien.' },
+        { label: 'Sleutelplaatsen', body: 'Twee publieke beheersleutels (hex of base64), elk met een niveau: read, config, admin of keys. Gebruik plaats 0 voor de dagelijkse sleutel en plaats 1 voor een herstelsleutel met niveau keys die offline blijft. Een sleutel vervangen wist zijn jobgeschiedenis.' },
+        { label: 'Tags', body: 'Tot 8 tags (a-z 0-9 . _ -, samen 48 tekens) waarmee een job deze node kan kiezen, bijvoorbeeld nl-ut,solar.' },
+        { label: 'Hoogste niveau', body: 'Het hoogste niveau dat deze node van welke sleutel dan ook accepteert (standaard config). Alleen lokaal of via een beheerlogin.' },
+        { label: 'Ack-spreiding', body: 'Willekeurige wachttijd in seconden voor een ack (0-600, standaard 30), zodat niet alle nodes tegelijk antwoorden.' },
+        { label: 'Tellers', body: 'rx ontvangen, bad onleesbaar of onbekende sleutel, nt niet bedoeld voor deze node, dup al uitgevoerd, st verouderd, sig foute handtekening, dn geweigerd, ex verlopen, rv/re limiet bereikt, by bezig, run uitgevoerd, fail met fout, ack acks verstuurd, sup acks onderdrukt.' },
+      ],
+    },
+    en: {
+      title: 'Fleet jobs',
+      intro: 'DMC repeater firmware with fleet jobs: one signed message on a private fleet channel runs a short CLI script on many repeaters at once. The repeater checks the signature against the admin keys it was given at enrolment, checks that the job is meant for it (tags) and runs it once. Off by default. These settings are sent to the node right away, not with Save, and are not part of a backup.',
+      fields: [
+        { label: 'Switch on / off', body: 'Fleet jobs on or off. Switching on needs a channel first. When off, the repeater ignores all fleet traffic.' },
+        { label: 'Fleet channel', body: '#name (the key is derived from the name) or a 32/64 hex secret. Local or admin login only, never from a fleet job. The node never shows the secret again.' },
+        { label: 'Key slots', body: 'Two admin public keys (hex or base64), each with a level: read, config, admin or keys. Use slot 0 for the daily key and slot 1 for a recovery key with level keys that stays offline. Replacing a key resets its job history.' },
+        { label: 'Tags', body: 'Up to 8 tags (a-z 0-9 . _ -, 48 characters in all) that a job can target this node by, e.g. nl-ut,solar.' },
+        { label: 'Highest level', body: 'The highest level this node accepts from any key (default config). Local or admin login only.' },
+        { label: 'Ack spread', body: 'Random delay in seconds before an ack (0-600, default 30), so nodes do not all answer at once.' },
+        { label: 'Counters', body: 'rx received, bad malformed or unknown key, nt not targeted, dup already ran, st stale, sig bad signature, dn denied, ex expired, rv/re budget hit, by busy, run jobs run, fail with an error, ack acks sent, sup acks suppressed.' },
+      ],
+    },
+    de: {
+      title: 'Fleet-Jobs',
+      intro: 'DMC-Repeater-Firmware mit Fleet-Jobs: eine signierte Nachricht auf einem privaten Fleet-Kanal führt ein kurzes CLI-Skript auf vielen Repeatern zugleich aus. Der Repeater prüft die Signatur mit den Admin-Schlüsseln aus der Anmeldung, prüft, ob der Job für ihn ist (Tags), und führt ihn einmal aus. Standardmäßig aus. Diese Einstellungen gehen sofort an den Node, nicht mit Speichern, und sind nicht im Backup.',
+      fields: [
+        { label: 'Ein- / Ausschalten', body: 'Fleet-Jobs ein oder aus. Einschalten geht erst mit einem Kanal. Aus ignoriert der Repeater jeden Fleet-Verkehr.' },
+        { label: 'Fleet-Kanal', body: '#name (der Schlüssel folgt aus dem Namen) oder ein Geheimnis aus 32/64 Hex-Zeichen. Nur lokal oder per Admin-Login, nie per Fleet-Job. Der Node zeigt das Geheimnis nie wieder.' },
+        { label: 'Schlüsselplätze', body: 'Zwei öffentliche Admin-Schlüssel (Hex oder Base64), jeder mit einer Stufe: read, config, admin oder keys. Platz 0 für den Alltagsschlüssel, Platz 1 für einen Wiederherstellungsschlüssel mit Stufe keys, der offline bleibt. Einen Schlüssel ersetzen löscht seinen Job-Verlauf.' },
+        { label: 'Tags', body: 'Bis zu 8 Tags (a-z 0-9 . _ -, zusammen 48 Zeichen), über die ein Job diesen Node wählen kann, z. B. nl-ut,solar.' },
+        { label: 'Höchste Stufe', body: 'Die höchste Stufe, die dieser Node von irgendeinem Schlüssel annimmt (Standard config). Nur lokal oder per Admin-Login.' },
+        { label: 'Ack-Streuung', body: 'Zufällige Wartezeit in Sekunden vor einem Ack (0-600, Standard 30), damit nicht alle Nodes zugleich antworten.' },
+        { label: 'Zähler', body: 'rx empfangen, bad fehlerhaft oder unbekannter Schlüssel, nt nicht adressiert, dup schon gelaufen, st veraltet, sig falsche Signatur, dn abgelehnt, ex abgelaufen, rv/re Budget erreicht, by beschäftigt, run gelaufen, fail mit Fehler, ack Acks gesendet, sup Acks unterdrückt.' },
       ],
     },
   },

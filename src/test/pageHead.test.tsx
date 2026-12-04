@@ -10,7 +10,7 @@ import { NAV, routeInfo, say } from '../shell/nav'
 import { SITE_NAME } from '../shell/strings'
 import type { Lang } from '../i18n'
 
-// The 12 tool pages (menu item id per route) and the home page.
+// The 13 tool pages (menu item id per route) and the home page.
 const PAGES: [string, string][] = [
   ['/getting-started', 'guide-start'],
   ['/flasher', 'fw-flasher'],
@@ -22,6 +22,7 @@ const PAGES: [string, string][] = [
   ['/filter-cli', 'guide-filter-cli'],
   ['/mqtt-cli', 'guide-mqtt'],
   ['/mcmqtt-toml', 'guide-bridge'],
+  ['/fleet-jobs', 'guide-fleet'],
   ['/cli-wiki', 'guide-cli'],
   ['/connected-projects', 'con-projects'],
 ]
