@@ -11,6 +11,7 @@ import ShellFooter from './ShellFooter'
 import ShellHeader from './ShellHeader'
 import MtNotice from './MtNotice'
 import CommandPalette from '../search/CommandPalette'
+import A11yDialog from '../a11y/A11yDialog'
 
 export default function ShellLayout() {
   const location = useLocation()
@@ -93,6 +94,7 @@ export default function ShellLayout() {
       </main>
       <ShellFooter />
       <CommandPalette />
+      <A11yDialog />
     </>
   )
 }

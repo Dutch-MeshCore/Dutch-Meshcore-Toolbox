@@ -1,5 +1,5 @@
 /* Display preferences for accessibility (2026-12-03). The choices are attributes on <html>, set before first
-   paint by src/lib/a11y-prefs.js and changed on the Accessibility page (src/pages/AccessibilityPage.tsx).
+   paint by src/lib/a11y-prefs.js and changed in the accessibility dialog (src/components/a11y/A11yDialog.tsx).
    With no choice made the page follows the operating system: reduced motion and more contrast apply when the
    system asks for them. Loaded last (src/main.tsx). No raw colours: contrast works by pointing the muted
    tokens at the strong ones (src/test/colourRatchet.test.ts). */
@@ -127,11 +127,23 @@
 /* ── Link underlines ────────────────────────────────────────────────────────────────────────────────
    Links in the page and the footer are underlined, so they do not rely on colour alone. Links styled as
    buttons, cards or tabs keep their own look. */
-:root[data-links="underline"] :is(main, .site-footer) a:not(.btn, .card, .tool-card, .quick-link, .mega-item, [role="tab"]) {
+:root[data-links="underline"] :is(main, .site-footer, .a11y-dialog) a:not(.btn, .card, .tool-card, .quick-link, .mega-item, [role="tab"]) {
   text-decoration: underline; text-decoration-thickness: from-font; text-underline-offset: .2em;
 }
 
-/* ── The Accessibility page ─────────────────────────────────────────────────────────────────────────── */
+/* ── The accessibility button and dialog ───────────────────────────────────────────────────────────── */
+/* The header button between theme and language: an icon chip like the theme button. */
+.a11y-ico { width: 18px; height: 18px; flex: 0 0 auto; }
+/* The dialog reuses the help dialog (globals.css): backdrop, panel, head and close button. */
+.a11y-dialog { max-width: 680px; }
+.a11y-dialog .help-dialog-head { position: sticky; top: 0; z-index: 1; background: var(--panel-bg); }
+.a11y-dialog .help-dialog-head h2 { font-size: 1rem; color: var(--heading); margin: 0; }
+.a11y-dialog .help-close-btn { min-width: 44px; min-height: 44px; margin: -10px -12px -10px 0; }
+.a11y-dialog .help-close-btn:hover { color: var(--text); }
+.a11y-dialog-intro { margin: 0 0 1.25rem; color: var(--text-muted); }
+.a11y-dialog-more { margin: 1.25rem 0 0; padding-top: 1rem; border-top: 1px solid var(--border); }
+
+/* ── The settings and the Accessibility page ─────────────────────────────────────────────────────────── */
 .a11y-field { border: 0; margin: 0 0 1.25rem; padding: 0; min-width: 0; }
 .a11y-field legend { padding: 0; font-weight: var(--fw-semibold); color: var(--heading); }
 .a11y-field .hint { margin: .15rem 0 .6rem; }

@@ -1,4 +1,5 @@
-// The shared DMC header: brand mark with the current section, mega menus, theme and language menus, burger.
+// The shared DMC header: brand mark with the current section, mega menus, theme menu, accessibility button
+// (toolbox-only, opens src/components/a11y/A11yDialog), language menu, burger.
 // Markup follows src/shell/navmodel.js (headerHTML) so the vendored shell.css applies unmodified; the
 // behaviour is a port of src/shell/shell.js (wire): nav sections are disclosures (a button that shows a
 // panel of links), theme and language are ARIA menus with arrow-key focus. Every dropdown closes on
@@ -14,6 +15,7 @@ import {
   type NavCard, type NavChild, type NavItem, type NavPrimary,
 } from '../../shell/nav'
 import { BrandMark, MegaIcon, NavAnchor, StrokeIcon, currentState } from './shellParts'
+import { A11Y_ICON, openA11yDialog } from '../a11y/a11yBus'
 
 interface ShellHeaderProps {
   /** Page id of the current route ('' for home and 404). */
@@ -196,6 +198,12 @@ export default function ShellHeader({ page, section, drawerOpen, onToggleDrawer 
               ))}
             </div>
           </div>
+
+          {/* Toolbox-only (data-toolbox, so the parity test skips it): opens the accessibility dialog. */}
+          <button className="chip-trig icon-trig a11y-trig" type="button" aria-haspopup="dialog" data-toolbox="" onClick={openA11yDialog}>
+            <StrokeIcon className="a11y-ico" paths={A11Y_ICON} />
+            <span className="vh">{say(findItem('site-a11y').label, lang)}</span>
+          </button>
 
           <div className={ddClass('dmc-dd-lang')} onBlur={onBlur('dmc-dd-lang')} onKeyDown={onMenuKeyDown('dmc-dd-lang')}>
             <button

@@ -291,6 +291,13 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
     ],
     toolbox: [
       {
+        version: 'Accessibility: settings button in the header',
+        date: '2026-12-04',
+        items: [
+          <>The display settings (text size, font, spacing, motion, contrast, link underlines) now open from an <strong>accessibility button</strong> in the header, between theme and language, on every page. The Accessibility page keeps what the toolbox does for keyboard and screen reader users, and opens the same settings.</>,
+        ],
+      },
+      {
         version: 'USB Setup: DMC features of 4 December',
         date: '2026-12-04',
         items: [
@@ -754,6 +761,13 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
     ],
     toolbox: [
       {
+        version: 'Toegankelijkheid: instellingenknop in de kop',
+        date: '2026-12-04',
+        items: [
+          <>De weergave-instellingen (tekstgrootte, lettertype, tekstafstand, beweging, contrast, onderstreepte links) open je nu met een <strong>toegankelijkheidsknop</strong> in de kop, tussen thema en taal, op elke pagina. De pagina Toegankelijkheid vertelt nog steeds wat de toolbox doet voor toetsenbord- en schermlezergebruikers, en opent dezelfde instellingen.</>,
+        ],
+      },
+      {
         version: 'USB Setup: DMC-functies van 4 december',
         date: '2026-12-04',
         items: [
@@ -1216,6 +1230,13 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
       },
     ],
     toolbox: [
+      {
+        version: 'Barrierefreiheit: Einstellungsknopf in der Kopfzeile',
+        date: '2026-12-04',
+        items: [
+          <>Die Darstellungseinstellungen (Textgröße, Schriftart, Textabstand, Bewegung, Kontrast, unterstrichene Links) öffnest du jetzt mit einer <strong>Barrierefreiheits-Schaltfläche</strong> in der Kopfzeile, zwischen Design und Sprache, auf jeder Seite. Die Seite Barrierefreiheit beschreibt weiterhin, was die Toolbox für Tastatur- und Screenreader-Nutzer tut, und öffnet dieselben Einstellungen.</>,
+        ],
+      },
       {
         version: 'USB Setup: DMC-Funktionen vom 4. Dezember',
         date: '2026-12-04',
