@@ -240,7 +240,8 @@ export default function ConfigForm({
   // Since v1.18 a room server refuses `set repeat on` (ERR - repeat now deprecated);
   // turning an old repeat setting off still works, so the box is off-only there.
   const repeatDeprecated = versionAtLeast(parseFirmwareVersion(device.version), [1, 18, 0])
-  const RoomSection = device.role === 'roomServer' ? (
+  // `get role` on a room server answers "room_server" (its getRole() in MyMesh.h).
+  const RoomSection = device.role === 'room_server' ? (
     <div className="panel">
       <div className="panel-legend panel-legend--help">
         <span>{t('config_section_room')}</span>
