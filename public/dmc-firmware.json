@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-05T20:32:45.123Z",
+  "generated": "2026-12-05T21:05:22.214Z",
   "staticPath": "",
   "role": {
     "companion_radio_ble": {
@@ -3181,7 +3181,7 @@
               "files": [
                 {
                   "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/ikoka_nano_nrf_30dbm_repeater-v1.19.0.1-ac77db9.zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/ikoka_nano_nrf_30dbm_repeater-v1.19.0.1-6b5cd8c.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -3303,7 +3303,7 @@
               "files": [
                 {
                   "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/ikoka_stick_nrf_22dbm_repeater-v1.19.0.1-ac77db9.zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/ikoka_stick_nrf_22dbm_repeater-v1.19.0.1-6b5cd8c.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -3364,7 +3364,7 @@
               "files": [
                 {
                   "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/ikoka_stick_nrf_30dbm_repeater-v1.19.0.1-ac77db9.zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/ikoka_stick_nrf_30dbm_repeater-v1.19.0.1-6b5cd8c.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -3425,7 +3425,7 @@
               "files": [
                 {
                   "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/ikoka_stick_nrf_33dbm_repeater-v1.19.0.1-ac77db9.zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/ikoka_stick_nrf_33dbm_repeater-v1.19.0.1-6b5cd8c.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -4915,7 +4915,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/meshnology_w12_repeater-v1.19.0.1-ac77db9.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/meshnology_w12_repeater-v1.19.0.1-6b5cd8c.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -4925,7 +4925,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/meshnology_w12_repeater-v1.19.0.1-ac77db9-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/meshnology_w12_repeater-v1.19.0.1-6b5cd8c-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -5153,7 +5153,7 @@
               "files": [
                 {
                   "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/muzi_base_duo_repeater-v1.19.0.1-ac77db9.zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/muzi_base_duo_repeater-v1.19.0.1-6b5cd8c.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -5196,7 +5196,7 @@
               "files": [
                 {
                   "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/muzi_base_uno_repeater-v1.19.0.1-ac77db9.zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/muzi_base_uno_repeater-v1.19.0.1-6b5cd8c.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -5301,7 +5301,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/nucleo_wl55jc_repeater-v1.19.0.1-ac77db9.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/nucleo_wl55jc_repeater-v1.19.0.1-6b5cd8c.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -6899,7 +6899,7 @@
               "files": [
                 {
                   "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/t1000e_repeater-v1.19.0.1-ac77db9.zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/t1000e_repeater-v1.19.0.1-6b5cd8c.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -7881,7 +7881,7 @@
               "files": [
                 {
                   "type": "uf2",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/waveshare_rp2040_lora_repeater-v1.19.0.1-ac77db9.uf2",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/waveshare_rp2040_lora_repeater-v1.19.0.1-6b5cd8c.uf2",
                   "title": "Firmware update"
                 }
               ]
@@ -8019,7 +8019,7 @@
               "files": [
                 {
                   "type": "uf2",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/wio_wm1110_repeater-v1.19.0.1-ac77db9.uf2",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/wio_wm1110_repeater-v1.19.0.1-6b5cd8c.uf2",
                   "title": "Firmware update"
                 }
               ]
@@ -8081,7 +8081,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/wio-e5_repeater-v1.19.0.1-ac77db9.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/wio-e5_repeater-v1.19.0.1-6b5cd8c.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -8148,7 +8148,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/wio-e5-mini_repeater-v1.19.0.1-ac77db9.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/wio-e5-mini_repeater-v1.19.0.1-6b5cd8c.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
