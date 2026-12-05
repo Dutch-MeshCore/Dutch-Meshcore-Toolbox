@@ -137,6 +137,12 @@ const DEFAULT_HOPS = 8
 const DEFAULT_RATE_LIMIT = 5
 const DEFAULT_RATE_SECS = 60
 
+/**
+ * The longest rate window the firmware stores: its CLI numbers are 32-bit longs,
+ * and a longer one is cut down to this. 0 is accepted too (it never limits).
+ */
+export const FILTER_RATE_SECS_MAX = 2147483647
+
 function defaultPerType(): PerTypePrefs[] {
   const perType: PerTypePrefs[] = PAYLOAD_TYPES.map(() => ({
     hops: DEFAULT_HOPS,
@@ -702,6 +708,15 @@ export function isValidAllowChannel(c: string): boolean {
   return c === '' || c === 'Public' || (isValidChannelName(c) && !c.includes(',') && c.toLowerCase() !== 'any')
 }
 
+/**
+ * A channel `filter channel add` accepts: Public, or a `#name`. The key of a #name
+ * channel is derived from the whole name, `#` included, so any other name would
+ * block a channel no app uses; current firmware refuses it.
+ */
+export function isValidBlockedChannel(name: string): boolean {
+  return name === 'Public' || (name.length > 1 && name.startsWith('#') && isValidChannelName(name))
+}
+
 /** True for a channel name the firmware stores whole: no spaces, at most 31 bytes. */
 export function isValidChannelName(name: string): boolean {
   return name.length > 0 && !/\s/.test(name) && new TextEncoder().encode(name).length <= FILTER_CHANNEL_LEN
@@ -754,7 +769,7 @@ export function parseSharedFilterSettings(text: string): FilterSettings | null {
   const names = Array.isArray(raw.channels) ? raw.channels : []
   const marked = names.flatMap(n => (typeof n === 'string' && marker.exec(n)?.[1]) || [])
   s.channels = cleanNames(
-    names.map(n => (typeof n === 'string' ? n.replace(marker, '$1') : n)), FILTER_CHANNEL_MAX, isValidChannelName)
+    names.map(n => (typeof n === 'string' ? n.replace(marker, '$1') : n)), FILTER_CHANNEL_MAX, isValidBlockedChannel)
   s.hashOnly = cleanNames(
     [...(Array.isArray(raw.hashOnly) ? raw.hashOnly : []), ...marked], FILTER_CHANNEL_MAX, n => s.channels.includes(n))
   s.paths = cleanNames(raw.paths, FILTER_PATH_MAX, isValidPathPrefix).map(p => p.toUpperCase())
@@ -762,7 +777,7 @@ export function parseSharedFilterSettings(text: string): FilterSettings | null {
   const rawKeys = (raw.watchKeys && typeof raw.watchKeys === 'object' ? raw.watchKeys : {}) as Record<string, unknown>
   const keyOf = (w: string) => (typeof rawKeys[w] === 'string' && isValidWatchKey(rawKeys[w] as string) ? rawKeys[w] as string : null)
   s.watch = cleanNames(raw.watch, FILTER_WATCH_MAX,
-    w => (w.startsWith('#') ? isValidChannelName(w) : isValidPrivateWatchName(w) && keyOf(w) !== null))
+    w => (w.startsWith('#') ? w.length > 1 && isValidChannelName(w) : isValidPrivateWatchName(w) && keyOf(w) !== null))
   for (const w of s.watch) if (isPrivateWatch(w)) s.watchKeys[w] = keyOf(w)!
   s.allows = cleanAllows(raw.allows)
   const snr = typeof raw.snrMin === 'number' ? normalizeSnr(raw.snrMin) : null
@@ -777,7 +792,7 @@ export function parseSharedFilterSettings(text: string): FilterSettings | null {
       const pt = p as Record<string, unknown>
       const hops = clampInt(pt.hops, 0, 64)
       const rateLimit = clampInt(pt.rateLimit, 0, 65535)
-      const rateSecs = clampInt(pt.rateSecs, 0, 4294967295)
+      const rateSecs = clampInt(pt.rateSecs, 0, FILTER_RATE_SECS_MAX)
       const soft = clampInt(pt.soft, 0, 65535)
       if (hops !== null) s.perType[i].hops = hops
       if (rateLimit !== null) s.perType[i].rateLimit = rateLimit

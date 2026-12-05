@@ -30,6 +30,8 @@ import {
   isCompanionFilterReply,
   parseFilterHashOnly,
   isValidChannelName,
+  isValidBlockedChannel,
+  FILTER_RATE_SECS_MAX,
   type FilterSettings,
 } from '../lib/config/filterCommands'
 
@@ -419,14 +421,14 @@ describe('serializeFilterSettings / parseSharedFilterSettings', () => {
       enabled: true,
       malformed: 'yes',            // invalid type -> ignored, stays default false
       minHashBytes: 9,             // clamp to 3
-      channels: ['ok', 'bad name', '', 42, 'ok'], // drop whitespace/empty/non-string
+      channels: ['#ok', 'bad name', '', 42, '#ok'], // drop whitespace/empty/non-string
       perType: [{ hops: 999, rateLimit: -5, rateSecs: 10 }], // clamp; rest default
     }
     const out = parseSharedFilterSettings(JSON.stringify(raw))!
     expect(out.enabled).toBe(true)
     expect(out.malformed).toBe(false)
     expect(out.minHashBytes).toBe(3)
-    expect(out.channels).toEqual(['ok'])
+    expect(out.channels).toEqual(['#ok'])
     expect(out.perType).toHaveLength(12)
     expect(out.perType[0].hops).toBe(64)
     expect(out.perType[0].rateLimit).toBe(0)
@@ -673,5 +675,34 @@ describe('hash-only blocked channels (filter channel add hash)', () => {
   it('reads the spaced and the compact filter count reply', () => {
     expect(parseFilterCount('[TYPE: HOPS, RATE]\n05: 2, 10')[5]).toEqual({ hops: 2, rate: 10 })
     expect(parseFilterCount('[TYPE: HOPS,RATE]\n05: 2,10')[5]).toEqual({ hops: 2, rate: 10 })
+  })
+})
+
+describe('channel names and rate windows as the firmware takes them', () => {
+  it('blocks only Public or a #name: any other name derives a key no app uses', () => {
+    expect(isValidBlockedChannel('#bots')).toBe(true)
+    expect(isValidBlockedChannel('Public')).toBe(true)
+    expect(isValidBlockedChannel('bots')).toBe(false)
+    expect(isValidBlockedChannel('public')).toBe(false)
+    expect(isValidBlockedChannel('hash')).toBe(false)
+    expect(isValidBlockedChannel('#')).toBe(false)
+    expect(isValidBlockedChannel('#' + 'a'.repeat(31))).toBe(false)
+  })
+
+  it('drops such names from a shared settings file, and a bare # from the watch list', () => {
+    const back = parseSharedFilterSettings(JSON.stringify({
+      channels: ['#bots', 'bots', 'Public', 'public'], watch: ['#', '#ops'],
+    }))
+    expect(back?.channels).toEqual(['#bots', 'Public'])
+    expect(back?.watch).toEqual(['#ops'])
+  })
+
+  it('keeps a rate window as the firmware stores it: 0 stays 0, longer ones stop at a 32-bit long', () => {
+    expect(FILTER_RATE_SECS_MAX).toBe(2147483647)
+    const back = parseSharedFilterSettings(JSON.stringify({
+      perType: [{ hops: 8, rateLimit: 5, rateSecs: 0 }, { hops: 8, rateLimit: 5, rateSecs: 4294967295 }],
+    }))
+    expect(back?.perType[0].rateSecs).toBe(0)
+    expect(back?.perType[1].rateSecs).toBe(FILTER_RATE_SECS_MAX)
   })
 })
