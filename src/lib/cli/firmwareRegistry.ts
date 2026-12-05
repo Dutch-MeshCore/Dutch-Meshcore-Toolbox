@@ -966,6 +966,7 @@ export const FIRMWARE_VARIANTS: Record<string, FirmwareVariant> = {
     docs: [
       { labelKey: 'wiki_doc_cli', href: 'https://github.com/Dutch-MeshCore/MeshCore/blob/dmc-observer-dev/docs/cli_commands.md' },
       { labelKey: 'wiki_doc_snmp', href: 'https://github.com/Dutch-MeshCore/MeshCore/blob/dmc-observer-dev/MQTT_SNMP.md' },
+      { labelKey: 'wiki_doc_observer_upstream', href: 'https://github.com/agessaman/MeshCore/tree/observer-firmware' },
     ],
     deviceTypes: ['repeater', 'roomserver'],
     commands: [...MESHCORE_V118_COMMANDS, ...DMC_REPEATER_COMMANDS, ...DMC_MQTT_COMMANDS],
@@ -995,6 +996,7 @@ export const FIRMWARE_VARIANTS: Record<string, FirmwareVariant> = {
       { labelKey: 'wiki_doc_compobs', href: 'https://github.com/Dutch-MeshCore/MeshCore/blob/dmc-observer-dev/MQTT_IMPLEMENTATION.md#companion-observer' },
       { labelKey: 'wiki_doc_cli', href: 'https://github.com/Dutch-MeshCore/MeshCore/blob/dmc-observer-dev/docs/cli_commands.md' },
       { labelKey: 'wiki_doc_filter', href: 'https://github.com/Dutch-MeshCore/MeshCore/blob/dmc-observer-dev/docs/companion_filter_reference.md' },
+      { labelKey: 'wiki_doc_observer_upstream', href: 'https://github.com/agessaman/MeshCore/tree/observer-firmware' },
     ],
     deviceTypes: ['companion'],
     commands: [...COMP_OBS_BASE, ...COMP_OBS_OBSERVER, ...COMP_OBS_WIFI_IP, ...DMC_COMPANION_SHARED, ...DMC_COMPANION_SERVER, ...COMP_OBS_FILTER],
