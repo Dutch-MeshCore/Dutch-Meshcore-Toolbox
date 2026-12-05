@@ -44,6 +44,16 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
     firmware: [
       {
         version: 'v1.19.0.1 · dev',
+        date: '2026-12-05',
+        title: 'MQTT Observer',
+        items: [
+          <>Caught up with <Doc href="https://github.com/agessaman/MeshCore/tree/observer-firmware">agessaman observer-firmware</Doc>, which the DMC observer is a fork of. On boards with PSRAM <strong>all 6 MQTT slots</strong> can now be active at a time (was 5), after a 25-hour soak test on a Heltec V4. Without PSRAM it stays 2.</>,
+          <>Web config portal: a new admin password that the firmware refuses (the same as the guest or read-only password) now shows an error instead of OK, and <code>get ro.password</code> is masked there like the other passwords.</>,
+          <>Not yet tested on hardware.</>,
+        ],
+      },
+      {
+        version: 'v1.19.0.1 · dev',
         date: '2026-12-04',
         title: 'Repeater & PacketLog',
         items: [
@@ -291,6 +301,13 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
     ],
     toolbox: [
       {
+        version: 'Firmware pages: credit to agessaman',
+        date: '2026-12-05',
+        items: [
+          <>The MQTT / Observer and Companion Observer firmware descriptions and the MQTT CLI page say again that the DMC observer is a fork of agessaman's observer firmware, with a link to it. The MQTT CLI slot note now says all 6 slots can be active with PSRAM.</>,
+        ],
+      },
+      {
         version: 'Accessibility: settings button in the header',
         date: '2026-12-04',
         items: [
@@ -512,6 +529,16 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
   },
   nl: {
     firmware: [
+      {
+        version: 'v1.19.0.1 · dev',
+        date: '2026-12-05',
+        title: 'MQTT Observer',
+        items: [
+          <>Bijgewerkt met <Doc href="https://github.com/agessaman/MeshCore/tree/observer-firmware">agessaman observer-firmware</Doc>, waar de DMC-observer een fork van is. Op boards met PSRAM kunnen nu <strong>alle 6 MQTT-slots</strong> tegelijk actief zijn (was 5), na een duurtest van 25 uur op een Heltec V4. Zonder PSRAM blijft het 2.</>,
+          <>Webconfiguratieportaal: een nieuw beheerderswachtwoord dat de firmware weigert (gelijk aan het gast- of alleen-lezen-wachtwoord) geeft nu een foutmelding in plaats van OK, en <code>get ro.password</code> wordt daar gemaskeerd zoals de andere wachtwoorden.</>,
+          <>Nog niet op hardware getest.</>,
+        ],
+      },
       {
         version: 'v1.19.0.1 · dev',
         date: '2026-12-04',
@@ -761,6 +788,13 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
     ],
     toolbox: [
       {
+        version: "Firmwarepagina's: vermelding van agessaman",
+        date: '2026-12-05',
+        items: [
+          <>De firmwarebeschrijvingen van MQTT / Observer en Companion Observer en de MQTT CLI-pagina vermelden weer dat de DMC-observer een fork is van de observer-firmware van agessaman, met een link ernaar. De slotnotitie op de MQTT CLI-pagina zegt nu dat met PSRAM alle 6 slots actief kunnen zijn.</>,
+        ],
+      },
+      {
         version: 'Toegankelijkheid: instellingenknop in de kop',
         date: '2026-12-04',
         items: [
@@ -982,6 +1016,16 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
   },
   de: {
     firmware: [
+      {
+        version: 'v1.19.0.1 · dev',
+        date: '2026-12-05',
+        title: 'MQTT Observer',
+        items: [
+          <>Auf den Stand von <Doc href="https://github.com/agessaman/MeshCore/tree/observer-firmware">agessaman observer-firmware</Doc> gebracht, von der der DMC-Observer ein Fork ist. Auf Boards mit PSRAM können jetzt <strong>alle 6 MQTT-Slots</strong> gleichzeitig aktiv sein (bisher 5), nach einem 25-Stunden-Dauertest auf einem Heltec V4. Ohne PSRAM bleibt es bei 2.</>,
+          <>Web-Konfigurationsportal: ein neues Admin-Passwort, das die Firmware ablehnt (gleich dem Gast- oder Nur-Lese-Passwort), zeigt jetzt einen Fehler statt OK, und <code>get ro.password</code> wird dort wie die anderen Passwörter maskiert.</>,
+          <>Noch nicht auf Hardware getestet.</>,
+        ],
+      },
       {
         version: 'v1.19.0.1 · dev',
         date: '2026-12-04',
@@ -1230,6 +1274,13 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
       },
     ],
     toolbox: [
+      {
+        version: 'Firmware-Seiten: Hinweis auf agessaman',
+        date: '2026-12-05',
+        items: [
+          <>Die Firmware-Beschreibungen von MQTT / Observer und Companion Observer und die MQTT-CLI-Seite nennen wieder, dass der DMC-Observer ein Fork der Observer-Firmware von agessaman ist, mit Link dorthin. Der Slot-Hinweis auf der MQTT-CLI-Seite sagt jetzt, dass mit PSRAM alle 6 Slots aktiv sein können.</>,
+        ],
+      },
       {
         version: 'Barrierefreiheit: Einstellungsknopf in der Kopfzeile',
         date: '2026-12-04',
