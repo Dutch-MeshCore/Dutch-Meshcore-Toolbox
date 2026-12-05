@@ -1,7 +1,8 @@
 import { defineCopy, pickCopy } from '../../locales'
 import { useState } from 'react'
 import {
-  PAYLOAD_TYPES, cloneFilterSettings, isValidChannelName, isValidPathPrefix, ALL_FILTER_FEATURES,
+  PAYLOAD_TYPES, cloneFilterSettings, isValidBlockedChannel, isValidPathPrefix, ALL_FILTER_FEATURES,
+  FILTER_RATE_SECS_MAX,
   FILTER_CHANNEL_MAX, FILTER_PATH_MAX, FILTER_RULE_MAX, FILTER_WATCH_MAX,
   FILTER_SENDER_LEN, FILTER_TEXT_LEN, FILTER_ADVERT_MAX_HOURS, FILTER_AGE_MAX_MINS,
   FILTER_ALLOW_MAX, FILTER_SNR_MIN, FILTER_SNR_MAX,
@@ -524,9 +525,9 @@ export default function FilterSettingsForm({ value, onChange, features = ALL_FIL
         <ChipList
           label={c.blocked} items={value.channels} max={FILTER_CHANNEL_MAX}
           placeholder={c.channelPlaceholder} c={c}
-          // The device splits CLI args on spaces and refuses names over 31 bytes
-          // (older firmware cut them off) – reject those here.
-          normalize={v => (isValidChannelName(v) ? v : null)}
+          // The device splits CLI args on spaces, refuses names over 31 bytes (older
+          // firmware cut them off), and takes only Public or a #name: reject the rest here.
+          normalize={v => (isValidBlockedChannel(v) ? v : null)}
           onChange={channels => patch(s => {
             s.channels = channels
             s.hashOnly = s.hashOnly.filter(ch => channels.includes(ch))
@@ -588,9 +589,9 @@ export default function FilterSettingsForm({ value, onChange, features = ALL_FIL
                 </td>
                 <td>
                   <input
-                    type="number" min={0}
+                    type="number" min={0} max={FILTER_RATE_SECS_MAX}
                     value={value.perType[pt.index].rateSecs}
-                    onChange={e => patch(s => { s.perType[pt.index].rateSecs = clampInt(e.target.value, 0, 4294967295) })}
+                    onChange={e => patch(s => { s.perType[pt.index].rateSecs = clampInt(e.target.value, 0, FILTER_RATE_SECS_MAX) })}
                   />
                 </td>
                 {features.soft && (
