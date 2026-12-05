@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-05T20:24:24.953Z",
+  "generated": "2026-12-05T20:32:45.123Z",
   "staticPath": "",
   "role": {
     "companion_radio_ble": {
@@ -3181,7 +3181,7 @@
               "files": [
                 {
                   "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/ikoka_nano_nrf_30dbm_repeater-v1.19.0.1-6b5cd8c.zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/ikoka_nano_nrf_30dbm_repeater-v1.19.0.1-ac77db9.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -3242,7 +3242,7 @@
               "files": [
                 {
                   "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/ikoka_nano_nrf_33dbm_repeater-v1.19.0.1-ac77db9.zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/ikoka_nano_nrf_33dbm_repeater-v1.19.0.1-6b5cd8c.zip",
                   "title": "Firmware update"
                 }
               ]
