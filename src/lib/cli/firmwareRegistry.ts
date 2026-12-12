@@ -445,14 +445,14 @@ export const DMC_REPEATER_COMMANDS: CliCommand[] = [
   // Duty-cycle limit derived from the frequency (dmc-dev PR #5)
   { cmd: 'set dutycycle auto', category: 'radio', deviceTypes: ['repeater','roomserver'], desc: 'Follow the regulatory duty-cycle limit of the configured frequency (863-870 MHz ETSI table, e.g. 10% at 869.4-869.65 MHz; no limit outside it). Default.', sinceVersion: 'v1.18.0.1' },
 
-  // Duty-cycle region gating (off by default; thresh 35 % true TX duty, hyst 10 %). Repeater
+  // Duty-cycle region gating (off by default; thresh 5 % true TX duty, hyst 2 %). Repeater
   // only: a room server stores the values but has no gating code.
   { cmd: 'get dc.gate',            category: 'radio', deviceTypes: ['repeater'],                    desc: 'Show duty-cycle region-gating state.', sinceVersion: 'v1.18.0.1' },
   { cmd: 'set dc.gate ',           category: 'radio', deviceTypes: ['repeater'], placeholder: 'set dc.gate ',        desc: 'Enable or disable duty-cycle region gating: on|off (1/0 also accepted).', sinceVersion: 'v1.18.0.1' },
   { cmd: 'get dc.gate.thresh',     category: 'radio', deviceTypes: ['repeater'],                    desc: 'Show the true TX duty cycle (%) above which gating activates.', sinceVersion: 'v1.18.0.1' },
-  { cmd: 'set dc.gate.thresh ',    category: 'radio', deviceTypes: ['repeater'], placeholder: 'set dc.gate.thresh ', desc: 'Set gating threshold as true TX duty cycle: % of wall-clock time spent transmitting over the last 60 s (1-100). Default 35.', sinceVersion: 'v1.18.0.1' },
+  { cmd: 'set dc.gate.thresh ',    category: 'radio', deviceTypes: ['repeater'], placeholder: 'set dc.gate.thresh ', desc: 'Set gating threshold as true TX duty cycle: % of wall-clock time spent transmitting over the last 60 s (1-100). Default 5 (builds before 12 December 2026: 35).', sinceVersion: 'v1.18.0.1' },
   { cmd: 'get dc.gate.hyst',       category: 'radio', deviceTypes: ['repeater'],                    desc: 'Show gating hysteresis margin.', sinceVersion: 'v1.18.0.1' },
-  { cmd: 'set dc.gate.hyst ',      category: 'radio', deviceTypes: ['repeater'], placeholder: 'set dc.gate.hyst ',   desc: 'Set gating hysteresis in percentage points (0-50). Regions reopen below thresh minus hyst. Default 10.', sinceVersion: 'v1.18.0.1' },
+  { cmd: 'set dc.gate.hyst ',      category: 'radio', deviceTypes: ['repeater'], placeholder: 'set dc.gate.hyst ',   desc: 'Set gating hysteresis in percentage points (0-50). Regions reopen below thresh minus hyst. Default 2 (builds before 12 December 2026: 10).', sinceVersion: 'v1.18.0.1' },
   { cmd: 'get dc.gate.status',     category: 'radio', deviceTypes: ['repeater'],                    desc: 'Show the live true TX duty cycle (%) and the current gate level (level/max).', sinceVersion: 'v1.18.0.1' },
 
   // Location in adverts and GPS fix control (CommonCLI.cpp, CommonGpsPrefs.cpp)

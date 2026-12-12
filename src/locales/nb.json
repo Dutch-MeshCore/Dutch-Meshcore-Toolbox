@@ -801,11 +801,11 @@
         },
         {
           "label": "Terskel",
-          "body": "Faktisk TX duty cycle: andelen av klokketiden repeateren har brukt på å sende de siste 60 s. Ikke duty-cycle-grensen (sett dutycycle), som gjelder per time. Med dutycycle 10 holder normal trafikk seg godt under 35 %; på et 1 %-delbånd er 10–15 bedre. Standard 35. Tidligere DMC-bygg målte en % av budsjettet (standard 70); etter oppdateringen starter terskelen på 35."
+          "body": "Faktisk TX duty cycle: andelen av klokketiden repeateren har brukt på å sende de siste 60 s. Ikke duty-cycle-grensen (sett dutycycle), som gjelder per time. På et 1 %-delbånd er 1-2 bedre. Standard 5 (bygg før 12. desember 2026: 35). Tidligere DMC-bygg målte en % av budsjettet (standard 70); etter oppdateringen starter terskelen på 5."
         },
         {
           "label": "Hysterese",
-          "body": "Gjenopprettingsmargin i prosentpoeng: regioner åpnes igjen når duty cycle faller under terskel minus hysterese (standard 10, altså under 25 %). Hindrer flapping."
+          "body": "Gjenopprettingsmargin i prosentpoeng: regioner åpnes igjen når duty cycle faller under terskel minus hysterese (standard 2, altså under 3 %). Hindrer flapping. Den må være mindre enn terskelen, ellers åpnes stengte regioner aldri igjen. Kommer du fra et bygg før 19. oktober 2026, sett den til 2: den gamle lagrede verdien 10 beholdes."
         }
       ]
     },
@@ -1350,9 +1350,9 @@
     "get dc.gate": "Vis tilstanden for duty-cycle region gating.",
     "set dc.gate ": "Slå duty-cycle region gating på eller av: on|off (1/0 godtas også).",
     "get dc.gate.thresh": "Vis den faktiske TX duty cycle (%) over som gating aktiveres.",
-    "set dc.gate.thresh ": "Sett gating-terskel som faktisk TX duty cycle: % av klokketiden brukt på å sende de siste 60 s (1-100). Standard 35.",
+    "set dc.gate.thresh ": "Sett gating-terskel som faktisk TX duty cycle: % av klokketiden brukt på å sende de siste 60 s (1-100). Standard 5 (bygg før 12. desember 2026: 35).",
     "get dc.gate.hyst": "Vis gating-hysteresemargin.",
-    "set dc.gate.hyst ": "Sett gating-hysterese i prosentpoeng (0-50). Regioner åpnes igjen under thresh minus hyst. Standard 10.",
+    "set dc.gate.hyst ": "Sett gating-hysterese i prosentpoeng (0-50). Regioner åpnes igjen under thresh minus hyst. Standard 2 (bygg før 12. desember 2026: 10).",
     "get dc.gate.status": "Vis den levende faktiske TX duty cycle (%) og gjeldende gate-nivå (nivå/maks).",
     "get int.thresh": "Vis interferenserskel.",
     "set int.thresh ": "Sett interferenserskel.",

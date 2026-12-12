@@ -814,11 +814,11 @@
         },
         {
           "label": "Seuil",
-          "body": "Vrai duty cycle TX : la part du temps réel pendant laquelle le repeater a émis au cours des 60 dernières secondes. Ce n'est pas la limite de duty cycle (réglée par dutycycle), qui s'applique par heure. Avec dutycycle 10, le trafic normal reste bien en dessous de 35 % ; sur une sous-bande à 1 %, 10-15 est préférable. 35 par défaut. Les versions DMC antérieures mesuraient un % du budget (70 par défaut) ; après la mise à jour, le seuil démarre à 35."
+          "body": "Vrai duty cycle TX : la part du temps réel pendant laquelle le repeater a émis au cours des 60 dernières secondes. Ce n'est pas la limite de duty cycle (réglée par dutycycle), qui s'applique par heure. Sur une sous-bande à 1 %, 1-2 est préférable. 5 par défaut (versions antérieures au 12 décembre 2026 : 35). Les versions DMC antérieures mesuraient un % du budget (70 par défaut) ; après la mise à jour, le seuil démarre à 5."
         },
         {
           "label": "Hystérésis",
-          "body": "Marge de récupération en points de pourcentage : les régions se rouvrent dès que le duty cycle passe sous le seuil moins l'hystérésis (10 par défaut, donc sous 25 %). Évite les oscillations."
+          "body": "Marge de récupération en points de pourcentage : les régions se rouvrent dès que le duty cycle passe sous le seuil moins l'hystérésis (2 par défaut, donc sous 3 %). Évite les oscillations. Elle doit rester inférieure au seuil, sinon les régions fermées ne se rouvrent jamais. Si tu viens d'une version antérieure au 19 octobre 2026, règle-la sur 2 : l'ancienne valeur enregistrée de 10 est conservée."
         }
       ]
     },
@@ -1350,9 +1350,9 @@
     "get dc.gate": "Affiche l'état du region gating par duty cycle.",
     "set dc.gate ": "Active ou désactive le region gating par duty cycle : on|off (1/0 aussi acceptés).",
     "get dc.gate.thresh": "Affiche le vrai duty cycle TX (%) au-dessus duquel le gating s'active.",
-    "set dc.gate.thresh ": "Définit le seuil de gating comme vrai duty cycle TX : % du temps réel passé à émettre au cours des 60 dernières secondes (1-100). 35 par défaut.",
+    "set dc.gate.thresh ": "Définit le seuil de gating comme vrai duty cycle TX : % du temps réel passé à émettre au cours des 60 dernières secondes (1-100). 5 par défaut (versions antérieures au 12 décembre 2026 : 35).",
     "get dc.gate.hyst": "Affiche la marge d'hystérésis du gating.",
-    "set dc.gate.hyst ": "Définit l'hystérésis du gating en points de pourcentage (0-50). Les régions se rouvrent sous thresh moins hyst. 10 par défaut.",
+    "set dc.gate.hyst ": "Définit l'hystérésis du gating en points de pourcentage (0-50). Les régions se rouvrent sous thresh moins hyst. 2 par défaut (versions antérieures au 12 décembre 2026 : 10).",
     "get dc.gate.status": "Affiche le vrai duty cycle TX en direct (%) et le niveau de gate actuel (level/max).",
     "get int.thresh": "Affiche le seuil d'interférence.",
     "set int.thresh ": "Définit le seuil d'interférence.",

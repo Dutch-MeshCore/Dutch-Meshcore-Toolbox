@@ -44,6 +44,18 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
     firmware: [
       {
         version: 'v1.19.0.1 · dev',
+        date: '2026-12-12',
+        title: 'Repeater, PacketLog & MQTT Observer',
+        items: [
+          <><strong><code>dc.gate</code> defaults are now threshold 5% and hysteresis 2</strong> (were 35 and 10), so inter-region floods are shed well before the hourly airtime runs low. Nodes that stored 35 keep it. The gate stays off by default.</>,
+          <><strong>Coming from a build before 19 October 2026? Run <code>set dc.gate.hyst 2</code></strong>, also if you only turn <code>dc.gate</code> on later. The old hysteresis of 10 is kept, and with the new threshold of 5 gated regions would never re-open. New nodes are not affected.</>,
+          <><strong>Packet filter</strong>: <code>\s</code> in a sender or text pattern matches a space, tab or line break, also on companions. <code>filter sender add .&#123;0,64&#125;\s</code> blocks names ending in a space. It used to mean a plain <code>s</code>.</>,
+          <>Packet filter on repeater and companion dev builds: a blocked path prefix longer than 2 hex digits no longer drops 1-byte path traffic. Add the 2-digit prefix too if you want that. PacketLog and MQTT Observer already did this.</>,
+          <>Not yet tested on hardware.</>,
+        ],
+      },
+      {
+        version: 'v1.19.0.1 · dev',
         date: '2026-12-05',
         title: 'MQTT Observer',
         items: [
@@ -301,6 +313,13 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
     ],
     toolbox: [
       {
+        version: 'Region gating and filter help updated',
+        date: '2026-12-12',
+        items: [
+          <>The <strong>Region Gating</strong> panel, CLI Wiki and command help show the new <code>dc.gate</code> defaults (5 and 2) and say when to set the hysteresis yourself. The filter panel, Filter CLI page and filter guide explain <code>\s</code>.</>,
+        ],
+      },
+      {
         version: 'Firmware pages: credit to agessaman',
         date: '2026-12-05',
         items: [
@@ -529,6 +548,18 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
   },
   nl: {
     firmware: [
+      {
+        version: 'v1.19.0.1 · dev',
+        date: '2026-12-12',
+        title: 'Repeater, PacketLog & MQTT Observer',
+        items: [
+          <><strong>De standaarden van <code>dc.gate</code> zijn nu drempel 5% en hysterese 2</strong> (waren 35 en 10), zodat floods tussen regio's al wegvallen ruim voordat de zendtijd per uur opraakt. Nodes die 35 hebben opgeslagen, houden die. De gate staat nog steeds standaard uit.</>,
+          <><strong>Kom je van een build van vóór 19 oktober 2026? Geef dan <code>set dc.gate.hyst 2</code></strong>, ook als je <code>dc.gate</code> pas later aanzet. De oude hysterese van 10 blijft bewaard, en met de nieuwe drempel van 5 zouden dichtgezette regio's nooit meer opengaan. Nieuwe nodes hebben hier geen last van.</>,
+          <><strong>Pakketfilter</strong>: <code>\s</code> in een afzender- of tekstpatroon staat voor een spatie, tab of regeleinde, ook op companions. <code>filter sender add .&#123;0,64&#125;\s</code> blokkeert namen die op een spatie eindigen. Voorheen was het een gewone <code>s</code>.</>,
+          <>Pakketfilter op dev-builds voor repeater en companion: een geblokkeerde pad-prefix van meer dan 2 hex-cijfers laat geen verkeer met 1-byte-paden meer vallen. Voeg ook de prefix van 2 cijfers toe als je dat wel wilt. PacketLog en MQTT Observer deden dit al.</>,
+          <>Nog niet op hardware getest.</>,
+        ],
+      },
       {
         version: 'v1.19.0.1 · dev',
         date: '2026-12-05',
@@ -788,6 +819,13 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
     ],
     toolbox: [
       {
+        version: 'Hulp bij regiogating en filter bijgewerkt',
+        date: '2026-12-12',
+        items: [
+          <>Het <strong>Regiogating</strong>-paneel, de CLI Wiki en de commandohulp tonen de nieuwe standaarden van <code>dc.gate</code> (5 en 2) en zeggen wanneer je de hysterese zelf moet zetten. Het filterpaneel, de pagina Filter CLI en de filtergids leggen <code>\s</code> uit.</>,
+        ],
+      },
+      {
         version: "Firmwarepagina's: vermelding van agessaman",
         date: '2026-12-05',
         items: [
@@ -1016,6 +1054,18 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
   },
   de: {
     firmware: [
+      {
+        version: 'v1.19.0.1 · dev',
+        date: '2026-12-12',
+        title: 'Repeater, PacketLog & MQTT Observer',
+        items: [
+          <><strong>Die Standardwerte von <code>dc.gate</code> sind jetzt Schwelle 5 % und Hysterese 2</strong> (vorher 35 und 10), damit Floods zwischen Regionen wegfallen, lange bevor die Sendezeit pro Stunde knapp wird. Nodes, die 35 gespeichert haben, behalten den Wert. Das Gate bleibt standardmäßig aus.</>,
+          <><strong>Du kommst von einem Build vor dem 19. Oktober 2026? Gib <code>set dc.gate.hyst 2</code> ein</strong>, auch wenn du <code>dc.gate</code> erst später einschaltest. Die alte Hysterese von 10 bleibt erhalten, und mit der neuen Schwelle von 5 würden gesperrte Regionen nie wieder öffnen. Neue Nodes sind nicht betroffen.</>,
+          <><strong>Paketfilter</strong>: <code>\s</code> in einem Absender- oder Textmuster steht für ein Leerzeichen, einen Tab oder Zeilenumbruch, auch auf Companions. <code>filter sender add .&#123;0,64&#125;\s</code> blockiert Namen, die auf ein Leerzeichen enden. Früher war es ein einfaches <code>s</code>.</>,
+          <>Paketfilter in den Dev-Builds für Repeater und Companion: Ein blockiertes Pfad-Präfix mit mehr als 2 Hex-Ziffern verwirft keinen Verkehr mit 1-Byte-Pfaden mehr. Füge zusätzlich das 2-stellige Präfix hinzu, wenn du das willst. PacketLog und MQTT Observer machten das schon so.</>,
+          <>Noch nicht auf Hardware getestet.</>,
+        ],
+      },
       {
         version: 'v1.19.0.1 · dev',
         date: '2026-12-05',
@@ -1274,6 +1324,13 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
       },
     ],
     toolbox: [
+      {
+        version: 'Hilfe zu Regionen-Gating und Filter aktualisiert',
+        date: '2026-12-12',
+        items: [
+          <>Das <strong>Regionen-Gating</strong>-Panel, die CLI Wiki und die Befehlshilfe zeigen die neuen Standardwerte von <code>dc.gate</code> (5 und 2) und sagen, wann du die Hysterese selbst setzen musst. Das Filter-Panel, die Seite Filter CLI und der Filter-Leitfaden erklären <code>\s</code>.</>,
+        ],
+      },
       {
         version: 'Firmware-Seiten: Hinweis auf agessaman',
         date: '2026-12-05',

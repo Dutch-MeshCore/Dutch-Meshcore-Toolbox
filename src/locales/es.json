@@ -814,11 +814,11 @@
         },
         {
           "label": "Umbral",
-          "body": "Duty cycle TX real: la parte del tiempo real que el repetidor ha pasado transmitiendo en los últimos 60 s. No es el límite de duty cycle (se define con dutycycle), que se aplica por hora. Con dutycycle 10 el tráfico normal se mantiene muy por debajo del 35 %; en una subbanda del 1 % es mejor 10-15. Por defecto 35. Las versiones DMC anteriores medían un % del presupuesto (por defecto 70); tras la actualización el umbral empieza en 35."
+          "body": "Duty cycle TX real: la parte del tiempo real que el repetidor ha pasado transmitiendo en los últimos 60 s. No es el límite de duty cycle (se define con dutycycle), que se aplica por hora. En una subbanda del 1 % es mejor 1-2. Por defecto 5 (versiones anteriores al 12 de diciembre de 2026: 35). Las versiones DMC anteriores medían un % del presupuesto (por defecto 70); tras la actualización el umbral empieza en 5."
         },
         {
           "label": "Histéresis",
-          "body": "Margen de recuperación en puntos porcentuales: las regiones se reabren cuando el duty cycle baja del umbral menos la histéresis (por defecto 10, es decir, por debajo del 25 %). Evita oscilaciones."
+          "body": "Margen de recuperación en puntos porcentuales: las regiones se reabren cuando el duty cycle baja del umbral menos la histéresis (por defecto 2, es decir, por debajo del 3 %). Evita oscilaciones. Debe ser menor que el umbral; si no, las regiones cerradas no se reabren nunca. Si vienes de una versión anterior al 19 de octubre de 2026, ponla en 2: el antiguo valor guardado de 10 se conserva."
         }
       ]
     },
@@ -1350,9 +1350,9 @@
     "get dc.gate": "Muestra el estado del region gating por duty cycle.",
     "set dc.gate ": "Activa o desactiva el region gating por duty cycle: on|off (también se acepta 1/0).",
     "get dc.gate.thresh": "Muestra el duty cycle TX real (%) por encima del cual se activa el gating.",
-    "set dc.gate.thresh ": "Establece el umbral de gating como duty cycle TX real: % del tiempo real pasado transmitiendo en los últimos 60 s (1-100). Por defecto 35.",
+    "set dc.gate.thresh ": "Establece el umbral de gating como duty cycle TX real: % del tiempo real pasado transmitiendo en los últimos 60 s (1-100). Por defecto 5 (versiones anteriores al 12 de diciembre de 2026: 35).",
     "get dc.gate.hyst": "Muestra el margen de histéresis del gating.",
-    "set dc.gate.hyst ": "Establece la histéresis del gating en puntos porcentuales (0-50). Las regiones se reabren por debajo de thresh menos hyst. Por defecto 10.",
+    "set dc.gate.hyst ": "Establece la histéresis del gating en puntos porcentuales (0-50). Las regiones se reabren por debajo de thresh menos hyst. Por defecto 2 (versiones anteriores al 12 de diciembre de 2026: 10).",
     "get dc.gate.status": "Muestra el duty cycle TX real en vivo (%) y el nivel actual de la puerta (level/max).",
     "get int.thresh": "Muestra el umbral de interferencia.",
     "set int.thresh ": "Establece el umbral de interferencia.",

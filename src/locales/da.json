@@ -801,11 +801,11 @@
         },
         {
           "label": "Tærskel",
-          "body": "Reel TX duty cycle: den andel af vægurstiden, som repeateren har sendt inden for de seneste 60 s. Ikke duty-cycle-grænsen (set dutycycle), som gælder pr. time. Med dutycycle 10 holder normal trafik sig langt under 35 %; på et 1 %-delbånd er 10–15 bedre. Standard 35. Tidligere DMC-builds målte en % af budgettet (standard 70); efter opdateringen starter tærsklen på 35."
+          "body": "Reel TX duty cycle: den andel af vægurstiden, som repeateren har sendt inden for de seneste 60 s. Ikke duty-cycle-grænsen (set dutycycle), som gælder pr. time. På et 1 %-delbånd er 1-2 bedre. Standard 5 (builds før 12. december 2026: 35). Tidligere DMC-builds målte en % af budgettet (standard 70); efter opdateringen starter tærsklen på 5."
         },
         {
           "label": "Hysterese",
-          "body": "Genopretningsmargin i procentpoint: regioner åbner igen, når duty cycle falder under tærskel minus hysterese (standard 10, altså under 25 %). Forhindrer flimmer."
+          "body": "Genopretningsmargin i procentpoint: regioner åbner igen, når duty cycle falder under tærskel minus hysterese (standard 2, altså under 3 %). Forhindrer flimmer. Den skal være mindre end tærsklen, ellers åbner lukkede regioner aldrig igen. Kommer du fra en build før 19. oktober 2026, så sæt den til 2: den gamle gemte værdi 10 bevares."
         }
       ]
     },
@@ -1350,9 +1350,9 @@
     "get dc.gate": "Vis tilstanden for duty-cycle region gating.",
     "set dc.gate ": "Slå duty-cycle region gating til eller fra: on|off (1/0 accepteres også).",
     "get dc.gate.thresh": "Vis den reelle TX duty cycle (%), over hvilken gating aktiveres.",
-    "set dc.gate.thresh ": "Angiv gatingtærsklen som reel TX duty cycle: % af vægurstiden brugt på at sende inden for de seneste 60 s (1-100). Standard 35.",
+    "set dc.gate.thresh ": "Angiv gatingtærsklen som reel TX duty cycle: % af vægurstiden brugt på at sende inden for de seneste 60 s (1-100). Standard 5 (builds før 12. december 2026: 35).",
     "get dc.gate.hyst": "Vis hysteresemarginen for gating.",
-    "set dc.gate.hyst ": "Angiv gatinghysterese i procentpoint (0-50). Regioner åbner igen under thresh minus hyst. Standard 10.",
+    "set dc.gate.hyst ": "Angiv gatinghysterese i procentpoint (0-50). Regioner åbner igen under thresh minus hyst. Standard 2 (builds før 12. december 2026: 10).",
     "get dc.gate.status": "Vis den aktuelle reelle TX duty cycle (%) og det aktuelle gateniveau (niveau/maks).",
     "get int.thresh": "Vis interferenstærsklen.",
     "set int.thresh ": "Angiv interferenstærsklen.",

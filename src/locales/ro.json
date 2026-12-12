@@ -801,11 +801,11 @@
         },
         {
           "label": "Prag",
-          "body": "Duty cycle TX real: partea din timpul real în care repetorul a emis în ultimele 60 s. Nu este limita de duty cycle (set dutycycle), care se aplică pe oră. Cu dutycycle 10, traficul normal rămâne cu mult sub 35%; pe o sub-bandă de 1%, 10-15 e mai bine. Implicit 35. Build-urile DMC mai vechi măsurau un % din buget (implicit 70); după actualizare, pragul începe de la 35."
+          "body": "Duty cycle TX real: partea din timpul real în care repetorul a emis în ultimele 60 s. Nu este limita de duty cycle (set dutycycle), care se aplică pe oră. Pe o sub-bandă de 1%, 1-2 e mai bine. Implicit 5 (build-uri dinainte de 12 decembrie 2026: 35). Build-urile DMC mai vechi măsurau un % din buget (implicit 70); după actualizare, pragul începe de la 5."
         },
         {
           "label": "Histerezis",
-          "body": "Marjă de recuperare în puncte procentuale: regiunile se redeschid când duty cycle scade sub prag minus histerezis (implicit 10, deci sub 25%). Previne oscilațiile."
+          "body": "Marjă de recuperare în puncte procentuale: regiunile se redeschid când duty cycle scade sub prag minus histerezis (implicit 2, deci sub 3%). Previne oscilațiile. Trebuie să fie mai mic decât pragul, altfel regiunile închise nu se mai redeschid. Dacă vii de la un build dinainte de 19 octombrie 2026, setează-l la 2: vechea valoare salvată 10 se păstrează."
         }
       ]
     },
@@ -1350,9 +1350,9 @@
     "get dc.gate": "Afișează starea gating-ului pe regiuni bazat pe duty cycle.",
     "set dc.gate ": "Activează sau dezactivează gating-ul pe regiuni bazat pe duty cycle: on|off (se acceptă și 1/0).",
     "get dc.gate.thresh": "Afișează duty cycle-ul TX real (%) peste care se activează gating-ul.",
-    "set dc.gate.thresh ": "Setează pragul de gating ca duty cycle TX real: % din timpul real petrecut emițând în ultimele 60 s (1-100). Implicit 35.",
+    "set dc.gate.thresh ": "Setează pragul de gating ca duty cycle TX real: % din timpul real petrecut emițând în ultimele 60 s (1-100). Implicit 5 (build-uri dinainte de 12 decembrie 2026: 35).",
     "get dc.gate.hyst": "Afișează marja de histerezis a gating-ului.",
-    "set dc.gate.hyst ": "Setează histerezisul gating-ului în puncte procentuale (0-50). Regiunile se redeschid sub prag minus histerezis. Implicit 10.",
+    "set dc.gate.hyst ": "Setează histerezisul gating-ului în puncte procentuale (0-50). Regiunile se redeschid sub prag minus histerezis. Implicit 2 (build-uri dinainte de 12 decembrie 2026: 10).",
     "get dc.gate.status": "Afișează duty cycle-ul TX real live (%) și nivelul curent al porții (level/max).",
     "get int.thresh": "Afișează pragul de interferență.",
     "set int.thresh ": "Setează pragul de interferență.",
