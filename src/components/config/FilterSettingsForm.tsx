@@ -74,7 +74,7 @@ const copy = defineCopy('filterSettings', {
     allowSender: 'Sender pattern',
     allowChannel: 'Channel (empty = any)',
     allowHint: 'An exception lets a sender past every sender and text rule, on one channel or all. Rate limits, the age limit and channel blocking still apply.',
-    patternHint: 'Patterns: [a-z] or [^0-9] one character from a set, x{2,4} a count, .{0,6} any characters, a|b either, $ at the end of a text rule, \\c the character c literally.',
+    patternHint: 'Patterns: [a-z] or [^0-9] one character from a set, x{2,4} a count, .{0,6} any characters, a|b either, $ at the end of a text rule, \\s a space (dev build from 12 December 2026), \\c the character c literally.',
   },
   nl: {
     enable: 'Pakketfilter inschakelen',
@@ -129,7 +129,7 @@ const copy = defineCopy('filterSettings', {
     allowSender: 'Afzenderpatroon',
     allowChannel: 'Kanaal (leeg = alle)',
     allowHint: 'Een uitzondering laat een afzender langs alle afzender- en tekstregels, op één kanaal of alle. Snelheidslimieten, de leeftijdsgrens en kanaalblokkades gelden nog wel.',
-    patternHint: 'Patronen: [a-z] of [^0-9] één teken uit een set, x{2,4} een aantal, .{0,6} willekeurige tekens, a|b het een of het ander, $ aan het eind van een tekstregel, \\c het teken c letterlijk.',
+    patternHint: 'Patronen: [a-z] of [^0-9] één teken uit een set, x{2,4} een aantal, .{0,6} willekeurige tekens, a|b het een of het ander, $ aan het eind van een tekstregel, \\s een spatie (dev-build vanaf 12 december 2026), \\c het teken c letterlijk.',
   },
   de: {
     enable: 'Paketfilter aktivieren',
@@ -184,7 +184,7 @@ const copy = defineCopy('filterSettings', {
     allowSender: 'Absendermuster',
     allowChannel: 'Kanal (leer = alle)',
     allowHint: 'Eine Ausnahme lässt einen Absender an allen Absender- und Textregeln vorbei, auf einem Kanal oder allen. Ratenlimits, die Altersgrenze und Kanalsperren gelten weiter.',
-    patternHint: 'Muster: [a-z] oder [^0-9] ein Zeichen aus einer Menge, x{2,4} eine Anzahl, .{0,6} beliebige Zeichen, a|b das eine oder andere, $ am Ende einer Textregel, \\c das Zeichen c wörtlich.',
+    patternHint: 'Muster: [a-z] oder [^0-9] ein Zeichen aus einer Menge, x{2,4} eine Anzahl, .{0,6} beliebige Zeichen, a|b das eine oder andere, $ am Ende einer Textregel, \\s ein Leerzeichen (Dev-Build ab 12. Dezember 2026), \\c das Zeichen c wörtlich.',
   },
 } as const)
 

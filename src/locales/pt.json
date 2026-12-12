@@ -801,11 +801,11 @@
         },
         {
           "label": "Limiar",
-          "body": "Duty cycle TX real: a fração do tempo real em que o repetidor transmitiu nos últimos 60 s. Não é o limite de duty cycle (definir dutycycle), que se aplica por hora. Com dutycycle 10 o tráfego normal fica bem abaixo de 35%; numa sub-banda de 1% é melhor 10-15. Predefinição 35. As builds DMC anteriores mediam uma % do orçamento (predefinição 70); após a atualização o limiar começa em 35."
+          "body": "Duty cycle TX real: a fração do tempo real em que o repetidor transmitiu nos últimos 60 s. Não é o limite de duty cycle (definir dutycycle), que se aplica por hora. Numa sub-banda de 1% é melhor 1-2. Predefinição 5 (builds anteriores a 12 de dezembro de 2026: 35). As builds DMC anteriores mediam uma % do orçamento (predefinição 70); após a atualização o limiar começa em 5."
         },
         {
           "label": "Histerese",
-          "body": "Margem de recuperação em pontos percentuais: as regiões reabrem quando o duty cycle desce abaixo do limiar menos a histerese (predefinição 10, ou seja, abaixo de 25%). Evita oscilações."
+          "body": "Margem de recuperação em pontos percentuais: as regiões reabrem quando o duty cycle desce abaixo do limiar menos a histerese (predefinição 2, ou seja, abaixo de 3%). Evita oscilações. Tem de ser menor do que o limiar, senão as regiões fechadas nunca reabrem. Se vens de uma build anterior a 19 de outubro de 2026, define-a para 2: o antigo valor guardado de 10 mantém-se."
         }
       ]
     },
@@ -1350,9 +1350,9 @@
     "get dc.gate": "Mostra o estado do region gating por duty cycle.",
     "set dc.gate ": "Ativa ou desativa o region gating por duty cycle: on|off (1/0 também aceites).",
     "get dc.gate.thresh": "Mostra o duty cycle TX real (%) acima do qual o gating se ativa.",
-    "set dc.gate.thresh ": "Define o limiar de gating como duty cycle TX real: % do tempo real passado a transmitir nos últimos 60 s (1-100). Predefinição 35.",
+    "set dc.gate.thresh ": "Define o limiar de gating como duty cycle TX real: % do tempo real passado a transmitir nos últimos 60 s (1-100). Predefinição 5 (builds anteriores a 12 de dezembro de 2026: 35).",
     "get dc.gate.hyst": "Mostra a margem de histerese do gating.",
-    "set dc.gate.hyst ": "Define a histerese do gating em pontos percentuais (0-50). As regiões reabrem abaixo de thresh menos hyst. Predefinição 10.",
+    "set dc.gate.hyst ": "Define a histerese do gating em pontos percentuais (0-50). As regiões reabrem abaixo de thresh menos hyst. Predefinição 2 (builds anteriores a 12 de dezembro de 2026: 10).",
     "get dc.gate.status": "Mostra o duty cycle TX real em direto (%) e o nível atual do gate (nível/máx).",
     "get int.thresh": "Mostra o limiar de interferência.",
     "set int.thresh ": "Define o limiar de interferência.",

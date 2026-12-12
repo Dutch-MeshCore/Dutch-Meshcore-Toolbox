@@ -801,11 +801,11 @@
         },
         {
           "label": "Küszöb",
-          "body": "Valódi TX duty cycle: az átjátszó az elmúlt 60 mp-ben az idő hány százalékában adott. Nem a duty-cycle határ (set dutycycle), amely óránként érvényes. Dutycycle 10 mellett a normál forgalom jóval 35% alatt marad; 1%-os alsávon a 10–15 jobb. Alapértelmezés 35. A korábbi DMC buildek a keret százalékát mérték (alapértelmezés 70); a frissítés után a küszöb 35-ről indul."
+          "body": "Valódi TX duty cycle: az átjátszó az elmúlt 60 mp-ben az idő hány százalékában adott. Nem a duty-cycle határ (set dutycycle), amely óránként érvényes. 1%-os alsávon az 1-2 jobb. Alapértelmezés 5 (2026. december 12. előtti buildek: 35). A korábbi DMC buildek a keret százalékát mérték (alapértelmezés 70); a frissítés után a küszöb 5-ről indul."
         },
         {
           "label": "Hiszterézis",
-          "body": "Helyreállítási tartalék százalékpontban: a régiók újra megnyílnak, amint a duty cycle a küszöb mínusz hiszterézis alá esik (alapértelmezés 10, tehát 25% alatt). Megakadályozza a ki-be kapcsolgatást."
+          "body": "Helyreállítási tartalék százalékpontban: a régiók újra megnyílnak, amint a duty cycle a küszöb mínusz hiszterézis alá esik (alapértelmezés 2, tehát 3% alatt). Megakadályozza a ki-be kapcsolgatást. Legyen kisebb a küszöbnél, különben a lezárt régiók soha nem nyílnak meg újra. Ha 2026. október 19. előtti buildről frissítesz, állítsd 2-re: a régi mentett 10-es érték megmarad."
         }
       ]
     },
@@ -1350,9 +1350,9 @@
     "get dc.gate": "A duty-cycle régiókapuzás állapotának megjelenítése.",
     "set dc.gate ": "A duty-cycle régiókapuzás be- vagy kikapcsolása: on|off (az 1/0 is elfogadott).",
     "get dc.gate.thresh": "Az a valódi TX duty cycle (%), amely felett a kapuzás aktiválódik.",
-    "set dc.gate.thresh ": "A kapuzási küszöb beállítása valódi TX duty cycle-ként: az elmúlt 60 mp-ben adással töltött idő százaléka (1–100). Alapértelmezés 35.",
+    "set dc.gate.thresh ": "A kapuzási küszöb beállítása valódi TX duty cycle-ként: az elmúlt 60 mp-ben adással töltött idő százaléka (1–100). Alapértelmezés 5 (2026. december 12. előtti buildek: 35).",
     "get dc.gate.hyst": "A kapuzás hiszterézis-tartalékának megjelenítése.",
-    "set dc.gate.hyst ": "A kapuzási hiszterézis beállítása százalékpontban (0–50). A régiók a küszöb mínusz hiszterézis alatt nyílnak újra. Alapértelmezés 10.",
+    "set dc.gate.hyst ": "A kapuzási hiszterézis beállítása százalékpontban (0–50). A régiók a küszöb mínusz hiszterézis alatt nyílnak újra. Alapértelmezés 2 (2026. december 12. előtti buildek: 10).",
     "get dc.gate.status": "Az élő valódi TX duty cycle (%) és az aktuális kapuszint (level/max) megjelenítése.",
     "get int.thresh": "Az interferencia-küszöb megjelenítése.",
     "set int.thresh ": "Az interferencia-küszöb beállítása.",

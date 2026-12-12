@@ -801,11 +801,11 @@
         },
         {
           "label": "Soglia",
-          "body": "Duty cycle TX reale: la quota di tempo reale in cui il repeater ha trasmesso negli ultimi 60 s. Non è il limite di duty cycle (imposta dutycycle), che vale per ora. Con dutycycle 10 il traffico normale resta ben sotto il 35%; su una sotto-banda dell'1% è meglio 10-15. Predefinito 35. Le build DMC precedenti misuravano una % del budget (predefinito 70); dopo l'aggiornamento la soglia parte da 35."
+          "body": "Duty cycle TX reale: la quota di tempo reale in cui il repeater ha trasmesso negli ultimi 60 s. Non è il limite di duty cycle (imposta dutycycle), che vale per ora. Su una sotto-banda dell'1% è meglio 1-2. Predefinito 5 (build precedenti al 12 dicembre 2026: 35). Le build DMC precedenti misuravano una % del budget (predefinito 70); dopo l'aggiornamento la soglia parte da 5."
         },
         {
           "label": "Isteresi",
-          "body": "Margine di recupero in punti percentuali: le regioni si riaprono quando il duty cycle scende sotto soglia meno isteresi (predefinito 10, quindi sotto il 25%). Evita le oscillazioni."
+          "body": "Margine di recupero in punti percentuali: le regioni si riaprono quando il duty cycle scende sotto soglia meno isteresi (predefinito 2, quindi sotto il 3%). Evita le oscillazioni. Deve essere minore della soglia, altrimenti le regioni chiuse non si riaprono più. Se vieni da una build precedente al 19 ottobre 2026, impostala su 2: il vecchio valore salvato 10 viene mantenuto."
         }
       ]
     },
@@ -1350,9 +1350,9 @@
     "get dc.gate": "Mostra lo stato del region gating basato sul duty cycle.",
     "set dc.gate ": "Attiva o disattiva il region gating basato sul duty cycle: on|off (accettati anche 1/0).",
     "get dc.gate.thresh": "Mostra il duty cycle TX reale (%) oltre il quale il gating si attiva.",
-    "set dc.gate.thresh ": "Imposta la soglia di gating come duty cycle TX reale: % del tempo reale passato a trasmettere negli ultimi 60 s (1-100). Predefinito 35.",
+    "set dc.gate.thresh ": "Imposta la soglia di gating come duty cycle TX reale: % del tempo reale passato a trasmettere negli ultimi 60 s (1-100). Predefinito 5 (build precedenti al 12 dicembre 2026: 35).",
     "get dc.gate.hyst": "Mostra il margine di isteresi del gating.",
-    "set dc.gate.hyst ": "Imposta l'isteresi del gating in punti percentuali (0-50). Le regioni si riaprono sotto thresh meno hyst. Predefinito 10.",
+    "set dc.gate.hyst ": "Imposta l'isteresi del gating in punti percentuali (0-50). Le regioni si riaprono sotto thresh meno hyst. Predefinito 2 (build precedenti al 12 dicembre 2026: 10).",
     "get dc.gate.status": "Mostra il duty cycle TX reale in tempo reale (%) e il livello di gate attuale (livello/max).",
     "get int.thresh": "Mostra la soglia di interferenza.",
     "set int.thresh ": "Imposta la soglia di interferenza.",

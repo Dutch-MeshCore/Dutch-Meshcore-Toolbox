@@ -814,11 +814,11 @@
         },
         {
           "label": "Próg",
-          "body": "Rzeczywisty duty cycle TX: udział czasu zegarowego, w którym przekaźnik nadawał przez ostatnie 60 s. To nie limit duty cycle (ustawiany przez dutycycle), który obowiązuje na godzinę. Przy dutycycle 10 normalny ruch pozostaje znacznie poniżej 35%; w podpaśmie 1% lepsze jest 10-15. Domyślnie 35. Wcześniejsze wersje DMC mierzyły % budżetu (domyślnie 70); po aktualizacji próg zaczyna od 35."
+          "body": "Rzeczywisty duty cycle TX: udział czasu zegarowego, w którym przekaźnik nadawał przez ostatnie 60 s. To nie limit duty cycle (ustawiany przez dutycycle), który obowiązuje na godzinę. W podpaśmie 1% lepsze jest 1-2. Domyślnie 5 (wersje sprzed 12 grudnia 2026: 35). Wcześniejsze wersje DMC mierzyły % budżetu (domyślnie 70); po aktualizacji próg zaczyna od 5."
         },
         {
           "label": "Histereza",
-          "body": "Margines powrotu w punktach procentowych: regiony otwierają się ponownie, gdy duty cycle spadnie poniżej progu minus histereza (domyślnie 10, czyli poniżej 25%). Zapobiega migotaniu."
+          "body": "Margines powrotu w punktach procentowych: regiony otwierają się ponownie, gdy duty cycle spadnie poniżej progu minus histereza (domyślnie 2, czyli poniżej 3%). Zapobiega migotaniu. Musi być mniejsza od progu, inaczej zamknięte regiony nigdy się nie otworzą. Przy przejściu z wersji sprzed 19 października 2026 ustaw ją na 2: stara zapisana wartość 10 zostaje zachowana."
         }
       ]
     },
@@ -1350,9 +1350,9 @@
     "get dc.gate": "Pokazuje stan duty-cycle region gating.",
     "set dc.gate ": "Włącza lub wyłącza duty-cycle region gating: on|off (akceptowane też 1/0).",
     "get dc.gate.thresh": "Pokazuje rzeczywisty duty cycle TX (%), powyżej którego gating się aktywuje.",
-    "set dc.gate.thresh ": "Ustawia próg gating jako rzeczywisty duty cycle TX: % czasu zegarowego spędzonego na nadawaniu w ciągu ostatnich 60 s (1-100). Domyślnie 35.",
+    "set dc.gate.thresh ": "Ustawia próg gating jako rzeczywisty duty cycle TX: % czasu zegarowego spędzonego na nadawaniu w ciągu ostatnich 60 s (1-100). Domyślnie 5 (wersje sprzed 12 grudnia 2026: 35).",
     "get dc.gate.hyst": "Pokazuje margines histerezy gating.",
-    "set dc.gate.hyst ": "Ustawia histerezę gating w punktach procentowych (0-50). Regiony otwierają się ponownie poniżej progu minus hist. Domyślnie 10.",
+    "set dc.gate.hyst ": "Ustawia histerezę gating w punktach procentowych (0-50). Regiony otwierają się ponownie poniżej progu minus hist. Domyślnie 2 (wersje sprzed 12 grudnia 2026: 10).",
     "get dc.gate.status": "Pokazuje rzeczywisty duty cycle TX na żywo (%) i bieżący poziom bramki (poziom/maks).",
     "get int.thresh": "Pokazuje próg zakłóceń.",
     "set int.thresh ": "Ustawia próg zakłóceń.",

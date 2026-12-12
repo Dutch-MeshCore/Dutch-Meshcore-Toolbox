@@ -801,11 +801,11 @@
         },
         {
           "label": "Kynnys",
-          "body": "Todellinen TX duty cycle: se osuus seinäkellon ajasta, jonka toistin on lähettänyt viimeisten 60 s aikana. Ei duty-cycle-raja (aseta dutycycle), joka koskee tuntia. Kun dutycycle on 10, tavallinen liikenne pysyy reilusti alle 35 %:n; 1 %:n alakaistalla 10–15 on parempi. Oletus 35. Aiemmat DMC-versiot mittasivat prosenttia budjetista (oletus 70); päivityksen jälkeen kynnys alkaa arvosta 35."
+          "body": "Todellinen TX duty cycle: se osuus seinäkellon ajasta, jonka toistin on lähettänyt viimeisten 60 s aikana. Ei duty-cycle-raja (aseta dutycycle), joka koskee tuntia. 1 %:n alakaistalla 1-2 on parempi. Oletus 5 (ennen 12.12.2026 julkaistut versiot: 35). Aiemmat DMC-versiot mittasivat prosenttia budjetista (oletus 70); päivityksen jälkeen kynnys alkaa arvosta 5."
         },
         {
           "label": "Hystereesi",
-          "body": "Palautumismarginaali prosenttiyksikköinä: alueet avautuvat uudelleen, kun duty cycle laskee alle kynnyksen miinus hystereesin (oletus 10, eli alle 25 %). Estää edestakaisen vaihtelun."
+          "body": "Palautumismarginaali prosenttiyksikköinä: alueet avautuvat uudelleen, kun duty cycle laskee alle kynnyksen miinus hystereesin (oletus 2, eli alle 3 %). Estää edestakaisen vaihtelun. Sen on oltava kynnystä pienempi, muuten suljetut alueet eivät avaudu enää. Jos päivität ennen 19.10.2026 julkaistusta versiosta, aseta arvoksi 2: vanha tallennettu arvo 10 säilyy."
         }
       ]
     },
@@ -1350,9 +1350,9 @@
     "get dc.gate": "Näytä duty-cycle region gatingin tila.",
     "set dc.gate ": "Ota duty-cycle region gating käyttöön tai pois käytöstä: on|off (myös 1/0 kelpaa).",
     "get dc.gate.thresh": "Näytä todellinen TX duty cycle (%), jonka ylittyessä gating aktivoituu.",
-    "set dc.gate.thresh ": "Aseta gating-kynnys todellisena TX duty cyclenä: % seinäkellon ajasta, jonka lähetit viimeisten 60 s aikana (1-100). Oletus 35.",
+    "set dc.gate.thresh ": "Aseta gating-kynnys todellisena TX duty cyclenä: % seinäkellon ajasta, jonka lähetit viimeisten 60 s aikana (1-100). Oletus 5 (ennen 12.12.2026 julkaistut versiot: 35).",
     "get dc.gate.hyst": "Näytä gatingin hystereesimarginaali.",
-    "set dc.gate.hyst ": "Aseta gatingin hystereesi prosenttiyksikköinä (0-50). Alueet avautuvat uudelleen kynnyksen miinus hystereesin alapuolella. Oletus 10.",
+    "set dc.gate.hyst ": "Aseta gatingin hystereesi prosenttiyksikköinä (0-50). Alueet avautuvat uudelleen kynnyksen miinus hystereesin alapuolella. Oletus 2 (ennen 12.12.2026 julkaistut versiot: 10).",
     "get dc.gate.status": "Näytä live todellinen TX duty cycle (%) ja nykyinen gate-taso (taso/max).",
     "get int.thresh": "Näytä häiriökynnys.",
     "set int.thresh ": "Aseta häiriökynnys.",

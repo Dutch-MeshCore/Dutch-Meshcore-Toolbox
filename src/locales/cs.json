@@ -814,11 +814,11 @@
         },
         {
           "label": "Práh",
-          "body": "Skutečný TX duty cycle: podíl reálného času, kdy repeater vysílal za posledních 60 s. Není to limit duty cycle (nastavuje se přes dutycycle), který platí za hodinu. Při dutycycle 10 zůstává běžný provoz hluboko pod 35 %; na podpásmu 1 % je lepší 10-15. Výchozí 35. Dřívější sestavení DMC měřila % rozpočtu (výchozí 70); po aktualizaci práh začíná na 35."
+          "body": "Skutečný TX duty cycle: podíl reálného času, kdy repeater vysílal za posledních 60 s. Není to limit duty cycle (nastavuje se přes dutycycle), který platí za hodinu. Na podpásmu 1 % je lepší 1-2. Výchozí 5 (sestavení před 12. prosincem 2026: 35). Dřívější sestavení DMC měřila % rozpočtu (výchozí 70); po aktualizaci práh začíná na 5."
         },
         {
           "label": "Hystereze",
-          "body": "Rezerva pro návrat v procentních bodech: regiony se znovu otevřou, když duty cycle klesne pod práh minus hystereze (výchozí 10, tedy pod 25 %). Brání kmitání."
+          "body": "Rezerva pro návrat v procentních bodech: regiony se znovu otevřou, když duty cycle klesne pod práh minus hystereze (výchozí 2, tedy pod 3 %). Brání kmitání. Musí být menší než práh, jinak se omezené regiony už neotevřou. Při přechodu ze sestavení před 19. říjnem 2026 ji nastav na 2: stará uložená hodnota 10 zůstává."
         }
       ]
     },
@@ -1350,9 +1350,9 @@
     "get dc.gate": "Zobrazí stav duty-cycle region gating.",
     "set dc.gate ": "Zapne nebo vypne duty-cycle region gating: on|off (přijímá se také 1/0).",
     "get dc.gate.thresh": "Zobrazí skutečný TX duty cycle (%), nad kterým se gating aktivuje.",
-    "set dc.gate.thresh ": "Nastaví práh gatingu jako skutečný TX duty cycle: % reálného času stráveného vysíláním za posledních 60 s (1-100). Výchozí 35.",
+    "set dc.gate.thresh ": "Nastaví práh gatingu jako skutečný TX duty cycle: % reálného času stráveného vysíláním za posledních 60 s (1-100). Výchozí 5 (sestavení před 12. prosincem 2026: 35).",
     "get dc.gate.hyst": "Zobrazí rezervu hystereze gatingu.",
-    "set dc.gate.hyst ": "Nastaví hysterezi gatingu v procentních bodech (0-50). Regiony se znovu otevřou pod prahem minus hyst. Výchozí 10.",
+    "set dc.gate.hyst ": "Nastaví hysterezi gatingu v procentních bodech (0-50). Regiony se znovu otevřou pod prahem minus hyst. Výchozí 2 (sestavení před 12. prosincem 2026: 10).",
     "get dc.gate.status": "Zobrazí živý skutečný TX duty cycle (%) a aktuální úroveň brány (úroveň/max).",
     "get int.thresh": "Zobrazí práh rušení.",
     "set int.thresh ": "Nastaví práh rušení.",

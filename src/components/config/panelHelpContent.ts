@@ -348,8 +348,8 @@ export const PANEL_HELP: Record<PanelHelpId, Record<BaseLang, HelpContent>> = {
       intro: 'DMC-repeaterfirmware met duty-cycle-regiogating (v1.18.0.1 en nieuwer: gewone, PacketLog- en MQTT-build). Als de repeater een groot deel van de tijd zendt, laat hij flood-verkeer tussen regio\'s vallen, van de buitenste laag naar binnen. De binnenste regio en de thuisregio blijven altijd open, en het gaten wordt nooit opgeslagen.',
       fields: [
         { label: 'dc.gate inschakelen', body: 'Zet duty-cycle-regiogating aan (standaard uit). Een repeater zonder benoemde regio\'s gate nooit.' },
-        { label: 'Drempel', body: 'Echte TX-duty-cycle: het deel van de kloktijd dat de repeater de afgelopen 60 s zond. Niet de duty-cycle-limiet (set dutycycle), die per uur geldt. Met dutycycle 10 blijft normaal verkeer ruim onder 35%; op een 1%-subband is 10-15 beter. Standaard 35. Eerdere DMC-builds maten een % van het budget (standaard 70); na de update begint de drempel op 35.' },
-        { label: 'Hysterese', body: 'Herstelmarge in procentpunten: regio\'s gaan weer open zodra de duty-cycle onder drempel min hysterese zakt (standaard 10, dus onder 25%). Voorkomt schommelen.' },
+        { label: 'Drempel', body: 'Echte TX-duty-cycle: het deel van de kloktijd dat de repeater de afgelopen 60 s zond. Niet de duty-cycle-limiet (set dutycycle), die per uur geldt. Op een 1%-subband is 1-2 beter. Standaard 5 (builds van vóór 12 december 2026: 35). Eerdere DMC-builds maten een % van het budget (standaard 70); na de update begint de drempel op 5.' },
+        { label: 'Hysterese', body: 'Herstelmarge in procentpunten: regio\'s gaan weer open zodra de duty-cycle onder drempel min hysterese zakt (standaard 2, dus onder 3%). Voorkomt schommelen. Houd hem lager dan de drempel, anders gaan dichtgezette regio\'s nooit meer open. Kom je van een build van vóór 19 oktober 2026, zet hem dan op 2: de oude opgeslagen waarde 10 blijft bewaard.' },
       ],
     },
     en: {
@@ -357,8 +357,8 @@ export const PANEL_HELP: Record<PanelHelpId, Record<BaseLang, HelpContent>> = {
       intro: 'DMC repeater firmware with duty-cycle region gating (v1.18.0.1 and newer: plain, PacketLog and MQTT build). When the repeater is transmitting a large share of the time, it sheds inter-region flood traffic from the outermost layer inward. The innermost region and the home region always stay open, and the gate is never saved.',
       fields: [
         { label: 'Enable dc.gate', body: 'Turns duty-cycle region gating on (off by default). A repeater with no named regions never gates.' },
-        { label: 'Threshold', body: 'True TX duty cycle: the share of wall-clock time the repeater spent transmitting over the last 60 s. Not the duty-cycle limit (set dutycycle), which applies per hour. With dutycycle 10 normal traffic stays well below 35%; on a 1% sub-band 10-15 is better. Default 35. Earlier DMC builds measured a % of the budget (default 70); after the update the threshold starts at 35.' },
-        { label: 'Hysteresis', body: 'Recovery margin in percentage points: regions re-open once the duty cycle drops below threshold minus hysteresis (default 10, so below 25%). Prevents flapping.' },
+        { label: 'Threshold', body: 'True TX duty cycle: the share of wall-clock time the repeater spent transmitting over the last 60 s. Not the duty-cycle limit (set dutycycle), which applies per hour. On a 1% sub-band 1-2 is better. Default 5 (builds before 12 December 2026: 35). Earlier DMC builds measured a % of the budget (default 70); after the update the threshold starts at 5.' },
+        { label: 'Hysteresis', body: 'Recovery margin in percentage points: regions re-open once the duty cycle drops below threshold minus hysteresis (default 2, so below 3%). Prevents flapping. Keep it below the threshold, or gated regions never re-open. Coming from a build before 19 October 2026, set it to 2: the old stored value of 10 is kept.' },
       ],
     },
     de: {
@@ -366,8 +366,8 @@ export const PANEL_HELP: Record<PanelHelpId, Record<BaseLang, HelpContent>> = {
       intro: 'DMC-Repeater-Firmware mit Duty-Cycle-Regionen-Gating (v1.18.0.1 und neuer: normaler, PacketLog- und MQTT-Build). Sendet der Repeater einen großen Teil der Zeit, verwirft er Flood-Verkehr zwischen Regionen, von der äußersten Ebene nach innen. Die innerste Region und die Heimatregion bleiben immer offen, und das Gating wird nie gespeichert.',
       fields: [
         { label: 'dc.gate aktivieren', body: 'Schaltet das Duty-Cycle-Regionen-Gating ein (standardmäßig aus). Ein Repeater ohne benannte Regionen gated nie.' },
-        { label: 'Schwelle', body: 'Echter TX-Duty-Cycle: der Anteil der Uhrzeit, in dem der Repeater in den letzten 60 s gesendet hat. Nicht das Duty-Cycle-Limit (set dutycycle), das pro Stunde gilt. Mit dutycycle 10 bleibt normaler Verkehr deutlich unter 35 %; auf einem 1-%-Subband ist 10-15 besser. Standard 35. Frühere DMC-Builds maßen einen % des Budgets (Standard 70); nach dem Update beginnt die Schwelle bei 35.' },
-        { label: 'Hysterese', body: 'Erholungsspanne in Prozentpunkten: Regionen öffnen wieder, sobald der Duty-Cycle unter Schwelle minus Hysterese fällt (Standard 10, also unter 25 %). Verhindert Flattern.' },
+        { label: 'Schwelle', body: 'Echter TX-Duty-Cycle: der Anteil der Uhrzeit, in dem der Repeater in den letzten 60 s gesendet hat. Nicht das Duty-Cycle-Limit (set dutycycle), das pro Stunde gilt. Auf einem 1-%-Subband ist 1-2 besser. Standard 5 (Builds vor dem 12. Dezember 2026: 35). Frühere DMC-Builds maßen einen % des Budgets (Standard 70); nach dem Update beginnt die Schwelle bei 5.' },
+        { label: 'Hysterese', body: 'Erholungsspanne in Prozentpunkten: Regionen öffnen wieder, sobald der Duty-Cycle unter Schwelle minus Hysterese fällt (Standard 2, also unter 3 %). Verhindert Flattern. Halte sie kleiner als die Schwelle, sonst öffnen gesperrte Regionen nie wieder. Kommst du von einem Build vor dem 19. Oktober 2026, stelle sie auf 2: der alte gespeicherte Wert 10 bleibt erhalten.' },
       ],
     },
   },
