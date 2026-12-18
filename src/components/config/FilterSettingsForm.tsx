@@ -3,13 +3,15 @@ import { useState } from 'react'
 import {
   PAYLOAD_TYPES, cloneFilterSettings, isValidBlockedChannel, isValidPathPrefix, ALL_FILTER_FEATURES,
   FILTER_RATE_SECS_MAX,
-  FILTER_CHANNEL_MAX, FILTER_PATH_MAX, FILTER_RULE_MAX, FILTER_WATCH_MAX,
+  FILTER_CHANNEL_MAX, FILTER_RULE_MAX, FILTER_WATCH_MAX,
   FILTER_SENDER_LEN, FILTER_TEXT_LEN, FILTER_ADVERT_MAX_HOURS, FILTER_AGE_MAX_MINS,
   FILTER_ALLOW_MAX, FILTER_SNR_MIN, FILTER_SNR_MAX, FILTER_WHITELIST_MAX,
   normalizeWhitelistEntry, isWhitelistHashByte,
   FILTER_ADVERT_SKEW_MAX, FILTER_FLOW_BURST_MAX, FILTER_FLOW_SECS_MAX, FILTER_FLOW_ACL_MAX, FLOW_CLASSES,
+  FILTER_WHITELIST_LIMIT_MAX, FILTER_PATH_FIRST_MAX, FILTER_KEY_MAX, FILTER_KEY_MAX_DIGITS,
+  FILTER_SWEEP_TARGETS_MAX, FILTER_DEAD_REQUESTS_MAX, FILTER_GUARD_MINS_MAX, filterPathMax, isValidKeyPrefix,
   isValidWatchKey, isValidPrivateWatchName, isValidAllowSender, isValidAllowChannel, isPrivateWatch, normalizeSnr,
-  type FilterSettings, type FilterFeatures, type FilterRule, type AdvertCache,
+  type FilterSettings, type FilterFeatures, type FilterRule, type AdvertCache, type KeyRule,
 } from '../../lib/config/filterCommands'
 import { useLang } from '../../hooks/useLang'
 
@@ -96,6 +98,24 @@ const copy = defineCopy('filterSettings', {
     allowChannel: 'Channel (empty = any)',
     allowHint: 'An exception lets a sender past every sender and text rule, on one channel or all. Rate limits, the age limit and channel blocking still apply.',
     patternHint: 'Patterns: [a-z] or [^0-9] one character from a set, x{2,4} a count, .{0,6} any characters, a|b either, $ at the end of a text rule, \\s a space (dev build from 12 December 2026), \\c the character c literally.',
+    liteNote: 'This radio runs a small-flash (STM32) build. It leaves out the per-flow limits, login sweep and dead-target hold, channel whitelist, advert time check, un-scoped hop limits, multipart check, watch list, allow exceptions, first-hops path matching and full-key rules, so they are not shown here. Everything else works as on other repeaters.',
+    whitelistLimit: 'Daily limit for unlisted channels (group packets a day, 0 = off)',
+    whitelistLimitHour: 'Daily check (UTC hour, 0–23)',
+    whitelistLimitHint: 'Lets an unlisted channel send this many group packets a day. One that goes over stays blocked until the day after the next check. Channels are counted by hash byte, so channels that share one share the budget. Needs the whitelist on and not empty.',
+    pathFirst: 'Match the path prefixes against',
+    pathFirstAny: 'every hop',
+    pathFirst1: 'the first hop only',
+    pathFirstN: 'the first {n} hops only',
+    pathFirstHint: 'The first hops are the repeaters where a packet entered the mesh. Matching only those drops traffic from an area without hitting traffic that just passes through it. The sender writes the start of the path, so this cuts down a nuisance; it is no proof of origin.',
+    sweepTargets: 'Login sweep: nodes one key may log in to (0 = off, 1–8)',
+    sweepMins: 'Sweep window (minutes, 1–1440)',
+    deadRequests: 'Dead targets: requests without a reply before the flow is held (0 = off, 1–50)',
+    deadMins: 'Hold: one request per (minutes, 1–1440)',
+    guardHint: 'The sweep check stops one key logging in to node after node; nodes on the access list are exempt. The dead-target hold lets a flooded request flow that gets no reply through once per hold time.',
+    keys: 'Full-key rules (adverts and logins)',
+    keyPlaceholder: 'key prefix, 8–16 hex',
+    keySecs: 'Throttle (s, 0 = block)',
+    keysHint: 'Matches the start of the full public key an advert or login carries, so it hits one node, not everyone that shares its hash byte. The longest matching prefix decides. Checked before every other rule, also for direct-routed logins.',
   },
   nl: {
     enable: 'Pakketfilter inschakelen',
@@ -170,6 +190,24 @@ const copy = defineCopy('filterSettings', {
     allowChannel: 'Kanaal (leeg = alle)',
     allowHint: 'Een uitzondering laat een afzender langs alle afzender- en tekstregels, op één kanaal of alle. Snelheidslimieten, de leeftijdsgrens en kanaalblokkades gelden nog wel.',
     patternHint: 'Patronen: [a-z] of [^0-9] één teken uit een set, x{2,4} een aantal, .{0,6} willekeurige tekens, a|b het een of het ander, $ aan het eind van een tekstregel, \\s een spatie (dev-build vanaf 12 december 2026), \\c het teken c letterlijk.',
+    liteNote: 'Deze radio draait een build voor weinig flash (STM32). Die laat de limieten per gesprek, login-sweep en dood-doelblokkade, kanaal-whitelist, advertentietijd-controle, hop-limieten zonder scope, multipart-controle, volglijst, uitzonderingen, eerste-hops-padmatching en volledige-sleutelregels weg, dus die staan hier niet. Al het andere werkt zoals op andere repeaters.',
+    whitelistLimit: 'Daglimiet voor kanalen buiten de whitelist (groepspakketten per dag, 0 = uit)',
+    whitelistLimitHour: 'Dagelijkse controle (UTC-uur, 0–23)',
+    whitelistLimitHint: 'Laat een kanaal dat niet op de whitelist staat zoveel groepspakketten per dag sturen. Een kanaal dat erover gaat, blijft geblokkeerd tot de dag na de volgende controle. Kanalen worden per hash-byte geteld, dus kanalen met dezelfde byte delen het budget. Werkt alleen met de whitelist aan en niet leeg.',
+    pathFirst: 'Pad-prefixen vergelijken met',
+    pathFirstAny: 'elke hop',
+    pathFirst1: 'alleen de eerste hop',
+    pathFirstN: 'alleen de eerste {n} hops',
+    pathFirstHint: 'De eerste hops zijn de repeaters waar een pakket de mesh binnenkwam. Alleen die vergelijken laat verkeer uit een gebied vallen zonder verkeer te raken dat er alleen doorheen gaat. De afzender schrijft het begin van het pad, dus dit vermindert overlast; het bewijst geen herkomst.',
+    sweepTargets: 'Login-sweep: nodes waarop één sleutel mag inloggen (0 = uit, 1–8)',
+    sweepMins: 'Sweep-venster (minuten, 1–1440)',
+    deadRequests: 'Dode doelen: verzoeken zonder antwoord voordat de stroom wordt vastgehouden (0 = uit, 1–50)',
+    deadMins: 'Vasthouden: één verzoek per (minuten, 1–1440)',
+    guardHint: 'De sweep-controle voorkomt dat één sleutel op node na node inlogt; nodes op de toegangslijst tellen niet mee. De dood-doelblokkade laat een geflood verzoek zonder antwoord nog één keer per vasthoudtijd door.',
+    keys: 'Volledige-sleutelregels (advertenties en logins)',
+    keyPlaceholder: 'sleutelprefix, 8–16 hex',
+    keySecs: 'Afremmen (s, 0 = blokkeren)',
+    keysHint: 'Vergelijkt het begin van de volledige publieke sleutel in een advertentie of login, dus het raakt één node en niet iedereen met dezelfde hash-byte. Het langste passende prefix beslist. Wordt vóór alle andere regels gecontroleerd, ook voor direct gerouteerde logins.',
   },
   de: {
     enable: 'Paketfilter aktivieren',
@@ -244,6 +282,24 @@ const copy = defineCopy('filterSettings', {
     allowChannel: 'Kanal (leer = alle)',
     allowHint: 'Eine Ausnahme lässt einen Absender an allen Absender- und Textregeln vorbei, auf einem Kanal oder allen. Ratenlimits, die Altersgrenze und Kanalsperren gelten weiter.',
     patternHint: 'Muster: [a-z] oder [^0-9] ein Zeichen aus einer Menge, x{2,4} eine Anzahl, .{0,6} beliebige Zeichen, a|b das eine oder andere, $ am Ende einer Textregel, \\s ein Leerzeichen (Dev-Build ab 12. Dezember 2026), \\c das Zeichen c wörtlich.',
+    liteNote: 'Dieses Funkgerät läuft mit einem Build für wenig Flash (STM32). Es lässt die Limits pro Fluss, Login-Sweep und Dead-Target-Sperre, Kanal-Whitelist, Advert-Zeitprüfung, Hop-Limits ohne Scope, Multipart-Prüfung, Beobachtungsliste, Ausnahmen, Erste-Hops-Pfadabgleich und Vollschlüssel-Regeln weg, daher fehlen sie hier. Alles andere funktioniert wie auf anderen Repeatern.',
+    whitelistLimit: 'Tageslimit für Kanäle außerhalb der Whitelist (Gruppenpakete pro Tag, 0 = aus)',
+    whitelistLimitHour: 'Tägliche Prüfung (UTC-Stunde, 0–23)',
+    whitelistLimitHint: 'Lässt einen nicht gelisteten Kanal so viele Gruppenpakete pro Tag senden. Ein Kanal, der darüber geht, bleibt bis zum Tag nach der nächsten Prüfung gesperrt. Kanäle werden per Hash-Byte gezählt, Kanäle mit demselben Byte teilen sich das Budget. Wirkt nur mit eingeschalteter, nicht leerer Whitelist.',
+    pathFirst: 'Pfad-Präfixe vergleichen mit',
+    pathFirstAny: 'jedem Hop',
+    pathFirst1: 'nur dem ersten Hop',
+    pathFirstN: 'nur den ersten {n} Hops',
+    pathFirstHint: 'Die ersten Hops sind die Repeater, über die ein Paket ins Mesh kam. Nur diese zu vergleichen verwirft Verkehr aus einem Gebiet, ohne Verkehr zu treffen, der nur hindurchläuft. Der Absender schreibt den Anfang des Pfads, daher mindert das Störungen; es beweist keine Herkunft.',
+    sweepTargets: 'Login-Sweep: Nodes, bei denen sich ein Schlüssel anmelden darf (0 = aus, 1–8)',
+    sweepMins: 'Sweep-Fenster (Minuten, 1–1440)',
+    deadRequests: 'Tote Ziele: Anfragen ohne Antwort, bevor der Fluss gehalten wird (0 = aus, 1–50)',
+    deadMins: 'Halten: eine Anfrage pro (Minuten, 1–1440)',
+    guardHint: 'Die Sweep-Prüfung verhindert, dass sich ein Schlüssel bei Node um Node anmeldet; Nodes auf der Zugriffsliste sind ausgenommen. Die Dead-Target-Sperre lässt einen gefluteten Anfragefluss ohne Antwort einmal pro Haltezeit durch.',
+    keys: 'Vollschlüssel-Regeln (Adverts und Logins)',
+    keyPlaceholder: 'Schlüsselpräfix, 8–16 Hex',
+    keySecs: 'Drosseln (s, 0 = blockieren)',
+    keysHint: 'Vergleicht den Anfang des vollen öffentlichen Schlüssels in einem Advert oder Login und trifft so einen Node, nicht alle mit demselben Hash-Byte. Das längste passende Präfix entscheidet. Wird vor allen anderen Regeln geprüft, auch bei direkt gerouteten Logins.',
   },
 } as const)
 
@@ -386,6 +442,64 @@ function RuleTable({ label, rules, maxLen, placeholder, c, onChange }: {
   )
 }
 
+/** Full-key rules: a public key prefix and a throttle (0 = block). */
+function KeyRuleTable({ c, rules, onChange }: {
+  c: Copy
+  rules: KeyRule[]
+  onChange: (next: KeyRule[]) => void
+}) {
+  const [input, setInput] = useState('')
+  function add() {
+    const p = input.trim().toUpperCase()
+    if (!isValidKeyPrefix(p) || rules.length >= FILTER_KEY_MAX) return
+    if (!rules.some(r => r.prefix === p)) onChange([...rules, { prefix: p, secs: 0 }])
+    setInput('')
+  }
+  return (
+    <div className="field-group mt-5">
+      <label>{c.keys} ({rules.length}/{FILTER_KEY_MAX})</label>
+      {rules.length === 0 ? (
+        <span className="field-hint">{c.none}</span>
+      ) : (
+        <table className="filter-type-table" aria-label={c.keys}>
+          <thead>
+            <tr><th>{c.colPattern}</th><th>{c.keySecs}</th><th /></tr>
+          </thead>
+          <tbody>
+            {rules.map((r, i) => (
+              <tr key={r.prefix}>
+                <td><code>{r.prefix}</code></td>
+                <td>
+                  <input
+                    type="number" min={0} max={65535} value={r.secs} aria-label={`${r.prefix} ${c.keySecs}`}
+                    onChange={e => onChange(rules.map((x, j) => (j === i ? { ...x, secs: clampInt(e.target.value, 0, 65535) } : x)))}
+                  />
+                </td>
+                <td>
+                  <button
+                    type="button" className="chip-remove" aria-label={c.remove.replace('{ch}', r.prefix)}
+                    onClick={() => onChange(rules.filter((_, j) => j !== i))}
+                  >×</button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+      <div className="filter-channel-add">
+        <input
+          value={input} maxLength={FILTER_KEY_MAX_DIGITS} spellCheck={false}
+          aria-label={c.keyPlaceholder} placeholder={c.keyPlaceholder}
+          onChange={e => setInput(e.target.value)}
+          onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); add() } }}
+        />
+        <button type="button" className="btn" onClick={add} disabled={rules.length >= FILTER_KEY_MAX}>{c.add}</button>
+      </div>
+      <span className="field-hint">{c.keysHint}</span>
+    </div>
+  )
+}
+
 /** Private watch channel: a name and its key, added to the watch list on Save. */
 function PrivateWatchAdd({ c, disabled, onAdd }: {
   c: Copy
@@ -470,7 +584,7 @@ export default function FilterSettingsForm({ value, onChange, features = ALL_FIL
   const c = pickCopy(copy, lang)
   const [advancedOpen, setAdvancedOpen] = useState(false)
   const [rulesOpen, setRulesOpen] = useState(false)
-  const hasRuleSection = features.path || features.rules
+  const hasRuleSection = features.path || features.rules || (features.key && !features.companion)
   // The companion filter has no hash, channel, per-type or watch settings.
   const repeater = !features.companion
 
@@ -499,6 +613,7 @@ export default function FilterSettingsForm({ value, onChange, features = ALL_FIL
         {repeater ? c.enable : c.cEnable}
       </label>
       {!repeater && <p className="field-hint">{c.cNotice}</p>}
+      {repeater && features.lite && <p className="note" role="note">{c.liteNote}</p>}
       {features.dryrun && (
         <label className="check-row">
           <input
@@ -661,6 +776,27 @@ export default function FilterSettingsForm({ value, onChange, features = ALL_FIL
             }}
           />
           <p className="field-hint">{c.whitelistHint}</p>
+          {features.whitelistLimit && (
+            <div className="field-row">
+              <div className="field-group">
+                <label htmlFor="filter-wl-limit">{c.whitelistLimit}</label>
+                <input
+                  id="filter-wl-limit" type="number" min={0} max={FILTER_WHITELIST_LIMIT_MAX}
+                  value={value.whitelistLimit}
+                  onChange={e => patch(s => { s.whitelistLimit = clampInt(e.target.value, 0, FILTER_WHITELIST_LIMIT_MAX) })}
+                />
+              </div>
+              <div className="field-group">
+                <label htmlFor="filter-wl-hour">{c.whitelistLimitHour}</label>
+                <input
+                  id="filter-wl-hour" type="number" min={0} max={23}
+                  value={value.whitelistLimitHour ?? ''}
+                  onChange={e => patch(s => { s.whitelistLimitHour = clampInt(e.target.value, 0, 23) })}
+                />
+              </div>
+            </div>
+          )}
+          {features.whitelistLimit && <p className="field-hint">{c.whitelistLimitHint}</p>}
         </>
       )}
 
@@ -744,6 +880,47 @@ export default function FilterSettingsForm({ value, onChange, features = ALL_FIL
             </tbody>
           </table>
           <span className="field-hint">{c.flowHint}</span>
+          {features.guard && (
+            <>
+              <div className="field-row">
+                <div className="field-group">
+                  <label htmlFor="filter-sweep">{c.sweepTargets}</label>
+                  <input
+                    id="filter-sweep" type="number" min={0} max={FILTER_SWEEP_TARGETS_MAX}
+                    value={value.flow.sweepTargets}
+                    onChange={e => patch(s => { s.flow.sweepTargets = clampInt(e.target.value, 0, FILTER_SWEEP_TARGETS_MAX) })}
+                  />
+                </div>
+                <div className="field-group">
+                  <label htmlFor="filter-sweep-mins">{c.sweepMins}</label>
+                  <input
+                    id="filter-sweep-mins" type="number" min={1} max={FILTER_GUARD_MINS_MAX}
+                    value={value.flow.sweepMins}
+                    onChange={e => patch(s => { s.flow.sweepMins = clampInt(e.target.value, 1, FILTER_GUARD_MINS_MAX) })}
+                  />
+                </div>
+              </div>
+              <div className="field-row">
+                <div className="field-group">
+                  <label htmlFor="filter-dead">{c.deadRequests}</label>
+                  <input
+                    id="filter-dead" type="number" min={0} max={FILTER_DEAD_REQUESTS_MAX}
+                    value={value.flow.deadRequests}
+                    onChange={e => patch(s => { s.flow.deadRequests = clampInt(e.target.value, 0, FILTER_DEAD_REQUESTS_MAX) })}
+                  />
+                </div>
+                <div className="field-group">
+                  <label htmlFor="filter-dead-mins">{c.deadMins}</label>
+                  <input
+                    id="filter-dead-mins" type="number" min={1} max={FILTER_GUARD_MINS_MAX}
+                    value={value.flow.deadMins}
+                    onChange={e => patch(s => { s.flow.deadMins = clampInt(e.target.value, 1, FILTER_GUARD_MINS_MAX) })}
+                  />
+                </div>
+              </div>
+              <span className="field-hint">{c.guardHint}</span>
+            </>
+          )}
         </div>
       )}
 
@@ -839,15 +1016,33 @@ export default function FilterSettingsForm({ value, onChange, features = ALL_FIL
         <div>
           {features.path && (
             <ChipList
-              label={c.paths} items={value.paths} max={FILTER_PATH_MAX}
+              label={c.paths} items={value.paths} max={filterPathMax(features)}
               placeholder={c.pathPlaceholder} c={c}
               normalize={v => (isValidPathPrefix(v) ? v.toUpperCase() : null)}
               onChange={paths => patch(s => { s.paths = paths })}
             />
           )}
+          {features.path && repeater && features.pathFirst && (
+            <div className="field-group">
+              <label htmlFor="filter-path-first">{c.pathFirst}</label>
+              <select
+                id="filter-path-first" value={value.pathFirst}
+                onChange={e => patch(s => { s.pathFirst = clampInt(e.target.value, 0, FILTER_PATH_FIRST_MAX) })}
+              >
+                <option value={0}>{c.pathFirstAny}</option>
+                {Array.from({ length: FILTER_PATH_FIRST_MAX }, (_, i) => i + 1).map(n => (
+                  <option key={n} value={n}>{n === 1 ? c.pathFirst1 : c.pathFirstN.replace('{n}', String(n))}</option>
+                ))}
+              </select>
+              <span className="field-hint">{c.pathFirstHint}</span>
+            </div>
+          )}
+          {repeater && features.key && (
+            <KeyRuleTable c={c} rules={value.keyRules} onChange={keyRules => patch(s => { s.keyRules = keyRules })} />
+          )}
           {features.rules && (
             <>
-              {repeater && (
+              {repeater && features.watch && (
                 <ChipList
                   label={c.watch} items={value.watch} max={FILTER_WATCH_MAX}
                   placeholder={c.watchPlaceholder} c={c}
@@ -859,7 +1054,7 @@ export default function FilterSettingsForm({ value, onChange, features = ALL_FIL
                   display={w => (isPrivateWatch(w) ? `${w} (${c.privateMark})` : w)}
                 />
               )}
-              {repeater && features.allow && (
+              {repeater && features.allow && features.watch && (
                 <PrivateWatchAdd
                   c={c}
                   disabled={value.watch.length >= FILTER_WATCH_MAX}

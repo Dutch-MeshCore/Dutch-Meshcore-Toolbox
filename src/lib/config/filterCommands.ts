@@ -3,8 +3,10 @@
 // soft cutoff, dry-run, per-origin advert window, message age limit, blocked path
 // prefixes, sender/text rules, the rule watch list, the loop check, the channel
 // whitelist, and (dev builds after 18 December 2026) the un-scoped hop limits, the
-// multipart check, the advert time check and the per-flow limits. Older DMC builds (v1.17.1)
-// lack some of these; see FilterFeatures.
+// multipart check, the advert time check, the per-flow limits, the whitelist's daily
+// limit, first-hops path matching, full-key rules and the login sweep / dead-target
+// checks. Older DMC builds (v1.17.1) lack some of these, and the STM32 "lite" builds
+// (DMC_FILTER_LITE) leave several out; see FilterFeatures.
 
 export interface PayloadType {
   index: number
@@ -31,7 +33,12 @@ export const PAYLOAD_TYPE_COUNT = PAYLOAD_TYPES.length
 // Firmware limits (Filter.h, FilterStats.h, PathBlock.h, SenderRules.h, MessageAge.h).
 export const FILTER_CHANNEL_MAX = 16
 export const FILTER_CHANNEL_LEN = 31 // bytes, including the '#'
+/** Path prefixes on the companion and on repeaters before MeshCore PR #138. */
 export const FILTER_PATH_MAX = 8
+/** Path prefixes on a repeater since MeshCore PR #138 (STM32 lite builds included). */
+export const FILTER_PATH_MAX_LONG = 16
+/** `filter path first <1-3>`. */
+export const FILTER_PATH_FIRST_MAX = 3
 export const FILTER_RULE_MAX = 8
 export const FILTER_WATCH_MAX = 4
 export const FILTER_SENDER_LEN = 15
@@ -46,6 +53,16 @@ export const FILTER_ADVERT_SKEW_MAX = 10080
 export const FILTER_FLOW_BURST_MAX = 255
 export const FILTER_FLOW_SECS_MAX = 3600
 export const FILTER_FLOW_ACL_MAX = 16
+/** `filter whitelist limit <1-9999>`: group packets a day per unlisted channel. */
+export const FILTER_WHITELIST_LIMIT_MAX = 9999
+/** `filter key`: rules, and the prefix length in hex digits (whole bytes). */
+export const FILTER_KEY_MAX = 16
+export const FILTER_KEY_MIN_DIGITS = 8
+export const FILTER_KEY_MAX_DIGITS = 16
+/** `filter flow sweep <targets 1-8> <minutes 1-1440>` and `filter flow dead <requests 1-50> <minutes 1-1440>`. */
+export const FILTER_SWEEP_TARGETS_MAX = 8
+export const FILTER_DEAD_REQUESTS_MAX = 50
+export const FILTER_GUARD_MINS_MAX = 1440
 
 /** The per-flow limiter classes, in the firmware's order. */
 export const FLOW_CLASSES = ['req', 'conv', 'group', 'anon'] as const
@@ -65,6 +82,18 @@ export interface FlowSettings {
   /** `filter flow acl <1-16>`: bucket and refill multiplier for ACL contacts. */
   acl: number
   classes: Record<FlowClass, FlowBucket>
+  /** `filter flow sweep`: one key may log in to this many nodes per window (0 = off). */
+  sweepTargets: number
+  sweepMins: number
+  /** `filter flow dead`: requests without a reply before a flow is held (0 = off). */
+  deadRequests: number
+  deadMins: number
+}
+
+/** `filter key add <hex> [secs]`: a public key prefix (8-16 upper-case hex digits); secs 0 = block. */
+export interface KeyRule {
+  prefix: string
+  secs: number
 }
 
 export interface PerTypePrefs {
@@ -132,6 +161,17 @@ export interface FilterSettings {
   /** `filter advert time <minutes>`: how far ahead an advert may be stamped (1-10080). */
   advertSkewMins: number
   flow: FlowSettings
+  /** `filter whitelist limit`: group packets a day an unlisted channel may send; 0 = off. */
+  whitelistLimit: number
+  /**
+   * `filter whitelist limit hour`: UTC hour of the daily check. Null when read from a node
+   * that does not show it (the limit is off, or its clock is not set).
+   */
+  whitelistLimitHour: number | null
+  /** `filter path first <1-3>`: match the path prefixes against the first hops only; 0 = any hop. */
+  pathFirst: number
+  /** `filter key`: full public key rules for adverts and logins. */
+  keyRules: KeyRule[]
 }
 
 /** `filter allow add <sender> [channel]`; channel '' means every channel the rules read. */
@@ -166,6 +206,23 @@ export interface FilterFeatures {
   unscoped: boolean
   /** `filter flow` per-flow limits. */
   flow: boolean
+  /** `filter watch`: extra channels for the sender/text rules (STM32 lite builds lack it). */
+  watch: boolean
+  /** `filter whitelist limit`: a daily limit for unlisted channels. */
+  whitelistLimit: boolean
+  /** `filter path first`: match the path list against the first hops only. */
+  pathFirst: boolean
+  /** A path list of 16 prefixes instead of 8 (since MeshCore PR #138). */
+  longPathList: boolean
+  /** `filter key`: full-key rules. */
+  key: boolean
+  /** `filter flow sweep` and `filter flow dead`. */
+  guard: boolean
+  /**
+   * A small-flash build (STM32, DMC_FILTER_LITE): it answers some commands with
+   * `<name> not supported on this board`. Those features are false here.
+   */
+  lite: boolean
   /**
    * The companion receive filter (meshcomod, `Filter on: Hidden [...]`): it hides
    * messages from the app instead of dropping traffic, and has no hops, rate,
@@ -176,13 +233,20 @@ export interface FilterFeatures {
 
 export const ALL_FILTER_FEATURES: FilterFeatures = {
   soft: true, channelHash: true, dryrun: true, advert: true, age: true, path: true, rules: true,
-  allow: true, snr: true, loop: true, whitelist: true, unscoped: true, flow: true, companion: false,
+  allow: true, snr: true, loop: true, whitelist: true, unscoped: true, flow: true, watch: true,
+  whitelistLimit: true, pathFirst: true, longPathList: true, key: true, guard: true, lite: false, companion: false,
 }
 
 /** What the companion receive filter supports (meshcomod companion-v1.18.0.1-pre2). */
 export const COMPANION_FILTER_FEATURES: FilterFeatures = {
   soft: false, channelHash: false, dryrun: false, advert: false, age: true, path: true, rules: true,
-  allow: false, snr: false, loop: false, whitelist: false, unscoped: false, flow: false, companion: true,
+  allow: false, snr: false, loop: false, whitelist: false, unscoped: false, flow: false, watch: false,
+  whitelistLimit: false, pathFirst: false, longPathList: false, key: false, guard: false, lite: false, companion: true,
+}
+
+/** How many path prefixes the firmware holds. */
+export function filterPathMax(features: FilterFeatures | null | undefined): number {
+  return features?.longPathList && !features.companion ? FILTER_PATH_MAX_LONG : FILTER_PATH_MAX
 }
 
 const DEFAULT_HOPS = 8
@@ -208,6 +272,10 @@ export function defaultFlowSettings(): FlowSettings {
       group: { burst: 10, secs: 12 },
       anon: { burst: 4, secs: 150 },
     },
+    sweepTargets: 0,
+    sweepMins: 60,
+    deadRequests: 0,
+    deadMins: 10,
   }
 }
 
@@ -219,6 +287,10 @@ function cloneFlow(f: FlowSettings | undefined): FlowSettings {
     direct: f.direct ?? d.direct,
     acl: f.acl ?? d.acl,
     classes: Object.fromEntries(FLOW_CLASSES.map(k => [k, { ...(f.classes?.[k] ?? d.classes[k]) }])) as FlowSettings['classes'],
+    sweepTargets: f.sweepTargets ?? d.sweepTargets,
+    sweepMins: f.sweepMins ?? d.sweepMins,
+    deadRequests: f.deadRequests ?? d.deadRequests,
+    deadMins: f.deadMins ?? d.deadMins,
   }
 }
 
@@ -263,6 +335,10 @@ export function defaultFilterSettings(): FilterSettings {
     advertTime: false,
     advertSkewMins: DEFAULT_ADVERT_SKEW_MINS,
     flow: defaultFlowSettings(),
+    whitelistLimit: 0,
+    whitelistLimitHour: 0,
+    pathFirst: 0,
+    keyRules: [],
   }
 }
 
@@ -294,6 +370,11 @@ export function cloneFilterSettings(s: FilterSettings): FilterSettings {
     advertTime: s.advertTime ?? false,
     advertSkewMins: s.advertSkewMins ?? DEFAULT_ADVERT_SKEW_MINS,
     flow: cloneFlow(s.flow),
+    // absent in settings saved before #137, #138 and #141
+    whitelistLimit: s.whitelistLimit ?? 0,
+    whitelistLimitHour: s.whitelistLimitHour === undefined ? 0 : s.whitelistLimitHour,
+    pathFirst: s.pathFirst ?? 0,
+    keyRules: (s.keyRules ?? []).map(r => ({ ...r })),
   }
 }
 
@@ -425,6 +506,15 @@ export function buildFilterCommands(
         cmds.push(`filter whitelist add ${want ? 'hash ' : ''}${ch}`)
       }
     }
+    if (features.whitelistLimit) {
+      // The check hour first, so a new limit starts counting towards the right hour.
+      // A node that does not show its hour (limit off, or no clock) gets it again.
+      const limit = next.whitelistLimit ?? 0
+      const hour = next.whitelistLimitHour ?? 0
+      const baseHour = base.whitelistLimitHour === undefined ? 0 : base.whitelistLimitHour
+      if (baseHour === null ? limit > 0 : hour !== baseHour) cmds.push(`filter whitelist limit hour ${hour}`)
+      if (limit !== (base.whitelistLimit ?? 0)) cmds.push(`filter whitelist limit ${limit > 0 ? limit : 'off'}`)
+    }
     // After the entries, so the whitelist never comes on half-filled.
     if ((next.whitelistEnabled ?? false) !== (base.whitelistEnabled ?? false)) {
       cmds.push(`filter whitelist ${next.whitelistEnabled ? 'on' : 'off'}`)
@@ -448,13 +538,16 @@ export function buildFilterCommands(
     for (const p of next.paths) {
       if (!base.paths.includes(p)) cmds.push(`filter path add ${p}`)
     }
+    if (repeater && features.pathFirst && (next.pathFirst ?? 0) !== (base.pathFirst ?? 0)) {
+      cmds.push(`filter path first ${next.pathFirst > 0 ? next.pathFirst : 'off'}`)
+    }
   }
   if (features.rules) {
     // Watch first, so the rules can read the channel the moment they exist.
-    for (const w of repeater ? base.watch : []) {
+    for (const w of repeater && features.watch ? base.watch : []) {
       if (!next.watch.includes(w)) cmds.push(`filter watch remove ${w}`)
     }
-    for (const w of repeater ? next.watch : []) {
+    for (const w of repeater && features.watch ? next.watch : []) {
       if (base.watch.includes(w)) continue
       if (!isPrivateWatch(w)) {
         cmds.push(`filter watch add ${w}`)
@@ -501,8 +594,28 @@ export function buildFilterCommands(
     }
     if (n.direct !== b.direct) cmds.push(`filter flow direct ${n.direct ? 'on' : 'off'}`)
     if (n.acl !== b.acl) cmds.push(`filter flow acl ${n.acl}`)
+    if (features.guard) {
+      if (n.sweepTargets !== b.sweepTargets || (n.sweepTargets > 0 && n.sweepMins !== b.sweepMins)) {
+        cmds.push(n.sweepTargets > 0 ? `filter flow sweep ${n.sweepTargets} ${n.sweepMins}` : 'filter flow sweep off')
+      }
+      if (n.deadRequests !== b.deadRequests || (n.deadRequests > 0 && n.deadMins !== b.deadMins)) {
+        cmds.push(n.deadRequests > 0 ? `filter flow dead ${n.deadRequests} ${n.deadMins}` : 'filter flow dead off')
+      }
+    }
     // Last, so the buckets are set before the limiter comes on.
     if (n.enabled !== b.enabled) cmds.push(`filter flow ${n.enabled ? 'on' : 'off'}`)
+  }
+  if (features.key && repeater) {
+    // Removals first, so the list never runs full; adding a listed prefix changes its secs.
+    const nextKeys = next.keyRules ?? []
+    const baseKeys = base.keyRules ?? []
+    for (const r of baseKeys) {
+      if (!nextKeys.some(k => k.prefix === r.prefix)) cmds.push(`filter key remove ${r.prefix}`)
+    }
+    for (const r of nextKeys) {
+      const old = baseKeys.find(k => k.prefix === r.prefix)
+      if (!old || old.secs !== r.secs) cmds.push(`filter key add ${r.prefix}${r.secs > 0 ? ` ${r.secs}` : ''}`)
+    }
   }
   if (features.age && next.ageMins !== base.ageMins) {
     cmds.push(`filter age ${next.ageMins > 0 ? next.ageMins : 'off'}`)
@@ -679,7 +792,79 @@ export function parseFilterFlow(reply: string): FlowSettings | null {
     if (c[3]) f.classes[k].burst = 0
     else f.classes[k] = { burst: parseInt(c[1], 10), secs: parseInt(c[2], 10) }
   }
+  // `, sweep 4/60m, dead off` (MeshCore PR #142); a period shown as `off` keeps the default.
+  const sweep = reply.match(/\bsweep\s+(?:(\d+)\/(\d+)m|off)/i)
+  if (sweep?.[1]) { f.sweepTargets = parseInt(sweep[1], 10); f.sweepMins = parseInt(sweep[2], 10) }
+  const dead = reply.match(/\bdead\s+(?:(\d+)\/(\d+)m|off)/i)
+  if (dead?.[1]) { f.deadRequests = parseInt(dead[1], 10); f.deadMins = parseInt(dead[2], 10) }
   return f
+}
+
+/** True when `filter flow` shows the login sweep and dead-target checks (MeshCore PR #142). */
+export function hasFlowGuard(reply: string): boolean {
+  return /\bsweep\s+(?:\d+\/\d+m|off)/i.test(reply) && /\bdead\s+(?:\d+\/\d+m|off)/i.test(reply)
+}
+
+/**
+ * True for the reply a small-flash build (DMC_FILTER_LITE) gives to a command or stats
+ * topic it left out: `> Filter: whitelist not supported on this board`.
+ */
+export function isAbsentReply(reply: string): boolean {
+  return /not supported on this board/i.test(reply)
+}
+
+/** The command or topic names a set of replies says this board left out, in order. */
+export function absentNames(replies: Iterable<string | undefined>): string[] {
+  const out: string[] = []
+  for (const r of replies) {
+    const m = (r ?? '').match(/Filter:\s*(.+?)\s+not supported on this board/i)
+    if (m && !out.includes(m[1])) out.push(m[1])
+  }
+  return out
+}
+
+/**
+ * `filter whitelist limit`: `> Filter: whitelist limit off` or `> Filter: whitelist limit
+ * 20/day, check 04 UTC in 5h12m, blocked 2` (`check by uptime` without a clock, so no
+ * hour). Null when the firmware has no daily limit (it answers with the whitelist help).
+ */
+export function parseFilterWhitelistLimit(reply: string): { limit: number; hour: number | null } | null {
+  if (/whitelist limit off\b/i.test(reply)) return { limit: 0, hour: null }
+  const m = reply.match(/whitelist limit (\d+)\/day,\s*check (?:(\d{1,2}) UTC|by uptime)/i)
+  return m ? { limit: parseInt(m[1], 10), hour: m[2] === undefined ? null : parseInt(m[2], 10) } : null
+}
+
+/** `filter path first`: `> Filter: path match any hop` (0) or `... first 2 hops`; null when unsupported. */
+export function parseFilterPathFirst(reply: string): number | null {
+  if (/path match any hop/i.test(reply)) return 0
+  const m = reply.match(/path match first (\d) hops?/i)
+  return m ? parseInt(m[1], 10) : null
+}
+
+/** A `filter key` prefix: 8-16 hex digits, whole bytes. */
+export function isValidKeyPrefix(p: string): boolean {
+  return /^(?:[0-9a-fA-F]{2}){4,8}$/.test(p)
+}
+
+/**
+ * `filter key list [from]`: `A1B2C3D4 block, 1122334455667788 600s, more: 7` or `None`.
+ * A `more: <n>` item (the rest did not fit) is skipped; `filterKeyListMore` reads it.
+ * Null when unsupported.
+ */
+export function parseFilterKeys(reply: string): KeyRule[] | null {
+  if (!isListReply(reply)) return null
+  const out: KeyRule[] = []
+  for (const item of listItems(reply)) {
+    const m = item.match(/^([0-9a-fA-F]{8,16})\s+(?:block|(\d+)s)(?:\s*:\s*\d+)?$/i)
+    if (m && isValidKeyPrefix(m[1])) out.push({ prefix: m[1].toUpperCase(), secs: m[2] === undefined ? 0 : parseInt(m[2], 10) })
+  }
+  return out
+}
+
+/** The rule a paged `filter key list` goes on from, or null when it ended. */
+export function filterKeyListMore(reply: string): number | null {
+  const m = reply.match(/more:\s*(\d+)/i)
+  return m ? parseInt(m[1], 10) : null
 }
 
 /** The words of every `[a|b|c]` list on the reply's lines that start with `head` (`> ` optional). */
@@ -809,7 +994,7 @@ export function parseFilterAge(reply: string): number | null {
 /** True if a list reply came from firmware that knows the subcommand. */
 function isListReply(reply: string): boolean {
   const body = reply.replace(/^>\s*/, '').trim()
-  return body.length > 0 && !/command error|unknown|syntax error|^filter\s/i.test(body)
+  return body.length > 0 && !isAbsentReply(body) && !/command error|unknown|syntax error|^filter\s/i.test(body)
 }
 
 /** `filter path list`: `A1B2,C3` or `None`; null when unsupported. */
@@ -869,6 +1054,12 @@ export interface FilterReplies {
   multipart?: string
   advertTime?: string
   flow?: string
+  /** `filter whitelist limit`. */
+  whitelistLimit?: string
+  /** `filter path first`. */
+  pathFirst?: string
+  /** Every page of `filter key list`, joined with `, `. */
+  keys?: string
 }
 
 /** Build a full FilterSettings from raw device replies, overlaying onto defaults. */
@@ -909,6 +1100,10 @@ export function assembleFilterSettings(replies: FilterReplies): FilterSettings {
   const at = parseFilterAdvertTime(replies.advertTime ?? '')
   if (at) { s.advertTime = at.enabled; s.advertSkewMins = at.skewMins }
   s.flow = parseFilterFlow(replies.flow ?? '') ?? s.flow
+  const wlLimit = parseFilterWhitelistLimit(replies.whitelistLimit ?? '')
+  if (wlLimit) { s.whitelistLimit = wlLimit.limit; s.whitelistLimitHour = wlLimit.hour }
+  s.pathFirst = parseFilterPathFirst(replies.pathFirst ?? '') ?? 0
+  s.keyRules = parseFilterKeys(replies.keys ?? '') ?? []
   return s
 }
 
@@ -931,6 +1126,14 @@ export function detectFilterFeatures(replies: FilterReplies): FilterFeatures {
       parseFilterMultipart(replies.multipart ?? '') !== null &&
       parseFilterAdvertTime(replies.advertTime ?? '') !== null,
     flow: parseFilterFlow(replies.flow ?? '') !== null,
+    watch: parseFilterWatch(replies.watch ?? '') !== null,
+    whitelistLimit: parseFilterWhitelistLimit(replies.whitelistLimit ?? '') !== null,
+    pathFirst: parseFilterPathFirst(replies.pathFirst ?? '') !== null,
+    // A lite build without `path first` still has the 16-prefix list of #138.
+    longPathList: parseFilterPathFirst(replies.pathFirst ?? '') !== null || isAbsentReply(replies.pathFirst ?? ''),
+    key: parseFilterKeys(replies.keys ?? '') !== null,
+    guard: hasFlowGuard(replies.flow ?? ''),
+    lite: absentNames(Object.values(replies)).length > 0,
     companion: isCompanionFilterReply(replies.status),
   }
 }
@@ -978,14 +1181,29 @@ export async function readFilterFromDevice(
     whitelist: await send('filter whitelist list'),
     whitelistStats: await send('filter stats whitelist'),
   }
+  // Subcommands: firmware without them answers with its help line and changes nothing.
+  replies.pathFirst = await send('filter path first')
+  if (parseFilterWhitelist(replies.whitelist ?? '') !== null) replies.whitelistLimit = await send('filter whitelist limit')
   // Asked only of firmware that lists them, in `filter stats` or its help groups.
-  const topics = topicsFrom(await readFilterNames(send))
+  const names = await readFilterNames(send)
+  const topics = topicsFrom(names)
   if (topics.unscoped) {
     replies.unscoped = await send('filter hops unscoped')
     replies.multipart = await send('filter multipart')
     replies.advertTime = await send('filter advert time')
   }
   if (topics.flow) replies.flow = await send('filter flow')
+  if (names.has('key')) {
+    // 16 long prefixes do not fit one reply: the list comes in pages ending `more: <n>`.
+    const pages = [await send('filter key list')]
+    for (let more = filterKeyListMore(pages[0]); more !== null && pages.length <= FILTER_KEY_MAX; ) {
+      const page = await send(`filter key list ${more}`)
+      pages.push(page)
+      const next = filterKeyListMore(page)
+      more = next !== null && next > more ? next : null
+    }
+    replies.keys = pages.map(p => p.replace(/^>\s*/, '').trim()).filter(p => !/^none$/i.test(p)).join(', ') || pages[0]
+  }
   return {
     settings: assembleFilterSettings(replies),
     features: detectFilterFeatures(replies),
@@ -1049,6 +1267,10 @@ function cleanFlow(v: unknown): FlowSettings {
   if (typeof r.enabled === 'boolean') f.enabled = r.enabled
   if (typeof r.direct === 'boolean') f.direct = r.direct
   f.acl = clampInt(r.acl, 1, FILTER_FLOW_ACL_MAX) ?? f.acl
+  f.sweepTargets = clampInt(r.sweepTargets, 0, FILTER_SWEEP_TARGETS_MAX) ?? f.sweepTargets
+  f.sweepMins = clampInt(r.sweepMins, 1, FILTER_GUARD_MINS_MAX) ?? f.sweepMins
+  f.deadRequests = clampInt(r.deadRequests, 0, FILTER_DEAD_REQUESTS_MAX) ?? f.deadRequests
+  f.deadMins = clampInt(r.deadMins, 1, FILTER_GUARD_MINS_MAX) ?? f.deadMins
   const classes = (r.classes && typeof r.classes === 'object' ? r.classes : {}) as Record<string, unknown>
   for (const k of FLOW_CLASSES) {
     const c = (classes[k] && typeof classes[k] === 'object' ? classes[k] : {}) as Record<string, unknown>
@@ -1058,6 +1280,20 @@ function cleanFlow(v: unknown): FlowSettings {
     }
   }
   return f
+}
+
+function cleanKeyRules(v: unknown): KeyRule[] {
+  if (!Array.isArray(v)) return []
+  const out: KeyRule[] = []
+  for (const r of v) {
+    if (!r || typeof r !== 'object') continue
+    const rr = r as Record<string, unknown>
+    const prefix = typeof rr.prefix === 'string' && isValidKeyPrefix(rr.prefix) ? rr.prefix.toUpperCase() : ''
+    if (!prefix || out.some(k => k.prefix === prefix)) continue
+    out.push({ prefix, secs: clampInt(rr.secs, 0, 65535) ?? 0 })
+    if (out.length >= FILTER_KEY_MAX) break
+  }
+  return out
 }
 
 function cleanAllows(v: unknown): FilterAllow[] {
@@ -1153,7 +1389,7 @@ export function parseSharedFilterSettings(text: string): FilterSettings | null {
     names.map(n => (typeof n === 'string' ? n.replace(marker, '$1') : n)), FILTER_CHANNEL_MAX, isValidBlockedChannel)
   s.hashOnly = cleanNames(
     [...(Array.isArray(raw.hashOnly) ? raw.hashOnly : []), ...marked], FILTER_CHANNEL_MAX, n => s.channels.includes(n))
-  s.paths = cleanNames(raw.paths, FILTER_PATH_MAX, isValidPathPrefix).map(p => p.toUpperCase())
+  s.paths = cleanNames(raw.paths, FILTER_PATH_MAX_LONG, isValidPathPrefix).map(p => p.toUpperCase())
   // A private channel only comes along when the file carries its key.
   const rawKeys = (raw.watchKeys && typeof raw.watchKeys === 'object' ? raw.watchKeys : {}) as Record<string, unknown>
   const keyOf = (w: string) => (typeof rawKeys[w] === 'string' && isValidWatchKey(rawKeys[w] as string) ? rawKeys[w] as string : null)
@@ -1177,6 +1413,10 @@ export function parseSharedFilterSettings(text: string): FilterSettings | null {
   if (typeof raw.advertTime === 'boolean') s.advertTime = raw.advertTime
   s.advertSkewMins = clampInt(raw.advertSkewMins, 1, FILTER_ADVERT_SKEW_MAX) ?? DEFAULT_ADVERT_SKEW_MINS
   s.flow = cleanFlow(raw.flow)
+  s.whitelistLimit = clampInt(raw.whitelistLimit, 0, FILTER_WHITELIST_LIMIT_MAX) ?? 0
+  s.whitelistLimitHour = clampInt(raw.whitelistLimitHour, 0, 23) ?? 0
+  s.pathFirst = clampInt(raw.pathFirst, 0, FILTER_PATH_FIRST_MAX) ?? 0
+  s.keyRules = cleanKeyRules(raw.keyRules)
   s.senders = cleanRules(raw.senders, FILTER_SENDER_LEN)
   s.texts = cleanRules(raw.texts, FILTER_TEXT_LEN)
 

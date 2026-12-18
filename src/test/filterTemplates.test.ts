@@ -14,8 +14,14 @@ const FILES = Object.fromEntries(
 )
 const TEMPLATE_FILES = Object.keys(FILES).filter(f => f !== 'index.json' && f !== 'schema.json')
 
-/** What dmc-dev has today: everything but the checks of the open firmware PRs #131 and #132. */
-const DMC_DEV = { ...ALL_FILTER_FEATURES, unscoped: false, flow: false }
+/**
+ * The smallest current DMC repeater: an STM32 lite build on dmc-dev (26f5c08e), which leaves
+ * out the rules below. Prefab templates must work on it too.
+ */
+const DMC_DEV = {
+  ...ALL_FILTER_FEATURES, lite: true, flow: false, guard: false, whitelist: false, whitelistLimit: false,
+  unscoped: false, watch: false, allow: false, pathFirst: false, key: false,
+}
 
 const KEY = '8b3387e9c5cdea6ac9e5edbaa115cd72'
 
@@ -49,7 +55,7 @@ describe('prefab templates in public/filter-templates', () => {
     expect(templateText(template!.description, 'en').length).toBeGreaterThan(0)
   })
 
-  it.each(TEMPLATE_FILES)('%s sends commands and needs nothing that is not on dmc-dev', file => {
+  it.each(TEMPLATE_FILES)('%s sends commands and needs nothing an STM32 lite board lacks', file => {
     const { template } = parseFilterTemplate(FILES[file])
     const plan = planTemplate(template!, defaultFilterSettings(), DMC_DEV)
     expect(plan.send.length).toBeGreaterThan(0)

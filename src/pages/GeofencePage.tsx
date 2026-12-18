@@ -11,7 +11,9 @@ import Toast from '../components/ui/Toast'
 import { useFilterRadio } from '../hooks/useFilterRadio'
 import FilterRadioConnect from '../components/config/FilterRadioConnect'
 import FilterImportPanel from '../components/config/FilterImportPanel'
-import { cloneFilterSettings, defaultFilterSettings, FILTER_PATH_MAX } from '../lib/config/filterCommands'
+import {
+  cloneFilterSettings, defaultFilterSettings, filterPathMax, FILTER_PATH_FIRST_MAX,
+} from '../lib/config/filterCommands'
 import { serializeFilterTemplate } from '../lib/config/filterTemplates'
 import {
   geofencePrefixes, isValidLatLon, MAX_RADIUS_KM, nearest, parseRepeaterList, repeatersInCircle,
@@ -56,7 +58,11 @@ const copy = defineCopy('geofence', {
     keepExisting: 'Keep the radio\'s other blocked prefixes ({n})',
     slots: '{used} of {max} prefixes used.',
     turnOn: 'Also switch the filter on',
-    firstHops: 'Only match the first hops of the path',
+    firstHops: 'Match the prefixes against',
+    firstHopsAny: 'every hop (the radio\'s whole path list)',
+    firstHops1: 'the first hop only',
+    firstHopsN: 'the first {n} hops only',
+    firstHopsHint: 'The first hops are where a packet entered the mesh. Matching only those drops traffic that starts inside the circle and leaves traffic that just passes through it alone. It applies to the radio\'s whole path list, kept prefixes included.',
     commands: 'Commands',
     download: 'Download as filter template',
     importTitle: 'Import to radio',
@@ -104,7 +110,11 @@ const copy = defineCopy('geofence', {
     keepExisting: 'De andere geblokkeerde prefixen van de radio houden ({n})',
     slots: '{used} van {max} prefixen gebruikt.',
     turnOn: 'Het filter ook aanzetten',
-    firstHops: 'Alleen de eerste hops van het pad vergelijken',
+    firstHops: 'Prefixen vergelijken met',
+    firstHopsAny: 'elke hop (de hele padlijst van de radio)',
+    firstHops1: 'alleen de eerste hop',
+    firstHopsN: 'alleen de eerste {n} hops',
+    firstHopsHint: 'De eerste hops zijn waar een pakket de mesh binnenkwam. Alleen die vergelijken laat verkeer vallen dat in de cirkel begint, en laat verkeer dat er alleen doorheen gaat met rust. Het geldt voor de hele padlijst van de radio, ook de bewaarde prefixen.',
     commands: 'Opdrachten',
     download: 'Downloaden als filtersjabloon',
     importTitle: 'Naar radio importeren',
@@ -152,7 +162,11 @@ const copy = defineCopy('geofence', {
     keepExisting: 'Die anderen blockierten Präfixe des Funkgeräts behalten ({n})',
     slots: '{used} von {max} Präfixen belegt.',
     turnOn: 'Den Filter auch einschalten',
-    firstHops: 'Nur die ersten Hops des Pfads vergleichen',
+    firstHops: 'Präfixe vergleichen mit',
+    firstHopsAny: 'jedem Hop (die ganze Pfadliste des Funkgeräts)',
+    firstHops1: 'nur dem ersten Hop',
+    firstHopsN: 'nur den ersten {n} Hops',
+    firstHopsHint: 'Die ersten Hops sind die Stellen, an denen ein Paket ins Mesh kam. Nur diese zu vergleichen verwirft Verkehr, der im Kreis beginnt, und lässt Verkehr, der nur hindurchläuft, in Ruhe. Es gilt für die ganze Pfadliste des Funkgeräts, behaltene Präfixe eingeschlossen.',
     commands: 'Befehle',
     download: 'Als Filtervorlage herunterladen',
     importTitle: 'Auf Funkgerät importieren',
@@ -197,6 +211,8 @@ export default function GeofencePage() {
   const [chosen, setChosen] = useState<string[]>([])
   const [keepExisting, setKeepExisting] = useState(true)
   const [turnOn, setTurnOn] = useState(true)
+  /** `filter path first`: 0 = every hop. Starts at what the radio has. */
+  const [firstHops, setFirstHops] = useState(0)
   const [importing, setImporting] = useState(false)
 
   useEffect(() => {
@@ -221,7 +237,10 @@ export default function GeofencePage() {
   const existing = radio.radio?.settings.paths ?? []
   const fencedPrefixes = new Set(fenced.map(f => f.prefix))
   const kept = keepExisting ? existing.filter(p => !fencedPrefixes.has(p)) : []
-  const limit = Math.max(0, FILTER_PATH_MAX - kept.length)
+  const pathMax = filterPathMax(radio.radio?.features)
+  const firstHopsOk = supportsFirstHops(radio.radio?.features)
+  const limit = Math.max(0, pathMax - kept.length)
+  useEffect(() => { setFirstHops(radio.radio?.settings.pathFirst ?? 0) }, [radio.radio])
 
   // A new circle or list picks the nearest that fit.
   useEffect(() => { setChosen(nearest(fenced, limit)) }, [fenced, limit])
@@ -230,9 +249,10 @@ export default function GeofencePage() {
   const target = useMemo(() => {
     const t = cloneFilterSettings(radio.radio?.settings ?? defaultFilterSettings())
     t.paths = [...kept, ...prefixes]
+    if (firstHopsOk) t.pathFirst = firstHops
     if (turnOn) t.enabled = true
     return t
-  }, [radio.radio, kept.join(), prefixes.join(), turnOn])   // eslint-disable-line react-hooks/exhaustive-deps
+  }, [radio.radio, kept.join(), prefixes.join(), turnOn, firstHops, firstHopsOk])   // eslint-disable-line react-hooks/exhaustive-deps
 
   function toggle(id: string) {
     setChosen(ch => (ch.includes(id) ? ch.filter(x => x !== id) : ch.length < limit ? [...ch, id] : ch))
@@ -249,6 +269,7 @@ export default function GeofencePage() {
     const settings = defaultFilterSettings()
     settings.enabled = true
     settings.paths = [...prefixes]
+    if (firstHopsOk) settings.pathFirst = firstHops
     const id = `geofence-${vars.lat}-${vars.lon}-${radiusKm}km`.replace(/\./g, '-').replace(/[^a-z0-9-]/g, '').replace(/-+/g, '-').slice(0, 48)
     const text = serializeFilterTemplate({
       id, name: fill(c.tplName, vars), description: fill(c.tplDesc, vars), author: 'DMC geofence generator',
@@ -392,9 +413,17 @@ export default function GeofencePage() {
               {fill(c.keepExisting, { n: existing.filter(p => !fencedPrefixes.has(p)).length })}
             </label>
           )}
-          {/* TODO(first-hops): shown once the firmware has a "first hops only" path mode; see supportsFirstHops. */}
-          {supportsFirstHops(radio.radio?.features) && (
-            <label className="check-row mt-5"><input type="checkbox" disabled />{c.firstHops}</label>
+          {firstHopsOk && (
+            <div className="field-group mt-5">
+              <label htmlFor="geo-first-hops">{c.firstHops}</label>
+              <select id="geo-first-hops" value={firstHops} onChange={e => setFirstHops(Number(e.target.value))}>
+                <option value={0}>{c.firstHopsAny}</option>
+                {Array.from({ length: FILTER_PATH_FIRST_MAX }, (_, i) => i + 1).map(n => (
+                  <option key={n} value={n}>{n === 1 ? c.firstHops1 : fill(c.firstHopsN, { n })}</option>
+                ))}
+              </select>
+              <span className="field-hint">{c.firstHopsHint}</span>
+            </div>
           )}
         </FilterRadioConnect>
 
@@ -409,7 +438,7 @@ export default function GeofencePage() {
                 </button>
               </div>
             )}
-            <p className="field-hint">{fill(c.slots, { used: kept.length + prefixes.length, max: FILTER_PATH_MAX })}</p>
+            <p className="field-hint">{fill(c.slots, { used: kept.length + prefixes.length, max: pathMax })}</p>
             <table className="filter-type-table" aria-label={c.inside}>
               <thead>
                 <tr><th>{c.colPick}</th><th>{c.colName}</th><th>{c.colId}</th><th>{c.colPrefix}</th><th>{c.colDist}</th><th>{c.colWarn}</th></tr>

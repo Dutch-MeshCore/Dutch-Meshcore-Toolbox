@@ -103,8 +103,22 @@ describe('uploaded lists', () => {
 })
 
 describe('first hops mode', () => {
-  it('stays off until the firmware has it', () => {
-    expect(supportsFirstHops(ALL_FILTER_FEATURES)).toBe(false)
+  it('follows the radio\'s path first support (MeshCore #138)', () => {
+    expect(supportsFirstHops(ALL_FILTER_FEATURES)).toBe(true)
+    expect(supportsFirstHops({ ...ALL_FILTER_FEATURES, pathFirst: false })).toBe(false)
+    expect(supportsFirstHops({ ...ALL_FILTER_FEATURES, companion: true })).toBe(false)
+    expect(supportsFirstHops(null)).toBe(false)
+  })
+
+  it('sends path first after the path list', () => {
+    const base = defaultFilterSettings()
+    const target = defaultFilterSettings()
+    target.paths = ['AAAA0001']
+    target.pathFirst = 1
+    expect(planSettings(target, base, ALL_FILTER_FEATURES, false).send)
+      .toEqual(['filter path add AAAA0001', 'filter path first 1'])
+    expect(planSettings(target, base, { ...ALL_FILTER_FEATURES, pathFirst: false }, false).skipped)
+      .toEqual(['filter path first 1'])
   })
 })
 
