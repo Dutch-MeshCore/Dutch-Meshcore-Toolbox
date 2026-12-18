@@ -16,6 +16,7 @@ const copy = defineCopy('filterImport', {
     againstDefault: 'Compared with the default settings (no radio connected).',
     noChange: 'Nothing to send: the radio already has these settings.',
     skipped: 'Not supported by this firmware, so not sent:',
+    skippedLite: 'Not on this board (a small-flash STM32 build leaves these out), so not sent:',
     dryFirst: 'Dry run first: send "filter dryrun on" before the rest, so the filter only counts drops',
     keysTitle: 'This sends private channel keys',
     keysHint: 'Check that you trust where this came from. The keys go to the radio and are never shown again.',
@@ -32,6 +33,7 @@ const copy = defineCopy('filterImport', {
     againstDefault: 'Vergeleken met de standaardinstellingen (geen radio verbonden).',
     noChange: 'Niets te versturen: de radio heeft deze instellingen al.',
     skipped: 'Niet ondersteund door deze firmware, dus niet verstuurd:',
+    skippedLite: 'Niet op dit board (een STM32-build met weinig flash laat deze weg), dus niet verstuurd:',
     dryFirst: 'Eerst dry-run: stuur "filter dryrun on" vóór de rest, zodat het filter alleen drops telt',
     keysTitle: 'Dit verstuurt privékanaalsleutels',
     keysHint: 'Controleer of je de herkomst vertrouwt. De sleutels gaan naar de radio en worden nooit meer getoond.',
@@ -48,6 +50,7 @@ const copy = defineCopy('filterImport', {
     againstDefault: 'Verglichen mit den Standardeinstellungen (kein Funkgerät verbunden).',
     noChange: 'Nichts zu senden: das Funkgerät hat diese Einstellungen schon.',
     skipped: 'Von dieser Firmware nicht unterstützt, daher nicht gesendet:',
+    skippedLite: 'Nicht auf diesem Board (ein STM32-Build mit wenig Flash lässt diese weg), daher nicht gesendet:',
     dryFirst: 'Zuerst Dry-run: "filter dryrun on" vor dem Rest senden, damit der Filter nur Drops zählt',
     keysTitle: 'Dies sendet private Kanalschlüssel',
     keysHint: 'Prüfe, ob du der Herkunft vertraust. Die Schlüssel gehen an das Funkgerät und werden nie wieder angezeigt.',
@@ -126,7 +129,7 @@ export default function FilterImportPanel({ target, radio, importing, keys = [],
       )}
       {plan.skipped.length > 0 && (
         <div className="note mt-5">
-          <p>{c.skipped}</p>
+          <p>{features.lite ? c.skippedLite : c.skipped}</p>
           <ul>{plan.skipped.map(x => <li key={x}><code>{x}</code></li>)}</ul>
         </div>
       )}

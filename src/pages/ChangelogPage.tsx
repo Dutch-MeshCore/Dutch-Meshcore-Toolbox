@@ -43,14 +43,19 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
   en: {
     firmware: [
       {
-        version: 'v1.19.0.1 · dev (in review)',
+        version: 'v1.19.0.1 · dev',
         date: '2026-12-18',
         title: 'Repeater packet filter',
         items: [
-          <>Not merged yet; the toolbox already knows these commands and only sends them to firmware that lists them, in <code>filter stats</code> or in the groups of <code>filter help</code>.</>,
+          <>The toolbox only asks for these settings, and only sends them, when the firmware lists them in <code>filter stats</code> or in the groups of <code>filter help</code>.</>,
           <><strong>Un-scoped hop limits</strong> (<code>filter hops unscoped &lt;type&gt; &lt;0-64|off&gt;</code>): a second hop limit per type for un-scoped floods only. Drops in <code>filter stats unscoped</code>.</>,
           <><strong>Multipart check</strong> (<code>filter multipart on|off</code>) and <strong>advert time check</strong> (<code>filter advert time on|off|&lt;minutes&gt;</code>): MULTIPART must meet its carried type's hop limits; replayed and future-stamped adverts are dropped. The second line of <code>filter stats advert</code> shows the advert time drops.</>,
           <><strong>Per-flow limits</strong> (<code>filter flow on|off|clear</code>, <code>filter flow &lt;req|conv|group|anon&gt; &lt;burst&gt; &lt;secs&gt;</code>, <code>filter flow direct on|off</code>, <code>filter flow acl &lt;1-16&gt;</code>): a token bucket per conversation, ahead of the per-type rate limits. Drops in <code>filter stats flow</code>.</>,
+          <><strong>Daily limit for unlisted channels</strong> (<code>filter whitelist limit &lt;1-9999&gt;|off</code>, <code>filter whitelist limit hour &lt;0-23&gt;</code>, <code>list</code>, <code>reset</code>): with the whitelist on, a channel not on it may still send this many group packets a day; one that goes over stays blocked until the day after the next check. Counted per hash byte. A second line of <code>filter stats whitelist</code> shows it.</>,
+          <><strong>First hops only</strong> (<code>filter path first &lt;1-3&gt;|off</code>): match the blocked path prefixes against the first hops of the path, where a packet entered the mesh, instead of every hop. The repeater's path list now holds 16 prefixes instead of 8.</>,
+          <><strong>Full-key rules</strong> (<code>filter key add &lt;hex 8-16&gt; [secs]</code>, <code>remove</code>, <code>list [from]</code>, <code>clear</code>): block or throttle the adverts and logins of one node by its full public key, up to 16 rules. Checked before every other rule, also for direct-routed logins. Drops in <code>filter stats key</code>.</>,
+          <><strong>Login sweep and dead targets</strong> (<code>filter flow sweep &lt;1-8&gt; &lt;minutes&gt;|off</code>, <code>filter flow dead &lt;1-50&gt; &lt;minutes&gt;|off</code>): one key may log in to only so many nodes per window, and a flooded request flow that gets no reply is held to one request per period. Drops in <code>filter stats sweep</code> and <code>filter stats dead</code>.</>,
+          <><strong>STM32 repeaters</strong> (wio-e5, wio-e5-mini, RAK3x72, Tiny Relay, Nucleo WL55JC) fit in 256 KB flash again with a lite filter: it leaves out the per-flow limits (with sweep and dead), whitelist, advert time check, un-scoped hop limits, multipart check, watch list, allow exceptions, first hops and full-key rules. Those commands answer <code>&lt;name&gt; not supported on this board</code> and are missing from <code>filter help</code>; the message age limit stays.</>,
         ],
       },
       {
@@ -336,6 +341,16 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
     ],
     toolbox: [
       {
+        version: 'Filter: daily limit, first hops, key rules and STM32 boards',
+        date: '2026-12-18',
+        items: [
+          <>The filter panel, the CLI generator and filter templates know the whitelist's daily limit, first-hops path matching, full-key rules and the login sweep and dead-target checks. They are only read from and sent to firmware that has them.</>,
+          <>On an STM32 repeater the filter panel says which rules the board leaves out instead of failing on them, and a template import lists those commands as not on this board.</>,
+          <>The <strong>Geofence generator</strong> can match the circle's repeaters against the first hops of the path only, and uses all 16 path prefixes of current firmware.</>,
+          <>The MQTT example of the <code>filter</code> topic shows the keys of observer PR #148 (merged 19 December 2026): the loop, whitelist with its daily limit, unscoped, multipart, advert time, first hops, key rules and per-flow blocks with login sweep and dead targets. Older observers leave them out.</>,
+        ],
+      },
+      {
         version: 'Geofence generator',
         date: '2026-12-18',
         items: [
@@ -594,14 +609,19 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
   nl: {
     firmware: [
       {
-        version: 'v1.19.0.1 · dev (in review)',
+        version: 'v1.19.0.1 · dev',
         date: '2026-12-18',
         title: 'Pakketfilter repeater',
         items: [
-          <>Nog niet samengevoegd; de toolbox kent deze opdrachten al en stuurt ze alleen naar firmware die ze noemt, onder <code>filter stats</code> of in de groepen van <code>filter help</code>.</>,
+          <>De toolbox vraagt deze instellingen alleen op, en stuurt ze alleen, als de firmware ze noemt onder <code>filter stats</code> of in de groepen van <code>filter help</code>.</>,
           <><strong>Hop-limieten zonder scope</strong> (<code>filter hops unscoped &lt;type&gt; &lt;0-64|off&gt;</code>): een tweede hop-limiet per type, alleen voor floods zonder scope. Drops in <code>filter stats unscoped</code>.</>,
           <><strong>Multipart-controle</strong> (<code>filter multipart on|off</code>) en <strong>advertentietijd-controle</strong> (<code>filter advert time on|off|&lt;minuten&gt;</code>): MULTIPART moet de hop-limieten van het gedragen type halen; herhaalde en vooruit gedateerde advertenties worden weggegooid. De tweede regel van <code>filter stats advert</code> toont die drops.</>,
           <><strong>Limieten per gesprek</strong> (<code>filter flow on|off|clear</code>, <code>filter flow &lt;req|conv|group|anon&gt; &lt;burst&gt; &lt;secs&gt;</code>, <code>filter flow direct on|off</code>, <code>filter flow acl &lt;1-16&gt;</code>): een tokenemmer per gesprek, vóór de snelheidslimieten per type. Drops in <code>filter stats flow</code>.</>,
+          <><strong>Daglimiet voor kanalen buiten de whitelist</strong> (<code>filter whitelist limit &lt;1-9999&gt;|off</code>, <code>filter whitelist limit hour &lt;0-23&gt;</code>, <code>list</code>, <code>reset</code>): met de whitelist aan mag een kanaal dat er niet op staat toch zoveel groepspakketten per dag sturen; een kanaal dat erover gaat, blijft geblokkeerd tot de dag na de volgende controle. Geteld per hash-byte. Een tweede regel van <code>filter stats whitelist</code> toont het.</>,
+          <><strong>Alleen de eerste hops</strong> (<code>filter path first &lt;1-3&gt;|off</code>): vergelijk de geblokkeerde pad-prefixen met de eerste hops van het pad, waar een pakket de mesh binnenkwam, in plaats van met elke hop. De padlijst van de repeater houdt nu 16 prefixen in plaats van 8.</>,
+          <><strong>Volledige-sleutelregels</strong> (<code>filter key add &lt;hex 8-16&gt; [secs]</code>, <code>remove</code>, <code>list [from]</code>, <code>clear</code>): blokkeer of rem de advertenties en logins van één node af op zijn volledige publieke sleutel, tot 16 regels. Wordt vóór alle andere regels gecontroleerd, ook voor direct gerouteerde logins. Drops in <code>filter stats key</code>.</>,
+          <><strong>Login-sweep en dode doelen</strong> (<code>filter flow sweep &lt;1-8&gt; &lt;minuten&gt;|off</code>, <code>filter flow dead &lt;1-50&gt; &lt;minuten&gt;|off</code>): één sleutel mag per venster maar op zoveel nodes inloggen, en een geflood verzoek zonder antwoord wordt teruggebracht tot één verzoek per periode. Drops in <code>filter stats sweep</code> en <code>filter stats dead</code>.</>,
+          <><strong>STM32-repeaters</strong> (wio-e5, wio-e5-mini, RAK3x72, Tiny Relay, Nucleo WL55JC) passen weer in 256 KB flash met een lichter filter: dat laat de limieten per gesprek (met sweep en dead), whitelist, advertentietijd-controle, hop-limieten zonder scope, multipart-controle, volglijst, uitzonderingen, eerste hops en volledige-sleutelregels weg. Die opdrachten antwoorden <code>&lt;name&gt; not supported on this board</code> en ontbreken in <code>filter help</code>; de berichtleeftijd blijft.</>,
         ],
       },
       {
@@ -887,6 +907,16 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
     ],
     toolbox: [
       {
+        version: 'Filter: daglimiet, eerste hops, sleutelregels en STM32-boards',
+        date: '2026-12-18',
+        items: [
+          <>Het filterpaneel, de CLI-generator en de filtersjablonen kennen de daglimiet van de whitelist, padmatching op de eerste hops, volledige-sleutelregels en de login-sweep- en dood-doelcontrole. Ze worden alleen gelezen van en gestuurd naar firmware die ze heeft.</>,
+          <>Op een STM32-repeater zegt het filterpaneel welke regels het board weglaat in plaats van erop te falen, en een sjabloonimport noemt die opdrachten niet op dit board.</>,
+          <>De <strong>Geofence-generator</strong> kan de repeaters in de cirkel alleen met de eerste hops van het pad vergelijken, en gebruikt alle 16 pad-prefixen van de huidige firmware.</>,
+          <>Het MQTT-voorbeeld van het <code>filter</code>-topic toont de sleutels van observer-PR #148 (samengevoegd op 19 december 2026): de blokken voor loop, whitelist met daglimiet, unscoped, multipart, advertentietijd, eerste hops, sleutelregels en limieten per gesprek met login-sweep en dode doelen. Oudere observers laten ze weg.</>,
+        ],
+      },
+      {
         version: 'Geofence-generator',
         date: '2026-12-18',
         items: [
@@ -1145,14 +1175,19 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
   de: {
     firmware: [
       {
-        version: 'v1.19.0.1 · dev (im Review)',
+        version: 'v1.19.0.1 · dev',
         date: '2026-12-18',
         title: 'Paketfilter Repeater',
         items: [
-          <>Noch nicht zusammengeführt; die Toolbox kennt diese Befehle schon und sendet sie nur an Firmware, die sie nennt, unter <code>filter stats</code> oder in den Gruppen von <code>filter help</code>.</>,
+          <>Die Toolbox fragt diese Einstellungen nur ab, und sendet sie nur, wenn die Firmware sie unter <code>filter stats</code> oder in den Gruppen von <code>filter help</code> nennt.</>,
           <><strong>Hop-Limits ohne Scope</strong> (<code>filter hops unscoped &lt;Typ&gt; &lt;0-64|off&gt;</code>): ein zweites Hop-Limit pro Typ, nur für Floods ohne Scope. Drops in <code>filter stats unscoped</code>.</>,
           <><strong>Multipart-Prüfung</strong> (<code>filter multipart on|off</code>) und <strong>Advert-Zeitprüfung</strong> (<code>filter advert time on|off|&lt;Minuten&gt;</code>): MULTIPART muss die Hop-Limits des getragenen Typs einhalten; wiederholte und vordatierte Adverts werden verworfen. Die zweite Zeile von <code>filter stats advert</code> zeigt diese Drops.</>,
           <><strong>Limits pro Fluss</strong> (<code>filter flow on|off|clear</code>, <code>filter flow &lt;req|conv|group|anon&gt; &lt;burst&gt; &lt;secs&gt;</code>, <code>filter flow direct on|off</code>, <code>filter flow acl &lt;1-16&gt;</code>): ein Token-Bucket pro Gespräch, vor den Ratenlimits pro Typ. Drops in <code>filter stats flow</code>.</>,
+          <><strong>Tageslimit für nicht gelistete Kanäle</strong> (<code>filter whitelist limit &lt;1-9999&gt;|off</code>, <code>filter whitelist limit hour &lt;0-23&gt;</code>, <code>list</code>, <code>reset</code>): mit eingeschalteter Whitelist darf ein nicht gelisteter Kanal trotzdem so viele Gruppenpakete pro Tag senden; ein Kanal darüber bleibt bis zum Tag nach der nächsten Prüfung gesperrt. Gezählt pro Hash-Byte. Eine zweite Zeile von <code>filter stats whitelist</code> zeigt es.</>,
+          <><strong>Nur die ersten Hops</strong> (<code>filter path first &lt;1-3&gt;|off</code>): die blockierten Pfad-Präfixe mit den ersten Hops des Pfads vergleichen, über die ein Paket ins Mesh kam, statt mit jedem Hop. Die Pfadliste des Repeaters fasst jetzt 16 statt 8 Präfixe.</>,
+          <><strong>Vollschlüssel-Regeln</strong> (<code>filter key add &lt;hex 8-16&gt; [secs]</code>, <code>remove</code>, <code>list [from]</code>, <code>clear</code>): Adverts und Logins eines Nodes über seinen vollen öffentlichen Schlüssel blockieren oder drosseln, bis zu 16 Regeln. Vor allen anderen Regeln geprüft, auch bei direkt gerouteten Logins. Drops in <code>filter stats key</code>.</>,
+          <><strong>Login-Sweep und tote Ziele</strong> (<code>filter flow sweep &lt;1-8&gt; &lt;Minuten&gt;|off</code>, <code>filter flow dead &lt;1-50&gt; &lt;Minuten&gt;|off</code>): ein Schlüssel darf sich pro Fenster nur bei so vielen Nodes anmelden, und ein gefluteter Anfragefluss ohne Antwort wird auf eine Anfrage pro Zeitraum gehalten. Drops in <code>filter stats sweep</code> und <code>filter stats dead</code>.</>,
+          <><strong>STM32-Repeater</strong> (wio-e5, wio-e5-mini, RAK3x72, Tiny Relay, Nucleo WL55JC) passen mit einem schlanken Filter wieder in 256 KB Flash: er lässt die Limits pro Fluss (mit Sweep und Dead), Whitelist, Advert-Zeitprüfung, Hop-Limits ohne Scope, Multipart-Prüfung, Beobachtungsliste, Ausnahmen, erste Hops und Vollschlüssel-Regeln weg. Diese Befehle antworten <code>&lt;name&gt; not supported on this board</code> und fehlen in <code>filter help</code>; das Nachrichtenalter bleibt.</>,
         ],
       },
       {
@@ -1437,6 +1472,16 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
       },
     ],
     toolbox: [
+      {
+        version: 'Filter: Tageslimit, erste Hops, Schlüsselregeln und STM32-Boards',
+        date: '2026-12-18',
+        items: [
+          <>Das Filter-Panel, der CLI-Generator und die Filtervorlagen kennen das Tageslimit der Whitelist, den Pfadabgleich mit den ersten Hops, Vollschlüssel-Regeln und die Login-Sweep- und Dead-Target-Prüfung. Sie werden nur von Firmware gelesen und an Firmware gesendet, die sie hat.</>,
+          <>Auf einem STM32-Repeater sagt das Filter-Panel, welche Regeln das Board weglässt, statt daran zu scheitern, und ein Vorlagenimport nennt diese Befehle als nicht auf diesem Board.</>,
+          <>Der <strong>Geofence-Generator</strong> kann die Repeater im Kreis nur mit den ersten Hops des Pfads vergleichen und nutzt alle 16 Pfad-Präfixe aktueller Firmware.</>,
+          <>Das MQTT-Beispiel des <code>filter</code>-Topics zeigt die Schlüssel aus Observer-PR #148 (zusammengeführt am 19. Dezember 2026): die Blöcke für loop, Whitelist mit Tageslimit, unscoped, multipart, Advert-Zeit, erste Hops, Schlüsselregeln und Limits pro Fluss mit Login-Sweep und toten Zielen. Ältere Observer lassen sie weg.</>,
+        ],
+      },
       {
         version: 'Geofence-Generator',
         date: '2026-12-18',

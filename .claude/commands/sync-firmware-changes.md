@@ -41,6 +41,12 @@ Follow the existing patterns; look at how a recent filter rule (`snr`, `loop`, `
   each `filter help <group>` lists that group's rule commands (`> filter [...]`) and stats topics
   (`> filter stats [...]`). Read the groups from the reply; never assume a fixed set. If a command cannot be gated, leave it out and
   say so in the PR.
+- **STM32 lite builds** (`DMC_FILTER_LITE` in `examples/simple_repeater/FilterFeatures.h`) compile some rules out. Such a
+  command or stats topic answers `> Filter: <name> not supported on this board` and is missing from `filter help <group>`.
+  Check whether a new rule is in the lite list; its parser must not read that reply as a value or a list entry
+  (`isAbsentReply`), its feature must come out false, and `features.lite` makes the panel say what the board leaves out.
+  Subcommands (`filter path first`, `filter whitelist limit`) are not in the help groups: detect them from their own
+  status reply, which older firmware answers with its help line.
 - `src/components/config/FilterSettingsForm.tsx`: controls for new settings, shown only when their feature is detected.
 - `src/lib/cli/firmwareRegistry.ts` (English) and `src/lib/cli/descriptions.nl.ts` / `descriptions.de.ts`: one entry
   per command, with the `sinceVersion` of the build that has it.

@@ -121,14 +121,12 @@ export function geofencePrefixes(fenced: readonly FencedRepeater[], chosen: read
 }
 
 /**
- * TODO(first-hops): a "first hops only" path mode is being added to the firmware (name not
- * final, something like `filter path origin <1-3>`). When that PR is open or merged, detect
- * it in readFilterFromDevice like the #131/#132 features, add a FilterFeatures flag and a
- * FilterSettings field, and return that flag here. Until then the toggle stays hidden.
+ * Whether the radio can match its path list against the first hops only (`filter path
+ * first <1-3>`, MeshCore PR #138). readFilterFromDevice finds it from the `filter path`
+ * help; STM32 lite builds leave it out.
  */
 export function supportsFirstHops(features: FilterFeatures | null | undefined): boolean {
-  void features
-  return false
+  return !!features && features.pathFirst && !features.companion
 }
 
 // ---- uploaded lists -------------------------------------------------------------------

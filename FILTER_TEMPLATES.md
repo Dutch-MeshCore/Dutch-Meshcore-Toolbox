@@ -52,7 +52,9 @@ template is sent to a radio it sets the **whole** filter, so anything it leaves 
 A prefab template must not contain:
 
 - private channel keys (`watchKeys`): the repository is public;
-- commands that are not in merged DMC firmware (the test checks against `dmc-dev`);
+- commands that are not in merged DMC firmware, or that an STM32 repeater leaves out (the whitelist, per-flow
+  limits, watch list, allow exceptions, key rules and the other rules of `DMC_FILTER_LITE`): the test checks
+  every template against an STM32 lite build of `dmc-dev`;
 - settings that only fit one radio, such as the path prefix of your own neighbour.
 
 ## Making one from a radio
