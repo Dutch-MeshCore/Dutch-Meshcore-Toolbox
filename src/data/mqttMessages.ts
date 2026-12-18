@@ -1,7 +1,7 @@
 // Example MQTT messages per DMC observer firmware, for analyzer and subscriber authors.
 // The filter and config payloads were produced by the firmware's own serializers with example
 // values: config by MQTTMessageBuilder::buildConfigMessage (dmc-observer-dev 11b8df8), filter by
-// MQTTFilterStatsJson.h at MeshCore PR #148 (79298e45), which adds the loop, whitelist (with its
+// MQTTFilterStatsJson.h at MeshCore PR #148 (79298e45, merged into dmc-observer-dev as 2cda1e9f), which adds the loop, whitelist (with its
 // daily limit), unscoped, multipart, advert.time, path_first, keys and flow (with sweep and dead)
 // blocks. Status, packets, raw and neighbors follow MQTT_IMPLEMENTATION.md there.
 // Regenerate rather than hand-edit when the firmware changes a payload.
