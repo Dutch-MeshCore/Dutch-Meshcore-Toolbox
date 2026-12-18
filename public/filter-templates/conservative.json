@@ -1,0 +1,26 @@
+{
+  "$schema": "./schema.json",
+  "type": "dmc-filter-template",
+  "version": 1,
+  "id": "conservative",
+  "name": {
+    "en": "Conservative (dry run)",
+    "nl": "Voorzichtig (dry-run)",
+    "de": "Vorsichtig (Dry-run)"
+  },
+  "description": {
+    "en": "A safe first step: the filter is on in dry-run, so it only counts what it would drop. Drops malformed Public messages, looped floods and repeated adverts from the same origin within 12 hours. Check filter stats after a day, then turn dry-run off.",
+    "nl": "Een veilige eerste stap: het filter staat aan in dry-run, dus het telt alleen wat het zou weggooien. Gooit ongeldige Public-berichten, floods in een loop en herhaalde advertenties van dezelfde afzender binnen 12 uur weg. Bekijk na een dag filter stats en zet dan dry-run uit.",
+    "de": "Ein sicherer erster Schritt: der Filter ist im Dry-run an und zählt nur, was er verwerfen würde. Verwirft fehlerhafte Public-Nachrichten, Floods in einer Schleife und wiederholte Adverts desselben Absenders innerhalb von 12 Stunden. Nach einem Tag filter stats prüfen, dann Dry-run ausschalten."
+  },
+  "author": "DutchMeshCore",
+  "minFirmware": "v1.19.0.1-dev",
+  "tags": ["starter", "dry-run"],
+  "settings": {
+    "enabled": true,
+    "dryrun": true,
+    "malformed": true,
+    "advertHours": 12,
+    "loopCheck": true
+  }
+}

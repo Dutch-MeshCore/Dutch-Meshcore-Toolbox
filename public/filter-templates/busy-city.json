@@ -1,0 +1,34 @@
+{
+  "$schema": "./schema.json",
+  "type": "dmc-filter-template",
+  "version": 1,
+  "id": "busy-city",
+  "name": {
+    "en": "Busy city",
+    "nl": "Drukke stad",
+    "de": "Belebte Stadt"
+  },
+  "description": {
+    "en": "For a repeater among many others. Group text stops at 16 hops and is limited to 20 a minute with a soft cutoff from 15, adverts to 6 a minute and one per origin a day. Old or future-stamped group texts (over an hour off) and looped floods are dropped. Needs a set clock for the age limit.",
+    "nl": "Voor een repeater tussen veel andere. Groepstekst stopt na 16 hops en is beperkt tot 20 per minuut met een zachte grens vanaf 15, advertenties tot 6 per minuut en één per afzender per dag. Oude of vooruit gedateerde groepsteksten (meer dan een uur ernaast) en floods in een loop worden weggegooid. De leeftijdsgrens vraagt een ingestelde klok.",
+    "de": "Für einen Repeater unter vielen anderen. Gruppentext endet nach 16 Hops und ist auf 20 pro Minute begrenzt, mit einer weichen Grenze ab 15, Adverts auf 6 pro Minute und eines pro Absender und Tag. Alte oder vordatierte Gruppentexte (mehr als eine Stunde daneben) und Floods in einer Schleife werden verworfen. Die Altersgrenze braucht eine gestellte Uhr."
+  },
+  "author": "DutchMeshCore",
+  "minFirmware": "v1.19.0.1-dev",
+  "tags": ["city", "rate-limits"],
+  "settings": {
+    "enabled": true,
+    "malformed": true,
+    "advertHours": 24,
+    "ageMins": 60,
+    "loopCheck": true,
+    "perType": [
+      { "rateLimit": 10, "rateSecs": 60 },
+      null,
+      null,
+      null,
+      { "rateLimit": 6, "rateSecs": 60, "soft": 4 },
+      { "hops": 16, "rateLimit": 20, "rateSecs": 60, "soft": 15 }
+    ]
+  }
+}

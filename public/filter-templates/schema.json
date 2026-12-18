@@ -1,0 +1,130 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://toolbox.dutchmeshcore.nl/filter-templates/schema.json",
+  "title": "DMC packet filter template",
+  "description": "A named set of repeater packet filter settings. The settings use the model of the USB Setup filter panel; any setting left out takes the firmware default. The toolbox checks every file with validateFilterTemplate (src/lib/config/filterTemplates.ts).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["type", "version", "id", "name", "description", "author", "minFirmware", "tags", "settings"],
+  "definitions": {
+    "text": {
+      "oneOf": [
+        { "type": "string", "minLength": 1, "maxLength": 400 },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["en"],
+          "properties": {
+            "en": { "type": "string", "minLength": 1, "maxLength": 400 },
+            "nl": { "type": "string", "minLength": 1, "maxLength": 400 },
+            "de": { "type": "string", "minLength": 1, "maxLength": 400 }
+          }
+        }
+      ]
+    },
+    "hops": { "type": "integer", "minimum": 0, "maximum": 64 },
+    "rule": {
+      "type": "object",
+      "required": ["pattern"],
+      "properties": {
+        "pattern": { "type": "string", "pattern": "^[^\\s,]+$" },
+        "secs": { "type": "integer", "minimum": 0, "maximum": 65535 },
+        "prob": { "type": "integer", "minimum": 1, "maximum": 100 }
+      }
+    },
+    "bucket": {
+      "type": "object",
+      "properties": {
+        "burst": { "type": "integer", "minimum": 0, "maximum": 255 },
+        "secs": { "type": "integer", "minimum": 1, "maximum": 3600 }
+      }
+    }
+  },
+  "properties": {
+    "$schema": { "type": "string" },
+    "type": { "const": "dmc-filter-template" },
+    "version": { "const": 1 },
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$", "maxLength": 48, "description": "The file name without .json" },
+    "name": { "$ref": "#/definitions/text" },
+    "description": { "$ref": "#/definitions/text" },
+    "author": { "type": "string", "minLength": 1, "maxLength": 80 },
+    "minFirmware": { "type": "string", "pattern": "^v\\d+\\.\\d+(?:\\.\\d+){0,2}(?:-[a-z0-9.]+)?$", "description": "The oldest firmware the template is meant for, e.g. v1.19.0.1-dev" },
+    "tags": {
+      "type": "array", "maxItems": 8, "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$", "maxLength": 24 }
+    },
+    "settings": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["enabled"],
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "dryrun": { "type": "boolean" },
+        "malformed": { "type": "boolean" },
+        "minHashBytes": { "type": "integer", "minimum": 1, "maximum": 3 },
+        "advertHours": { "type": "integer", "minimum": 0, "maximum": 720 },
+        "ageMins": { "type": "integer", "minimum": 0, "maximum": 10080 },
+        "perType": {
+          "type": "array", "maxItems": 12,
+          "description": "Indexed by payload type (0 REQ ... 11 CONTROL); null keeps that type's defaults",
+          "items": {
+            "oneOf": [
+              { "type": "null" },
+              {
+                "type": "object",
+                "properties": {
+                  "hops": { "$ref": "#/definitions/hops" },
+                  "rateLimit": { "type": "integer", "minimum": 0, "maximum": 65535 },
+                  "rateSecs": { "type": "integer", "minimum": 0 },
+                  "soft": { "type": "integer", "minimum": 0, "description": "Below rateLimit; 0 = off" }
+                }
+              }
+            ]
+          }
+        },
+        "channels": { "type": "array", "maxItems": 16, "items": { "type": "string" }, "description": "Blocked channels: Public or #name" },
+        "hashOnly": { "type": "array", "items": { "type": "string" } },
+        "paths": { "type": "array", "maxItems": 8, "items": { "type": "string", "pattern": "^(?:[0-9A-Fa-f]{2}){1,4}$" } },
+        "senders": { "type": "array", "maxItems": 8, "items": { "$ref": "#/definitions/rule" } },
+        "texts": { "type": "array", "maxItems": 8, "items": { "$ref": "#/definitions/rule" } },
+        "watch": { "type": "array", "maxItems": 4, "items": { "type": "string" } },
+        "watchKeys": {
+          "type": "object",
+          "description": "Private channel keys. Never in a prefab template; the toolbox shows them before sending",
+          "additionalProperties": { "type": "string", "pattern": "^(?:[0-9a-fA-F]{32}|[0-9a-fA-F]{64})$" }
+        },
+        "allows": {
+          "type": "array", "maxItems": 8,
+          "items": { "type": "object", "required": ["sender"], "properties": { "sender": { "type": "string" }, "channel": { "type": "string" } } }
+        },
+        "snrMin": { "type": ["number", "null"], "minimum": -30, "maximum": 20 },
+        "loopCheck": { "type": "boolean" },
+        "whitelistEnabled": { "type": "boolean" },
+        "whitelist": { "type": "array", "maxItems": 16, "items": { "type": "string" } },
+        "whitelistHashOnly": { "type": "array", "items": { "type": "string" } },
+        "unscopedHops": { "type": "array", "maxItems": 12, "items": { "oneOf": [{ "type": "null" }, { "$ref": "#/definitions/hops" }] } },
+        "multipart": { "type": "boolean" },
+        "advertTime": { "type": "boolean" },
+        "advertSkewMins": { "type": "integer", "minimum": 1, "maximum": 10080 },
+        "flow": {
+          "type": "object",
+          "properties": {
+            "enabled": { "type": "boolean" },
+            "direct": { "type": "boolean" },
+            "acl": { "type": "integer", "minimum": 1, "maximum": 16 },
+            "classes": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "req": { "$ref": "#/definitions/bucket" },
+                "conv": { "$ref": "#/definitions/bucket" },
+                "group": { "$ref": "#/definitions/bucket" },
+                "anon": { "$ref": "#/definitions/bucket" }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

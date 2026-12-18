@@ -1,0 +1,8 @@
+{
+  "$comment": "The prefab filter templates, in the order the Filter templates page shows them. See FILTER_TEMPLATES.md.",
+  "templates": [
+    "conservative.json",
+    "busy-city.json",
+    "rural-relay.json"
+  ]
+}
