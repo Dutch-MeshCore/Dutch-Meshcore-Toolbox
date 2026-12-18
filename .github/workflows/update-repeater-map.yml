@@ -1,0 +1,45 @@
+name: Update Repeater Map
+
+# public/repeater-map.json feeds the geofence generator (#/geofence). The public MeshCore
+# map API allows only its own site as a browser origin, so the list is built here once a
+# day: Benelux repeaters only, 8-hex-digit ID prefix, name, position, last advert day.
+on:
+  schedule:
+    - cron: '30 4 * * *'   # daily at 04:30 UTC, after the firmware lists
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-repeater-map
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      # Exits 1 when the source fails or returns too few repeaters; the old file stays.
+      - name: Build repeater map
+        run: node scripts/update-repeater-map.js
+
+      - name: Commit if changed
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          # Mirror into docs/ (the committed build output) so the deploy picks it up.
+          cp public/repeater-map.json docs/
+          git add public/repeater-map.json docs/repeater-map.json
+          git diff --staged --quiet && echo "No changes." || (
+            # No CI-skip token: Cloudflare Pages honours it too and would never deploy.
+            git commit -m "chore: update repeater map"
+            git push || { git pull --rebase -X theirs origin main && git push; }
+          )

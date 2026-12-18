@@ -336,6 +336,13 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
     ],
     toolbox: [
       {
+        version: 'Geofence generator',
+        date: '2026-12-18',
+        items: [
+          <>New <strong>Geofence generator</strong>: draw a circle on the map, see the known repeaters inside it and block traffic through them with <code>filter path add</code>, using the shortest prefix that is unique among the known repeaters (at least 4 hex digits). It warns when a prefix also hits repeaters outside the circle and when the circle holds more than the 8 prefixes the firmware keeps. Download the result as a filter template or import it to a radio, with dry run first. The repeater list comes from the public MeshCore map (Benelux, refreshed daily), or upload your own CSV or JSON.</>,
+        ],
+      },
+      {
         version: 'Filter templates',
         date: '2026-12-18',
         items: [
@@ -880,6 +887,13 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
     ],
     toolbox: [
       {
+        version: 'Geofence-generator',
+        date: '2026-12-18',
+        items: [
+          <>Nieuwe <strong>Geofence-generator</strong>: teken een cirkel op de kaart, zie de bekende repeaters erin en blokkeer verkeer via hen met <code>filter path add</code>, met de kortste prefix die uniek is onder de bekende repeaters (minstens 4 hex-tekens). Hij waarschuwt als een prefix ook repeaters buiten de cirkel raakt en als de cirkel meer bevat dan de 8 prefixen die de firmware bijhoudt. Download het resultaat als filtersjabloon of importeer het naar een radio, eerst in dry-run. De repeaterlijst komt van de openbare MeshCore-kaart (Benelux, dagelijks ververst), of upload je eigen CSV of JSON.</>,
+        ],
+      },
+      {
         version: 'Filtersjablonen',
         date: '2026-12-18',
         items: [
@@ -1423,6 +1437,13 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
       },
     ],
     toolbox: [
+      {
+        version: 'Geofence-Generator',
+        date: '2026-12-18',
+        items: [
+          <>Neuer <strong>Geofence-Generator</strong>: zeichne einen Kreis auf der Karte, sieh die bekannten Repeater darin und blockiere Verkehr über sie mit <code>filter path add</code>, mit dem kürzesten Präfix, das unter den bekannten Repeatern eindeutig ist (mindestens 4 Hex-Zeichen). Er warnt, wenn ein Präfix auch Repeater außerhalb des Kreises trifft und wenn der Kreis mehr enthält als die 8 Präfixe, die die Firmware hält. Lade das Ergebnis als Filtervorlage herunter oder importiere es auf ein Funkgerät, zuerst im Dry-run. Die Repeaterliste kommt von der öffentlichen MeshCore-Karte (Benelux, täglich aktualisiert), oder lade deine eigene CSV oder JSON hoch.</>,
+        ],
+      },
       {
         version: 'Filtervorlagen',
         date: '2026-12-18',

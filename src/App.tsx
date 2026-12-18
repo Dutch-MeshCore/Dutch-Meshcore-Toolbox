@@ -1,3 +1,4 @@
+import { lazy, Suspense, type ReactNode } from 'react'
 import { HashRouter, Routes, Route, Navigate } from 'react-router-dom'
 import { LangProvider } from './hooks/useLang'
 import ShellLayout from './components/layout/ShellLayout'
@@ -20,6 +21,13 @@ import CliWikiPage from './pages/CliWikiPage'
 import GettingStartedPage from './pages/GettingStartedPage'
 import AccessibilityPage from './pages/AccessibilityPage'
 
+// Loaded on first visit: it pulls in Leaflet and the repeater list.
+const GeofencePage = lazy(() => import('./pages/GeofencePage'))
+
+function Lazy({ children }: { children: ReactNode }) {
+  return <Suspense fallback={<p className="empty-msg">…</p>}>{children}</Suspense>
+}
+
 /** Every page renders inside the shared DMC shell (header, drawer, main, footer). */
 export function AppRoutes() {
   return (
@@ -32,6 +40,7 @@ export function AppRoutes() {
         <Route path="/filter-guide" element={<FilterGuidePage />} />
         <Route path="/filter-templates" element={<FilterTemplatesPage />} />
         <Route path="/filter-templates-guide" element={<FilterTemplatesGuidePage />} />
+        <Route path="/geofence" element={<Lazy><GeofencePage /></Lazy>} />
         <Route path="/mcmqtt-toml" element={<MctoMqttPage />} />
         <Route path="/connected-projects" element={<ConnectedProjectsPage />} />
         <Route path="/connected-brokers" element={<Navigate to="/connected-projects" replace />} />
