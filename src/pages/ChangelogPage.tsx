@@ -47,7 +47,7 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
         date: '2026-12-18',
         title: 'Repeater packet filter',
         items: [
-          <>Not merged yet; the toolbox already knows these commands and only sends them to firmware whose <code>filter stats</code> lists them.</>,
+          <>Not merged yet; the toolbox already knows these commands and only sends them to firmware that lists them, in <code>filter stats</code> or in the groups of <code>filter help</code>.</>,
           <><strong>Un-scoped hop limits</strong> (<code>filter hops unscoped &lt;type&gt; &lt;0-64|off&gt;</code>): a second hop limit per type for un-scoped floods only. Drops in <code>filter stats unscoped</code>.</>,
           <><strong>Multipart check</strong> (<code>filter multipart on|off</code>) and <strong>advert time check</strong> (<code>filter advert time on|off|&lt;minutes&gt;</code>): MULTIPART must meet its carried type's hop limits; replayed and future-stamped adverts are dropped. The second line of <code>filter stats advert</code> shows the advert time drops.</>,
           <><strong>Per-flow limits</strong> (<code>filter flow on|off|clear</code>, <code>filter flow &lt;req|conv|group|anon&gt; &lt;burst&gt; &lt;secs&gt;</code>, <code>filter flow direct on|off</code>, <code>filter flow acl &lt;1-16&gt;</code>): a token bucket per conversation, ahead of the per-type rate limits. Drops in <code>filter stats flow</code>.</>,
@@ -598,7 +598,7 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
         date: '2026-12-18',
         title: 'Pakketfilter repeater',
         items: [
-          <>Nog niet samengevoegd; de toolbox kent deze opdrachten al en stuurt ze alleen naar firmware die ze onder <code>filter stats</code> noemt.</>,
+          <>Nog niet samengevoegd; de toolbox kent deze opdrachten al en stuurt ze alleen naar firmware die ze noemt, onder <code>filter stats</code> of in de groepen van <code>filter help</code>.</>,
           <><strong>Hop-limieten zonder scope</strong> (<code>filter hops unscoped &lt;type&gt; &lt;0-64|off&gt;</code>): een tweede hop-limiet per type, alleen voor floods zonder scope. Drops in <code>filter stats unscoped</code>.</>,
           <><strong>Multipart-controle</strong> (<code>filter multipart on|off</code>) en <strong>advertentietijd-controle</strong> (<code>filter advert time on|off|&lt;minuten&gt;</code>): MULTIPART moet de hop-limieten van het gedragen type halen; herhaalde en vooruit gedateerde advertenties worden weggegooid. De tweede regel van <code>filter stats advert</code> toont die drops.</>,
           <><strong>Limieten per gesprek</strong> (<code>filter flow on|off|clear</code>, <code>filter flow &lt;req|conv|group|anon&gt; &lt;burst&gt; &lt;secs&gt;</code>, <code>filter flow direct on|off</code>, <code>filter flow acl &lt;1-16&gt;</code>): een tokenemmer per gesprek, vóór de snelheidslimieten per type. Drops in <code>filter stats flow</code>.</>,
@@ -1149,7 +1149,7 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
         date: '2026-12-18',
         title: 'Paketfilter Repeater',
         items: [
-          <>Noch nicht zusammengeführt; die Toolbox kennt diese Befehle schon und sendet sie nur an Firmware, die sie unter <code>filter stats</code> nennt.</>,
+          <>Noch nicht zusammengeführt; die Toolbox kennt diese Befehle schon und sendet sie nur an Firmware, die sie nennt, unter <code>filter stats</code> oder in den Gruppen von <code>filter help</code>.</>,
           <><strong>Hop-Limits ohne Scope</strong> (<code>filter hops unscoped &lt;Typ&gt; &lt;0-64|off&gt;</code>): ein zweites Hop-Limit pro Typ, nur für Floods ohne Scope. Drops in <code>filter stats unscoped</code>.</>,
           <><strong>Multipart-Prüfung</strong> (<code>filter multipart on|off</code>) und <strong>Advert-Zeitprüfung</strong> (<code>filter advert time on|off|&lt;Minuten&gt;</code>): MULTIPART muss die Hop-Limits des getragenen Typs einhalten; wiederholte und vordatierte Adverts werden verworfen. Die zweite Zeile von <code>filter stats advert</code> zeigt diese Drops.</>,
           <><strong>Limits pro Fluss</strong> (<code>filter flow on|off|clear</code>, <code>filter flow &lt;req|conv|group|anon&gt; &lt;burst&gt; &lt;secs&gt;</code>, <code>filter flow direct on|off</code>, <code>filter flow acl &lt;1-16&gt;</code>): ein Token-Bucket pro Gespräch, vor den Ratenlimits pro Typ. Drops in <code>filter stats flow</code>.</>,

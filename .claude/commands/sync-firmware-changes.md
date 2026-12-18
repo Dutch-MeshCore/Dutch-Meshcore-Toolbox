@@ -36,7 +36,10 @@ Follow the existing patterns; look at how a recent filter rule (`snr`, `loop`, `
 - **Capability gating is required.** A new command is only sent to firmware that is shown to support it: detect it
   from a reply that only new firmware gives. Never send a probe that older firmware could read as a different
   command with a side effect (older builds read `filter advert time` as `filter advert 0`). When unsure, gate the
-  probe on the topic list of `filter stats` (see `filterTopics`). If a command cannot be gated, leave it out and
+  probe on the rule and topic names the firmware lists (see `readFilterNames`): older builds list stats topics flat
+  under bare `filter stats`; since MeshCore PR #135 `filter help` names groups (`> filter help [limits|route|...]`) and
+  each `filter help <group>` lists that group's rule commands (`> filter [...]`) and stats topics
+  (`> filter stats [...]`). Read the groups from the reply; never assume a fixed set. If a command cannot be gated, leave it out and
   say so in the PR.
 - `src/components/config/FilterSettingsForm.tsx`: controls for new settings, shown only when their feature is detected.
 - `src/lib/cli/firmwareRegistry.ts` (English) and `src/lib/cli/descriptions.nl.ts` / `descriptions.de.ts`: one entry

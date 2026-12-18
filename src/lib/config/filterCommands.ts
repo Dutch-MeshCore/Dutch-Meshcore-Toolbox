@@ -682,15 +682,81 @@ export function parseFilterFlow(reply: string): FlowSettings | null {
   return f
 }
 
+/** The words of every `[a|b|c]` list on the reply's lines that start with `head` (`> ` optional). */
+export function bracketWords(reply: string, head: string): string[] {
+  const out: string[] = []
+  for (const line of reply.split(/\r?\n/)) {
+    const t = line.trim().replace(/^>\s*/, '')
+    if (!t.toLowerCase().startsWith(head.toLowerCase())) continue
+    const rest = t.slice(head.length).trim()
+    if (!rest.startsWith('[')) continue
+    // A reply cut off at 160 bytes may lack the closing bracket; its last word may be cut too.
+    const body = rest.slice(1).split(']')[0]
+    for (const w of body.split('|')) {
+      const word = w.trim().toLowerCase()
+      if (/^[a-z][a-z0-9-]*$/.test(word)) out.push(word)
+    }
+  }
+  return out
+}
+
+/** The capabilities a set of listed rule and topic names shows. */
+function topicsFrom(names: Iterable<string>): { unscoped: boolean; flow: boolean } {
+  const words = new Set(names)
+  return { unscoped: words.has('unscoped') || words.has('multipart'), flow: words.has('flow') }
+}
+
 /**
- * The newer topics a `filter stats` (or `filter help`) reply lists. Only firmware that
- * lists them is asked for them: before `filter advert time` existed, some builds read
- * `filter advert time` as `filter advert 0` and switched the advert window off.
+ * The newer topics a flat `filter stats` list names (firmware before MeshCore PR #135:
+ * `> filter stats [ hops | ... | whitelist | unscoped | multipart ]`). Only firmware
+ * that lists them is asked for them: before `filter advert time` existed, some builds
+ * read `filter advert time` as `filter advert 0` and switched the advert window off.
  */
 export function filterTopics(reply: string): { unscoped: boolean; flow: boolean } {
-  const list = reply.match(/\[([^\]]*)\]?/)?.[1] ?? ''
-  const words = new Set(list.split('|').map(w => w.trim().toLowerCase()))
-  return { unscoped: words.has('unscoped') || words.has('multipart'), flow: words.has('flow') }
+  return topicsFrom(bracketWords(reply, 'filter stats'))
+}
+
+/**
+ * True when the firmware groups its help (MeshCore PR #135): bare `filter stats` ends in
+ * `> topics: filter help [limits|...]`, or `filter help` lists `> filter help [...]`.
+ */
+export function isGroupedFilterHelp(reply: string): boolean {
+  return /topics:\s*filter help\s*\[/i.test(reply) || /^\s*>?\s*filter help\s*\[/im.test(reply)
+}
+
+/** The help groups a grouped `filter help` (or `filter stats`) reply names, in its order. */
+export function filterHelpGroups(reply: string): string[] {
+  const fromHelp = bracketWords(reply, 'filter help')
+  const fromStats = bracketWords(reply, 'topics: filter help')
+  return [...new Set([...fromHelp, ...fromStats])].slice(0, 16)
+}
+
+/**
+ * Every rule command and stats topic the firmware lists. Old firmware lists the topics
+ * flat under `filter stats`. Grouped firmware (#135) names its groups under `filter help`
+ * and lists, per `filter help <group>`, the rule commands (`> filter [...]`) and the stats
+ * topics (`> filter stats [...]`); the groups are read from the reply, not assumed.
+ */
+export async function readFilterNames(send: (cmd: string) => Promise<string>): Promise<Set<string>> {
+  const stats = await send('filter stats')
+  const names = new Set<string>()
+  let help = ''
+  if (!isGroupedFilterHelp(stats)) {
+    const flat = bracketWords(stats, 'filter stats')
+    // A flat list names topics beyond `top` and `air`; anything else may be grouped.
+    if (flat.some(w => w !== 'top' && w !== 'air')) return new Set(flat)
+    help = await send('filter help')
+    if (!isGroupedFilterHelp(help)) return new Set(flat)
+  } else {
+    help = await send('filter help')
+  }
+  for (const w of bracketWords(help, 'filter')) names.add(w)
+  for (const g of filterHelpGroups(help + '\n' + stats)) {
+    const reply = await send(`filter help ${g}`)
+    for (const w of bracketWords(reply, 'filter')) names.add(w)
+    for (const w of bracketWords(reply, 'filter stats')) names.add(w)
+  }
+  return names
 }
 
 /**
@@ -912,8 +978,8 @@ export async function readFilterFromDevice(
     whitelist: await send('filter whitelist list'),
     whitelistStats: await send('filter stats whitelist'),
   }
-  // Asked only of firmware whose `filter stats` lists them (see filterTopics).
-  const topics = filterTopics(await send('filter stats'))
+  // Asked only of firmware that lists them, in `filter stats` or its help groups.
+  const topics = topicsFrom(await readFilterNames(send))
   if (topics.unscoped) {
     replies.unscoped = await send('filter hops unscoped')
     replies.multipart = await send('filter multipart')
