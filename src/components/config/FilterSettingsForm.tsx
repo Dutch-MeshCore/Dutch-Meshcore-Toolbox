@@ -7,6 +7,7 @@ import {
   FILTER_SENDER_LEN, FILTER_TEXT_LEN, FILTER_ADVERT_MAX_HOURS, FILTER_AGE_MAX_MINS,
   FILTER_ALLOW_MAX, FILTER_SNR_MIN, FILTER_SNR_MAX, FILTER_WHITELIST_MAX,
   normalizeWhitelistEntry, isWhitelistHashByte,
+  FILTER_ADVERT_SKEW_MAX, FILTER_FLOW_BURST_MAX, FILTER_FLOW_SECS_MAX, FILTER_FLOW_ACL_MAX, FLOW_CLASSES,
   isValidWatchKey, isValidPrivateWatchName, isValidAllowSender, isValidAllowChannel, isPrivateWatch, normalizeSnr,
   type FilterSettings, type FilterFeatures, type FilterRule, type AdvertCache,
 } from '../../lib/config/filterCommands'
@@ -66,6 +67,18 @@ const copy = defineCopy('filterSettings', {
     snrHint: 'Quarter-dB steps. A repeater at the edge of the mesh may be the only one that hears a weak node: try it in dry-run first.',
     loop: 'Loop check: drop floods that went round a loop of repeaters',
     loopHint: 'Drops a flood whose path holds the same repeater twice. Only 2- and 3-byte path hashes are checked; 1-byte hashes collide too often to show a loop.',
+    advertTime: 'Advert time check: drop replayed and future-stamped adverts',
+    advertSkew: 'Max minutes ahead (1–10080)',
+    advertTimeHint: 'Drops an advert not newer than the last one relayed from its origin, or stamped further ahead than this. The "ahead" half needs a set clock on the repeater.',
+    multipart: 'Multipart check: MULTIPART must also meet the hop limits of the type it carries',
+    colUnscoped: 'Un-scoped max hops (empty = off)',
+    flow: 'Per-flow limits: a token bucket per conversation',
+    flowDirect: 'Also limit direct-routed packets',
+    flowAcl: 'ACL contact multiplier (1–16)',
+    flowClass: 'Class',
+    flowBurst: 'Burst (0 = class off)',
+    flowSecs: 'Refill (s, 1–3600)',
+    flowHint: 'req = requests and responses, conv = direct messages and paths, group = group text per channel and first hop, anon = logins. Checked before the per-type rate limits; try it in dry-run first.',
     whitelistEnable: 'Channel whitelist: relay group messages only on the listed channels',
     whitelist: 'Whitelisted channels',
     whitelistPlaceholder: '#channel, Public or hash byte (5A)',
@@ -128,6 +141,18 @@ const copy = defineCopy('filterSettings', {
     snrHint: 'In stappen van een kwart dB. Een repeater aan de rand van de mesh is soms de enige die een zwakke node hoort: probeer het eerst in dry-run.',
     loop: 'Loopcontrole: floods weggooien die een rondje over repeaters hebben gemaakt',
     loopHint: 'Gooit een flood weg waarvan het pad dezelfde repeater twee keer bevat. Alleen paden met 2- en 3-byte hashes worden gecontroleerd; 1-byte hashes botsen te vaak om een loop aan te tonen.',
+    advertTime: 'Advertentietijd-controle: herhaalde en vooruit gedateerde advertenties weggooien',
+    advertSkew: 'Max. minuten vooruit (1–10080)',
+    advertTimeHint: 'Gooit een advertentie weg die niet nieuwer is dan de laatste die van dezelfde afzender is doorgestuurd, of verder vooruit gedateerd dan dit. Het "vooruit"-deel vraagt een ingestelde klok op de repeater.',
+    multipart: 'Multipart-controle: MULTIPART moet ook voldoen aan de hop-limieten van het type dat het draagt',
+    colUnscoped: 'Max. hops zonder scope (leeg = uit)',
+    flow: 'Limieten per gesprek: een tokenemmer per gesprek',
+    flowDirect: 'Ook direct gerouteerde pakketten begrenzen',
+    flowAcl: 'Vermenigvuldiger voor ACL-contacten (1–16)',
+    flowClass: 'Klasse',
+    flowBurst: 'Burst (0 = klasse uit)',
+    flowSecs: 'Bijvullen (s, 1–3600)',
+    flowHint: 'req = verzoeken en antwoorden, conv = directe berichten en paden, group = groepstekst per kanaal en eerste hop, anon = logins. Wordt vóór de snelheidslimieten per type gecontroleerd; probeer het eerst in dry-run.',
     whitelistEnable: 'Kanaal-whitelist: groepsberichten alleen op de vermelde kanalen doorsturen',
     whitelist: 'Kanalen op de whitelist',
     whitelistPlaceholder: '#kanaal, Public of hash-byte (5A)',
@@ -190,6 +215,18 @@ const copy = defineCopy('filterSettings', {
     snrHint: 'In Viertel-dB-Schritten. Ein Repeater am Rand des Mesh ist manchmal der einzige, der einen schwachen Node hört: erst im Dry-Run testen.',
     loop: 'Schleifenprüfung: Floods verwerfen, die eine Schleife über Repeater gelaufen sind',
     loopHint: 'Verwirft einen Flood, dessen Pfad denselben Repeater zweimal enthält. Nur Pfade mit 2- und 3-Byte-Hashes werden geprüft; 1-Byte-Hashes kollidieren zu oft, um eine Schleife zu zeigen.',
+    advertTime: 'Advert-Zeitprüfung: wiederholte und vordatierte Adverts verwerfen',
+    advertSkew: 'Max. Minuten voraus (1–10080)',
+    advertTimeHint: 'Verwirft ein Advert, das nicht neuer ist als das letzte weitergeleitete desselben Absenders oder weiter vordatiert ist als dies. Der "voraus"-Teil braucht eine gestellte Uhr am Repeater.',
+    multipart: 'Multipart-Prüfung: MULTIPART muss auch die Hop-Limits des getragenen Typs einhalten',
+    colUnscoped: 'Max. Hops ohne Scope (leer = aus)',
+    flow: 'Limits pro Fluss: ein Token-Bucket pro Gespräch',
+    flowDirect: 'Auch direkt geroutete Pakete begrenzen',
+    flowAcl: 'Multiplikator für ACL-Kontakte (1–16)',
+    flowClass: 'Klasse',
+    flowBurst: 'Burst (0 = Klasse aus)',
+    flowSecs: 'Auffüllen (s, 1–3600)',
+    flowHint: 'req = Anfragen und Antworten, conv = Direktnachrichten und Pfade, group = Gruppentext pro Kanal und erstem Hop, anon = Logins. Wird vor den Ratenlimits pro Typ geprüft; erst im Dry-run testen.',
     whitelistEnable: 'Kanal-Whitelist: Gruppennachrichten nur auf den gelisteten Kanälen weiterleiten',
     whitelist: 'Kanäle auf der Whitelist',
     whitelistPlaceholder: '#kanal, Public oder Hash-Byte (5A)',
@@ -531,6 +568,31 @@ export default function FilterSettingsForm({ value, onChange, features = ALL_FIL
         </div>
       )}
 
+      {repeater && features.unscoped && (
+        <div className="field-row mt-5">
+          <div className="field-group">
+            <label className="check-row">
+              <input
+                type="checkbox"
+                checked={value.advertTime}
+                onChange={e => patch(s => { s.advertTime = e.target.checked })}
+              />
+              {c.advertTime}
+            </label>
+            <span className="field-hint">{c.advertTimeHint}</span>
+          </div>
+          <div className="field-group">
+            <label htmlFor="filter-advert-skew">{c.advertSkew}</label>
+            <input
+              id="filter-advert-skew"
+              type="number" min={1} max={FILTER_ADVERT_SKEW_MAX}
+              value={value.advertSkewMins}
+              onChange={e => patch(s => { s.advertSkewMins = clampInt(e.target.value, 1, FILTER_ADVERT_SKEW_MAX) })}
+            />
+          </div>
+        </div>
+      )}
+
       {repeater && features.snr && (
         <div className="field-group mt-5">
           <label htmlFor="filter-snr">{c.snr}</label>
@@ -616,6 +678,75 @@ export default function FilterSettingsForm({ value, onChange, features = ALL_FIL
         </div>
       )}
 
+      {repeater && features.unscoped && (
+        <label className="check-row mt-5">
+          <input
+            type="checkbox"
+            checked={value.multipart}
+            onChange={e => patch(s => { s.multipart = e.target.checked })}
+          />
+          {c.multipart}
+        </label>
+      )}
+
+      {repeater && features.flow && (
+        <div className="field-group mt-5">
+          <label className="check-row">
+            <input
+              type="checkbox"
+              checked={value.flow.enabled}
+              onChange={e => patch(s => { s.flow.enabled = e.target.checked })}
+            />
+            {c.flow}
+          </label>
+          <div className="field-row">
+            <label className="check-row">
+              <input
+                type="checkbox"
+                checked={value.flow.direct}
+                onChange={e => patch(s => { s.flow.direct = e.target.checked })}
+              />
+              {c.flowDirect}
+            </label>
+            <div className="field-group">
+              <label htmlFor="filter-flow-acl">{c.flowAcl}</label>
+              <input
+                id="filter-flow-acl" type="number" min={1} max={FILTER_FLOW_ACL_MAX}
+                value={value.flow.acl}
+                onChange={e => patch(s => { s.flow.acl = clampInt(e.target.value, 1, FILTER_FLOW_ACL_MAX) })}
+              />
+            </div>
+          </div>
+          <table className="filter-type-table" aria-label={c.flow}>
+            <thead>
+              <tr><th>{c.flowClass}</th><th>{c.flowBurst}</th><th>{c.flowSecs}</th></tr>
+            </thead>
+            <tbody>
+              {FLOW_CLASSES.map(k => (
+                <tr key={k}>
+                  <td><code>{k}</code></td>
+                  <td>
+                    <input
+                      type="number" min={0} max={FILTER_FLOW_BURST_MAX} aria-label={`${k} ${c.flowBurst}`}
+                      value={value.flow.classes[k].burst}
+                      onChange={e => patch(s => { s.flow.classes[k].burst = clampInt(e.target.value, 0, FILTER_FLOW_BURST_MAX) })}
+                    />
+                  </td>
+                  <td>
+                    <input
+                      type="number" min={1} max={FILTER_FLOW_SECS_MAX} aria-label={`${k} ${c.flowSecs}`}
+                      value={value.flow.classes[k].secs}
+                      onChange={e => patch(s => { s.flow.classes[k].secs = clampInt(e.target.value, 1, FILTER_FLOW_SECS_MAX) })}
+                    />
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <span className="field-hint">{c.flowHint}</span>
+        </div>
+      )}
+
       {repeater && (
         <button
           type="button" className="btn mt-6"
@@ -632,6 +763,7 @@ export default function FilterSettingsForm({ value, onChange, features = ALL_FIL
             <tr>
               <th>{c.colType}</th><th>{c.colHops}</th><th>{c.colRate}</th><th>{c.colWindow}</th>
               {features.soft && <th>{c.colSoft}</th>}
+              {features.unscoped && <th>{c.colUnscoped}</th>}
             </tr>
           </thead>
           <tbody>
@@ -672,6 +804,17 @@ export default function FilterSettingsForm({ value, onChange, features = ALL_FIL
                       onChange={e => patch(s => {
                         const p = s.perType[pt.index]
                         p.soft = clampInt(e.target.value, 0, Math.max(0, p.rateLimit - 1))
+                      })}
+                    />
+                  </td>
+                )}
+                {features.unscoped && (
+                  <td>
+                    <input
+                      type="number" min={0} max={64} aria-label={`${pt.name} ${c.colUnscoped}`}
+                      value={value.unscopedHops[pt.index] ?? ''}
+                      onChange={e => patch(s => {
+                        s.unscopedHops[pt.index] = e.target.value === '' ? null : clampInt(e.target.value, 0, 64)
                       })}
                     />
                   </td>

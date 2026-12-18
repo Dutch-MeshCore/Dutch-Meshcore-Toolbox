@@ -1,0 +1,33 @@
+{
+  "$schema": "./schema.json",
+  "type": "dmc-filter-template",
+  "version": 1,
+  "id": "rural-relay",
+  "name": {
+    "en": "Rural relay",
+    "nl": "Landelijke relay",
+    "de": "Ländliches Relay"
+  },
+  "description": {
+    "en": "For a repeater that links sparse areas and may be the only one hearing a node. Light touch: no SNR minimum and the default hop limits, only malformed Public messages, looped floods and repeated adverts from the same origin within 6 hours are dropped. Group text may reach 30 a minute.",
+    "nl": "Voor een repeater die dunbevolkte gebieden verbindt en soms de enige is die een node hoort. Lichte hand: geen minimale SNR en de standaard hop-limieten; alleen ongeldige Public-berichten, floods in een loop en herhaalde advertenties van dezelfde afzender binnen 6 uur worden weggegooid. Groepstekst mag tot 30 per minuut.",
+    "de": "Für einen Repeater, der dünn besiedelte Gebiete verbindet und manchmal als einziger einen Node hört. Zurückhaltend: kein Mindest-SNR und die Standard-Hop-Limits; nur fehlerhafte Public-Nachrichten, Floods in einer Schleife und wiederholte Adverts desselben Absenders innerhalb von 6 Stunden werden verworfen. Gruppentext darf bis 30 pro Minute."
+  },
+  "author": "DutchMeshCore",
+  "minFirmware": "v1.19.0.1-dev",
+  "tags": ["rural", "starter"],
+  "settings": {
+    "enabled": true,
+    "malformed": true,
+    "advertHours": 6,
+    "loopCheck": true,
+    "perType": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      { "rateLimit": 30, "rateSecs": 60 }
+    ]
+  }
+}

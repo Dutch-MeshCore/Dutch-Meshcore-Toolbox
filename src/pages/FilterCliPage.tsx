@@ -32,6 +32,7 @@ const copy = defineCopy('filterCli', {
     targetCompanion: 'Companion (DMC, Meshcomod)',
     companionIntro: 'Het ontvangstfilter van de DMC Companion Filter- en Companion Observer-firmware (v1.18.0.1) en van de Meshcomod (EV Fork)-companion (pre-release). Plak de opdrachten in de opdrachtregel van de app; hops, rate, kanalen, hash en de volglijst bestaan daar niet.',
     repeaterOnly: 'alleen repeater',
+    templates: 'Filtersjablonen',
   },
   en: {
     sub: 'Configure the packet filter and get ready-to-paste CLI commands for your repeater.',
@@ -48,6 +49,7 @@ const copy = defineCopy('filterCli', {
     targetCompanion: 'Companion (DMC, Meshcomod)',
     companionIntro: 'The receive filter of the DMC Companion Filter and Companion Observer firmware (v1.18.0.1) and of the Meshcomod (EV Fork) companion (pre-release). Paste the commands into the app\'s command line; hops, rate, channels, hash and the watch list do not exist there.',
     repeaterOnly: 'repeater only',
+    templates: 'Filter templates',
   },
   de: {
     sub: 'Konfiguriere den Paketfilter und erhalte fertige CLI-Befehle für deinen repeater.',
@@ -64,6 +66,7 @@ const copy = defineCopy('filterCli', {
     targetCompanion: 'Companion (DMC, Meshcomod)',
     companionIntro: 'Der Empfangsfilter der DMC-Companion-Filter- und Companion-Observer-Firmware (v1.18.0.1) und des Meshcomod (EV Fork)-Companions (Pre-Release). Füge die Befehle in die Befehlszeile der App ein; Hops, Rate, Kanäle, Hash und die Beobachtungsliste gibt es dort nicht.',
     repeaterOnly: 'nur Repeater',
+    templates: 'Filtervorlagen',
   },
 })
 
@@ -91,6 +94,12 @@ const HELP_GROUPS: HelpGroup[] = defineLabels([
       { cmd: 'filter watch add <name> <32|64 hex>', repeaterOnly: true, text: { nl: 'Privékanaal met sleutel leesbaar maken; de sleutel wordt nooit meer getoond (dev-build vanaf 4 december 2026).', en: 'Let the rules read a private channel by its key; the key is never shown again (dev build from 4 December 2026).', de: 'Privaten Kanal per Schlüssel lesbar machen; der Schlüssel wird nie wieder angezeigt (Dev-Build ab 4. Dezember 2026).' } },
       { cmd: 'filter allow add|remove <sender> [channel]', repeaterOnly: true, text: { nl: 'Afzender langs alle afzender- en tekstregels laten, op één kanaal of alle (dev-build vanaf 4 december 2026).', en: 'Let a sender past every sender and text rule, on one channel or all (dev build from 4 December 2026).', de: 'Absender an allen Absender- und Textregeln vorbeilassen, auf einem Kanal oder allen (Dev-Build ab 4. Dezember 2026).' } },
       { cmd: 'filter snr <-30–20>|off', repeaterOnly: true, text: { nl: 'Floods onder deze SNR (dB, kwart-dB-stappen) niet doorsturen (dev-build vanaf 4 december 2026).', en: 'Do not relay floods heard below this SNR (dB, quarter-dB steps) (dev build from 4 December 2026).', de: 'Floods unter diesem SNR (dB, Viertel-dB-Schritte) nicht weiterleiten (Dev-Build ab 4. Dezember 2026).' } },
+      { cmd: 'filter hops unscoped <type> <0–64>|off', repeaterOnly: true, text: { nl: 'Tweede hop-limiet voor floods zonder scope (dev-build, nog niet samengevoegd).', en: 'A second hop limit for un-scoped floods (dev build, not merged yet).', de: 'Zweites Hop-Limit für Floods ohne Scope (Dev-Build, noch nicht zusammengeführt).' } },
+      { cmd: 'filter multipart on|off', repeaterOnly: true, text: { nl: 'MULTIPART moet ook de hop-limieten van het gedragen type halen (dev-build, nog niet samengevoegd).', en: 'MULTIPART must also meet the hop limits of the type it carries (dev build, not merged yet).', de: 'MULTIPART muss auch die Hop-Limits des getragenen Typs einhalten (Dev-Build, noch nicht zusammengeführt).' } },
+      { cmd: 'filter advert time on|off|<1–10080>', repeaterOnly: true, text: { nl: 'Herhaalde en vooruit gedateerde advertenties weggooien; het getal is de toegestane voorsprong in minuten (dev-build, nog niet samengevoegd).', en: 'Drop replayed and future-stamped adverts; the number is the allowed skew in minutes (dev build, not merged yet).', de: 'Wiederholte und vordatierte Adverts verwerfen; die Zahl ist die erlaubte Toleranz in Minuten (Dev-Build, noch nicht zusammengeführt).' } },
+      { cmd: 'filter flow on|off|clear', repeaterOnly: true, text: { nl: 'Een tokenemmer per gesprek, vóór de snelheidslimieten per type (dev-build, nog niet samengevoegd).', en: 'A token bucket per conversation, ahead of the per-type rate limits (dev build, not merged yet).', de: 'Ein Token-Bucket pro Gespräch, vor den Ratenlimits pro Typ (Dev-Build, noch nicht zusammengeführt).' } },
+      { cmd: 'filter flow <req|conv|group|anon> <burst> <secs>', repeaterOnly: true, text: { nl: 'Emmer van een klasse: burst 0-255 (0 = uit), bijvullen in 1-3600 s.', en: 'One class\'s bucket: burst 0-255 (0 = off), refill in 1-3600 s.', de: 'Bucket einer Klasse: Burst 0-255 (0 = aus), Auffüllen in 1-3600 s.' } },
+      { cmd: 'filter flow direct on|off', also: 'filter flow acl <1–16>', repeaterOnly: true, text: { nl: 'Ook direct-gerouteerde pakketten begrenzen; vermenigvuldiger voor ACL-contacten.', en: 'Also limit direct-routed packets; multiplier for ACL contacts.', de: 'Auch direkt geroutete Pakete begrenzen; Multiplikator für ACL-Kontakte.' } },
       { cmd: 'filter loop on|off', repeaterOnly: true, text: { nl: 'Floods met dezelfde repeater twee keer in een pad met 2-/3-byte hashes niet doorsturen (dev-build vanaf 18 december 2026).', en: 'Do not relay floods with the same repeater twice in a 2-/3-byte hash path (dev build from 18 December 2026).', de: 'Floods mit demselben Repeater zweimal in einem Pfad mit 2-/3-Byte-Hashes nicht weiterleiten (Dev-Build ab 18. Dezember 2026).' } },
     ],
   },
@@ -120,7 +129,7 @@ export default function FilterCliPage() {
   return (
     <>
       <PageLayout>
-        <PageHead lead={c.sub} actions={<Link className="btn btn-sm" to="/filter-guide">{c.howto} →</Link>} />
+        <PageHead lead={c.sub} actions={<><Link className="btn btn-sm" to="/filter-guide">{c.howto} →</Link><Link className="btn btn-sm" to="/filter-templates">{c.templates} →</Link></>} />
         <div className="fw-banner">
           <span className="fw-banner-icon">🇳🇱</span>
           <div className="fw-banner-text">

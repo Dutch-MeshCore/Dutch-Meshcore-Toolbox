@@ -43,6 +43,17 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
   en: {
     firmware: [
       {
+        version: 'v1.19.0.1 · dev (in review)',
+        date: '2026-12-18',
+        title: 'Repeater packet filter',
+        items: [
+          <>Not merged yet; the toolbox already knows these commands and only sends them to firmware that lists them, in <code>filter stats</code> or in the groups of <code>filter help</code>.</>,
+          <><strong>Un-scoped hop limits</strong> (<code>filter hops unscoped &lt;type&gt; &lt;0-64|off&gt;</code>): a second hop limit per type for un-scoped floods only. Drops in <code>filter stats unscoped</code>.</>,
+          <><strong>Multipart check</strong> (<code>filter multipart on|off</code>) and <strong>advert time check</strong> (<code>filter advert time on|off|&lt;minutes&gt;</code>): MULTIPART must meet its carried type's hop limits; replayed and future-stamped adverts are dropped. The second line of <code>filter stats advert</code> shows the advert time drops.</>,
+          <><strong>Per-flow limits</strong> (<code>filter flow on|off|clear</code>, <code>filter flow &lt;req|conv|group|anon&gt; &lt;burst&gt; &lt;secs&gt;</code>, <code>filter flow direct on|off</code>, <code>filter flow acl &lt;1-16&gt;</code>): a token bucket per conversation, ahead of the per-type rate limits. Drops in <code>filter stats flow</code>.</>,
+        ],
+      },
+      {
         version: 'v1.19.0.1 · dev',
         date: '2026-12-18',
         title: 'Repeater',
@@ -50,7 +61,7 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
           <><strong>Packet filter: loop check</strong> (<code>filter loop on|off</code>, off by default): a relayed flood whose 2- or 3-byte path holds the same repeater hash twice went round a loop of repeaters and is dropped. Unlike <code>set loop.detect</code> it catches a loop between any repeaters, not just this one. Drops per packet type in <code>filter stats loop</code>. <Doc href={DOCS.packetFilter}>Packet filter reference</Doc></>,
           <><strong>Packet filter: channel whitelist</strong> (<code>filter whitelist on|off|list|add [hash] &lt;#name|Public|hex byte&gt;|remove &lt;name&gt;</code>): when on and not empty, only group text and group data on listed channels are relayed; Public too only when listed. A private channel is listed by its hash byte (<code>5A</code> or <code>0x5a</code>). Up to 16 channels; drops in <code>filter stats whitelist</code>.</>,
           <>The <code>filter channel</code> block list now also drops group data (GRP_DATA) on a blocked channel, not only group text.</>,
-          <>On boards with a LoRa FEM, <code>set radio.fem.rxgain on|off</code> now restarts the noise floor estimate, so the repeater does not keep the floor it measured at the old gain.</>,
+          <>On boards with a LoRa FEM, <code>set radio.fem.rxgain on|off</code> now restarts the noise floor estimate, so the repeater does not keep the floor it measured at the old gain. Room servers, sensors and companions on FEM boards do the same.</>,
           <>Not yet tested on hardware.</>,
         ],
       },
@@ -325,6 +336,14 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
     ],
     toolbox: [
       {
+        version: 'Filter templates',
+        date: '2026-12-18',
+        items: [
+          <>New <strong>Filter templates</strong> page: ready-made filter settings with a preview of their commands, a download, and import to a radio over USB (with an optional dry run first, unsupported commands skipped and private channel keys shown before they are sent). Export a radio's filter as a template, or load your own. A contributor guide explains how to add one to the repository.</>,
+          <>The filter panel knows the un-scoped hop limits, the multipart and advert time checks and the per-flow limits that are in review for the firmware. It only shows them for firmware that lists them.</>,
+        ],
+      },
+      {
         version: 'Filter loop check and channel whitelist',
         date: '2026-12-18',
         items: [
@@ -568,6 +587,17 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
   nl: {
     firmware: [
       {
+        version: 'v1.19.0.1 · dev (in review)',
+        date: '2026-12-18',
+        title: 'Pakketfilter repeater',
+        items: [
+          <>Nog niet samengevoegd; de toolbox kent deze opdrachten al en stuurt ze alleen naar firmware die ze noemt, onder <code>filter stats</code> of in de groepen van <code>filter help</code>.</>,
+          <><strong>Hop-limieten zonder scope</strong> (<code>filter hops unscoped &lt;type&gt; &lt;0-64|off&gt;</code>): een tweede hop-limiet per type, alleen voor floods zonder scope. Drops in <code>filter stats unscoped</code>.</>,
+          <><strong>Multipart-controle</strong> (<code>filter multipart on|off</code>) en <strong>advertentietijd-controle</strong> (<code>filter advert time on|off|&lt;minuten&gt;</code>): MULTIPART moet de hop-limieten van het gedragen type halen; herhaalde en vooruit gedateerde advertenties worden weggegooid. De tweede regel van <code>filter stats advert</code> toont die drops.</>,
+          <><strong>Limieten per gesprek</strong> (<code>filter flow on|off|clear</code>, <code>filter flow &lt;req|conv|group|anon&gt; &lt;burst&gt; &lt;secs&gt;</code>, <code>filter flow direct on|off</code>, <code>filter flow acl &lt;1-16&gt;</code>): een tokenemmer per gesprek, vóór de snelheidslimieten per type. Drops in <code>filter stats flow</code>.</>,
+        ],
+      },
+      {
         version: 'v1.19.0.1 · dev',
         date: '2026-12-18',
         title: 'Repeater',
@@ -575,7 +605,7 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
           <><strong>Pakketfilter: loopcontrole</strong> (<code>filter loop on|off</code>, standaard uit): een doorgestuurde flood waarvan het pad met 2- of 3-byte hashes dezelfde repeater-hash twee keer bevat, heeft een rondje over repeaters gemaakt en wordt weggegooid. Anders dan <code>set loop.detect</code> vangt hij een loop tussen willekeurige repeaters, niet alleen via deze. Drops per pakkettype in <code>filter stats loop</code>. <Doc href={DOCS.packetFilter}>Pakketfilter-referentie</Doc></>,
           <><strong>Pakketfilter: kanaal-whitelist</strong> (<code>filter whitelist on|off|list|add [hash] &lt;#naam|Public|hex-byte&gt;|remove &lt;naam&gt;</code>): aan en niet leeg worden alleen groepstekst en groepsdata op vermelde kanalen doorgestuurd; ook Public alleen als het erop staat. Een privékanaal zet je erop met zijn hash-byte (<code>5A</code> of <code>0x5a</code>). Maximaal 16 kanalen; drops in <code>filter stats whitelist</code>.</>,
           <>De blokkeerlijst van <code>filter channel</code> gooit nu ook groepsdata (GRP_DATA) op een geblokkeerd kanaal weg, niet alleen groepstekst.</>,
-          <>Op boards met een LoRa-FEM start <code>set radio.fem.rxgain on|off</code> nu de schatting van de ruisvloer opnieuw, zodat de repeater niet de vloer houdt die hij bij de oude versterking mat.</>,
+          <>Op boards met een LoRa-FEM start <code>set radio.fem.rxgain on|off</code> nu de schatting van de ruisvloer opnieuw, zodat de repeater niet de vloer houdt die hij bij de oude versterking mat. Roomservers, sensoren en companions op FEM-boards doen hetzelfde.</>,
           <>Nog niet op hardware getest.</>,
         ],
       },
@@ -850,6 +880,14 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
     ],
     toolbox: [
       {
+        version: 'Filtersjablonen',
+        date: '2026-12-18',
+        items: [
+          <>Nieuwe pagina <strong>Filtersjablonen</strong>: kant-en-klare filterinstellingen met een voorbeeld van hun opdrachten, een download en importeren naar een radio via USB (eventueel eerst in dry-run, niet-ondersteunde opdrachten overgeslagen en privékanaalsleutels getoond voordat ze worden verstuurd). Exporteer het filter van een radio als sjabloon, of laad je eigen. Een bijdragersgids legt uit hoe je er een aan de repository toevoegt.</>,
+          <>Het filterpaneel kent de hop-limieten zonder scope, de multipart- en advertentietijd-controle en de limieten per gesprek die voor de firmware in review zijn. Het toont ze alleen voor firmware die ze noemt.</>,
+        ],
+      },
+      {
         version: 'Loopcontrole en kanaal-whitelist in het filter',
         date: '2026-12-18',
         items: [
@@ -1093,6 +1131,17 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
   de: {
     firmware: [
       {
+        version: 'v1.19.0.1 · dev (im Review)',
+        date: '2026-12-18',
+        title: 'Paketfilter Repeater',
+        items: [
+          <>Noch nicht zusammengeführt; die Toolbox kennt diese Befehle schon und sendet sie nur an Firmware, die sie nennt, unter <code>filter stats</code> oder in den Gruppen von <code>filter help</code>.</>,
+          <><strong>Hop-Limits ohne Scope</strong> (<code>filter hops unscoped &lt;Typ&gt; &lt;0-64|off&gt;</code>): ein zweites Hop-Limit pro Typ, nur für Floods ohne Scope. Drops in <code>filter stats unscoped</code>.</>,
+          <><strong>Multipart-Prüfung</strong> (<code>filter multipart on|off</code>) und <strong>Advert-Zeitprüfung</strong> (<code>filter advert time on|off|&lt;Minuten&gt;</code>): MULTIPART muss die Hop-Limits des getragenen Typs einhalten; wiederholte und vordatierte Adverts werden verworfen. Die zweite Zeile von <code>filter stats advert</code> zeigt diese Drops.</>,
+          <><strong>Limits pro Fluss</strong> (<code>filter flow on|off|clear</code>, <code>filter flow &lt;req|conv|group|anon&gt; &lt;burst&gt; &lt;secs&gt;</code>, <code>filter flow direct on|off</code>, <code>filter flow acl &lt;1-16&gt;</code>): ein Token-Bucket pro Gespräch, vor den Ratenlimits pro Typ. Drops in <code>filter stats flow</code>.</>,
+        ],
+      },
+      {
         version: 'v1.19.0.1 · dev',
         date: '2026-12-18',
         title: 'Repeater',
@@ -1100,7 +1149,7 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
           <><strong>Paketfilter: Schleifenprüfung</strong> (<code>filter loop on|off</code>, standardmäßig aus): ein weitergeleiteter Flood, dessen Pfad mit 2- oder 3-Byte-Hashes denselben Repeater-Hash zweimal enthält, ist eine Schleife über Repeater gelaufen und wird verworfen. Anders als <code>set loop.detect</code> erkennt sie eine Schleife zwischen beliebigen Repeatern, nicht nur über diesen. Drops pro Pakettyp in <code>filter stats loop</code>. <Doc href={DOCS.packetFilter}>Paketfilter-Referenz</Doc></>,
           <><strong>Paketfilter: Kanal-Whitelist</strong> (<code>filter whitelist on|off|list|add [hash] &lt;#name|Public|Hex-Byte&gt;|remove &lt;Name&gt;</code>): eingeschaltet und nicht leer werden nur Gruppentext und Gruppendaten auf gelisteten Kanälen weitergeleitet; auch Public nur, wenn gelistet. Ein privater Kanal wird mit seinem Hash-Byte gelistet (<code>5A</code> oder <code>0x5a</code>). Bis zu 16 Kanäle; Drops in <code>filter stats whitelist</code>.</>,
           <>Die Sperrliste von <code>filter channel</code> verwirft jetzt auch Gruppendaten (GRP_DATA) auf einem blockierten Kanal, nicht nur Gruppentext.</>,
-          <>Auf Boards mit LoRa-FEM startet <code>set radio.fem.rxgain on|off</code> jetzt die Schätzung des Grundrauschens neu, damit der Repeater nicht das bei der alten Verstärkung gemessene Rauschen behält.</>,
+          <>Auf Boards mit LoRa-FEM startet <code>set radio.fem.rxgain on|off</code> jetzt die Schätzung des Grundrauschens neu, damit der Repeater nicht das bei der alten Verstärkung gemessene Rauschen behält. Room-Server, Sensoren und Companions auf FEM-Boards tun dasselbe.</>,
           <>Noch nicht auf Hardware getestet.</>,
         ],
       },
@@ -1374,6 +1423,14 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
       },
     ],
     toolbox: [
+      {
+        version: 'Filtervorlagen',
+        date: '2026-12-18',
+        items: [
+          <>Neue Seite <strong>Filtervorlagen</strong>: fertige Filtereinstellungen mit einer Vorschau ihrer Befehle, einem Download und dem Import auf ein Funkgerät per USB (optional zuerst im Dry-run, nicht unterstützte Befehle übersprungen und private Kanalschlüssel angezeigt, bevor sie gesendet werden). Exportiere den Filter eines Funkgeräts als Vorlage oder lade deine eigene. Ein Leitfaden für Beitragende erklärt, wie man eine zum Repository hinzufügt.</>,
+          <>Das Filter-Panel kennt die Hop-Limits ohne Scope, die Multipart- und Advert-Zeitprüfung und die Limits pro Fluss, die für die Firmware im Review sind. Es zeigt sie nur für Firmware, die sie nennt.</>,
+        ],
+      },
       {
         version: 'Schleifenprüfung und Kanal-Whitelist im Filter',
         date: '2026-12-18',

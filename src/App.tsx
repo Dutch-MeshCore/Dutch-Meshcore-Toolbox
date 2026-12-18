@@ -7,6 +7,8 @@ import IndexPage from './pages/IndexPage'
 import MqttCliPage from './pages/MqttCliPage'
 import FilterCliPage from './pages/FilterCliPage'
 import FilterGuidePage from './pages/FilterGuidePage'
+import FilterTemplatesPage from './pages/FilterTemplatesPage'
+import FilterTemplatesGuidePage from './pages/FilterTemplatesGuidePage'
 import KeygenPage from './pages/KeygenPage'
 import FleetJobsPage from './pages/FleetJobsPage'
 import MctoMqttPage from './pages/MctoMqttPage'
@@ -28,6 +30,8 @@ export function AppRoutes() {
         <Route path="/mqtt-cli" element={<MqttCliPage />} />
         <Route path="/filter-cli" element={<FilterCliPage />} />
         <Route path="/filter-guide" element={<FilterGuidePage />} />
+        <Route path="/filter-templates" element={<FilterTemplatesPage />} />
+        <Route path="/filter-templates-guide" element={<FilterTemplatesGuidePage />} />
         <Route path="/mcmqtt-toml" element={<MctoMqttPage />} />
         <Route path="/connected-projects" element={<ConnectedProjectsPage />} />
         <Route path="/connected-brokers" element={<Navigate to="/connected-projects" replace />} />

@@ -1,0 +1,178 @@
+import { describe, it, expect } from 'vitest'
+import {
+  validateFilterTemplate, parseFilterTemplate, planTemplate, templateKeys, serializeFilterTemplate,
+  validateTemplateIndex, loadPrefabTemplates, templateIdFrom, templateText,
+  REQUIRED_TEMPLATE_FIELDS, SETTINGS_FIELDS, TEMPLATE_TYPE,
+} from '../lib/config/filterTemplates'
+import { ALL_FILTER_FEATURES, defaultFilterSettings, cloneFilterSettings } from '../lib/config/filterCommands'
+import { TEMPLATE_EXAMPLE } from '../pages/FilterTemplatesGuidePage'
+
+// Every file in public/filter-templates, by file name.
+const FILES = Object.fromEntries(
+  Object.entries(import.meta.glob('../../public/filter-templates/*.json', { query: '?raw', import: 'default', eager: true }))
+    .map(([path, text]) => [path.split('/').pop()!, text as string]),
+)
+const TEMPLATE_FILES = Object.keys(FILES).filter(f => f !== 'index.json' && f !== 'schema.json')
+
+/** What dmc-dev has today: everything but the checks of the open firmware PRs #131 and #132. */
+const DMC_DEV = { ...ALL_FILTER_FEATURES, unscoped: false, flow: false }
+
+const KEY = '8b3387e9c5cdea6ac9e5edbaa115cd72'
+
+function minimal(over: Record<string, unknown> = {}) {
+  return {
+    type: TEMPLATE_TYPE, version: 1, id: 'test', name: 'Test', description: 'A test.', author: 'me',
+    minFirmware: 'v1.19.0.1-dev', tags: ['test'], settings: { enabled: true }, ...over,
+  }
+}
+
+describe('prefab templates in public/filter-templates', () => {
+  it('has an index that lists every template file, and only those', () => {
+    const index = JSON.parse(FILES['index.json'])
+    expect(validateTemplateIndex(index)).toEqual([])
+    expect([...index.templates].sort()).toEqual([...TEMPLATE_FILES].sort())
+    expect(TEMPLATE_FILES.length).toBeGreaterThanOrEqual(1)
+  })
+
+  it.each(TEMPLATE_FILES)('%s passes the check, and its id is its file name', file => {
+    const { template, errors } = parseFilterTemplate(FILES[file])
+    expect(errors).toEqual([])
+    expect(template!.id).toBe(file.replace(/\.json$/, ''))
+  })
+
+  it.each(TEMPLATE_FILES)('%s carries no channel keys and has an English name and description', file => {
+    const raw = JSON.parse(FILES[file])
+    expect(raw.settings.watchKeys ?? {}).toEqual({})
+    const { template } = parseFilterTemplate(FILES[file])
+    expect(templateKeys(template!)).toEqual([])
+    expect(templateText(template!.name, 'en').length).toBeGreaterThan(0)
+    expect(templateText(template!.description, 'en').length).toBeGreaterThan(0)
+  })
+
+  it.each(TEMPLATE_FILES)('%s sends commands and needs nothing that is not on dmc-dev', file => {
+    const { template } = parseFilterTemplate(FILES[file])
+    const plan = planTemplate(template!, defaultFilterSettings(), DMC_DEV)
+    expect(plan.send.length).toBeGreaterThan(0)
+    expect(plan.skipped).toEqual([])
+  })
+
+  it('shows a valid example in the contributor guide', () => {
+    expect(parseFilterTemplate(TEMPLATE_EXAMPLE).errors).toEqual([])
+  })
+
+  it('contains no em-dash', () => {
+    for (const [file, text] of Object.entries(FILES)) expect(text, file).not.toContain(String.fromCharCode(0x2014))
+  })
+
+  it('keeps schema.json in step with the checker', () => {
+    const schema = JSON.parse(FILES['schema.json'])
+    expect([...schema.required].sort()).toEqual([...REQUIRED_TEMPLATE_FIELDS].sort())
+    expect(Object.keys(schema.properties.settings.properties).sort()).toEqual([...SETTINGS_FIELDS].sort())
+  })
+
+  it('loads through the same path the page uses', async () => {
+    const { templates, errors } = await loadPrefabTemplates(async p => {
+      const text = FILES[p.split('/').pop()!]
+      if (text === undefined) throw new Error(`${p}: 404`)
+      return text
+    })
+    expect(errors).toEqual([])
+    expect(templates.map(t => t.id)).toEqual(JSON.parse(FILES['index.json']).templates.map((f: string) => f.replace('.json', '')))
+  })
+})
+
+describe('validateFilterTemplate', () => {
+  it('accepts a minimal template and fills the defaults', () => {
+    const { template, errors } = validateFilterTemplate(minimal())
+    expect(errors).toEqual([])
+    expect(template!.settings).toEqual({ ...defaultFilterSettings(), enabled: true })
+  })
+
+  it('reports missing and unknown fields, and bad values', () => {
+    const { template, errors } = validateFilterTemplate({
+      ...minimal({ id: 'Bad Id', tags: ['OK?'], minFirmware: '1.19', extra: 1 }),
+      name: undefined,
+    })
+    expect(template).toBeNull()
+    expect(errors).toEqual(expect.arrayContaining([
+      'extra: unknown field',
+      expect.stringContaining('id:'),
+      expect.stringContaining('tags:'),
+      expect.stringContaining('minFirmware:'),
+    ]))
+  })
+
+  it('refuses unknown settings, a missing enabled flag and bad keys', () => {
+    expect(validateFilterTemplate(minimal({ settings: { enabled: true, loopcheck: true } })).errors)
+      .toContain('settings.loopcheck: unknown setting')
+    expect(validateFilterTemplate(minimal({ settings: { malformed: true } })).errors)
+      .toContain('settings.enabled: required, true or false')
+    expect(validateFilterTemplate(minimal({ settings: { enabled: true, watch: ['ops'], watchKeys: { ops: 'abc' } } })).errors)
+      .toContain('settings.watchKeys.ops: 32 or 64 hex digits')
+  })
+
+  it('takes translated names and refuses unknown languages', () => {
+    expect(validateFilterTemplate(minimal({ name: { en: 'A', nl: 'B' } })).errors).toEqual([])
+    expect(validateFilterTemplate(minimal({ name: { nl: 'B' } })).errors).toContain('name.en: required, 1-400 characters')
+    expect(validateFilterTemplate(minimal({ name: { en: 'A', fr: 'C' } })).errors).toContain('name: unknown language "fr"')
+    expect(templateText({ en: 'A', nl: 'B' }, 'de')).toBe('A')
+  })
+
+  it('reports text that is not JSON', () => {
+    expect(parseFilterTemplate('{').errors).toEqual(['not valid JSON'])
+  })
+})
+
+describe('planTemplate', () => {
+  const template = validateFilterTemplate(minimal({
+    settings: { enabled: true, malformed: true, loopCheck: true, flow: { enabled: true } },
+  })).template!
+
+  it('lists what the firmware lacks as skipped, and never sends it', () => {
+    const plan = planTemplate(template, defaultFilterSettings(), DMC_DEV)
+    expect(plan.send).toEqual(['filter malformed on', 'filter loop on', 'filter on'])
+    expect(plan.skipped).toEqual(['filter flow on'])
+  })
+
+  it('puts dry-run first and keeps it on', () => {
+    const plan = planTemplate(template, defaultFilterSettings(), DMC_DEV, true)
+    expect(plan.send[0]).toBe('filter dryrun on')
+    expect(plan.send.filter(c => c.startsWith('filter dryrun'))).toEqual(['filter dryrun on'])
+  })
+
+  it('does not add dry-run for firmware without it', () => {
+    const plan = planTemplate(template, defaultFilterSettings(), { ...DMC_DEV, dryrun: false }, true)
+    expect(plan.send).not.toContain('filter dryrun on')
+  })
+
+  it('replaces what the radio has: settings the template leaves out go to the default', () => {
+    const radio = cloneFilterSettings(defaultFilterSettings())
+    radio.channels = ['#bots']
+    expect(planTemplate(template, radio, DMC_DEV).send).toContain('filter channel remove #bots')
+  })
+})
+
+describe('keys and export', () => {
+  it('lists private channel keys so they can be shown first', () => {
+    const t = validateFilterTemplate(minimal({ settings: { enabled: true, watch: ['ops'], watchKeys: { ops: KEY } } })).template!
+    expect(templateKeys(t)).toEqual([{ name: 'ops', key: KEY }])
+  })
+
+  it('exports a template that passes the check, without keys unless asked', () => {
+    const s = defaultFilterSettings()
+    s.enabled = true
+    s.watch = ['ops']
+    s.watchKeys = { ops: KEY }
+    const meta = { id: 'my-radio', name: 'My radio', description: 'Exported.', author: 'me', minFirmware: 'v1.19.0.1-dev', tags: [] }
+    const plain = parseFilterTemplate(serializeFilterTemplate(meta, s))
+    expect(plain.errors).toEqual([])
+    expect(plain.template!.settings.watch).toEqual([])
+    const keyed = parseFilterTemplate(serializeFilterTemplate(meta, s, true))
+    expect(templateKeys(keyed.template!)).toEqual([{ name: 'ops', key: KEY }])
+  })
+
+  it('makes a file-name-safe id', () => {
+    expect(templateIdFrom('My Rooftop Repeater!')).toBe('my-rooftop-repeater')
+    expect(templateIdFrom('???')).toBe('my-filter')
+  })
+})

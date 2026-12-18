@@ -63,7 +63,7 @@
       "groups": [
         { "title": { "nl": "Beginnen", "en": "Getting started", "de": "Einstieg" }, "items": ["guide-start"] },
         { "title": { "nl": "Je node instellen", "en": "Set up your node", "de": "Deinen Node einrichten" }, "items": ["guide-repeater", "guide-keygen", "guide-channels"] },
-        { "title": { "nl": "Verdieping", "en": "Going deeper", "de": "Vertiefung" }, "items": ["guide-filter", "guide-filter-cli", "guide-mqtt", "guide-bridge", "guide-fleet", "guide-cli"] }
+        { "title": { "nl": "Verdieping", "en": "Going deeper", "de": "Vertiefung" }, "items": ["guide-filter", "guide-filter-cli", "guide-filter-templates", "guide-filter-templates-contrib", "guide-mqtt", "guide-bridge", "guide-fleet", "guide-cli"] }
       ],
       "card": {
         "eyebrow": { "nl": "Kennisbank", "en": "Knowledge base", "de": "Wissensbasis" },
@@ -102,6 +102,16 @@
           "id": "guide-filter-cli", "icon": "sliders", "page": "filter-cli", "href": "#/filter-cli",
           "label": { "nl": "Pakketfilter instellen", "en": "Set up the packet filter", "de": "Paketfilter einstellen" },
           "sub": { "nl": "Commando's voor je repeater", "en": "Commands for your repeater", "de": "Befehle für deinen Repeater" }
+        },
+        {
+          "id": "guide-filter-templates", "icon": "file", "page": "filter-templates", "href": "#/filter-templates",
+          "label": { "nl": "Pakketfiltersjablonen", "en": "Packet filter templates", "de": "Paketfiltervorlagen" },
+          "sub": { "nl": "Kant-en-klare instellingen naar je radio", "en": "Ready-made settings to your radio", "de": "Fertige Einstellungen auf dein Funkgerät" }
+        },
+        {
+          "id": "guide-filter-templates-contrib", "icon": "code", "page": "filter-templates-guide", "href": "#/filter-templates-guide",
+          "label": { "nl": "Sjabloon bijdragen", "en": "Contribute a template", "de": "Vorlage beitragen" },
+          "sub": { "nl": "Je filtersjabloon delen via GitHub", "en": "Share your filter template on GitHub", "de": "Deine Filtervorlage über GitHub teilen" }
         },
         {
           "id": "guide-mqtt", "icon": "terminal", "page": "mqtt-cli", "href": "#/mqtt-cli",
@@ -205,7 +215,7 @@
     },
     {
       "title": { "nl": "Handleidingen", "en": "Guides", "de": "Anleitungen" },
-      "items": ["guide-start", "guide-repeater", "guide-keygen", "guide-channels", "guide-filter", "guide-filter-cli", "guide-mqtt", "guide-bridge", "guide-fleet", "guide-cli"]
+      "items": ["guide-start", "guide-repeater", "guide-keygen", "guide-channels", "guide-filter", "guide-filter-cli", "guide-filter-templates", "guide-mqtt", "guide-bridge", "guide-fleet", "guide-cli"]
     },
     {
       "title": { "nl": "Community", "en": "Community", "de": "Community" },
