@@ -205,7 +205,17 @@ export function planTemplate(
   features: FilterFeatures = ALL_FILTER_FEATURES,
   dryRunFirst = false,
 ): TemplatePlan {
-  const next = cloneFilterSettings(template.settings)
+  return planSettings(template.settings, base, features, dryRunFirst)
+}
+
+/** planTemplate for any target settings (the geofence generator builds its own). */
+export function planSettings(
+  target: FilterSettings,
+  base: FilterSettings = defaultFilterSettings(),
+  features: FilterFeatures = ALL_FILTER_FEATURES,
+  dryRunFirst = false,
+): TemplatePlan {
+  const next = cloneFilterSettings(target)
   const dry = dryRunFirst && features.dryrun
   if (dry) next.dryrun = true
   const all = buildFilterCommands(next, base, ALL_FILTER_FEATURES)
