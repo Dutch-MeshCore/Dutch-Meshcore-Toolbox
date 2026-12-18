@@ -347,6 +347,7 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
           <>The filter panel, the CLI generator and filter templates know the whitelist's daily limit, first-hops path matching, full-key rules and the login sweep and dead-target checks. They are only read from and sent to firmware that has them.</>,
           <>On an STM32 repeater the filter panel says which rules the board leaves out instead of failing on them, and a template import lists those commands as not on this board.</>,
           <>The <strong>Geofence generator</strong> can match the circle's repeaters against the first hops of the path only, and uses all 16 path prefixes of current firmware.</>,
+          <>The MQTT example of the <code>filter</code> topic shows the keys of observer PR #148 (in review): the loop, whitelist with its daily limit, unscoped, multipart, advert time, first hops, key rules and per-flow blocks with login sweep and dead targets. Older observers leave them out.</>,
         ],
       },
       {
@@ -912,6 +913,7 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
           <>Het filterpaneel, de CLI-generator en de filtersjablonen kennen de daglimiet van de whitelist, padmatching op de eerste hops, volledige-sleutelregels en de login-sweep- en dood-doelcontrole. Ze worden alleen gelezen van en gestuurd naar firmware die ze heeft.</>,
           <>Op een STM32-repeater zegt het filterpaneel welke regels het board weglaat in plaats van erop te falen, en een sjabloonimport noemt die opdrachten niet op dit board.</>,
           <>De <strong>Geofence-generator</strong> kan de repeaters in de cirkel alleen met de eerste hops van het pad vergelijken, en gebruikt alle 16 pad-prefixen van de huidige firmware.</>,
+          <>Het MQTT-voorbeeld van het <code>filter</code>-topic toont de sleutels van observer-PR #148 (in review): de blokken voor loop, whitelist met daglimiet, unscoped, multipart, advertentietijd, eerste hops, sleutelregels en limieten per gesprek met login-sweep en dode doelen. Oudere observers laten ze weg.</>,
         ],
       },
       {
@@ -1477,6 +1479,7 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
           <>Das Filter-Panel, der CLI-Generator und die Filtervorlagen kennen das Tageslimit der Whitelist, den Pfadabgleich mit den ersten Hops, Vollschlüssel-Regeln und die Login-Sweep- und Dead-Target-Prüfung. Sie werden nur von Firmware gelesen und an Firmware gesendet, die sie hat.</>,
           <>Auf einem STM32-Repeater sagt das Filter-Panel, welche Regeln das Board weglässt, statt daran zu scheitern, und ein Vorlagenimport nennt diese Befehle als nicht auf diesem Board.</>,
           <>Der <strong>Geofence-Generator</strong> kann die Repeater im Kreis nur mit den ersten Hops des Pfads vergleichen und nutzt alle 16 Pfad-Präfixe aktueller Firmware.</>,
+          <>Das MQTT-Beispiel des <code>filter</code>-Topics zeigt die Schlüssel aus Observer-PR #148 (im Review): die Blöcke für loop, Whitelist mit Tageslimit, unscoped, multipart, Advert-Zeit, erste Hops, Schlüsselregeln und Limits pro Fluss mit Login-Sweep und toten Zielen. Ältere Observer lassen sie weg.</>,
         ],
       },
       {

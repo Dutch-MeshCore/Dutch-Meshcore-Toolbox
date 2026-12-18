@@ -26,6 +26,27 @@ describe('MQTT message examples', () => {
     for (const block of ['clock_mesh', 'radio2', 'fleet', 'battery_gate']) expect(config[block]).toBeTypeOf('object')
   })
 
+  it('carries the filter keys of observer PR #148', () => {
+    const f = MQTT_EXAMPLES.repeater.find(e => e.type === 'filter')!.payload as Record<string, any>
+    for (const k of ['loop', 'whitelist', 'unscoped', 'multipart', 'advert_time', 'flow', 'key', 'sweep', 'dead']) {
+      expect(f.totals[k], k).toBeTypeOf('number')
+    }
+    expect(f.totals.advert_time).toBe(f.advert.time.replay + f.advert.time.future)
+    expect(f.totals.flow).toBe(['req', 'conv', 'group', 'anon'].reduce((n, c) => n + f.flow.classes[c].drops, 0))
+    expect(f.totals.sweep).toBe(f.flow.sweep.drops)
+    expect(f.totals.dead).toBe(f.flow.dead.drops)
+    expect(f.totals.key).toBe(f.keys.reduce((n: number, k: { drops: number }) => n + k.drops, 0))
+    expect(Object.keys(f.loop)).toEqual(['enabled', 'types'])
+    expect(Object.keys(f.whitelist.limit)).toEqual(['per_day', 'hour', 'passed', 'over', 'checks', 'blocked'])
+    expect(Object.keys(f.unscoped)).toEqual(['hops_max', 'drops'])
+    expect(Object.keys(f.advert.time)).toEqual(['enabled', 'skew_mins', 'replay', 'future'])
+    expect(Object.keys(f.path_first)).toEqual(['hops', 'later'])
+    expect(Object.keys(f.keys[0])).toEqual(['prefix', 'secs', 'drops'])
+    expect(Object.keys(f.flow)).toEqual(['enabled', 'direct', 'acl_mult', 'classes', 'direct_drops', 'evicted', 'table', 'sweep', 'dead'])
+    expect(Object.keys(f.flow.sweep)).toEqual(['targets', 'mins', 'drops', 'tracked'])
+    expect(Object.keys(f.flow.dead)).toEqual(['requests', 'mins', 'drops', 'revived', 'tracked', 'held'])
+  })
+
   it('names the role in each status message', () => {
     const role = (fw: keyof typeof MQTT_EXAMPLES) => (MQTT_EXAMPLES[fw][0].payload as { role: string }).role
     expect([role('repeater'), role('roomServer'), role('companion')]).toEqual(['repeater', 'room_server', 'companion'])
