@@ -10,11 +10,22 @@ on:
 permissions:
   contents: write
 
+# Publishing several releases at once sends several dispatches within seconds. One run at a
+# time, so they cannot race each other's push; a newer trigger replaces a waiting one, which
+# is fine because every run rebuilds the whole list.
+concurrency:
+  group: update-firmware-lists
+  cancel-in-progress: false
+
 jobs:
   update:
     runs-on: ubuntu-latest
     steps:
+      # Dispatch and schedule runs would otherwise check out the commit main was at when the
+      # event fired, which a run queued behind another is already behind.
       - uses: actions/checkout@v4
+        with:
+          ref: main
 
       - uses: actions/setup-node@v4
         with:
@@ -42,5 +53,7 @@ jobs:
             # No [skip ci]: Cloudflare Pages honours it too and would never deploy
             # the refreshed lists. GITHUB_TOKEN pushes do not re-trigger workflows.
             git commit -m "chore: update firmware lists"
-            git push
+            # If main moved meanwhile, replay on top of it; on a clash in the lists, keep
+            # the ones this run just built.
+            git push || { git pull --rebase -X theirs origin main && git push; }
           )
