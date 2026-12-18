@@ -3,7 +3,8 @@ dist/
 *.log
 .DS_Store
 Thumbs.db
-.claude/
+.claude/*
+!.claude/commands/
 .env
 .env.local
 .env.*.local
