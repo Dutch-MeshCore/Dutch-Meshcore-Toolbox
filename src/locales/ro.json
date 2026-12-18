@@ -497,7 +497,7 @@
     "Restore default settings.": "Restaurează setările implicite.",
     "Max hops per payload type.": "Număr maxim de salturi pe tip de payload.",
     "Rate limit per type; optional soft cutoff drops probabilistically from there.": "Limită de rată pe tip; un soft cutoff opțional elimină probabilistic pachete de acolo încolo.",
-    "Block a GRP_TXT channel; with hash on the hash byte alone (dev build from 1 December 2026).": "Blochează un canal GRP_TXT; cu hash, doar după octetul de hash (build dev din 1 decembrie 2026).",
+    "Block a GRP_TXT channel (GRP_DATA too from 18 December 2026); with hash on the hash byte alone (dev build from 1 December 2026).": "Blochează un canal GRP_TXT; cu hash, doar după octetul de hash (build dev din 1 decembrie 2026).",
     "Min path-hash bytes.": "Octeți minimi de path-hash.",
     "Drop messages with an invalid timestamp, empty text or invalid UTF-8.": "Elimină mesajele cu marcaj de timp invalid, text gol sau UTF-8 invalid.",
     "Count drops but keep forwarding.": "Numără eliminările, dar continuă retransmiterea.",

@@ -497,7 +497,7 @@
     "Restore default settings.": "Επαναφορά προεπιλεγμένων ρυθμίσεων.",
     "Max hops per payload type.": "Μέγιστα hops ανά τύπο payload.",
     "Rate limit per type; optional soft cutoff drops probabilistically from there.": "Όριο ρυθμού ανά τύπο· προαιρετικό soft cutoff, από όπου και πέρα απορρίπτει πιθανοκρατικά.",
-    "Block a GRP_TXT channel; with hash on the hash byte alone (dev build from 1 December 2026).": "Αποκλεισμός ενός καναλιού GRP_TXT· με hash μόνο στο byte του hash (dev build από 1 Δεκεμβρίου 2026).",
+    "Block a GRP_TXT channel (GRP_DATA too from 18 December 2026); with hash on the hash byte alone (dev build from 1 December 2026).": "Αποκλεισμός ενός καναλιού GRP_TXT· με hash μόνο στο byte του hash (dev build από 1 Δεκεμβρίου 2026).",
     "Min path-hash bytes.": "Ελάχιστα bytes path-hash.",
     "Drop messages with an invalid timestamp, empty text or invalid UTF-8.": "Απόρριψη μηνυμάτων με μη έγκυρη χρονοσφραγίδα, κενό κείμενο ή μη έγκυρο UTF-8.",
     "Count drops but keep forwarding.": "Καταμέτρηση των απορρίψεων αλλά συνέχιση της προώθησης.",

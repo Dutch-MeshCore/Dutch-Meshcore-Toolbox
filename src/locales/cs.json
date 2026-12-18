@@ -497,7 +497,7 @@
     "Restore default settings.": "Obnoví výchozí nastavení.",
     "Max hops per payload type.": "Max. počet hopů pro každý typ payload.",
     "Rate limit per type; optional soft cutoff drops probabilistically from there.": "Omezení rychlosti pro každý typ; volitelný měkký práh od něj zahazuje pakety pravděpodobnostně.",
-    "Block a GRP_TXT channel; with hash on the hash byte alone (dev build from 1 December 2026).": "Zablokuje kanál GRP_TXT; s hash pouze podle hash bajtu (sestavení dev od 1. prosince 2026).",
+    "Block a GRP_TXT channel (GRP_DATA too from 18 December 2026); with hash on the hash byte alone (dev build from 1 December 2026).": "Zablokuje kanál GRP_TXT; s hash pouze podle hash bajtu (sestavení dev od 1. prosince 2026).",
     "Min path-hash bytes.": "Min. počet bajtů path-hash.",
     "Drop messages with an invalid timestamp, empty text or invalid UTF-8.": "Zahazuje zprávy s neplatným časovým razítkem, prázdným textem nebo neplatným UTF-8.",
     "Count drops but keep forwarding.": "Počítá zahození, ale dál předává.",

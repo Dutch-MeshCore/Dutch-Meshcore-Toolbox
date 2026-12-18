@@ -497,7 +497,7 @@
     "Restore default settings.": "Palauta oletusasetukset.",
     "Max hops per payload type.": "Enimmäishyppyjä payload-tyyppiä kohden.",
     "Rate limit per type; optional soft cutoff drops probabilistically from there.": "Rate limit tyypeittäin; valinnainen pehmeä katkaisu pudottaa siitä alkaen todennäköisyyspohjaisesti.",
-    "Block a GRP_TXT channel; with hash on the hash byte alone (dev build from 1 December 2026).": "Estä GRP_TXT-kanava; hashilla pelkän hash-tavun perusteella (dev-versio 1. joulukuuta 2026 alkaen).",
+    "Block a GRP_TXT channel (GRP_DATA too from 18 December 2026); with hash on the hash byte alone (dev build from 1 December 2026).": "Estä GRP_TXT-kanava; hashilla pelkän hash-tavun perusteella (dev-versio 1. joulukuuta 2026 alkaen).",
     "Min path-hash bytes.": "Path-hashin vähimmäistavut.",
     "Drop messages with an invalid timestamp, empty text or invalid UTF-8.": "Pudota viestit, joilla on virheellinen aikaleima, tyhjä teksti tai virheellinen UTF-8.",
     "Count drops but keep forwarding.": "Laske pudotukset, mutta jatka välittämistä.",

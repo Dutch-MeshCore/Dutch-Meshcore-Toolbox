@@ -1,7 +1,8 @@
 // Canonical model + command builders/parsers for the repeater packet filter.
 // Mirrors MeshCore/examples/simple_repeater/Filter.{h,cpp} (dmc-dev), including the
 // soft cutoff, dry-run, per-origin advert window, message age limit, blocked path
-// prefixes, sender/text rules and the rule watch list. Older DMC builds (v1.17.1)
+// prefixes, sender/text rules, the rule watch list, the loop check and the channel
+// whitelist. Older DMC builds (v1.17.1)
 // lack some of these; see FilterFeatures.
 
 export interface PayloadType {
@@ -39,6 +40,7 @@ export const FILTER_AGE_MAX_MINS = 10080
 export const FILTER_ALLOW_MAX = 8
 export const FILTER_SNR_MIN = -30
 export const FILTER_SNR_MAX = 20
+export const FILTER_WHITELIST_MAX = 16
 
 export interface PerTypePrefs {
   hops: number
@@ -88,6 +90,14 @@ export interface FilterSettings {
   allows: FilterAllow[]
   /** Minimum SNR (dB, quarter-dB steps) for relaying a flood; null = off. */
   snrMin: number | null
+  /** `filter loop`: drop floods whose 2-/3-byte path holds the same repeater twice. */
+  loopCheck: boolean
+  /** `filter whitelist on|off`: relay group text/data only on the listed channels. */
+  whitelistEnabled: boolean
+  /** Whitelisted channels: Public, `#name`s and hash bytes (upper-case hex, e.g. `5A`). */
+  whitelist: string[]
+  /** Entries of `whitelist` that match on the hash byte alone (hash bytes always do). */
+  whitelistHashOnly: string[]
 }
 
 /** `filter allow add <sender> [channel]`; channel '' means every channel the rules read. */
@@ -114,6 +124,10 @@ export interface FilterFeatures {
   allow: boolean
   /** `filter snr` minimum SNR. */
   snr: boolean
+  /** `filter loop` loop check. */
+  loop: boolean
+  /** `filter whitelist` channel whitelist. */
+  whitelist: boolean
   /**
    * The companion receive filter (meshcomod, `Filter on: Hidden [...]`): it hides
    * messages from the app instead of dropping traffic, and has no hops, rate,
@@ -124,13 +138,13 @@ export interface FilterFeatures {
 
 export const ALL_FILTER_FEATURES: FilterFeatures = {
   soft: true, channelHash: true, dryrun: true, advert: true, age: true, path: true, rules: true,
-  allow: true, snr: true, companion: false,
+  allow: true, snr: true, loop: true, whitelist: true, companion: false,
 }
 
 /** What the companion receive filter supports (meshcomod companion-v1.18.0.1-pre2). */
 export const COMPANION_FILTER_FEATURES: FilterFeatures = {
   soft: false, channelHash: false, dryrun: false, advert: false, age: true, path: true, rules: true,
-  allow: false, snr: false, companion: true,
+  allow: false, snr: false, loop: false, whitelist: false, companion: true,
 }
 
 const DEFAULT_HOPS = 8
@@ -175,6 +189,10 @@ export function defaultFilterSettings(): FilterSettings {
     watchKeys: {},
     allows: [],
     snrMin: null,
+    loopCheck: false,
+    whitelistEnabled: false,
+    whitelist: [],
+    whitelistHashOnly: [],
   }
 }
 
@@ -196,6 +214,11 @@ export function cloneFilterSettings(s: FilterSettings): FilterSettings {
     watchKeys: { ...(s.watchKeys ?? {}) },
     allows: (s.allows ?? []).map(a => ({ ...a })),
     snrMin: s.snrMin ?? null,
+    // absent in settings saved before the loop check and the whitelist existed
+    loopCheck: s.loopCheck ?? false,
+    whitelistEnabled: s.whitelistEnabled ?? false,
+    whitelist: [...(s.whitelist ?? [])],
+    whitelistHashOnly: [...(s.whitelistHashOnly ?? [])],
   }
 }
 
@@ -218,6 +241,25 @@ export function isValidPrivateWatchName(name: string): boolean {
 export function normalizeSnr(v: number): number | null {
   if (!Number.isFinite(v)) return null
   return Math.min(FILTER_SNR_MAX, Math.max(FILTER_SNR_MIN, Math.round(v * 4) / 4))
+}
+
+/** A whitelist hash byte: two hex digits, optionally `0x`-prefixed. */
+const HASH_BYTE = /^(?:0[xX])?([0-9a-fA-F]{2})$/
+
+/** True for a whitelist entry that is a bare hash byte (`5A` or `0x5a`). */
+export function isWhitelistHashByte(name: string): boolean {
+  return HASH_BYTE.test(name)
+}
+
+/**
+ * The form `filter whitelist list` shows an entry in: a hash byte as two upper-case
+ * hex digits (the firmware stores it that way, and `remove` needs that name), a
+ * `#name` or Public unchanged. Null for anything the firmware refuses.
+ */
+export function normalizeWhitelistEntry(raw: string): string | null {
+  const m = HASH_BYTE.exec(raw)
+  if (m) return m[1].toUpperCase()
+  return isValidBlockedChannel(raw) ? raw : null
 }
 
 /** The `<sender> [channel]` arguments of an allow exception. */
@@ -286,6 +328,26 @@ export function buildFilterCommands(
   for (const ch of repeater ? base.channels : []) {
     if (!next.channels.includes(ch)) cmds.push(`filter channel remove ${ch}`)
   }
+  if (features.whitelist && repeater) {
+    // A hash byte always matches on the byte alone, so it never takes `hash`.
+    const wlHash = (s: FilterSettings, ch: string) =>
+      !isWhitelistHashByte(ch) && (s.whitelistHashOnly ?? []).includes(ch)
+    const nextWl = next.whitelist ?? []
+    const baseWl = base.whitelist ?? []
+    for (const ch of baseWl) {
+      if (!nextWl.includes(ch)) cmds.push(`filter whitelist remove ${ch}`)
+    }
+    for (const ch of nextWl) {
+      const want = wlHash(next, ch)
+      if (!baseWl.includes(ch) || want !== wlHash(base, ch)) {
+        cmds.push(`filter whitelist add ${want ? 'hash ' : ''}${ch}`)
+      }
+    }
+    // After the entries, so the whitelist never comes on half-filled.
+    if ((next.whitelistEnabled ?? false) !== (base.whitelistEnabled ?? false)) {
+      cmds.push(`filter whitelist ${next.whitelistEnabled ? 'on' : 'off'}`)
+    }
+  }
   if (features.advert && next.advertHours !== base.advertHours) {
     cmds.push(`filter advert ${next.advertHours}`)
   }
@@ -335,6 +397,9 @@ export function buildFilterCommands(
   if (features.snr && repeater && (next.snrMin ?? null) !== (base.snrMin ?? null)) {
     const v = next.snrMin === null ? null : normalizeSnr(next.snrMin)
     cmds.push(`filter snr ${v === null ? 'off' : v}`)
+  }
+  if (features.loop && repeater && (next.loopCheck ?? false) !== (base.loopCheck ?? false)) {
+    cmds.push(`filter loop ${next.loopCheck ? 'on' : 'off'}`)
   }
   if (features.age && next.ageMins !== base.ageMins) {
     cmds.push(`filter age ${next.ageMins > 0 ? next.ageMins : 'off'}`)
@@ -454,6 +519,35 @@ export function parseFilterSnr(reply: string): number | null | undefined {
 }
 
 /**
+ * `filter loop`: `> Filter: loop check on|off`. Null when the firmware has no loop
+ * check (it answers with the `filter` help line instead).
+ */
+export function parseFilterLoop(reply: string): boolean | null {
+  const m = reply.match(/loop check\s+(on|off)\b/i)
+  return m ? m[1].toLowerCase() === 'on' : null
+}
+
+/**
+ * Whether the whitelist is switched on, from `filter stats whitelist`:
+ * `> Filter: whitelist off` or `> Whitelist: on, 3 channels, dropped 2210`.
+ * Null when the firmware has no whitelist (it answers with the stats help line).
+ */
+export function parseFilterWhitelistEnabled(reply: string): boolean | null {
+  if (/Filter:\s*whitelist off/i.test(reply)) return false
+  if (/Whitelist:\s*on\b/i.test(reply)) return true
+  return null
+}
+
+/**
+ * `filter whitelist list`: `Public (11),#regio-noord (5F),5A (5A hash)` or `None`;
+ * null when unsupported.
+ */
+export function parseFilterWhitelist(reply: string): { channels: string[]; hashOnly: string[] } | null {
+  if (!isListReply(reply)) return null
+  return { channels: parseNameList(reply), hashOnly: parseFilterHashOnly(reply) }
+}
+
+/**
  * `filter allow list`: `PA1XYZ@Public,Bot*@any` or `None`; null when unsupported.
  * The channel is after the last `@`; `any` (every channel) becomes ''.
  */
@@ -534,6 +628,11 @@ export interface FilterReplies {
   watch?: string
   allows?: string
   snr?: string
+  loop?: string
+  /** `filter whitelist list`. */
+  whitelist?: string
+  /** `filter stats whitelist`, which tells whether the whitelist is on. */
+  whitelistStats?: string
 }
 
 /** Build a full FilterSettings from raw device replies, overlaying onto defaults. */
@@ -564,6 +663,11 @@ export function assembleFilterSettings(replies: FilterReplies): FilterSettings {
   s.watch = parseFilterWatch(replies.watch ?? '') ?? []
   s.allows = parseFilterAllows(replies.allows ?? '') ?? []
   s.snrMin = parseFilterSnr(replies.snr ?? '') ?? null
+  s.loopCheck = parseFilterLoop(replies.loop ?? '') ?? false
+  s.whitelistEnabled = parseFilterWhitelistEnabled(replies.whitelistStats ?? '') ?? false
+  const wl = parseFilterWhitelist(replies.whitelist ?? '')
+  s.whitelist = wl?.channels ?? []
+  s.whitelistHashOnly = (wl?.hashOnly ?? []).filter(n => !isWhitelistHashByte(n))
   return s
 }
 
@@ -579,6 +683,9 @@ export function detectFilterFeatures(replies: FilterReplies): FilterFeatures {
     rules: parseFilterRules(replies.senders ?? '') !== null,
     allow: parseFilterAllows(replies.allows ?? '') !== null,
     snr: parseFilterSnr(replies.snr ?? '') !== undefined,
+    loop: parseFilterLoop(replies.loop ?? '') !== null,
+    whitelist: parseFilterWhitelistEnabled(replies.whitelistStats ?? '') !== null &&
+      parseFilterWhitelist(replies.whitelist ?? '') !== null,
     companion: isCompanionFilterReply(replies.status),
   }
 }
@@ -622,6 +729,9 @@ export async function readFilterFromDevice(
     watch: await send('filter watch list'),
     allows: await send('filter allow list'),
     snr: await send('filter snr'),
+    loop: await send('filter loop'),
+    whitelist: await send('filter whitelist list'),
+    whitelistStats: await send('filter stats whitelist'),
   }
   return {
     settings: assembleFilterSettings(replies),
@@ -782,6 +892,13 @@ export function parseSharedFilterSettings(text: string): FilterSettings | null {
   s.allows = cleanAllows(raw.allows)
   const snr = typeof raw.snrMin === 'number' ? normalizeSnr(raw.snrMin) : null
   s.snrMin = snr
+  if (typeof raw.loopCheck === 'boolean') s.loopCheck = raw.loopCheck
+  if (typeof raw.whitelistEnabled === 'boolean') s.whitelistEnabled = raw.whitelistEnabled
+  s.whitelist = cleanNames(
+    (Array.isArray(raw.whitelist) ? raw.whitelist : []).map(n => (typeof n === 'string' ? normalizeWhitelistEntry(n) ?? '' : n)),
+    FILTER_WHITELIST_MAX)
+  s.whitelistHashOnly = cleanNames(raw.whitelistHashOnly, FILTER_WHITELIST_MAX,
+    n => s.whitelist.includes(n) && !isWhitelistHashByte(n))
   s.senders = cleanRules(raw.senders, FILTER_SENDER_LEN)
   s.texts = cleanRules(raw.texts, FILTER_TEXT_LEN)
 

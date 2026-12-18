@@ -497,7 +497,7 @@
     "Restore default settings.": "Restaura los ajustes predeterminados.",
     "Max hops per payload type.": "Máx. de saltos por tipo de payload.",
     "Rate limit per type; optional soft cutoff drops probabilistically from there.": "Límite de tasa por tipo; un corte suave opcional descarta de forma probabilística a partir de ahí.",
-    "Block a GRP_TXT channel; with hash on the hash byte alone (dev build from 1 December 2026).": "Bloquea un canal GRP_TXT; con hash, solo por el byte de hash (versión dev a partir del 1 de diciembre de 2026).",
+    "Block a GRP_TXT channel (GRP_DATA too from 18 December 2026); with hash on the hash byte alone (dev build from 1 December 2026).": "Bloquea un canal GRP_TXT; con hash, solo por el byte de hash (versión dev a partir del 1 de diciembre de 2026).",
     "Min path-hash bytes.": "Mín. de bytes de path-hash.",
     "Drop messages with an invalid timestamp, empty text or invalid UTF-8.": "Descarta mensajes con marca de tiempo no válida, texto vacío o UTF-8 no válido.",
     "Count drops but keep forwarding.": "Cuenta los descartes pero sigue reenviando.",

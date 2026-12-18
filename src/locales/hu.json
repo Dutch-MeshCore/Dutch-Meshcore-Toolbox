@@ -497,7 +497,7 @@
     "Restore default settings.": "Alapértelmezett beállítások visszaállítása.",
     "Max hops per payload type.": "Maximális ugrásszám csomagtípusonként.",
     "Rate limit per type; optional soft cutoff drops probabilistically from there.": "Sebességkorlát típusonként; az opcionális soft cutoff onnantól valószínűségi alapon dobja el a csomagokat.",
-    "Block a GRP_TXT channel; with hash on the hash byte alone (dev build from 1 December 2026).": "Egy GRP_TXT csatorna tiltása; hash esetén csak a hash bájt alapján (dev build 2026. december 1-től).",
+    "Block a GRP_TXT channel (GRP_DATA too from 18 December 2026); with hash on the hash byte alone (dev build from 1 December 2026).": "Egy GRP_TXT csatorna tiltása; hash esetén csak a hash bájt alapján (dev build 2026. december 1-től).",
     "Min path-hash bytes.": "Minimális útvonal-hash bájtok.",
     "Drop messages with an invalid timestamp, empty text or invalid UTF-8.": "Érvénytelen időbélyegű, üres szövegű vagy érvénytelen UTF-8 üzenetek eldobása.",
     "Count drops but keep forwarding.": "Az eldobásokat számolja, de a továbbítást folytatja.",

@@ -44,6 +44,18 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
     firmware: [
       {
         version: 'v1.19.0.1 · dev',
+        date: '2026-12-18',
+        title: 'Repeater',
+        items: [
+          <><strong>Packet filter: loop check</strong> (<code>filter loop on|off</code>, off by default): a relayed flood whose 2- or 3-byte path holds the same repeater hash twice went round a loop of repeaters and is dropped. Unlike <code>set loop.detect</code> it catches a loop between any repeaters, not just this one. Drops per packet type in <code>filter stats loop</code>. <Doc href={DOCS.packetFilter}>Packet filter reference</Doc></>,
+          <><strong>Packet filter: channel whitelist</strong> (<code>filter whitelist on|off|list|add [hash] &lt;#name|Public|hex byte&gt;|remove &lt;name&gt;</code>): when on and not empty, only group text and group data on listed channels are relayed; Public too only when listed. A private channel is listed by its hash byte (<code>5A</code> or <code>0x5a</code>). Up to 16 channels; drops in <code>filter stats whitelist</code>.</>,
+          <>The <code>filter channel</code> block list now also drops group data (GRP_DATA) on a blocked channel, not only group text.</>,
+          <>On boards with a LoRa FEM, <code>set radio.fem.rxgain on|off</code> now restarts the noise floor estimate, so the repeater does not keep the floor it measured at the old gain.</>,
+          <>Not yet tested on hardware.</>,
+        ],
+      },
+      {
+        version: 'v1.19.0.1 · dev',
         date: '2026-12-12',
         title: 'Repeater, PacketLog & MQTT Observer',
         items: [
@@ -313,6 +325,13 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
     ],
     toolbox: [
       {
+        version: 'Filter loop check and channel whitelist',
+        date: '2026-12-18',
+        items: [
+          <>The <strong>Packet filter</strong> panel in USB Setup has a loop check switch and a channel whitelist (on/off, up to 16 channels, hash-only per entry, a private channel by its hash byte). Both are read from and written to the node, and come along in a shared filter file. The CLI Wiki, command help, Filter CLI page and filter guide describe <code>filter loop</code>, <code>filter whitelist</code> and the group data now dropped by <code>filter channel</code>.</>,
+        ],
+      },
+      {
         version: 'Region gating and filter help updated',
         date: '2026-12-12',
         items: [
@@ -548,6 +567,18 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
   },
   nl: {
     firmware: [
+      {
+        version: 'v1.19.0.1 · dev',
+        date: '2026-12-18',
+        title: 'Repeater',
+        items: [
+          <><strong>Pakketfilter: loopcontrole</strong> (<code>filter loop on|off</code>, standaard uit): een doorgestuurde flood waarvan het pad met 2- of 3-byte hashes dezelfde repeater-hash twee keer bevat, heeft een rondje over repeaters gemaakt en wordt weggegooid. Anders dan <code>set loop.detect</code> vangt hij een loop tussen willekeurige repeaters, niet alleen via deze. Drops per pakkettype in <code>filter stats loop</code>. <Doc href={DOCS.packetFilter}>Pakketfilter-referentie</Doc></>,
+          <><strong>Pakketfilter: kanaal-whitelist</strong> (<code>filter whitelist on|off|list|add [hash] &lt;#naam|Public|hex-byte&gt;|remove &lt;naam&gt;</code>): aan en niet leeg worden alleen groepstekst en groepsdata op vermelde kanalen doorgestuurd; ook Public alleen als het erop staat. Een privékanaal zet je erop met zijn hash-byte (<code>5A</code> of <code>0x5a</code>). Maximaal 16 kanalen; drops in <code>filter stats whitelist</code>.</>,
+          <>De blokkeerlijst van <code>filter channel</code> gooit nu ook groepsdata (GRP_DATA) op een geblokkeerd kanaal weg, niet alleen groepstekst.</>,
+          <>Op boards met een LoRa-FEM start <code>set radio.fem.rxgain on|off</code> nu de schatting van de ruisvloer opnieuw, zodat de repeater niet de vloer houdt die hij bij de oude versterking mat.</>,
+          <>Nog niet op hardware getest.</>,
+        ],
+      },
       {
         version: 'v1.19.0.1 · dev',
         date: '2026-12-12',
@@ -819,6 +850,13 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
     ],
     toolbox: [
       {
+        version: 'Loopcontrole en kanaal-whitelist in het filter',
+        date: '2026-12-18',
+        items: [
+          <>Het <strong>Pakketfilter</strong>-paneel in USB Setup heeft een schakelaar voor de loopcontrole en een kanaal-whitelist (aan/uit, tot 16 kanalen, per kanaal alleen-hash, een privékanaal met zijn hash-byte). Beide worden van de node gelezen en ernaar geschreven, en gaan mee in een gedeeld filterbestand. De CLI-wiki, de opdrachthulp, de Filter CLI-pagina en de filtergids beschrijven <code>filter loop</code>, <code>filter whitelist</code> en de groepsdata die <code>filter channel</code> nu ook weggooit.</>,
+        ],
+      },
+      {
         version: 'Hulp bij regiogating en filter bijgewerkt',
         date: '2026-12-12',
         items: [
@@ -1054,6 +1092,18 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
   },
   de: {
     firmware: [
+      {
+        version: 'v1.19.0.1 · dev',
+        date: '2026-12-18',
+        title: 'Repeater',
+        items: [
+          <><strong>Paketfilter: Schleifenprüfung</strong> (<code>filter loop on|off</code>, standardmäßig aus): ein weitergeleiteter Flood, dessen Pfad mit 2- oder 3-Byte-Hashes denselben Repeater-Hash zweimal enthält, ist eine Schleife über Repeater gelaufen und wird verworfen. Anders als <code>set loop.detect</code> erkennt sie eine Schleife zwischen beliebigen Repeatern, nicht nur über diesen. Drops pro Pakettyp in <code>filter stats loop</code>. <Doc href={DOCS.packetFilter}>Paketfilter-Referenz</Doc></>,
+          <><strong>Paketfilter: Kanal-Whitelist</strong> (<code>filter whitelist on|off|list|add [hash] &lt;#name|Public|Hex-Byte&gt;|remove &lt;Name&gt;</code>): eingeschaltet und nicht leer werden nur Gruppentext und Gruppendaten auf gelisteten Kanälen weitergeleitet; auch Public nur, wenn gelistet. Ein privater Kanal wird mit seinem Hash-Byte gelistet (<code>5A</code> oder <code>0x5a</code>). Bis zu 16 Kanäle; Drops in <code>filter stats whitelist</code>.</>,
+          <>Die Sperrliste von <code>filter channel</code> verwirft jetzt auch Gruppendaten (GRP_DATA) auf einem blockierten Kanal, nicht nur Gruppentext.</>,
+          <>Auf Boards mit LoRa-FEM startet <code>set radio.fem.rxgain on|off</code> jetzt die Schätzung des Grundrauschens neu, damit der Repeater nicht das bei der alten Verstärkung gemessene Rauschen behält.</>,
+          <>Noch nicht auf Hardware getestet.</>,
+        ],
+      },
       {
         version: 'v1.19.0.1 · dev',
         date: '2026-12-12',
@@ -1324,6 +1374,13 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
       },
     ],
     toolbox: [
+      {
+        version: 'Schleifenprüfung und Kanal-Whitelist im Filter',
+        date: '2026-12-18',
+        items: [
+          <>Das <strong>Paketfilter</strong>-Panel im USB-Setup hat einen Schalter für die Schleifenprüfung und eine Kanal-Whitelist (an/aus, bis zu 16 Kanäle, pro Eintrag nur Hash, ein privater Kanal über sein Hash-Byte). Beide werden vom Node gelesen und darauf geschrieben und kommen in einer geteilten Filterdatei mit. CLI-Wiki, Befehlshilfe, Filter-CLI-Seite und Filter-Leitfaden beschreiben <code>filter loop</code>, <code>filter whitelist</code> und die Gruppendaten, die <code>filter channel</code> jetzt auch verwirft.</>,
+        ],
+      },
       {
         version: 'Hilfe zu Regionen-Gating und Filter aktualisiert',
         date: '2026-12-12',
