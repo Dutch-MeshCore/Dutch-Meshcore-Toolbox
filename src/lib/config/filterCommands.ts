@@ -1,8 +1,9 @@
 // Canonical model + command builders/parsers for the repeater packet filter.
 // Mirrors MeshCore/examples/simple_repeater/Filter.{h,cpp} (dmc-dev), including the
 // soft cutoff, dry-run, per-origin advert window, message age limit, blocked path
-// prefixes, sender/text rules, the rule watch list, the loop check and the channel
-// whitelist. Older DMC builds (v1.17.1)
+// prefixes, sender/text rules, the rule watch list, the loop check, the channel
+// whitelist, and (dev builds after 18 December 2026) the un-scoped hop limits, the
+// multipart check, the advert time check and the per-flow limits. Older DMC builds (v1.17.1)
 // lack some of these; see FilterFeatures.
 
 export interface PayloadType {
@@ -41,6 +42,30 @@ export const FILTER_ALLOW_MAX = 8
 export const FILTER_SNR_MIN = -30
 export const FILTER_SNR_MAX = 20
 export const FILTER_WHITELIST_MAX = 16
+export const FILTER_ADVERT_SKEW_MAX = 10080
+export const FILTER_FLOW_BURST_MAX = 255
+export const FILTER_FLOW_SECS_MAX = 3600
+export const FILTER_FLOW_ACL_MAX = 16
+
+/** The per-flow limiter classes, in the firmware's order. */
+export const FLOW_CLASSES = ['req', 'conv', 'group', 'anon'] as const
+export type FlowClass = (typeof FLOW_CLASSES)[number]
+
+/** One flow class's token bucket: `burst` packets back to back (0 = class off), refilled in `secs`. */
+export interface FlowBucket {
+  burst: number
+  secs: number
+}
+
+/** `filter flow`: per-conversation token buckets, ahead of the per-type rate limits. */
+export interface FlowSettings {
+  enabled: boolean
+  /** `filter flow direct on`: direct-routed packets also go through the flow check. */
+  direct: boolean
+  /** `filter flow acl <1-16>`: bucket and refill multiplier for ACL contacts. */
+  acl: number
+  classes: Record<FlowClass, FlowBucket>
+}
 
 export interface PerTypePrefs {
   hops: number
@@ -98,6 +123,15 @@ export interface FilterSettings {
   whitelist: string[]
   /** Entries of `whitelist` that match on the hash byte alone (hash bytes always do). */
   whitelistHashOnly: string[]
+  /** `filter hops unscoped`: a second hop limit per type for un-scoped floods; null = off. */
+  unscopedHops: (number | null)[]
+  /** `filter multipart`: MULTIPART must also meet its carried type's hop limits. */
+  multipart: boolean
+  /** `filter advert time`: drop replayed or future-stamped adverts. */
+  advertTime: boolean
+  /** `filter advert time <minutes>`: how far ahead an advert may be stamped (1-10080). */
+  advertSkewMins: number
+  flow: FlowSettings
 }
 
 /** `filter allow add <sender> [channel]`; channel '' means every channel the rules read. */
@@ -128,6 +162,10 @@ export interface FilterFeatures {
   loop: boolean
   /** `filter whitelist` channel whitelist. */
   whitelist: boolean
+  /** `filter hops unscoped`, `filter multipart` and `filter advert time` (they came together). */
+  unscoped: boolean
+  /** `filter flow` per-flow limits. */
+  flow: boolean
   /**
    * The companion receive filter (meshcomod, `Filter on: Hidden [...]`): it hides
    * messages from the app instead of dropping traffic, and has no hops, rate,
@@ -138,13 +176,13 @@ export interface FilterFeatures {
 
 export const ALL_FILTER_FEATURES: FilterFeatures = {
   soft: true, channelHash: true, dryrun: true, advert: true, age: true, path: true, rules: true,
-  allow: true, snr: true, loop: true, whitelist: true, companion: false,
+  allow: true, snr: true, loop: true, whitelist: true, unscoped: true, flow: true, companion: false,
 }
 
 /** What the companion receive filter supports (meshcomod companion-v1.18.0.1-pre2). */
 export const COMPANION_FILTER_FEATURES: FilterFeatures = {
   soft: false, channelHash: false, dryrun: false, advert: false, age: true, path: true, rules: true,
-  allow: false, snr: false, loop: false, whitelist: false, companion: true,
+  allow: false, snr: false, loop: false, whitelist: false, unscoped: false, flow: false, companion: true,
 }
 
 const DEFAULT_HOPS = 8
@@ -156,6 +194,33 @@ const DEFAULT_RATE_SECS = 60
  * and a longer one is cut down to this. 0 is accepted too (it never limits).
  */
 export const FILTER_RATE_SECS_MAX = 2147483647
+
+export const DEFAULT_ADVERT_SKEW_MINS = 60
+
+export function defaultFlowSettings(): FlowSettings {
+  return {
+    enabled: false,
+    direct: false,
+    acl: 4,
+    classes: {
+      req: { burst: 3, secs: 60 },
+      conv: { burst: 6, secs: 20 },
+      group: { burst: 10, secs: 12 },
+      anon: { burst: 4, secs: 150 },
+    },
+  }
+}
+
+function cloneFlow(f: FlowSettings | undefined): FlowSettings {
+  const d = defaultFlowSettings()
+  if (!f) return d
+  return {
+    enabled: f.enabled ?? d.enabled,
+    direct: f.direct ?? d.direct,
+    acl: f.acl ?? d.acl,
+    classes: Object.fromEntries(FLOW_CLASSES.map(k => [k, { ...(f.classes?.[k] ?? d.classes[k]) }])) as FlowSettings['classes'],
+  }
+}
 
 function defaultPerType(): PerTypePrefs[] {
   const perType: PerTypePrefs[] = PAYLOAD_TYPES.map(() => ({
@@ -193,6 +258,11 @@ export function defaultFilterSettings(): FilterSettings {
     whitelistEnabled: false,
     whitelist: [],
     whitelistHashOnly: [],
+    unscopedHops: PAYLOAD_TYPES.map(() => null),
+    multipart: false,
+    advertTime: false,
+    advertSkewMins: DEFAULT_ADVERT_SKEW_MINS,
+    flow: defaultFlowSettings(),
   }
 }
 
@@ -219,6 +289,11 @@ export function cloneFilterSettings(s: FilterSettings): FilterSettings {
     whitelistEnabled: s.whitelistEnabled ?? false,
     whitelist: [...(s.whitelist ?? [])],
     whitelistHashOnly: [...(s.whitelistHashOnly ?? [])],
+    unscopedHops: PAYLOAD_TYPES.map((_, i) => s.unscopedHops?.[i] ?? null),
+    multipart: s.multipart ?? false,
+    advertTime: s.advertTime ?? false,
+    advertSkewMins: s.advertSkewMins ?? DEFAULT_ADVERT_SKEW_MINS,
+    flow: cloneFlow(s.flow),
   }
 }
 
@@ -308,6 +383,13 @@ export function buildFilterCommands(
       cmds.push(`filter hops ${i} ${next.perType[i].hops}`)
     }
   }
+  for (let i = 0; repeater && features.unscoped && i < PAYLOAD_TYPE_COUNT; i++) {
+    const n = next.unscopedHops?.[i] ?? null
+    if (n !== (base.unscopedHops?.[i] ?? null)) cmds.push(`filter hops unscoped ${i} ${n === null ? 'off' : n}`)
+  }
+  if (repeater && features.unscoped && (next.multipart ?? false) !== (base.multipart ?? false)) {
+    cmds.push(`filter multipart ${next.multipart ? 'on' : 'off'}`)
+  }
   for (let i = 0; repeater && i < PAYLOAD_TYPE_COUNT; i++) {
     const n = next.perType[i]
     const b = base.perType[i]
@@ -350,6 +432,14 @@ export function buildFilterCommands(
   }
   if (features.advert && next.advertHours !== base.advertHours) {
     cmds.push(`filter advert ${next.advertHours}`)
+  }
+  if (repeater && features.unscoped) {
+    // The skew first, so the check never runs with the old one.
+    const skew = next.advertSkewMins ?? DEFAULT_ADVERT_SKEW_MINS
+    if (skew !== (base.advertSkewMins ?? DEFAULT_ADVERT_SKEW_MINS)) cmds.push(`filter advert time ${skew}`)
+    if ((next.advertTime ?? false) !== (base.advertTime ?? false)) {
+      cmds.push(`filter advert time ${next.advertTime ? 'on' : 'off'}`)
+    }
   }
   if (features.path) {
     for (const p of base.paths) {
@@ -400,6 +490,19 @@ export function buildFilterCommands(
   }
   if (features.loop && repeater && (next.loopCheck ?? false) !== (base.loopCheck ?? false)) {
     cmds.push(`filter loop ${next.loopCheck ? 'on' : 'off'}`)
+  }
+  if (features.flow && repeater) {
+    const n = cloneFlow(next.flow)
+    const b = cloneFlow(base.flow)
+    for (const k of FLOW_CLASSES) {
+      if (n.classes[k].burst !== b.classes[k].burst || n.classes[k].secs !== b.classes[k].secs) {
+        cmds.push(`filter flow ${k} ${n.classes[k].burst} ${n.classes[k].secs}`)
+      }
+    }
+    if (n.direct !== b.direct) cmds.push(`filter flow direct ${n.direct ? 'on' : 'off'}`)
+    if (n.acl !== b.acl) cmds.push(`filter flow acl ${n.acl}`)
+    // Last, so the buckets are set before the limiter comes on.
+    if (n.enabled !== b.enabled) cmds.push(`filter flow ${n.enabled ? 'on' : 'off'}`)
   }
   if (features.age && next.ageMins !== base.ageMins) {
     cmds.push(`filter age ${next.ageMins > 0 ? next.ageMins : 'off'}`)
@@ -528,6 +631,69 @@ export function parseFilterLoop(reply: string): boolean | null {
 }
 
 /**
+ * `filter hops unscoped`: `> Unscoped max hops: 00:2,07:1` or `> Filter: no unscoped
+ * hop limits`. Null when the firmware has none. A list cut off at the 160-byte reply
+ * ends in `..`; the entries before it still count.
+ */
+export function parseFilterUnscoped(reply: string): (number | null)[] | null {
+  const out: (number | null)[] = PAYLOAD_TYPES.map(() => null)
+  if (/no unscoped hop limits/i.test(reply)) return out
+  const m = reply.match(/Unscoped max hops:\s*(.*)$/im)
+  if (!m) return null
+  for (const item of m[1].split(',')) {
+    const e = item.trim().match(/^(\d{1,2}):(\d{1,2})$/)
+    if (!e) continue
+    const i = parseInt(e[1], 10)
+    if (i < PAYLOAD_TYPE_COUNT) out[i] = parseInt(e[2], 10)
+  }
+  return out
+}
+
+/** `filter multipart`: `> Filter: multipart check on|off`; null when unsupported. */
+export function parseFilterMultipart(reply: string): boolean | null {
+  const m = reply.match(/multipart check\s+(on|off)\b/i)
+  return m ? m[1].toLowerCase() === 'on' : null
+}
+
+/** `filter advert time`: `> Filter: advert time on, skew 30m (cache 87/256)`; null when unsupported. */
+export function parseFilterAdvertTime(reply: string): { enabled: boolean; skewMins: number } | null {
+  const m = reply.match(/advert time\s+(on|off),\s*skew\s+(\d+)m/i)
+  return m ? { enabled: m[1].toLowerCase() === 'on', skewMins: parseInt(m[2], 10) } : null
+}
+
+/**
+ * `filter flow`: `> Filter: flow on, direct off, acl x4, req 3/60s, conv 6/20s, group off,
+ * anon 4/150s`. A class shown as `off` has burst 0 (its period is not shown, so the
+ * default stays). Null when unsupported.
+ */
+export function parseFilterFlow(reply: string): FlowSettings | null {
+  const m = reply.match(/Filter:\s*flow\s+(on|off),\s*direct\s+(on|off),\s*acl\s+x(\d+)/i)
+  if (!m) return null
+  const f = defaultFlowSettings()
+  f.enabled = m[1].toLowerCase() === 'on'
+  f.direct = m[2].toLowerCase() === 'on'
+  f.acl = parseInt(m[3], 10)
+  for (const k of FLOW_CLASSES) {
+    const c = reply.match(new RegExp(`\\b${k}\\s+(?:(\\d+)/(\\d+)s|(off))`, 'i'))
+    if (!c) continue
+    if (c[3]) f.classes[k].burst = 0
+    else f.classes[k] = { burst: parseInt(c[1], 10), secs: parseInt(c[2], 10) }
+  }
+  return f
+}
+
+/**
+ * The newer topics a `filter stats` (or `filter help`) reply lists. Only firmware that
+ * lists them is asked for them: before `filter advert time` existed, some builds read
+ * `filter advert time` as `filter advert 0` and switched the advert window off.
+ */
+export function filterTopics(reply: string): { unscoped: boolean; flow: boolean } {
+  const list = reply.match(/\[([^\]]*)\]?/)?.[1] ?? ''
+  const words = new Set(list.split('|').map(w => w.trim().toLowerCase()))
+  return { unscoped: words.has('unscoped') || words.has('multipart'), flow: words.has('flow') }
+}
+
+/**
  * Whether the whitelist is switched on, from `filter stats whitelist`:
  * `> Filter: whitelist off` or `> Whitelist: on, 3 channels, dropped 2210`.
  * Null when the firmware has no whitelist (it answers with the stats help line).
@@ -633,6 +799,10 @@ export interface FilterReplies {
   whitelist?: string
   /** `filter stats whitelist`, which tells whether the whitelist is on. */
   whitelistStats?: string
+  unscoped?: string
+  multipart?: string
+  advertTime?: string
+  flow?: string
 }
 
 /** Build a full FilterSettings from raw device replies, overlaying onto defaults. */
@@ -668,6 +838,11 @@ export function assembleFilterSettings(replies: FilterReplies): FilterSettings {
   const wl = parseFilterWhitelist(replies.whitelist ?? '')
   s.whitelist = wl?.channels ?? []
   s.whitelistHashOnly = (wl?.hashOnly ?? []).filter(n => !isWhitelistHashByte(n))
+  s.unscopedHops = parseFilterUnscoped(replies.unscoped ?? '') ?? s.unscopedHops
+  s.multipart = parseFilterMultipart(replies.multipart ?? '') ?? false
+  const at = parseFilterAdvertTime(replies.advertTime ?? '')
+  if (at) { s.advertTime = at.enabled; s.advertSkewMins = at.skewMins }
+  s.flow = parseFilterFlow(replies.flow ?? '') ?? s.flow
   return s
 }
 
@@ -686,6 +861,10 @@ export function detectFilterFeatures(replies: FilterReplies): FilterFeatures {
     loop: parseFilterLoop(replies.loop ?? '') !== null,
     whitelist: parseFilterWhitelistEnabled(replies.whitelistStats ?? '') !== null &&
       parseFilterWhitelist(replies.whitelist ?? '') !== null,
+    unscoped: parseFilterUnscoped(replies.unscoped ?? '') !== null &&
+      parseFilterMultipart(replies.multipart ?? '') !== null &&
+      parseFilterAdvertTime(replies.advertTime ?? '') !== null,
+    flow: parseFilterFlow(replies.flow ?? '') !== null,
     companion: isCompanionFilterReply(replies.status),
   }
 }
@@ -733,6 +912,14 @@ export async function readFilterFromDevice(
     whitelist: await send('filter whitelist list'),
     whitelistStats: await send('filter stats whitelist'),
   }
+  // Asked only of firmware whose `filter stats` lists them (see filterTopics).
+  const topics = filterTopics(await send('filter stats'))
+  if (topics.unscoped) {
+    replies.unscoped = await send('filter hops unscoped')
+    replies.multipart = await send('filter multipart')
+    replies.advertTime = await send('filter advert time')
+  }
+  if (topics.flow) replies.flow = await send('filter flow')
   return {
     settings: assembleFilterSettings(replies),
     features: detectFilterFeatures(replies),
@@ -787,6 +974,24 @@ function cleanRules(v: unknown, maxLen: number): FilterRule[] {
     if (out.length >= FILTER_RULE_MAX) break
   }
   return out
+}
+
+function cleanFlow(v: unknown): FlowSettings {
+  const f = defaultFlowSettings()
+  if (!v || typeof v !== 'object') return f
+  const r = v as Record<string, unknown>
+  if (typeof r.enabled === 'boolean') f.enabled = r.enabled
+  if (typeof r.direct === 'boolean') f.direct = r.direct
+  f.acl = clampInt(r.acl, 1, FILTER_FLOW_ACL_MAX) ?? f.acl
+  const classes = (r.classes && typeof r.classes === 'object' ? r.classes : {}) as Record<string, unknown>
+  for (const k of FLOW_CLASSES) {
+    const c = (classes[k] && typeof classes[k] === 'object' ? classes[k] : {}) as Record<string, unknown>
+    f.classes[k] = {
+      burst: clampInt(c.burst, 0, FILTER_FLOW_BURST_MAX) ?? f.classes[k].burst,
+      secs: clampInt(c.secs, 1, FILTER_FLOW_SECS_MAX) ?? f.classes[k].secs,
+    }
+  }
+  return f
 }
 
 function cleanAllows(v: unknown): FilterAllow[] {
@@ -899,6 +1104,13 @@ export function parseSharedFilterSettings(text: string): FilterSettings | null {
     FILTER_WHITELIST_MAX)
   s.whitelistHashOnly = cleanNames(raw.whitelistHashOnly, FILTER_WHITELIST_MAX,
     n => s.whitelist.includes(n) && !isWhitelistHashByte(n))
+  if (Array.isArray(raw.unscopedHops)) {
+    s.unscopedHops = PAYLOAD_TYPES.map((_, i) => clampInt((raw.unscopedHops as unknown[])[i], 0, 64))
+  }
+  if (typeof raw.multipart === 'boolean') s.multipart = raw.multipart
+  if (typeof raw.advertTime === 'boolean') s.advertTime = raw.advertTime
+  s.advertSkewMins = clampInt(raw.advertSkewMins, 1, FILTER_ADVERT_SKEW_MAX) ?? DEFAULT_ADVERT_SKEW_MINS
+  s.flow = cleanFlow(raw.flow)
   s.senders = cleanRules(raw.senders, FILTER_SENDER_LEN)
   s.texts = cleanRules(raw.texts, FILTER_TEXT_LEN)
 

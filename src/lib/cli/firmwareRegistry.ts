@@ -417,7 +417,7 @@ export const DMC_REPEATER_COMMANDS: CliCommand[] = [
   { cmd: 'filter malformed on',     category: 'filter', deviceTypes: ['repeater'],                                 desc: 'Drop Public-channel text that is malformed: bad timestamp or structure, empty, or invalid UTF-8.', sinceVersion: 'v1.16' },
   { cmd: 'filter malformed off',    category: 'filter', deviceTypes: ['repeater'],                                 desc: 'Allow malformed public-channel text.', sinceVersion: 'v1.16' },
   { cmd: 'filter count',            category: 'filter', deviceTypes: ['repeater'],                                 desc: 'Show per-payload-type blocking statistics.', sinceVersion: 'v1.16' },
-  { cmd: 'filter stats ',           category: 'filter', deviceTypes: ['repeater'], placeholder: 'filter stats ',   desc: 'Show detailed drop stats for a topic: hops | rate | hash | channel | malformed | top | advert | path | air | sender | text | allow | age | snr | loop | whitelist. This is the data published to the MQTT filter topic on observer builds.', sinceVersion: 'v1.18.0.1' },
+  { cmd: 'filter stats ',           category: 'filter', deviceTypes: ['repeater'], placeholder: 'filter stats ',   desc: 'Show detailed drop stats for a topic: hops | rate | hash | channel | malformed | top | advert | path | air | sender | text | allow | age | snr | loop | whitelist | unscoped | multipart | flow. This is the data published to the MQTT filter topic on observer builds.', sinceVersion: 'v1.18.0.1' },
 
   // Filter additions released in v1.18.0.1 (dmc-dev PR #11): dry-run, per-origin advert
   // window, message age limit, blocked path prefixes, sender/text rules and their watch list.
@@ -518,6 +518,26 @@ export const DMC_REPEATER_COMMANDS: CliCommand[] = [
   { cmd: 'filter whitelist add ', category: 'filter', deviceTypes: ['repeater'], placeholder: 'filter whitelist add ', desc: 'Whitelist a channel: #name or Public (matched by key), or a private channel\'s hash byte such as 5A or 0x5a (matched on the byte alone). Public is relayed only when listed. Max 16.', sinceVersion: 'v1.19.0.1-dev' },
   { cmd: 'filter whitelist add hash ', category: 'filter', deviceTypes: ['repeater'], placeholder: 'filter whitelist add hash ', desc: 'Whitelist a #name or Public on its hash byte alone, so every channel sharing it passes too. Adding a listed channel again switches its mode.', sinceVersion: 'v1.19.0.1-dev' },
   { cmd: 'filter whitelist remove ', category: 'filter', deviceTypes: ['repeater'], placeholder: 'filter whitelist remove ', desc: 'Remove a whitelisted channel by the name it is listed under (a hash byte as 5A).', sinceVersion: 'v1.19.0.1-dev' },
+  { cmd: 'filter hops unscoped', category: 'filter', deviceTypes: ['repeater'], desc: 'List the extra hop limits for un-scoped floods.', sinceVersion: 'v1.19.0.1-dev' },
+  { cmd: 'filter hops unscoped ', category: 'filter', deviceTypes: ['repeater'], placeholder: 'filter hops unscoped ', desc: 'A second hop limit per type for un-scoped floods only: <type> <0-64|off>. Scoped floods and direct packets keep the normal limit. Example: filter hops unscoped 7 1 keeps un-scoped logins local.', sinceVersion: 'v1.19.0.1-dev' },
+  { cmd: 'filter multipart', category: 'filter', deviceTypes: ['repeater'], desc: 'Show the multipart check state.', sinceVersion: 'v1.19.0.1-dev' },
+  { cmd: 'filter multipart on', category: 'filter', deviceTypes: ['repeater'], desc: 'A MULTIPART packet must also pass the hop limits of the type it carries. Today\'s routing does not relay multipart floods, so it has nothing to drop yet. Off by default.', sinceVersion: 'v1.19.0.1-dev' },
+  { cmd: 'filter multipart off', category: 'filter', deviceTypes: ['repeater'], desc: 'Turn the multipart check off (the default).', sinceVersion: 'v1.19.0.1-dev' },
+  { cmd: 'filter advert time', category: 'filter', deviceTypes: ['repeater'], desc: 'Show the advert time check, its skew and cache fill.', sinceVersion: 'v1.19.0.1-dev' },
+  { cmd: 'filter advert time on', category: 'filter', deviceTypes: ['repeater'], desc: 'Drop a relayed advert that is not newer than the last one from its origin (a replay), or stamped more than the skew ahead of the repeater\'s clock. Off by default.', sinceVersion: 'v1.19.0.1-dev' },
+  { cmd: 'filter advert time off', category: 'filter', deviceTypes: ['repeater'], desc: 'Turn the advert time check off (the default).', sinceVersion: 'v1.19.0.1-dev' },
+  { cmd: 'filter advert time ', category: 'filter', deviceTypes: ['repeater'], placeholder: 'filter advert time ', desc: 'How many minutes ahead of the repeater\'s clock an advert may be stamped: 1-10080, default 60.', sinceVersion: 'v1.19.0.1-dev' },
+  { cmd: 'filter flow', category: 'filter', deviceTypes: ['repeater'], desc: 'Show the per-flow limits.', sinceVersion: 'v1.19.0.1-dev' },
+  { cmd: 'filter flow on', category: 'filter', deviceTypes: ['repeater'], desc: 'Give every conversation its own token bucket, checked before the shared per-type rate limit. Off by default.', sinceVersion: 'v1.19.0.1-dev' },
+  { cmd: 'filter flow off', category: 'filter', deviceTypes: ['repeater'], desc: 'Turn the per-flow limits off (the default) and forget every tracked flow.', sinceVersion: 'v1.19.0.1-dev' },
+  { cmd: 'filter flow clear', category: 'filter', deviceTypes: ['repeater'], desc: 'Forget every tracked flow.', sinceVersion: 'v1.19.0.1-dev' },
+  { cmd: 'filter flow req ', category: 'filter', deviceTypes: ['repeater'], placeholder: 'filter flow req ', desc: 'REQ/RESPONSE bucket per destination and source: <burst 0-255> <secs 1-3600>. Burst 0 turns the class off. Default 3 60.', sinceVersion: 'v1.19.0.1-dev' },
+  { cmd: 'filter flow conv ', category: 'filter', deviceTypes: ['repeater'], placeholder: 'filter flow conv ', desc: 'TXT_MSG/PATH bucket per destination and source: <burst 0-255> <secs 1-3600>. Default 6 20.', sinceVersion: 'v1.19.0.1-dev' },
+  { cmd: 'filter flow group ', category: 'filter', deviceTypes: ['repeater'], placeholder: 'filter flow group ', desc: 'Group text bucket per channel and first relay hop: <burst 0-255> <secs 1-3600>. Default 10 12.', sinceVersion: 'v1.19.0.1-dev' },
+  { cmd: 'filter flow anon ', category: 'filter', deviceTypes: ['repeater'], placeholder: 'filter flow anon ', desc: 'Login (ANON_REQ) bucket per destination and sender key: <burst 0-255> <secs 1-3600>. Default 4 150.', sinceVersion: 'v1.19.0.1-dev' },
+  { cmd: 'filter flow direct on', category: 'filter', deviceTypes: ['repeater'], desc: 'Also put direct-routed packets under the per-flow limits (and only those).', sinceVersion: 'v1.19.0.1-dev' },
+  { cmd: 'filter flow direct off', category: 'filter', deviceTypes: ['repeater'], desc: 'Leave direct-routed packets alone again (the default).', sinceVersion: 'v1.19.0.1-dev' },
+  { cmd: 'filter flow acl ', category: 'filter', deviceTypes: ['repeater'], placeholder: 'filter flow acl ', desc: 'Bucket and refill multiplier for flows to or from saved, non-guest ACL contacts: 1-16, default 4.', sinceVersion: 'v1.19.0.1-dev' },
 ]
 
 // DutchMeshCore MQTT / observer build: additions ON TOP of the repeater build.

@@ -194,7 +194,7 @@ describe('buildFilterCommands', () => {
     next.ageMins = 5
     next.paths = ['AA']
     next.senders = [{ pattern: 'X', secs: 0, prob: 100 }]
-    const none = { soft: false, channelHash: false, dryrun: false, advert: false, age: false, path: false, rules: false, allow: false, snr: false, loop: false, whitelist: false, companion: false }
+    const none = { soft: false, channelHash: false, dryrun: false, advert: false, age: false, path: false, rules: false, allow: false, snr: false, loop: false, whitelist: false, unscoped: false, flow: false, companion: false }
     expect(buildFilterCommands(next, base, none)).toEqual([])
   })
 
@@ -332,6 +332,10 @@ describe('filter reply parsers', () => {
       loop: '> Filter: loop check off',
       whitelist: 'None',
       whitelistStats: '> Filter: whitelist off',
+      unscoped: '> Filter: no unscoped hop limits',
+      multipart: '> Filter: multipart check off',
+      advertTime: '> Filter: advert time off, skew 60m (cache 0/256)',
+      flow: '> Filter: flow off, direct off, acl x4, req 3/60s, conv 6/20s, group 10/12s, anon 4/150s',
     }
     const s = assembleFilterSettings(replies)
     expect(s.perType[5].soft).toBe(10)
@@ -352,7 +356,7 @@ describe('filter reply parsers', () => {
       hops: '', rate: '[TYPE: LIMIT,SECS]\n00: 5,60', channels: 'None', hash: '', malformed: '',
       dryrun: err, advert: err, age: err, paths: err, senders: err, texts: err, watch: err,
     })
-    expect(f).toEqual({ soft: false, channelHash: false, dryrun: false, advert: false, age: false, path: false, rules: false, allow: false, snr: false, loop: false, whitelist: false, companion: false })
+    expect(f).toEqual({ soft: false, channelHash: false, dryrun: false, advert: false, age: false, path: false, rules: false, allow: false, snr: false, loop: false, whitelist: false, unscoped: false, flow: false, companion: false })
   })
 })
 
