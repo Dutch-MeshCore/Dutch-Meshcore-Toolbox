@@ -5,7 +5,8 @@ import {
   FILTER_RATE_SECS_MAX,
   FILTER_CHANNEL_MAX, FILTER_PATH_MAX, FILTER_RULE_MAX, FILTER_WATCH_MAX,
   FILTER_SENDER_LEN, FILTER_TEXT_LEN, FILTER_ADVERT_MAX_HOURS, FILTER_AGE_MAX_MINS,
-  FILTER_ALLOW_MAX, FILTER_SNR_MIN, FILTER_SNR_MAX,
+  FILTER_ALLOW_MAX, FILTER_SNR_MIN, FILTER_SNR_MAX, FILTER_WHITELIST_MAX,
+  normalizeWhitelistEntry, isWhitelistHashByte,
   isValidWatchKey, isValidPrivateWatchName, isValidAllowSender, isValidAllowChannel, isPrivateWatch, normalizeSnr,
   type FilterSettings, type FilterFeatures, type FilterRule, type AdvertCache,
 } from '../../lib/config/filterCommands'
@@ -63,6 +64,13 @@ const copy = defineCopy('filterSettings', {
     cRulesHint: 'Rules are checked top to bottom; the first rule that decides hides the message.',
     snr: 'Min SNR to relay a flood (dB, -30 to 20, empty = off)',
     snrHint: 'Quarter-dB steps. A repeater at the edge of the mesh may be the only one that hears a weak node: try it in dry-run first.',
+    loop: 'Loop check: drop floods that went round a loop of repeaters',
+    loopHint: 'Drops a flood whose path holds the same repeater twice. Only 2- and 3-byte path hashes are checked; 1-byte hashes collide too often to show a loop.',
+    whitelistEnable: 'Channel whitelist: relay group messages only on the listed channels',
+    whitelist: 'Whitelisted channels',
+    whitelistPlaceholder: '#channel, Public or hash byte (5A)',
+    whitelistHashTitle: 'Let every channel with the same hash byte through',
+    whitelistHint: 'With the whitelist on and not empty, group text and group data are relayed only on a listed channel; Public too only when listed. A hash byte (for a private channel) always matches on the byte alone. The blocked channels are checked first. An empty whitelist has no effect.',
     advertCache: 'Cache: {n} of {m} origins this window',
     privateTitle: 'Private channel (by key)',
     privateName: 'Name',
@@ -118,6 +126,13 @@ const copy = defineCopy('filterSettings', {
     cRulesHint: 'Regels worden van boven naar beneden gecontroleerd; de eerste regel die beslist, verbergt het bericht.',
     snr: 'Min. SNR om een flood door te sturen (dB, -30 tot 20, leeg = uit)',
     snrHint: 'In stappen van een kwart dB. Een repeater aan de rand van de mesh is soms de enige die een zwakke node hoort: probeer het eerst in dry-run.',
+    loop: 'Loopcontrole: floods weggooien die een rondje over repeaters hebben gemaakt',
+    loopHint: 'Gooit een flood weg waarvan het pad dezelfde repeater twee keer bevat. Alleen paden met 2- en 3-byte hashes worden gecontroleerd; 1-byte hashes botsen te vaak om een loop aan te tonen.',
+    whitelistEnable: 'Kanaal-whitelist: groepsberichten alleen op de vermelde kanalen doorsturen',
+    whitelist: 'Kanalen op de whitelist',
+    whitelistPlaceholder: '#kanaal, Public of hash-byte (5A)',
+    whitelistHashTitle: 'Elk kanaal met dezelfde hash-byte doorlaten',
+    whitelistHint: 'Met de whitelist aan en niet leeg worden groepstekst en groepsdata alleen op een vermeld kanaal doorgestuurd; ook Public alleen als het erop staat. Een hash-byte (voor een privékanaal) matcht altijd alleen op de byte. De geblokkeerde kanalen gaan voor. Een lege whitelist doet niets.',
     advertCache: 'Cache: {n} van {m} afzenders dit venster',
     privateTitle: 'Privékanaal (met sleutel)',
     privateName: 'Naam',
@@ -173,6 +188,13 @@ const copy = defineCopy('filterSettings', {
     cRulesHint: 'Regeln werden von oben nach unten geprüft; die erste Regel, die entscheidet, blendet die Nachricht aus.',
     snr: 'Min. SNR zum Weiterleiten eines Floods (dB, -30 bis 20, leer = aus)',
     snrHint: 'In Viertel-dB-Schritten. Ein Repeater am Rand des Mesh ist manchmal der einzige, der einen schwachen Node hört: erst im Dry-Run testen.',
+    loop: 'Schleifenprüfung: Floods verwerfen, die eine Schleife über Repeater gelaufen sind',
+    loopHint: 'Verwirft einen Flood, dessen Pfad denselben Repeater zweimal enthält. Nur Pfade mit 2- und 3-Byte-Hashes werden geprüft; 1-Byte-Hashes kollidieren zu oft, um eine Schleife zu zeigen.',
+    whitelistEnable: 'Kanal-Whitelist: Gruppennachrichten nur auf den gelisteten Kanälen weiterleiten',
+    whitelist: 'Kanäle auf der Whitelist',
+    whitelistPlaceholder: '#kanal, Public oder Hash-Byte (5A)',
+    whitelistHashTitle: 'Jeden Kanal mit demselben Hash-Byte durchlassen',
+    whitelistHint: 'Mit eingeschalteter, nicht leerer Whitelist werden Gruppentext und Gruppendaten nur auf einem gelisteten Kanal weitergeleitet; auch Public nur, wenn gelistet. Ein Hash-Byte (für einen privaten Kanal) passt immer nur über das Byte. Die blockierten Kanäle werden zuerst geprüft. Eine leere Whitelist hat keine Wirkung.',
     advertCache: 'Cache: {n} von {m} Absendern in diesem Fenster',
     privateTitle: 'Privater Kanal (per Schlüssel)',
     privateName: 'Name',
@@ -544,6 +566,54 @@ export default function FilterSettingsForm({ value, onChange, features = ALL_FIL
       )}
       {repeater && features.channelHash && value.channels.length > 0 && (
         <p className="field-hint">{c.hashOnlyHint}</p>
+      )}
+
+      {repeater && features.whitelist && (
+        <>
+          <label className="check-row mt-5">
+            <input
+              type="checkbox"
+              checked={value.whitelistEnabled}
+              onChange={e => patch(s => { s.whitelistEnabled = e.target.checked })}
+            />
+            {c.whitelistEnable}
+          </label>
+          <ChipList
+            label={c.whitelist} items={value.whitelist} max={FILTER_WHITELIST_MAX}
+            placeholder={c.whitelistPlaceholder} c={c}
+            normalize={normalizeWhitelistEntry}
+            onChange={whitelist => patch(s => {
+              s.whitelist = whitelist
+              s.whitelistHashOnly = s.whitelistHashOnly.filter(ch => whitelist.includes(ch))
+            })}
+            flag={{
+              label: c.hashOnly,
+              title: c.whitelistHashTitle,
+              // A hash byte matches on the byte alone; it shows the flag as set.
+              items: value.whitelist.filter(ch => isWhitelistHashByte(ch) || value.whitelistHashOnly.includes(ch)),
+              toggle: ch => patch(s => {
+                if (isWhitelistHashByte(ch)) return
+                s.whitelistHashOnly = s.whitelistHashOnly.includes(ch)
+                  ? s.whitelistHashOnly.filter(x => x !== ch) : [...s.whitelistHashOnly, ch]
+              }),
+            }}
+          />
+          <p className="field-hint">{c.whitelistHint}</p>
+        </>
+      )}
+
+      {repeater && features.loop && (
+        <div className="field-group mt-5">
+          <label className="check-row">
+            <input
+              type="checkbox"
+              checked={value.loopCheck}
+              onChange={e => patch(s => { s.loopCheck = e.target.checked })}
+            />
+            {c.loop}
+          </label>
+          <span className="field-hint">{c.loopHint}</span>
+        </div>
       )}
 
       {repeater && (

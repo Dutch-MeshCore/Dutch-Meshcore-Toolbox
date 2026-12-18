@@ -497,7 +497,7 @@
     "Restore default settings.": "Återställ standardinställningarna.",
     "Max hops per payload type.": "Max antal hopp per payload-typ.",
     "Rate limit per type; optional soft cutoff drops probabilistically from there.": "Hastighetsbegränsning per typ; valfri mjuk gräns släpper paket slumpmässigt därifrån.",
-    "Block a GRP_TXT channel; with hash on the hash byte alone (dev build from 1 December 2026).": "Blockera en GRP_TXT-kanal; med hash enbart på hash-byten (dev-bygge från 1 december 2026).",
+    "Block a GRP_TXT channel (GRP_DATA too from 18 December 2026); with hash on the hash byte alone (dev build from 1 December 2026).": "Blockera en GRP_TXT-kanal; med hash enbart på hash-byten (dev-bygge från 1 december 2026).",
     "Min path-hash bytes.": "Min. antal path-hash-byte.",
     "Drop messages with an invalid timestamp, empty text or invalid UTF-8.": "Släpp meddelanden med ogiltig tidsstämpel, tom text eller ogiltig UTF-8.",
     "Count drops but keep forwarding.": "Räkna släppta paket men fortsätt vidarebefordra.",

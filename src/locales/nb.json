@@ -497,7 +497,7 @@
     "Restore default settings.": "Gjenopprett standardinnstillinger.",
     "Max hops per payload type.": "Maks hopp per payload-type.",
     "Rate limit per type; optional soft cutoff drops probabilistically from there.": "Rate limit per type; en valgfri myk grense forkaster sannsynlighetsbasert derfra.",
-    "Block a GRP_TXT channel; with hash on the hash byte alone (dev build from 1 December 2026).": "Blokker en GRP_TXT-kanal; med hash kun på hash-byten (dev-bygg fra 1. desember 2026).",
+    "Block a GRP_TXT channel (GRP_DATA too from 18 December 2026); with hash on the hash byte alone (dev build from 1 December 2026).": "Blokker en GRP_TXT-kanal; med hash kun på hash-byten (dev-bygg fra 1. desember 2026).",
     "Min path-hash bytes.": "Min. path-hash-byte.",
     "Drop messages with an invalid timestamp, empty text or invalid UTF-8.": "Forkast meldinger med ugyldig tidsstempel, tom tekst eller ugyldig UTF-8.",
     "Count drops but keep forwarding.": "Tell forkastinger, men fortsett å videresende.",

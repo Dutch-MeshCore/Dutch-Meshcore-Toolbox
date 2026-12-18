@@ -153,7 +153,7 @@ describe('FilterSettingsForm additions', () => {
   })
 
   it('shows the advert cache fill and hides the additions on older firmware', () => {
-    const old = { soft: true, channelHash: true, dryrun: true, advert: true, age: true, path: true, rules: true, allow: false, snr: false, companion: false }
+    const old = { soft: true, channelHash: true, dryrun: true, advert: true, age: true, path: true, rules: true, allow: false, snr: false, loop: false, whitelist: false, companion: false }
     render(<FilterSettingsForm value={defaultFilterSettings()} onChange={() => {}} features={old} advertCache={{ used: 87, capacity: 2048 }} />)
     expect(screen.getByText('Cache: 87 of 2048 origins this window')).toBeTruthy()
     expect(screen.queryByLabelText(/min snr/i)).toBeNull()

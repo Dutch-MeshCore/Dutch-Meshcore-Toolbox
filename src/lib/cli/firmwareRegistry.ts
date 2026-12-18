@@ -417,7 +417,7 @@ export const DMC_REPEATER_COMMANDS: CliCommand[] = [
   { cmd: 'filter malformed on',     category: 'filter', deviceTypes: ['repeater'],                                 desc: 'Drop Public-channel text that is malformed: bad timestamp or structure, empty, or invalid UTF-8.', sinceVersion: 'v1.16' },
   { cmd: 'filter malformed off',    category: 'filter', deviceTypes: ['repeater'],                                 desc: 'Allow malformed public-channel text.', sinceVersion: 'v1.16' },
   { cmd: 'filter count',            category: 'filter', deviceTypes: ['repeater'],                                 desc: 'Show per-payload-type blocking statistics.', sinceVersion: 'v1.16' },
-  { cmd: 'filter stats ',           category: 'filter', deviceTypes: ['repeater'], placeholder: 'filter stats ',   desc: 'Show detailed drop stats for a topic: hops | rate | hash | channel | malformed | top | advert | path | air | sender | text | allow | age | snr. This is the data published to the MQTT filter topic on observer builds.', sinceVersion: 'v1.18.0.1' },
+  { cmd: 'filter stats ',           category: 'filter', deviceTypes: ['repeater'], placeholder: 'filter stats ',   desc: 'Show detailed drop stats for a topic: hops | rate | hash | channel | malformed | top | advert | path | air | sender | text | allow | age | snr | loop | whitelist. This is the data published to the MQTT filter topic on observer builds.', sinceVersion: 'v1.18.0.1' },
 
   // Filter additions released in v1.18.0.1 (dmc-dev PR #11): dry-run, per-origin advert
   // window, message age limit, blocked path prefixes, sender/text rules and their watch list.
@@ -508,6 +508,16 @@ export const DMC_REPEATER_COMMANDS: CliCommand[] = [
   { cmd: 'filter allow remove ', category: 'filter', deviceTypes: ['repeater'], placeholder: 'filter allow remove ', desc: 'Remove an allow exception, with the channel it was added with.', sinceVersion: 'v1.19.0.1-dev' },
   { cmd: 'filter snr', category: 'filter', deviceTypes: ['repeater'], desc: 'Show the minimum SNR for relaying a flood and its drops.', sinceVersion: 'v1.19.0.1-dev' },
   { cmd: 'filter snr ', category: 'filter', deviceTypes: ['repeater'], placeholder: 'filter snr ', desc: 'Do not relay floods heard below this SNR: -30 to 20 dB in quarter-dB steps, or off. Direct and priority packets bypass it.', sinceVersion: 'v1.19.0.1-dev' },
+  { cmd: 'filter loop', category: 'filter', deviceTypes: ['repeater'], desc: 'Show the loop check state.', sinceVersion: 'v1.19.0.1-dev' },
+  { cmd: 'filter loop on', category: 'filter', deviceTypes: ['repeater'], desc: 'Drop relayed floods whose 2- or 3-byte path holds the same repeater hash twice: they went round a loop of repeaters. 1-byte paths, direct and priority packets are never touched. Off by default.', sinceVersion: 'v1.19.0.1-dev' },
+  { cmd: 'filter loop off', category: 'filter', deviceTypes: ['repeater'], desc: 'Turn the loop check off (the default).', sinceVersion: 'v1.19.0.1-dev' },
+  { cmd: 'filter whitelist', category: 'filter', deviceTypes: ['repeater'], desc: 'Show the whitelist usage line.', sinceVersion: 'v1.19.0.1-dev' },
+  { cmd: 'filter whitelist on', category: 'filter', deviceTypes: ['repeater'], desc: 'Relay group text and group data only on whitelisted channels. Has no effect while the list is empty.', sinceVersion: 'v1.19.0.1-dev' },
+  { cmd: 'filter whitelist off', category: 'filter', deviceTypes: ['repeater'], desc: 'Relay every channel again (the block list still applies).', sinceVersion: 'v1.19.0.1-dev' },
+  { cmd: 'filter whitelist list', category: 'filter', deviceTypes: ['repeater'], desc: 'List whitelisted channels with their hash byte. "(5A hash)" marks an entry that matches on the hash byte alone.', sinceVersion: 'v1.19.0.1-dev' },
+  { cmd: 'filter whitelist add ', category: 'filter', deviceTypes: ['repeater'], placeholder: 'filter whitelist add ', desc: 'Whitelist a channel: #name or Public (matched by key), or a private channel\'s hash byte such as 5A or 0x5a (matched on the byte alone). Public is relayed only when listed. Max 16.', sinceVersion: 'v1.19.0.1-dev' },
+  { cmd: 'filter whitelist add hash ', category: 'filter', deviceTypes: ['repeater'], placeholder: 'filter whitelist add hash ', desc: 'Whitelist a #name or Public on its hash byte alone, so every channel sharing it passes too. Adding a listed channel again switches its mode.', sinceVersion: 'v1.19.0.1-dev' },
+  { cmd: 'filter whitelist remove ', category: 'filter', deviceTypes: ['repeater'], placeholder: 'filter whitelist remove ', desc: 'Remove a whitelisted channel by the name it is listed under (a hash byte as 5A).', sinceVersion: 'v1.19.0.1-dev' },
 ]
 
 // DutchMeshCore MQTT / observer build: additions ON TOP of the repeater build.
