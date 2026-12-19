@@ -10,6 +10,9 @@ export const FUOTA_SITE = 'https://meshcore-fuota.de/'
 export const FUOTA_CHANGELOG = 'https://meshcore-fuota.de/changelog.html'
 export const FUOTA_REPO = 'https://github.com/marcelverdult/meshcore_fuota'
 export const FUOTA_ISSUES = `${FUOTA_REPO}/issues`
+/** Where the release notes ask for reports, first choice first. */
+export const FUOTA_TELEGRAM = 'https://t.me/meshcorede/37922'
+export const FUOTA_DISCORD = 'https://discord.gg/Yaq3HEMfhk'
 /** The attribution the project's CC BY 4.0 text licence asks for. */
 export const FUOTA_ATTRIBUTION = 'MeshCore FUOTA, github.com/marcelverdult/meshcore_fuota'
 
@@ -18,8 +21,12 @@ const UF2_PREFIX = `${FUOTA_REPO}/releases/download/`
 /** Releases the project marked deprecated: never offered, even if the list still names them. */
 export const FUOTA_DEPRECATED_TAGS = ['v1.18.0-fuota5']
 
-/** Boards the author bench-tested; the others are built but untested. */
-export const FUOTA_BENCH_TESTED = ['faketec', 'p1', 'rak4631']
+/**
+ * Boards on which the v1.19.0-fuota6 release notes report the over-the-air update as tested on
+ * the bench (a 1.18.0-fuota5 node took the 1.19 campaign over LoRa). Flashing the seed images
+ * themselves is not confirmed on any device; every other board is built but untested.
+ */
+export const FUOTA_OTA_TESTED = ['faketec', 'p1']
 
 /** The S140 SoftDevices the images are built for, with the firmware ID a DFU init packet asks for. */
 export const SOFTDEVICE_FWID: Record<string, number> = {
@@ -38,7 +45,8 @@ export interface FuotaImage {
   sha256: string
   /** The .uf2 on the GitHub release, for the drag-and-drop route; absent when not a release link. */
   uf2?: string
-  benchTested: boolean
+  /** The over-the-air update was tested on the bench with this board (not the seed flash itself). */
+  otaTested: boolean
 }
 
 function str(v: unknown): string {
@@ -82,7 +90,7 @@ export function parseFuotaList(data: unknown): FuotaImage[] {
       file,
       sha256,
       uf2: uf2.startsWith(UF2_PREFIX) && uf2.endsWith('.uf2') ? uf2 : undefined,
-      benchTested: FUOTA_BENCH_TESTED.includes(board),
+      otaTested: FUOTA_OTA_TESTED.includes(board),
     })
   }
   return out.sort((a, b) => a.name.localeCompare(b.name))

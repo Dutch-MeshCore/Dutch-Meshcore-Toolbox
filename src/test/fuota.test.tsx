@@ -53,9 +53,10 @@ describe('parseFuotaList', () => {
     expect(parseFuotaList({ releases: { 'v1.18.0-fuota5': '' }, images: [image({ tag: 'v1.18.0-fuota5' })] })).toEqual([])
   })
 
-  it('marks the bench-tested boards', () => {
-    expect(imgs.find(i => i.board === 'rak4631')!.benchTested).toBe(true)
-    expect(imgs.find(i => i.board === 'xiao')!.benchTested).toBe(false)
+  it('marks only the boards with a bench-tested OTA update, per the release notes', () => {
+    expect(imgs.find(i => i.board === 'faketec')!.otaTested).toBe(true)
+    expect(imgs.find(i => i.board === 'rak4631')!.otaTested).toBe(false)
+    expect(imgs.find(i => i.board === 'xiao')!.otaTested).toBe(false)
   })
 
   it('keeps a UF2 link only when it is a release download of the project', () => {
@@ -145,5 +146,8 @@ describe('FuotaPage', () => {
     fireEvent.click(screen.getByLabelText(/SoftDevice S140 7\.3\.0/))
     expect(flash).toBeEnabled()
     expect(screen.getByRole('link', { name: /UF2 file/ })).toHaveAttribute('href', expect.stringMatching(/releases\/download/))
+    expect(screen.getByRole('link', { name: 'Telegram thread' })).toHaveAttribute('href', 'https://t.me/meshcorede/37922')
+    expect(screen.getByRole('link', { name: 'GitHub issue' })).toHaveAttribute('href', 'https://github.com/marcelverdult/meshcore_fuota/issues')
+    expect(screen.queryByText(/bench-tested\)/)).toBeNull()
   })
 })

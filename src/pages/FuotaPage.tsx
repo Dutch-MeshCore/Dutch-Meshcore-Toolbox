@@ -8,7 +8,7 @@ import PageHead from '../components/page/PageHead'
 import PageLayout from '../components/page/PageLayout'
 import SectionHeading from '../components/page/SectionHeading'
 import {
-  FUOTA_ATTRIBUTION, FUOTA_CHANGELOG, FUOTA_ISSUES, FUOTA_REPO, FUOTA_SITE,
+  FUOTA_ATTRIBUTION, FUOTA_CHANGELOG, FUOTA_DISCORD, FUOTA_ISSUES, FUOTA_SITE, FUOTA_TELEGRAM,
   checkFuotaZip, fetchFuotaList, fuotaZipUrl, type FuotaImage, type ZipProblem,
 } from '../lib/fuota'
 
@@ -22,7 +22,7 @@ const copy = defineCopy('fuota', {
     notdmc_h: 'Not DMC firmware',
     notdmc: 'This is not DMC firmware. It has none of the DMC repeater additions: no packet filter, no dc.gate or region gating, no DMC MQTT or fleet commands. The USB Setup panels for those stay hidden on a FUOTA node, and the DMC guides and filter templates do not apply to it.',
     status_h: 'Status: alpha',
-    status: 'The firmware is in alpha, in field testing. The author bench-tested it on FakeTec, SenseCAP P1 and RAK4631; the other boards are built but untested. A transfer takes about 4 hours per receiving node, and a node applies an update 7 days after it has received it completely.',
+    status: 'The firmware is in alpha, in field testing. The v1.19.0-fuota6 release notes report the over-the-air update as tested on the bench with FakeTec and SenseCAP P1: a node on 1.18.0-fuota5 received the 1.19 update over LoRa. The 1.19 base package was flashed on a FakeTec. Flashing these seed images is not yet confirmed on a device, and the other boards are built but untested. On the bench a transfer took about 4 hours per receiving node; by default a node applies an update 7 days after it has received it completely.',
     closed: 'The firmware is closed source: only documentation and release files are public.',
     flash_h: 'Flash',
     board: 'Board',
@@ -32,7 +32,7 @@ const copy = defineCopy('fuota', {
     retry: 'Try again',
     version: 'Version',
     softdevice: 'SoftDevice',
-    tested: 'bench-tested',
+    tested: 'OTA update bench-tested, seed flash unconfirmed',
     untested: 'built, untested',
     sd_h: 'Check the SoftDevice first',
     sd: 'The image must match the SoftDevice in your bootloader, and the browser cannot read that. Double-press reset (or use "Enter DFU mode") so the board shows up as a USB drive, open INFO_UF2.TXT on it and look at the SoftDevice line. It must say {sd}. If it shows another version, do not flash: update the bootloader first.',
@@ -62,10 +62,11 @@ const copy = defineCopy('fuota', {
     rxps_h: 'Optional: RX power saving',
     rxps: 'On SX1262 and LR1110 radios only, and off by default:',
     bugs_h: 'Bugs and questions',
-    bugs: 'Report problems with this firmware to its author, through the GitHub issues of the project or the Telegram thread linked from its site, not to DMC. The DMC community cannot fix it.',
+    bugs: 'Report problems with this firmware to its author, not to DMC: the DMC community cannot fix it. The release notes prefer the Telegram thread; a GitHub issue (needs a GitHub account) or Discord also works. Copy output as text, not as a screenshot, and include the board and file name, what happened and when, and the output of:',
     site: 'Project site',
     changelog: 'Changelog',
-    issues: 'Report an issue',
+    issues: 'GitHub issue',
+    telegram: 'Telegram thread',
     to_flasher: 'DMC flasher',
     attribution: 'Text facts from {attr}, CC BY 4.0. The images and the image list are loaded from the project when you use this page.',
   },
@@ -78,7 +79,7 @@ const copy = defineCopy('fuota', {
     notdmc_h: 'Geen DMC-firmware',
     notdmc: 'Dit is geen DMC-firmware. Het heeft geen van de DMC-repeatertoevoegingen: geen pakketfilter, geen dc.gate of region gating, geen DMC-MQTT- of fleetopdrachten. De panelen daarvoor in USB Setup blijven verborgen op een FUOTA-node, en de DMC-handleidingen en filtersjablonen gelden er niet voor.',
     status_h: 'Status: alfa',
-    status: 'De firmware is in alfa, in veldtest. De maker testte hem op de werkbank op FakeTec, SenseCAP P1 en RAK4631; de andere boards zijn gebouwd maar niet getest. Een overdracht duurt ongeveer 4 uur per ontvangende node, en een node past een update 7 dagen nadat hij hem volledig heeft ontvangen toe.',
+    status: 'De firmware is in alfa, in veldtest. Volgens de release notes van v1.19.0-fuota6 is de update via de lucht op de werkbank getest met FakeTec en SenseCAP P1: een node met 1.18.0-fuota5 ontving de 1.19-update via LoRa. Het 1.19-basispakket is op een FakeTec geflasht. Het flashen van deze seed-images is nog niet op een apparaat bevestigd, en de andere boards zijn gebouwd maar niet getest. Op de werkbank duurde een overdracht ongeveer 4 uur per ontvangende node; standaard past een node een update 7 dagen nadat hij hem volledig heeft ontvangen toe.',
     closed: 'De firmware is closed source: alleen documentatie en releasebestanden zijn openbaar.',
     flash_h: 'Flashen',
     board: 'Board',
@@ -88,7 +89,7 @@ const copy = defineCopy('fuota', {
     retry: 'Opnieuw proberen',
     version: 'Versie',
     softdevice: 'SoftDevice',
-    tested: 'op de werkbank getest',
+    tested: 'OTA-update op de werkbank getest, seed-flash onbevestigd',
     untested: 'gebouwd, niet getest',
     sd_h: 'Controleer eerst de SoftDevice',
     sd: 'Het image moet passen bij de SoftDevice in je bootloader, en de browser kan die niet uitlezen. Druk twee keer snel op reset (of gebruik "DFU-modus starten") zodat het board als USB-schijf verschijnt, open INFO_UF2.TXT erop en kijk naar de regel SoftDevice. Daar moet {sd} staan. Staat er een andere versie, flash dan niet: werk eerst de bootloader bij.',
@@ -118,10 +119,11 @@ const copy = defineCopy('fuota', {
     rxps_h: 'Optioneel: RX-energiebesparing',
     rxps: 'Alleen op SX1262- en LR1110-radio\'s, en standaard uit:',
     bugs_h: 'Bugs en vragen',
-    bugs: 'Meld problemen met deze firmware bij de maker, via de GitHub-issues van het project of de Telegram-thread die op de site staat, niet bij DMC. De DMC-community kan hem niet repareren.',
+    bugs: 'Meld problemen met deze firmware bij de maker, niet bij DMC: de DMC-community kan hem niet repareren. De release notes hebben de Telegram-thread het liefst; een GitHub-issue (daarvoor heb je een GitHub-account nodig) of Discord kan ook. Kopieer uitvoer als tekst, niet als screenshot, en stuur mee: het board en de bestandsnaam, wat er gebeurde en wanneer, en de uitvoer van:',
     site: 'Projectsite',
     changelog: 'Changelog',
-    issues: 'Probleem melden',
+    issues: 'GitHub-issue',
+    telegram: 'Telegram-thread',
     to_flasher: 'DMC-flasher',
     attribution: 'Feiten uit {attr}, CC BY 4.0. De images en de imagelijst worden van het project geladen als je deze pagina gebruikt.',
   },
@@ -134,7 +136,7 @@ const copy = defineCopy('fuota', {
     notdmc_h: 'Keine DMC-Firmware',
     notdmc: 'Das ist keine DMC-Firmware. Sie hat keine der DMC-Repeater-Erweiterungen: keinen Paketfilter, kein dc.gate oder Region Gating, keine DMC-MQTT- oder Fleet-Befehle. Die Panels dafür in USB Setup bleiben auf einem FUOTA-Node ausgeblendet, und die DMC-Anleitungen und Filtervorlagen gelten dafür nicht.',
     status_h: 'Status: Alpha',
-    status: 'Die Firmware ist in der Alpha, im Feldtest. Der Autor hat sie auf dem Labortisch mit FakeTec, SenseCAP P1 und RAK4631 getestet; die anderen Boards sind gebaut, aber ungetestet. Eine Übertragung dauert etwa 4 Stunden pro empfangendem Node, und ein Node spielt ein Update 7 Tage nach dem vollständigen Empfang ein.',
+    status: 'Die Firmware ist in der Alpha, im Feldtest. Laut den Release Notes von v1.19.0-fuota6 ist das Update über Funk auf dem Labortisch mit FakeTec und SenseCAP P1 getestet: Ein Node mit 1.18.0-fuota5 hat das 1.19-Update über LoRa empfangen. Das 1.19-Basispaket wurde auf einem FakeTec geflasht. Das Flashen dieser Seed-Images ist noch auf keinem Gerät bestätigt, und die anderen Boards sind gebaut, aber ungetestet. Auf dem Labortisch dauerte eine Übertragung etwa 4 Stunden pro empfangendem Node; ab Werk spielt ein Node ein Update 7 Tage nach dem vollständigen Empfang ein.',
     closed: 'Die Firmware ist Closed Source: Nur Dokumentation und Release-Dateien sind öffentlich.',
     flash_h: 'Flashen',
     board: 'Board',
@@ -144,7 +146,7 @@ const copy = defineCopy('fuota', {
     retry: 'Erneut versuchen',
     version: 'Version',
     softdevice: 'SoftDevice',
-    tested: 'auf dem Labortisch getestet',
+    tested: 'OTA-Update auf dem Labortisch getestet, Seed-Flash unbestätigt',
     untested: 'gebaut, ungetestet',
     sd_h: 'Zuerst das SoftDevice prüfen',
     sd: 'Das Image muss zum SoftDevice in deinem Bootloader passen, und der Browser kann das nicht auslesen. Drücke zweimal schnell Reset (oder nutze "DFU-Modus starten"), damit das Board als USB-Laufwerk erscheint, öffne darauf INFO_UF2.TXT und sieh dir die Zeile SoftDevice an. Dort muss {sd} stehen. Steht dort eine andere Version, flashe nicht: Aktualisiere zuerst den Bootloader.',
@@ -174,10 +176,11 @@ const copy = defineCopy('fuota', {
     rxps_h: 'Optional: RX-Stromsparen',
     rxps: 'Nur auf SX1262- und LR1110-Funkchips, und standardmäßig aus:',
     bugs_h: 'Fehler und Fragen',
-    bugs: 'Melde Probleme mit dieser Firmware ihrem Autor, über die GitHub-Issues des Projekts oder den Telegram-Thread, der auf seiner Seite verlinkt ist, nicht DMC. Die DMC-Community kann sie nicht reparieren.',
+    bugs: 'Melde Probleme mit dieser Firmware ihrem Autor, nicht DMC: Die DMC-Community kann sie nicht reparieren. Laut den Release Notes am liebsten im Telegram-Thread; ein GitHub-Issue (dafür brauchst du ein GitHub-Konto) oder Discord geht auch. Kopiere Ausgaben als Text, nicht als Screenshot, und schick mit: Board und Dateiname, was passiert ist und wann, und die Ausgaben von:',
     site: 'Projektseite',
     changelog: 'Changelog',
-    issues: 'Problem melden',
+    issues: 'GitHub-Issue',
+    telegram: 'Telegram-Thread',
     to_flasher: 'DMC-Flasher',
     attribution: 'Fakten aus {attr}, CC BY 4.0. Die Images und die Image-Liste werden beim Benutzen dieser Seite vom Projekt geladen.',
   },
@@ -308,7 +311,7 @@ export default function FuotaPage() {
               <option value="" disabled>{c.choose}</option>
               {images.map(i => (
                 <option key={i.board} value={i.board}>
-                  {i.name} ({i.benchTested ? c.tested : c.untested})
+                  {i.name} ({i.otaTested ? c.tested : c.untested})
                 </option>
               ))}
             </select>
@@ -318,7 +321,7 @@ export default function FuotaPage() {
         {img && (
           <>
             <p className="hint-text">
-              {c.version}: <code>{img.version}</code> · {c.softdevice}: <code>{sd}</code> · {img.benchTested ? c.tested : c.untested}
+              {c.version}: <code>{img.version}</code> · {c.softdevice}: <code>{sd}</code> · {img.otaTested ? c.tested : c.untested}
             </p>
 
             <h3>{c.sd_h}</h3>
@@ -395,11 +398,12 @@ export default function FuotaPage() {
       <div className="panel">
         <SectionHeading id="bugs" className="panel-legend">{c.bugs_h}</SectionHeading>
         <p>{c.bugs}</p>
+        <Commands lines={['ver', 'fuota status', 'get radio']} />
         <div className="action-bar">
+          <Ext href={FUOTA_TELEGRAM}>{c.telegram}</Ext>
           <Ext href={FUOTA_ISSUES}>{c.issues}</Ext>
-          <Ext href={FUOTA_SITE}>{c.site}</Ext>
+          <Ext href={FUOTA_DISCORD}>Discord</Ext>
           <Ext href={FUOTA_CHANGELOG}>{c.changelog}</Ext>
-          <Ext href={FUOTA_REPO}>GitHub</Ext>
         </div>
       </div>
 
