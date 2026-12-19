@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-19T03:06:56.204Z",
+  "generated": "2026-12-19T03:20:12.454Z",
   "staticPath": "",
   "role": {
     "companion_radio_ble": {
@@ -33197,7 +33197,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-companion-observer-dev/Heltec_v3_companion_observer_wifi-v1.19.0.1-9805f28.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-companion-observer-dev/Heltec_v3_companion_observer_wifi-v1.19.0.1-2cda1e9.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -33207,7 +33207,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-companion-observer-dev/Heltec_v3_companion_observer_wifi-v1.19.0.1-9805f28-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-companion-observer-dev/Heltec_v3_companion_observer_wifi-v1.19.0.1-2cda1e9-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -33274,7 +33274,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-companion-observer-dev/heltec_v4_companion_observer_wifi-v1.19.0.1-9805f28.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-companion-observer-dev/heltec_v4_companion_observer_wifi-v1.19.0.1-2cda1e9.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -33284,7 +33284,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-companion-observer-dev/heltec_v4_companion_observer_wifi-v1.19.0.1-9805f28-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-companion-observer-dev/heltec_v4_companion_observer_wifi-v1.19.0.1-2cda1e9-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -33351,7 +33351,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-companion-observer-dev/heltec_v4_expansionkit_companion_observer_wifi-v1.19.0.1-9805f28.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-companion-observer-dev/heltec_v4_expansionkit_companion_observer_wifi-v1.19.0.1-2cda1e9.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -33361,7 +33361,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-companion-observer-dev/heltec_v4_expansionkit_companion_observer_wifi-v1.19.0.1-9805f28-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-companion-observer-dev/heltec_v4_expansionkit_companion_observer_wifi-v1.19.0.1-2cda1e9-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -33428,7 +33428,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-companion-observer-dev/Waveshare_S3_LR1121_companion_observer_wifi-v1.19.0.1-9805f28.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-companion-observer-dev/Waveshare_S3_LR1121_companion_observer_wifi-v1.19.0.1-2cda1e9.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -33438,7 +33438,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-companion-observer-dev/Waveshare_S3_LR1121_companion_observer_wifi-v1.19.0.1-9805f28-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-companion-observer-dev/Waveshare_S3_LR1121_companion_observer_wifi-v1.19.0.1-2cda1e9-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -33505,7 +33505,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-companion-observer-dev/Xiao_S3_WIO_companion_observer_wifi-v1.19.0.1-9805f28.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-companion-observer-dev/Xiao_S3_WIO_companion_observer_wifi-v1.19.0.1-2cda1e9.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -33515,7 +33515,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-companion-observer-dev/Xiao_S3_WIO_companion_observer_wifi-v1.19.0.1-9805f28-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-companion-observer-dev/Xiao_S3_WIO_companion_observer_wifi-v1.19.0.1-2cda1e9-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
