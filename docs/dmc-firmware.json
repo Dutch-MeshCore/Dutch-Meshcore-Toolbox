@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-19T03:20:12.454Z",
+  "generated": "2026-12-19T03:40:41.277Z",
   "staticPath": "",
   "role": {
     "companion_radio_ble": {
@@ -20707,7 +20707,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-poll/Heltec_v3_repeater_observer_mqtt-v1.19.0.1-1cfce78.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-poll/Heltec_v3_repeater_observer_mqtt-v1.19.0.1-0724ebb.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -20717,7 +20717,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-poll/Heltec_v3_repeater_observer_mqtt-v1.19.0.1-1cfce78-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-poll/Heltec_v3_repeater_observer_mqtt-v1.19.0.1-0724ebb-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -20973,7 +20973,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-poll/heltec_v4_repeater_observer_mqtt-v1.19.0.1-1cfce78.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-poll/heltec_v4_repeater_observer_mqtt-v1.19.0.1-0724ebb.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -20983,7 +20983,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-poll/heltec_v4_repeater_observer_mqtt-v1.19.0.1-1cfce78-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-poll/heltec_v4_repeater_observer_mqtt-v1.19.0.1-0724ebb-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -21239,7 +21239,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-poll/heltec_v4_expansionkit_repeater_observer_mqtt-v1.19.0.1-1cfce78.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-poll/heltec_v4_expansionkit_repeater_observer_mqtt-v1.19.0.1-0724ebb.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -21249,7 +21249,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-poll/heltec_v4_expansionkit_repeater_observer_mqtt-v1.19.0.1-1cfce78-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-poll/heltec_v4_expansionkit_repeater_observer_mqtt-v1.19.0.1-0724ebb-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -21505,7 +21505,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-poll/heltec_v4_r8_repeater_observer_mqtt-v1.19.0.1-1cfce78.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-poll/heltec_v4_r8_repeater_observer_mqtt-v1.19.0.1-0724ebb.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -21515,7 +21515,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-poll/heltec_v4_r8_repeater_observer_mqtt-v1.19.0.1-1cfce78-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-poll/heltec_v4_r8_repeater_observer_mqtt-v1.19.0.1-0724ebb-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -21691,7 +21691,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-poll/heltec_v4_r8_tft_repeater_observer_mqtt-v1.19.0.1-1cfce78.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-poll/heltec_v4_r8_tft_repeater_observer_mqtt-v1.19.0.1-0724ebb.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -21701,7 +21701,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-poll/heltec_v4_r8_tft_repeater_observer_mqtt-v1.19.0.1-1cfce78-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-poll/heltec_v4_r8_tft_repeater_observer_mqtt-v1.19.0.1-0724ebb-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -21877,7 +21877,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-poll/heltec_v4_r8_tft_portrait_repeater_observer_mqtt-v1.19.0.1-1cfce78.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-poll/heltec_v4_r8_tft_portrait_repeater_observer_mqtt-v1.19.0.1-0724ebb.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -21887,7 +21887,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-poll/heltec_v4_r8_tft_portrait_repeater_observer_mqtt-v1.19.0.1-1cfce78-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-poll/heltec_v4_r8_tft_portrait_repeater_observer_mqtt-v1.19.0.1-0724ebb-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -24083,7 +24083,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-poll/Station_G2_repeater_observer_mqtt-v1.19.0.1-1cfce78.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-poll/Station_G2_repeater_observer_mqtt-v1.19.0.1-0724ebb.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -24093,7 +24093,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-poll/Station_G2_repeater_observer_mqtt-v1.19.0.1-1cfce78-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-poll/Station_G2_repeater_observer_mqtt-v1.19.0.1-0724ebb-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -24349,7 +24349,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-poll/Station_G3_ESP32_repeater_observer_mqtt-v1.19.0.1-1cfce78.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-poll/Station_G3_ESP32_repeater_observer_mqtt-v1.19.0.1-0724ebb.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -24359,7 +24359,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-poll/Station_G3_ESP32_repeater_observer_mqtt-v1.19.0.1-1cfce78-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-poll/Station_G3_ESP32_repeater_observer_mqtt-v1.19.0.1-0724ebb-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -24575,7 +24575,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-poll/Station_G3_ESP32_r2_repeater_observer_mqtt-v1.19.0.1-1cfce78.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-poll/Station_G3_ESP32_r2_repeater_observer_mqtt-v1.19.0.1-0724ebb.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -24585,7 +24585,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-poll/Station_G3_ESP32_r2_repeater_observer_mqtt-v1.19.0.1-1cfce78-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-poll/Station_G3_ESP32_r2_repeater_observer_mqtt-v1.19.0.1-0724ebb-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -24761,7 +24761,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-poll/T_Beam_S3_Supreme_SX1262_repeater_observer_mqtt-v1.19.0.1-1cfce78.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-poll/T_Beam_S3_Supreme_SX1262_repeater_observer_mqtt-v1.19.0.1-0724ebb.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -24771,7 +24771,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-poll/T_Beam_S3_Supreme_SX1262_repeater_observer_mqtt-v1.19.0.1-1cfce78-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-poll/T_Beam_S3_Supreme_SX1262_repeater_observer_mqtt-v1.19.0.1-0724ebb-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -25519,7 +25519,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-poll/ThinkNode_M7_repeater_observer_mqtt-v1.19.0.1-1cfce78.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-poll/ThinkNode_M7_repeater_observer_mqtt-v1.19.0.1-0724ebb.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -25529,7 +25529,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-poll/ThinkNode_M7_repeater_observer_mqtt-v1.19.0.1-1cfce78-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-poll/ThinkNode_M7_repeater_observer_mqtt-v1.19.0.1-0724ebb-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -25911,7 +25911,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-poll/Xiao_S3_repeater_observer_mqtt-v1.19.0.1-1cfce78.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-poll/Xiao_S3_repeater_observer_mqtt-v1.19.0.1-0724ebb.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -25921,7 +25921,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-poll/Xiao_S3_repeater_observer_mqtt-v1.19.0.1-1cfce78-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-poll/Xiao_S3_repeater_observer_mqtt-v1.19.0.1-0724ebb-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -26097,7 +26097,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-poll/Xiao_S3_WIO_repeater_observer_mqtt-v1.19.0.1-1cfce78.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-poll/Xiao_S3_WIO_repeater_observer_mqtt-v1.19.0.1-0724ebb.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -26107,7 +26107,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-poll/Xiao_S3_WIO_repeater_observer_mqtt-v1.19.0.1-1cfce78-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-poll/Xiao_S3_WIO_repeater_observer_mqtt-v1.19.0.1-0724ebb-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
