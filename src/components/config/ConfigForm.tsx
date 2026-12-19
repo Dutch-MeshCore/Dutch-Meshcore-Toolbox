@@ -19,6 +19,17 @@ import HardwareSettingsForm from './HardwareSettingsForm'
 import PanelHelp from './PanelHelp'
 import { defaultFilterSettings } from '../../lib/config/filterCommands'
 import { RO_PASSWORD_MAX_LENGTH } from '../../lib/config/roPassword'
+import { Link } from 'react-router-dom'
+import { defineCopy, pickCopy } from '../../locales'
+import { isFuotaVersion } from '../../lib/fuota'
+
+// A node on MeshCore FUOTA (third-party firmware): the DMC panels stay hidden because it does
+// not answer their commands; say why, and where its own help is.
+const fuotaCopy = defineCopy('configFuota', {
+  en: { note: 'This node runs MeshCore FUOTA, third-party firmware by Marcel Verdult. It has none of the DMC features (packet filter, region gating, DMC MQTT and so on), so those panels stay hidden. Report its problems to its author.', link: 'About MeshCore FUOTA' },
+  nl: { note: 'Deze node draait MeshCore FUOTA, firmware van derden van Marcel Verdult. Het heeft geen van de DMC-functies (pakketfilter, region gating, DMC-MQTT enzovoort), dus die panelen blijven verborgen. Meld problemen ermee bij de maker.', link: 'Over MeshCore FUOTA' },
+  de: { note: 'Dieser Node läuft mit MeshCore FUOTA, Firmware von Dritten von Marcel Verdult. Sie hat keine der DMC-Funktionen (Paketfilter, Region Gating, DMC-MQTT usw.), daher bleiben diese Panels ausgeblendet. Melde Probleme damit ihrem Autor.', link: 'Über MeshCore FUOTA' },
+})
 
 interface Props {
   device: SerialDeviceInfo
@@ -44,7 +55,8 @@ export default function ConfigForm({
   onUpdate, onSave, onSendAdvert, onStartOta, onReboot, onFactoryReset,
   onSyncClock, onSendCommand, onExport, onImport, onReadMqtt,
 }: Props) {
-  const { t } = useLang()
+  const { t, lang } = useLang()
+  const fuotaNote = pickCopy(fuotaCopy, lang)
   const [consoleOpen, setConsoleOpen] = useState(false)
   const [mapOpen, setMapOpen] = useState(false)
   const [vanityOpen, setVanityOpen] = useState(false)
@@ -110,6 +122,11 @@ export default function ConfigForm({
         </div>
       )}
       {companion && <p className="field-hint">{t('config_companion_hint')}</p>}
+      {isFuotaVersion(device.version) && (
+        <div className="note warn" role="note">
+          {fuotaNote.note}{' '}<Link to="/flasher-fuota">{fuotaNote.link}</Link>
+        </div>
+      )}
 
       <div className="action-bar mt-5">
         <button className="btn" onClick={() => setConsoleOpen(true)}>🖥 {t('config_console')}</button>

@@ -1,5 +1,5 @@
 import { useEffect, useReducer, useRef, useState } from 'react'
-import { useLocation, useNavigate } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import DeviceList from '../components/flasher/DeviceList'
 import RoleSelector from '../components/flasher/RoleSelector'
 import FlashOptions from '../components/flasher/FlashOptions'
@@ -15,6 +15,26 @@ import { formatDate } from '../components/page/Freshness'
 import type { FlasherConfig, FlasherDevice, DeviceFirmware, FlasherStep } from '../types'
 import { fetchDmcConfig } from '../utils/dutchFlasherConfig'
 import { fetchAllCommunityConfigs, mergeFlasherConfigs } from '../utils/communityFirmwareConfigs'
+import { defineCopy, pickCopy } from '../locales'
+
+// Third-party firmware sits apart from the DMC and community lists: a card to its own page.
+const thirdParty = defineCopy('flasherThirdParty', {
+  en: {
+    title: 'Third-party firmware',
+    fuota: 'MeshCore FUOTA by Marcel Verdult: repeater firmware for nRF52840 boards that takes later updates over LoRa. Alpha, closed source and not DMC firmware: it has no DMC packet filter or other DMC features.',
+    open: 'MeshCore FUOTA',
+  },
+  nl: {
+    title: 'Firmware van derden',
+    fuota: 'MeshCore FUOTA van Marcel Verdult: repeaterfirmware voor nRF52840-boards die latere updates via LoRa krijgt. Alfa, closed source en geen DMC-firmware: geen DMC-pakketfilter of andere DMC-functies.',
+    open: 'MeshCore FUOTA',
+  },
+  de: {
+    title: 'Firmware von Dritten',
+    fuota: 'MeshCore FUOTA von Marcel Verdult: Repeater-Firmware für nRF52840-Boards, die spätere Updates über LoRa erhält. Alpha, Closed Source und keine DMC-Firmware: kein DMC-Paketfilter und keine anderen DMC-Funktionen.',
+    open: 'MeshCore FUOTA',
+  },
+})
 
 interface State {
   step: FlasherStep
@@ -56,6 +76,7 @@ function reducer(state: State, action: Action): State {
 
 export default function FlasherPage() {
   const { t, lang } = useLang()
+  const tp = pickCopy(thirdParty, lang)
   const navigate = useNavigate()
   const location = useLocation()
   const openedConsoleFromQuery = useRef(false)
@@ -164,6 +185,14 @@ export default function FlasherPage() {
             channel={channel}
             onChannelChange={setChannel}
           />
+        )}
+
+        {sel.step === 'idle' && !configLoading && (
+          <div className="panel">
+            <div className="panel-legend">{tp.title}</div>
+            <p>{tp.fuota}</p>
+            <Link className="btn" to="/flasher-fuota">{tp.open} →</Link>
+          </div>
         )}
 
         {config && sel.step === 'device_selected' && sel.device && (

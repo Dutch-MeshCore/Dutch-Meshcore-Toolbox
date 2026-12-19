@@ -78,6 +78,36 @@ export function useFlasher() {
     })
   }
 
+  /** Web Serial DFU of an nRF52 zip to the bootloader port (asked for when none is open). */
+  async function nrfDfu(blob: Blob) {
+    // @ts-ignore – dfu.js has no TS types
+    const { Dfu } = await import('../lib/flasher/dfu.js')
+    if (!portRef.current) {
+      portRef.current = await navigator.serial.requestPort()
+    }
+    const dfu = new Dfu(portRef.current)
+    instanceRef.current = dfu
+    await dfu.dfuUpdate(blob, (progress: number) => {
+      setState(s => ({ ...s, percent: progress }))
+      appendLog(`Progress: ${progress}%\n`)
+    })
+    setState(s => ({ ...s, percent: 100 }))
+  }
+
+  /** Flash an nRF52 DFU zip the caller already fetched and checked (third-party firmware). */
+  async function flashZip(blob: Blob): Promise<boolean> {
+    if (!supported) return false
+    setState(s => ({ ...s, active: true, percent: 0, log: '', error: '' }))
+    try {
+      await nrfDfu(blob)
+      return true
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err)
+      setState(s => ({ ...s, error: msg }))
+      return false
+    }
+  }
+
   async function flash(
     device: FlasherDevice,
     firmware: DeviceFirmware,
@@ -150,22 +180,7 @@ export function useFlasher() {
         setState(s => ({ ...s, percent: 100 }))
 
       } else if (device.type === 'nrf52') {
-        // @ts-ignore – dfu.js has no TS types
-        const { Dfu } = await import('../lib/flasher/dfu.js')
-        if (!portRef.current) {
-          portRef.current = await navigator.serial.requestPort()
-        }
-        const port = portRef.current
-        const dfu = new Dfu(port)
-        instanceRef.current = dfu
-
-        const blob = await firmwareBlob(versionData.files[0], config)
-
-        await dfu.dfuUpdate(blob, (progress: number) => {
-          setState(s => ({ ...s, percent: progress }))
-          appendLog(`Progress: ${progress}%\n`)
-        })
-        setState(s => ({ ...s, percent: 100 }))
+        await nrfDfu(await firmwareBlob(versionData.files[0], config))
       }
       return true
     } catch (err) {
@@ -231,5 +246,5 @@ export function useFlasher() {
     transportRef.current = null
   }
 
-  return { ...state, flash, dfuMode, nrfErase, reset }
+  return { ...state, flash, flashZip, dfuMode, nrfErase, reset }
 }
