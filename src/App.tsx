@@ -15,6 +15,7 @@ import FleetJobsPage from './pages/FleetJobsPage'
 import MctoMqttPage from './pages/MctoMqttPage'
 import ConnectedProjectsPage from './pages/ConnectedProjectsPage'
 import FlasherPage from './pages/FlasherPage'
+import FuotaPage from './pages/FuotaPage'
 import UsbConfigPage from './pages/UsbConfigPage'
 import ChangelogPage from './pages/ChangelogPage'
 import CliWikiPage from './pages/CliWikiPage'
@@ -47,6 +48,7 @@ export function AppRoutes() {
         <Route path="/keygen" element={<KeygenPage />} />
         <Route path="/fleet-jobs" element={<FleetJobsPage />} />
         <Route path="/flasher" element={<FlasherPage />} />
+        <Route path="/flasher-fuota" element={<FuotaPage />} />
         <Route path="/usb-config" element={<UsbConfigPage />} />
         <Route path="/changelog" element={<ChangelogPage />} />
         <Route path="/cli-wiki" element={<CliWikiPage />} />

@@ -341,6 +341,14 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
     ],
     toolbox: [
       {
+        version: 'Third-party firmware: MeshCore FUOTA',
+        date: '2026-12-19',
+        items: [
+          <>New page <strong>FUOTA firmware</strong> under Firmware, linked from the flasher as third-party firmware: flash Marcel Verdult's MeshCore FUOTA (repeater firmware for nRF52840 boards that takes later updates over LoRa) over USB, with a check of the download's SHA-256 and of the SoftDevice, or download the UF2 file. It explains that it is alpha, closed source and not DMC firmware, how to set a node up after flashing and how to go back. Bugs go to its author.</>,
+          <>USB Setup says so when a radio runs MeshCore FUOTA.</>,
+        ],
+      },
+      {
         version: 'Filter: daily limit, first hops, key rules and STM32 boards',
         date: '2026-12-18',
         items: [
@@ -907,6 +915,14 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
     ],
     toolbox: [
       {
+        version: 'Firmware van derden: MeshCore FUOTA',
+        date: '2026-12-19',
+        items: [
+          <>Nieuwe pagina <strong>FUOTA-firmware</strong> onder Firmware, vanuit de flasher gelinkt als firmware van derden: flash MeshCore FUOTA van Marcel Verdult (repeaterfirmware voor nRF52840-boards die latere updates via LoRa krijgt) via USB, met een controle van de SHA-256 van de download en van de SoftDevice, of download het UF2-bestand. De pagina legt uit dat het alfa, closed source en geen DMC-firmware is, hoe je een node na het flashen instelt en hoe je terug gaat. Bugs gaan naar de maker.</>,
+          <>USB Setup meldt het als een radio MeshCore FUOTA draait.</>,
+        ],
+      },
+      {
         version: 'Filter: daglimiet, eerste hops, sleutelregels en STM32-boards',
         date: '2026-12-18',
         items: [
@@ -1472,6 +1488,14 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
       },
     ],
     toolbox: [
+      {
+        version: 'Firmware von Dritten: MeshCore FUOTA',
+        date: '2026-12-19',
+        items: [
+          <>Neue Seite <strong>FUOTA-Firmware</strong> unter Firmware, vom Flasher als Firmware von Dritten verlinkt: Flashe MeshCore FUOTA von Marcel Verdult (Repeater-Firmware für nRF52840-Boards, die spätere Updates über LoRa erhält) per USB, mit Prüfung der SHA-256 des Downloads und des SoftDevice, oder lade die UF2-Datei herunter. Sie erklärt, dass es Alpha, Closed Source und keine DMC-Firmware ist, wie du einen Node nach dem Flashen einrichtest und wie du zurückwechselst. Fehler gehen an den Autor.</>,
+          <>USB Setup meldet es, wenn ein Funkgerät MeshCore FUOTA ausführt.</>,
+        ],
+      },
       {
         version: 'Filter: Tageslimit, erste Hops, Schlüsselregeln und STM32-Boards',
         date: '2026-12-18',

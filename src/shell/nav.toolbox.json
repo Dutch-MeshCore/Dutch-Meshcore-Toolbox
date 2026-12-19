@@ -29,7 +29,7 @@
       "id": "firmware",
       "label": { "nl": "Firmware", "en": "Firmware", "de": "Firmware" },
       "groups": [
-        { "title": { "nl": "Op je radio", "en": "On your radio", "de": "Auf dein Funkgerät" }, "items": ["fw-flasher", "fw-console"] },
+        { "title": { "nl": "Op je radio", "en": "On your radio", "de": "Auf dein Funkgerät" }, "items": ["fw-flasher", "fw-console", "fw-fuota"] },
         { "title": { "nl": "Bijhouden", "en": "Keep up to date", "de": "Auf dem Laufenden" }, "items": ["fw-changelog"] }
       ],
       "card": {
@@ -49,6 +49,11 @@
           "id": "fw-console", "icon": "terminal", "page": "flasher-console", "href": "#/flasher?console=1",
           "label": { "nl": "Seriële console", "en": "Serial console", "de": "Serielle Konsole" },
           "sub": { "nl": "Commando's typen via USB", "en": "Type commands over USB", "de": "Befehle per USB tippen" }
+        },
+        {
+          "id": "fw-fuota", "icon": "chip", "page": "flasher-fuota", "href": "#/flasher-fuota",
+          "label": { "nl": "FUOTA-firmware", "en": "FUOTA firmware", "de": "FUOTA-Firmware" },
+          "sub": { "nl": "Van derden: updates via LoRa", "en": "Third party: updates over LoRa", "de": "Von Dritten: Updates über LoRa" }
         },
         {
           "id": "fw-changelog", "icon": "file", "page": "changelog", "href": "#/changelog",
@@ -216,7 +221,7 @@
   "footer": [
     {
       "title": { "nl": "Firmware", "en": "Firmware", "de": "Firmware" },
-      "items": ["fw-flasher", "fw-console", "fw-changelog"]
+      "items": ["fw-flasher", "fw-console", "fw-fuota", "fw-changelog"]
     },
     {
       "title": { "nl": "Handleidingen", "en": "Guides", "de": "Anleitungen" },
