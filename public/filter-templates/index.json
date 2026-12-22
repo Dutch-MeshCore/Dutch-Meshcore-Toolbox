@@ -3,6 +3,13 @@
   "templates": [
     "conservative.json",
     "busy-city.json",
-    "rural-relay.json"
+    "rural-relay.json",
+    "spam-persona-names.json",
+    "spam-dm-floods.json",
+    "spam-1-byte-floods.json",
+    "spam-entry-area.json",
+    "spam-city-hub.json",
+    "spam-high-site.json",
+    "spam-rural-relay.json"
   ]
 }
