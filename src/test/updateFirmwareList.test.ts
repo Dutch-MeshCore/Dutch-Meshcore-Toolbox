@@ -61,6 +61,38 @@ describe('fetchAllReleases', () => {
     const { fetchAllReleases } = await load()
     await expect(fetchAllReleases('o', 'r', async () => respond({ message: 'nope' }))).rejects.toThrow(/list/)
   })
+
+  it('retries a page after a server error, a network error and a cut-off body', async () => {
+    const { fetchAllReleases } = await load()
+    const waits: number[] = []
+    const answers = [
+      async () => respond(null, false, 504),
+      async () => { throw new TypeError('fetch failed') },
+      async () => ({ ...respond(null), json: async () => { throw new SyntaxError('Unexpected end of JSON input') } }),
+      async () => respond(page(7)),
+    ]
+    let calls = 0
+    const releases = await fetchAllReleases('o', 'r', () => answers[calls++](), async (ms: number) => { waits.push(ms) })
+    expect(releases).toHaveLength(7)
+    expect(calls).toBe(4)
+    expect(waits).toEqual([5000, 15000, 30000])
+  })
+
+  it('gives up with the last error when the retries run out', async () => {
+    const { fetchAllReleases } = await load()
+    let calls = 0
+    await expect(fetchAllReleases('o', 'r', async () => { calls++; return respond(null, false, 504) }, async () => {}))
+      .rejects.toThrow('o/r releases page 1: HTTP 504')
+    expect(calls).toBe(4)
+  })
+
+  it.each([403, 404, 429])('does not retry HTTP %i', async status => {
+    const { fetchAllReleases } = await load()
+    let calls = 0
+    await expect(fetchAllReleases('o', 'r', async () => { calls++; return respond(null, false, status) }, async () => {}))
+      .rejects.toThrow(`HTTP ${status}`)
+    expect(calls).toBe(1)
+  })
 })
 
 describe('updateList', () => {
