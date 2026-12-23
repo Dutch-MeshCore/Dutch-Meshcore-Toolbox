@@ -412,16 +412,37 @@ function mergeConfigs(configs) {
 
 const PAGE_SIZE = 100
 
+// GitHub's API now and then answers a request with a 502/504 that works seconds later.
+const RETRY_WAITS_MS = [5_000, 15_000, 30_000]
+const sleep = ms => new Promise(done => setTimeout(done, ms))
+
+// One page as parsed JSON. Server errors, network errors and a cut-off body are retried;
+// other HTTP errors (rate limit, not found) would only fail again, so they throw at once.
+async function fetchPage(url, label, fetchImpl, wait) {
+  for (let attempt = 0; ; attempt++) {
+    let error
+    try {
+      const resp = await fetchImpl(url, { headers: GH_HEADERS })
+      if (resp.ok) return await resp.json()
+      error = new Error(`${label}: HTTP ${resp.status}`)
+      if (resp.status < 500) attempt = RETRY_WAITS_MS.length
+    } catch (err) {
+      error = new Error(`${label}: ${err.message}`, { cause: err })
+    }
+    if (attempt >= RETRY_WAITS_MS.length) throw error
+    console.warn(`  ${error.message}, retrying in ${RETRY_WAITS_MS[attempt] / 1000} s`)
+    await wait(RETRY_WAITS_MS[attempt])
+  }
+}
+
 // Every release of a repo, following pagination. A failed page throws: a partial list
 // would silently drop firmware.
-export async function fetchAllReleases(owner, repo, fetchImpl = fetch) {
+export async function fetchAllReleases(owner, repo, fetchImpl = fetch, wait = sleep) {
   const releases = []
   for (let page = 1; ; page++) {
     const url = `https://api.github.com/repos/${owner}/${repo}/releases?per_page=${PAGE_SIZE}&page=${page}`
     console.log(`  GET ${url}`)
-    const resp = await fetchImpl(url, { headers: GH_HEADERS })
-    if (!resp.ok) throw new Error(`${owner}/${repo} releases page ${page}: HTTP ${resp.status}`)
-    const batch = await resp.json()
+    const batch = await fetchPage(url, `${owner}/${repo} releases page ${page}`, fetchImpl, wait)
     if (!Array.isArray(batch)) throw new Error(`${owner}/${repo} releases page ${page}: not a list`)
     releases.push(...batch)
     if (batch.length < PAGE_SIZE) break
