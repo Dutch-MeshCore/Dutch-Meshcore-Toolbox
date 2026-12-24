@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-23T19:05:42.057Z",
+  "generated": "2026-12-24T05:54:09.933Z",
   "staticPath": "",
   "role": {
     "companion_radio_ble": {
@@ -33424,26 +33424,6 @@
           "title": "DutchMeshCore Companion Observer",
           "subTitle": "Wi-Fi companion + MQTT observer",
           "version": {
-            "1.19.0.1-dev – App update": {
-              "files": [
-                {
-                  "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-companion-observer-dev/Waveshare_S3_LR1121_companion_observer_wifi-v1.19.0.1-36debfe.bin",
-                  "title": "App update – keeps bootloader, partition table & config"
-                }
-              ],
-              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
-            },
-            "1.19.0.1-dev – Full flash": {
-              "files": [
-                {
-                  "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-companion-observer-dev/Waveshare_S3_LR1121_companion_observer_wifi-v1.19.0.1-36debfe-merged.bin",
-                  "title": "Full flash – merged binary (bootloader + partition + app)"
-                }
-              ],
-              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
-            },
             "1.19.0 – App update": {
               "files": [
                 {
