@@ -9,6 +9,7 @@ import CopyButton from '../page/CopyButton'
 import { isFailedReply, type useFilterRadio } from '../../hooks/useFilterRadio'
 import { ALL_FILTER_FEATURES, defaultFilterSettings, type FilterSettings } from '../../lib/config/filterCommands'
 import { planSettings } from '../../lib/config/filterTemplates'
+import { skippedText } from './clippedLists'
 
 const copy = defineCopy('filterImport', {
   en: {
@@ -91,6 +92,7 @@ export default function FilterImportPanel({ target, radio, importing, keys = [],
   const base = radio.radio?.settings ?? defaultFilterSettings()
   const features = radio.radio?.features ?? ALL_FILTER_FEATURES
   const plan = planSettings(target, base, features, importing && dryFirst)
+  const clipped = skippedText(plan.clipped, lang)
 
   async function run() {
     setFailures([])
@@ -119,7 +121,7 @@ export default function FilterImportPanel({ target, radio, importing, keys = [],
           {c.dryFirst}
         </label>
       )}
-      {plan.send.length === 0 ? <p>{c.noChange}</p> : (
+      {plan.send.length === 0 ? !clipped && <p>{c.noChange}</p> : (
         <div className="output-box">
           <div className="output-actions"><CopyButton label={c.copyAll} text={plan.send.join('\n')} /></div>
           {plan.send.map((line, i) => (
@@ -127,6 +129,7 @@ export default function FilterImportPanel({ target, radio, importing, keys = [],
           ))}
         </div>
       )}
+      {clipped && <p className="note mt-5" role="status">{clipped}</p>}
       {plan.skipped.length > 0 && (
         <div className="note mt-5">
           <p>{features.lite ? c.skippedLite : c.skipped}</p>

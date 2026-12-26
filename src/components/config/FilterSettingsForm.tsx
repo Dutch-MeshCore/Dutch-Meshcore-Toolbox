@@ -13,7 +13,7 @@ import {
   FILTER_FORGED_MAX, FILTER_FORGED_RUN_MIN, FILTER_FORGED_RUN_MAX, FORGED_HOPS_NL, splitForgedHops,
   isValidKeyPrefix,
   isValidWatchKey, isValidPrivateWatchName, isValidAllowSender, isValidAllowChannel, isPrivateWatch, normalizeSnr,
-  type FilterSettings, type FilterFeatures, type FilterRule, type AdvertCache, type AirMeter, type KeyRule,
+  type FilterSettings, type FilterFeatures, type FilterListKind, type FilterRule, type AdvertCache, type AirMeter, type KeyRule,
 } from '../../lib/config/filterCommands'
 import { useLang } from '../../hooks/useLang'
 
@@ -39,6 +39,8 @@ const copy = defineCopy('filterSettings', {
     hashOnlyTitle: 'Block every channel with the same hash byte',
     hashOnlyHint: 'A blocked channel matches by its key. "Hash only" blocks every channel that shares its hash byte (about 1 in 256). Firmware without this option would block a channel named "hash" instead: it needs a DMC dev build from 1 December 2026 or newer.',
     none: 'None',
+    clipped: 'The node could not send the whole list, so this list can only be changed with commands.',
+    clippedRates: 'The node could not send the whole table. The rate limits in the empty fields can only be changed with commands.',
     channelPlaceholder: '#channel or Public',
     add: 'Add',
     advanced: 'Advanced – per payload type',
@@ -145,6 +147,8 @@ const copy = defineCopy('filterSettings', {
     hashOnlyTitle: 'Blokkeer elk kanaal met dezelfde hash-byte',
     hashOnlyHint: 'Een geblokkeerd kanaal wordt herkend aan zijn sleutel. "Alleen hash" blokkeert elk kanaal met dezelfde hash-byte (ongeveer 1 op 256). Firmware zonder deze optie zou een kanaal met de naam "hash" blokkeren: er is een DMC-dev-build van 1 december 2026 of nieuwer nodig.',
     none: 'Geen',
+    clipped: 'De node kon niet de hele lijst sturen; deze lijst is daarom alleen met opdrachten te wijzigen.',
+    clippedRates: 'De node kon niet de hele tabel sturen. De snelheidslimieten in de lege velden zijn alleen met opdrachten te wijzigen.',
     channelPlaceholder: '#kanaal of Public',
     add: 'Toevoegen',
     advanced: 'Geavanceerd – per payload-type',
@@ -251,6 +255,8 @@ const copy = defineCopy('filterSettings', {
     hashOnlyTitle: 'Jeden Kanal mit demselben Hash-Byte blockieren',
     hashOnlyHint: 'Ein blockierter Kanal wird an seinem Schlüssel erkannt. "Nur Hash" blockiert jeden Kanal mit demselben Hash-Byte (etwa 1 von 256). Firmware ohne diese Option würde stattdessen einen Kanal namens "hash" blockieren: nötig ist ein DMC-Dev-Build vom 1. Dezember 2026 oder neuer.',
     none: 'Keine',
+    clipped: 'Der Node konnte nicht die ganze Liste senden; sie lässt sich daher nur mit Befehlen ändern.',
+    clippedRates: 'Der Node konnte nicht die ganze Tabelle senden. Die Ratenlimits in den leeren Feldern lassen sich nur mit Befehlen ändern.',
     channelPlaceholder: '#Kanal oder Public',
     add: 'Hinzufügen',
     advanced: 'Erweitert – pro Payload-Typ',
@@ -357,8 +363,18 @@ function clampInt(v: string, min: number, max: number): number {
   return Math.min(max, Math.max(min, n))
 }
 
+/** `(3/16)` behind a list's name; `(3+/16)` when the node has entries that were not read. */
+function count(n: number, max: number, clipped: boolean | undefined): string {
+  return `(${n}${clipped ? '+' : ''}/${max})`
+}
+
+/** Why a list is locked: the node's reply had no room for all of it. */
+function ClippedNote({ c, clipped }: { c: Copy; clipped: boolean | undefined }) {
+  return clipped ? <p className="note" role="note">{c.clipped}</p> : null
+}
+
 /** Removable chips plus an add box; `normalize` returns null to reject the input. */
-function ChipList({ label, items, max, placeholder, c, normalize, onChange, flag, display = it => it }: {
+function ChipList({ label, items, max, placeholder, c, normalize, onChange, flag, clipped, display = it => it }: {
   label: string
   items: string[]
   max: number
@@ -368,6 +384,8 @@ function ChipList({ label, items, max, placeholder, c, normalize, onChange, flag
   onChange: (next: string[]) => void
   /** Optional on/off switch per chip. */
   flag?: { label: string; title: string; items: string[]; toggle: (item: string) => void }
+  /** The node could not send the whole list: show it, but do not edit it. */
+  clipped?: boolean
   /** How a chip shows its item. */
   display?: (item: string) => string
 }) {
@@ -380,7 +398,8 @@ function ChipList({ label, items, max, placeholder, c, normalize, onChange, flag
   }
   return (
     <div className="field-group mt-5">
-      <label>{label} ({items.length}/{max})</label>
+      <label>{label} {count(items.length, max, clipped)}</label>
+      <ClippedNote c={c} clipped={clipped} />
       <div className="filter-channel-list">
         {items.length === 0 && <span className="field-hint">{c.none}</span>}
         {items.map(it => (
@@ -388,13 +407,13 @@ function ChipList({ label, items, max, placeholder, c, normalize, onChange, flag
             <span>{display(it)}</span>
             {flag && (
               <button
-                type="button" className="chip-flag" title={flag.title}
+                type="button" className="chip-flag" title={flag.title} disabled={clipped}
                 aria-label={`${it}: ${flag.label}`} aria-pressed={flag.items.includes(it)}
                 onClick={() => flag.toggle(it)}
               >{flag.label}</button>
             )}
             <button
-              type="button" className="chip-remove" aria-label={c.remove.replace('{ch}', it)}
+              type="button" className="chip-remove" aria-label={c.remove.replace('{ch}', it)} disabled={clipped}
               onClick={() => onChange(items.filter(x => x !== it))}
             >×</button>
           </span>
@@ -403,11 +422,12 @@ function ChipList({ label, items, max, placeholder, c, normalize, onChange, flag
       <div className="filter-channel-add">
         <input
           value={input}
+          disabled={clipped}
           onChange={e => setInput(e.target.value)}
           placeholder={placeholder}
           onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); add() } }}
         />
-        <button type="button" className="btn" onClick={add} disabled={items.length >= max}>
+        <button type="button" className="btn" onClick={add} disabled={clipped || items.length >= max}>
           {c.add}
         </button>
       </div>
@@ -416,12 +436,13 @@ function ChipList({ label, items, max, placeholder, c, normalize, onChange, flag
 }
 
 /** Ordered sender/text rule editor: pattern, throttle seconds, dosing percentage. */
-function RuleTable({ label, rules, maxLen, placeholder, c, onChange }: {
+function RuleTable({ label, rules, maxLen, placeholder, c, clipped, onChange }: {
   label: string
   rules: FilterRule[]
   maxLen: number
   placeholder: string
   c: Copy
+  clipped?: boolean
   onChange: (next: FilterRule[]) => void
 }) {
   const [input, setInput] = useState('')
@@ -437,7 +458,8 @@ function RuleTable({ label, rules, maxLen, placeholder, c, onChange }: {
   }
   return (
     <div className="field-group mt-5">
-      <label>{label} ({rules.length}/{FILTER_RULE_MAX})</label>
+      <label>{label} {count(rules.length, FILTER_RULE_MAX, clipped)}</label>
+      <ClippedNote c={c} clipped={clipped} />
       {rules.length === 0 ? (
         <span className="field-hint">{c.none}</span>
       ) : (
@@ -451,19 +473,19 @@ function RuleTable({ label, rules, maxLen, placeholder, c, onChange }: {
                 <td><code>{r.pattern}</code></td>
                 <td>
                   <input
-                    type="number" min={0} max={65535} value={r.secs}
+                    type="number" min={0} max={65535} value={r.secs} disabled={clipped}
                     onChange={e => patchRule(i, { secs: clampInt(e.target.value, 0, 65535) })}
                   />
                 </td>
                 <td>
                   <input
-                    type="number" min={1} max={100} value={r.prob}
+                    type="number" min={1} max={100} value={r.prob} disabled={clipped}
                     onChange={e => patchRule(i, { prob: clampInt(e.target.value, 1, 100) })}
                   />
                 </td>
                 <td>
                   <button
-                    type="button" className="chip-remove" aria-label={c.remove.replace('{ch}', r.pattern)}
+                    type="button" className="chip-remove" aria-label={c.remove.replace('{ch}', r.pattern)} disabled={clipped}
                     onClick={() => onChange(rules.filter((_, j) => j !== i))}
                   >×</button>
                 </td>
@@ -475,12 +497,13 @@ function RuleTable({ label, rules, maxLen, placeholder, c, onChange }: {
       <div className="filter-channel-add">
         <input
           value={input}
+          disabled={clipped}
           maxLength={maxLen}
           onChange={e => setInput(e.target.value)}
           placeholder={placeholder}
           onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); add() } }}
         />
-        <button type="button" className="btn" onClick={add} disabled={rules.length >= FILTER_RULE_MAX}>
+        <button type="button" className="btn" onClick={add} disabled={clipped || rules.length >= FILTER_RULE_MAX}>
           {c.add}
         </button>
       </div>
@@ -489,9 +512,10 @@ function RuleTable({ label, rules, maxLen, placeholder, c, onChange }: {
 }
 
 /** Full-key rules: a public key prefix and a throttle (0 = block). */
-function KeyRuleTable({ c, rules, onChange }: {
+function KeyRuleTable({ c, rules, clipped, onChange }: {
   c: Copy
   rules: KeyRule[]
+  clipped?: boolean
   onChange: (next: KeyRule[]) => void
 }) {
   const [input, setInput] = useState('')
@@ -503,7 +527,8 @@ function KeyRuleTable({ c, rules, onChange }: {
   }
   return (
     <div className="field-group mt-5">
-      <label>{c.keys} ({rules.length}/{FILTER_KEY_MAX})</label>
+      <label>{c.keys} {count(rules.length, FILTER_KEY_MAX, clipped)}</label>
+      <ClippedNote c={c} clipped={clipped} />
       {rules.length === 0 ? (
         <span className="field-hint">{c.none}</span>
       ) : (
@@ -517,13 +542,13 @@ function KeyRuleTable({ c, rules, onChange }: {
                 <td><code>{r.prefix}</code></td>
                 <td>
                   <input
-                    type="number" min={0} max={65535} value={r.secs} aria-label={`${r.prefix} ${c.keySecs}`}
+                    type="number" min={0} max={65535} value={r.secs} aria-label={`${r.prefix} ${c.keySecs}`} disabled={clipped}
                     onChange={e => onChange(rules.map((x, j) => (j === i ? { ...x, secs: clampInt(e.target.value, 0, 65535) } : x)))}
                   />
                 </td>
                 <td>
                   <button
-                    type="button" className="chip-remove" aria-label={c.remove.replace('{ch}', r.prefix)}
+                    type="button" className="chip-remove" aria-label={c.remove.replace('{ch}', r.prefix)} disabled={clipped}
                     onClick={() => onChange(rules.filter((_, j) => j !== i))}
                   >×</button>
                 </td>
@@ -535,11 +560,11 @@ function KeyRuleTable({ c, rules, onChange }: {
       <div className="filter-channel-add">
         <input
           value={input} maxLength={FILTER_KEY_MAX_DIGITS} spellCheck={false}
-          aria-label={c.keyPlaceholder} placeholder={c.keyPlaceholder}
+          aria-label={c.keyPlaceholder} placeholder={c.keyPlaceholder} disabled={clipped}
           onChange={e => setInput(e.target.value)}
           onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); add() } }}
         />
-        <button type="button" className="btn" onClick={add} disabled={rules.length >= FILTER_KEY_MAX}>{c.add}</button>
+        <button type="button" className="btn" onClick={add} disabled={clipped || rules.length >= FILTER_KEY_MAX}>{c.add}</button>
       </div>
       <span className="field-hint">{c.keysHint}</span>
     </div>
@@ -547,10 +572,12 @@ function KeyRuleTable({ c, rules, onChange }: {
 }
 
 /** Made-up hop hashes: one input takes a whole pasted list, all or nothing as in the firmware. */
-function ForgedHops({ c, hops, run, onHops, onRun }: {
+function ForgedHops({ c, hops, run, clipped, onHops, onRun }: {
   c: Copy
   hops: string[]
   run: number
+  /** Locks the list; the run is a setting of its own. */
+  clipped?: boolean
   onHops: (next: string[]) => void
   onRun: (next: number) => void
 }) {
@@ -573,14 +600,15 @@ function ForgedHops({ c, hops, run, onHops, onRun }: {
   }
   return (
     <div className="field-group mt-5">
-      <label>{c.forged} ({hops.length}/{FILTER_FORGED_MAX})</label>
+      <label>{c.forged} {count(hops.length, FILTER_FORGED_MAX, clipped)}</label>
+      <ClippedNote c={c} clipped={clipped} />
       <div className="filter-channel-list">
         {hops.length === 0 && <span className="field-hint">{c.none}</span>}
         {hops.map(h => (
           <span key={h} className="filter-channel-chip">
             <span>{h}</span>
             <button
-              type="button" className="chip-remove" aria-label={c.remove.replace('{ch}', h)}
+              type="button" className="chip-remove" aria-label={c.remove.replace('{ch}', h)} disabled={clipped}
               onClick={() => onHops(hops.filter(x => x !== h))}
             >×</button>
           </span>
@@ -589,15 +617,16 @@ function ForgedHops({ c, hops, run, onHops, onRun }: {
       <div className="filter-channel-add">
         <input
           value={input} spellCheck={false} aria-label={c.forgedPlaceholder} placeholder={c.forgedPlaceholder}
+          disabled={clipped}
           onChange={e => setInput(e.target.value)}
           onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); add() } }}
         />
-        <button type="button" className="btn" onClick={add} disabled={hops.length >= FILTER_FORGED_MAX}>{c.add}</button>
+        <button type="button" className="btn" onClick={add} disabled={clipped || hops.length >= FILTER_FORGED_MAX}>{c.add}</button>
       </div>
       {error && <p className="note" role="alert">{error}</p>}
       <div>
         <button
-          type="button" className="btn mt-5" disabled={FORGED_HOPS_NL.every(h => hops.includes(h))}
+          type="button" className="btn mt-5" disabled={clipped || FORGED_HOPS_NL.every(h => hops.includes(h))}
           onClick={() => merge(FORGED_HOPS_NL)}
         >{c.forgedNl.replace('{n}', String(FORGED_HOPS_NL.length))}</button>
       </div>
@@ -642,8 +671,9 @@ function PrivateWatchAdd({ c, disabled, onAdd }: {
 }
 
 /** Allow exceptions: sender pattern plus an optional channel. */
-function AllowList({ c, value, onChange }: {
+function AllowList({ c, value, clipped, onChange }: {
   c: Copy
+  clipped?: boolean
   value: FilterSettings['allows']
   onChange: (next: FilterSettings['allows']) => void
 }) {
@@ -659,14 +689,15 @@ function AllowList({ c, value, onChange }: {
   }
   return (
     <div className="field-group mt-5">
-      <label>{c.allows} ({value.length}/{FILTER_ALLOW_MAX})</label>
+      <label>{c.allows} {count(value.length, FILTER_ALLOW_MAX, clipped)}</label>
+      <ClippedNote c={c} clipped={clipped} />
       <div className="filter-channel-list">
         {value.length === 0 && <span className="field-hint">{c.none}</span>}
         {value.map(a => (
           <span key={label(a)} className="filter-channel-chip">
             <span>{label(a)}</span>
             <button
-              type="button" className="chip-remove" aria-label={c.remove.replace('{ch}', label(a))}
+              type="button" className="chip-remove" aria-label={c.remove.replace('{ch}', label(a))} disabled={clipped}
               onClick={() => onChange(value.filter(x => label(x) !== label(a)))}
             >×</button>
           </span>
@@ -674,16 +705,16 @@ function AllowList({ c, value, onChange }: {
       </div>
       <div className="filter-channel-add">
         <input
-          aria-label={c.allowSender} placeholder={c.allowSender} maxLength={FILTER_SENDER_LEN}
+          aria-label={c.allowSender} placeholder={c.allowSender} maxLength={FILTER_SENDER_LEN} disabled={clipped}
           value={sender} onChange={e => setSender(e.target.value)}
           onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); add() } }}
         />
         <input
-          aria-label={c.allowChannel} placeholder={c.allowChannel}
+          aria-label={c.allowChannel} placeholder={c.allowChannel} disabled={clipped}
           value={channel} onChange={e => setChannel(e.target.value)}
           onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); add() } }}
         />
-        <button type="button" className="btn" onClick={add} disabled={value.length >= FILTER_ALLOW_MAX}>{c.add}</button>
+        <button type="button" className="btn" onClick={add} disabled={clipped || value.length >= FILTER_ALLOW_MAX}>{c.add}</button>
       </div>
       <span className="field-hint">{c.allowHint}</span>
     </div>
@@ -698,6 +729,7 @@ export default function FilterSettingsForm({ value, onChange, features = ALL_FIL
   const hasRuleSection = features.path || features.rules || ((features.key || features.forged) && !features.companion)
   // The companion filter has no hash, channel, per-type or watch settings.
   const repeater = !features.companion
+  const clipped = (kind: FilterListKind) => value.clipped?.includes(kind) ?? false
 
   function patch(mutate: (s: FilterSettings) => void) {
     const next = cloneFilterSettings(value)
@@ -833,7 +865,7 @@ export default function FilterSettingsForm({ value, onChange, features = ALL_FIL
 
       {repeater && (
         <ChipList
-          label={c.blocked} items={value.channels} max={FILTER_CHANNEL_MAX}
+          label={c.blocked} items={value.channels} max={FILTER_CHANNEL_MAX} clipped={clipped('channels')}
           placeholder={c.channelPlaceholder} c={c}
           // The device splits CLI args on spaces, refuses names over 31 bytes (older
           // firmware cut them off), and takes only Public or a #name: reject the rest here.
@@ -867,7 +899,7 @@ export default function FilterSettingsForm({ value, onChange, features = ALL_FIL
             {c.whitelistEnable}
           </label>
           <ChipList
-            label={c.whitelist} items={value.whitelist} max={FILTER_WHITELIST_MAX}
+            label={c.whitelist} items={value.whitelist} max={FILTER_WHITELIST_MAX} clipped={clipped('whitelist')}
             placeholder={c.whitelistPlaceholder} c={c}
             normalize={normalizeWhitelistEntry}
             onChange={whitelist => patch(s => {
@@ -1072,6 +1104,9 @@ export default function FilterSettingsForm({ value, onChange, features = ALL_FIL
         </button>
       )}
 
+      {repeater && advancedOpen && value.perType.some(p => p.rateUnread) && (
+        <p className="note" role="note">{c.clippedRates}</p>
+      )}
       {repeater && advancedOpen && (
         <table className="filter-type-table" aria-label={t('filter_type_table')}>
           <thead>
@@ -1095,7 +1130,8 @@ export default function FilterSettingsForm({ value, onChange, features = ALL_FIL
                 <td>
                   <input
                     type="number" min={0}
-                    value={value.perType[pt.index].rateLimit}
+                    value={value.perType[pt.index].rateUnread ? '' : value.perType[pt.index].rateLimit}
+                    disabled={value.perType[pt.index].rateUnread}
                     onChange={e => patch(s => {
                       const p = s.perType[pt.index]
                       p.rateLimit = clampInt(e.target.value, 0, 65535)
@@ -1107,7 +1143,8 @@ export default function FilterSettingsForm({ value, onChange, features = ALL_FIL
                 <td>
                   <input
                     type="number" min={0} max={FILTER_RATE_SECS_MAX}
-                    value={value.perType[pt.index].rateSecs}
+                    value={value.perType[pt.index].rateUnread ? '' : value.perType[pt.index].rateSecs}
+                    disabled={value.perType[pt.index].rateUnread}
                     onChange={e => patch(s => { s.perType[pt.index].rateSecs = clampInt(e.target.value, 0, FILTER_RATE_SECS_MAX) })}
                   />
                 </td>
@@ -1115,7 +1152,8 @@ export default function FilterSettingsForm({ value, onChange, features = ALL_FIL
                   <td>
                     <input
                       type="number" min={0} max={Math.max(0, value.perType[pt.index].rateLimit - 1)}
-                      value={value.perType[pt.index].soft}
+                      value={value.perType[pt.index].rateUnread ? '' : value.perType[pt.index].soft}
+                    disabled={value.perType[pt.index].rateUnread}
                       onChange={e => patch(s => {
                         const p = s.perType[pt.index]
                         p.soft = clampInt(e.target.value, 0, Math.max(0, p.rateLimit - 1))
@@ -1154,7 +1192,7 @@ export default function FilterSettingsForm({ value, onChange, features = ALL_FIL
         <div>
           {features.path && (
             <ChipList
-              label={c.paths} items={value.paths} max={filterPathMax(features)}
+              label={c.paths} items={value.paths} max={filterPathMax(features)} clipped={clipped('paths')}
               placeholder={c.pathPlaceholder} c={c}
               normalize={v => (isValidPathPrefix(v) ? v.toUpperCase() : null)}
               onChange={paths => patch(s => { s.paths = paths })}
@@ -1176,11 +1214,11 @@ export default function FilterSettingsForm({ value, onChange, features = ALL_FIL
             </div>
           )}
           {repeater && features.key && (
-            <KeyRuleTable c={c} rules={value.keyRules} onChange={keyRules => patch(s => { s.keyRules = keyRules })} />
+            <KeyRuleTable c={c} rules={value.keyRules} clipped={clipped('keys')} onChange={keyRules => patch(s => { s.keyRules = keyRules })} />
           )}
           {repeater && features.forged && (
             <ForgedHops
-              c={c} hops={value.forgedHops} run={value.forgedRun}
+              c={c} hops={value.forgedHops} run={value.forgedRun} clipped={clipped('forged')}
               onHops={forgedHops => patch(s => { s.forgedHops = forgedHops })}
               onRun={forgedRun => patch(s => { s.forgedRun = forgedRun })}
             />
@@ -1189,7 +1227,7 @@ export default function FilterSettingsForm({ value, onChange, features = ALL_FIL
             <>
               {repeater && features.watch && (
                 <ChipList
-                  label={c.watch} items={value.watch} max={FILTER_WATCH_MAX}
+                  label={c.watch} items={value.watch} max={FILTER_WATCH_MAX} clipped={clipped('watch')}
                   placeholder={c.watchPlaceholder} c={c}
                   normalize={v => (/^#\S+$/.test(v) && v.length < 32 ? v : null)}
                   onChange={watch => patch(s => {
@@ -1202,7 +1240,7 @@ export default function FilterSettingsForm({ value, onChange, features = ALL_FIL
               {repeater && features.allow && features.watch && (
                 <PrivateWatchAdd
                   c={c}
-                  disabled={value.watch.length >= FILTER_WATCH_MAX}
+                  disabled={clipped('watch') || value.watch.length >= FILTER_WATCH_MAX}
                   onAdd={(name, key) => patch(s => {
                     if (!s.watch.includes(name)) s.watch.push(name)
                     s.watchKeys[name] = key
@@ -1212,17 +1250,17 @@ export default function FilterSettingsForm({ value, onChange, features = ALL_FIL
               <p className="field-hint mt-5">{repeater ? c.rulesHint : c.cRulesHint}</p>
               {features.allow && <p className="field-hint">{c.patternHint}</p>}
               <RuleTable
-                label={c.senders} rules={value.senders} maxLen={FILTER_SENDER_LEN}
+                label={c.senders} rules={value.senders} maxLen={FILTER_SENDER_LEN} clipped={clipped('senders')}
                 placeholder={c.senderPlaceholder} c={c}
                 onChange={senders => patch(s => { s.senders = senders })}
               />
               <RuleTable
-                label={c.texts} rules={value.texts} maxLen={FILTER_TEXT_LEN}
+                label={c.texts} rules={value.texts} maxLen={FILTER_TEXT_LEN} clipped={clipped('texts')}
                 placeholder={c.textPlaceholder} c={c}
                 onChange={texts => patch(s => { s.texts = texts })}
               />
               {repeater && features.allow && (
-                <AllowList c={c} value={value.allows} onChange={allows => patch(s => { s.allows = allows })} />
+                <AllowList c={c} value={value.allows} clipped={clipped('allows')} onChange={allows => patch(s => { s.allows = allows })} />
               )}
             </>
           )}

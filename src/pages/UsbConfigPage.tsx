@@ -4,16 +4,19 @@ import PageHead from '../components/page/PageHead'
 import PageLayout from '../components/page/PageLayout'
 import { useSerialDevice } from '../hooks/useSerialDevice'
 import ConfigForm from '../components/config/ConfigForm'
+import { skippedText } from '../components/config/clippedLists'
 import type { RadioPreset, SerialDeviceInfo } from '../types'
 import { PRESETS_URL, parseRadioPresets } from '../utils/configUtils'
 
 export default function UsbConfigPage() {
-  const { t } = useLang()
+  const { t, lang } = useLang()
   const { supported, state, device, busy, connect, disconnect, setData, sendCommand, updateDevice, exportConfig, importFromJson, readMqtt } =
     useSerialDevice()
   const [presets, setPresets] = useState<RadioPreset[]>([])
   const [showAdvanced, setShowAdvanced] = useState(false)
   const [toast, setToast] = useState('')
+  // Filter lists the last backup import left alone (the node or the file has only part of them).
+  const [importNote, setImportNote] = useState('')
 
   // Fetch radio presets once
   useEffect(() => {
@@ -30,6 +33,7 @@ export default function UsbConfigPage() {
   }
 
   async function handleSave() {
+    setImportNote('')
     try {
       const result = await setData()
       // A setting the firmware refused (say a read-only password equal to the guest
@@ -87,8 +91,10 @@ export default function UsbConfigPage() {
 
   function handleImport(json: string) {
     try {
-      const ok = importFromJson(json)
-      if (ok) showToast(t('config_imported_toast'))
+      const skipped = importFromJson(json)
+      if (!skipped) return
+      setImportNote(skippedText(skipped, lang))
+      showToast(t('config_imported_toast'))
     } catch (err) {
       showToast(err instanceof Error ? err.message : t('config_import_error'))
     }
@@ -135,7 +141,7 @@ export default function UsbConfigPage() {
     <PageLayout>
       <PageHead
         lead={t('lead_usb_config')}
-        actions={<button className="btn" onClick={disconnect}>{t('config_disconnect')}</button>}
+        actions={<button className="btn" onClick={() => { setImportNote(''); void disconnect() }}>{t('config_disconnect')}</button>}
       />
 
       {/* Busy overlay */}
@@ -148,6 +154,8 @@ export default function UsbConfigPage() {
 
       {/* Toast */}
       {toast && <div className="toast">{toast}</div>}
+
+      {importNote && <p className="note" role="status">{t('config_section_filter')}: {importNote}</p>}
 
       <ConfigForm
         device={device}

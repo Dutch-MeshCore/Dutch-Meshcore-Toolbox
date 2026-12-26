@@ -1,0 +1,375 @@
+import { useState } from 'react'
+import { describe, it, expect } from 'vitest'
+import { render, screen, fireEvent, within } from '@testing-library/react'
+import FilterSettingsForm from '../components/config/FilterSettingsForm'
+import FilterShareControls from '../components/config/FilterShareControls'
+import FilterImportPanel from '../components/config/FilterImportPanel'
+import { skippedText } from '../components/config/clippedLists'
+import { planSettings, serializeFilterTemplate, parseFilterTemplate } from '../lib/config/filterTemplates'
+import {
+  ALL_FILTER_FEATURES, FILTER_LIST_KINDS, assembleFilterSettings, buildFilterCommands, cloneFilterSettings,
+  defaultFilterSettings, keepClippedLists, parseFilterAllows, parseFilterChannels, parseFilterHashOnly, parseFilterPaths,
+  parseFilterRate, parseFilterRules, parseFilterWatch, parseFilterWhitelist, parseSharedFilterSettings,
+  readFilterFromDevice, serializeFilterSettings, type FilterListKind, type FilterReplies, type FilterSettings,
+} from '../lib/config/filterCommands'
+import { LangProvider } from '../hooks/useLang'
+
+// FilterStat::Buf (FilterStats.h on dmc-dev): a 160-byte buffer that refuses a fragment
+// that does not fit, and markTruncated("..") which cuts into the text when it has to.
+function firmwareReply(fragments: string[], cap = 160): string {
+  let out = ''
+  for (const f of fragments) {
+    if (out.length + f.length >= cap) return out.slice(0, cap - 3) + '..'
+    out += f
+  }
+  return out
+}
+const names = (items: string[], mode = '') => firmwareReply(items.map((n, i) => `${i ? ',' : ''}${n} (A3${mode})`))
+const allows = (items: string[]) => firmwareReply(items.flatMap((n, i) => (i ? [',', n] : [n])))
+const rules = (items: string[][], cap?: number) => firmwareReply(items.flatMap((r, i) => (i ? [',', ...r] : r)), cap)
+const rates = (lines: string[]) =>
+  firmwareReply(['[TYPE: LIMIT,SECS,SOFT]', ...lines.map((l, i) => `\n${String(i).padStart(2, '0')}: ${l}`)])
+
+const BASE: FilterReplies = { status: '> Filter on: Blocked [ Hops: 0 ]', hops: '', rate: '', channels: 'None', hash: '', malformed: '' }
+const read = (r: Partial<FilterReplies>) => assembleFilterSettings({ ...BASE, ...r })
+const TWELVE = Array.from({ length: 12 }, (_, i) => `#channel-${String(i).padStart(2, '0')}`)
+
+describe('a list reply that was cut short', () => {
+  const RULES = Array.from({ length: 8 }, (_, i) => [`Spammer-${i}* throttle 600s`, ' 50%'])
+  const cases: [FilterListKind, Partial<FilterReplies>, Partial<FilterReplies>, (s: FilterSettings) => unknown[]][] = [
+    ['channels', { channels: names(TWELVE) }, { channels: names(TWELVE.slice(0, 3)) }, s => s.channels],
+    ['whitelist', { whitelist: names(TWELVE) }, { whitelist: names(TWELVE.slice(0, 3)) }, s => s.whitelist],
+    ['watch', { watch: names(['Public', ...TWELVE]) }, { watch: names(['Public', '#bots']) }, s => s.watch],
+    ['paths', { paths: 'A1B2,C3..' }, { paths: 'A1B2,C3' }, s => s.paths],
+    ['allows', { allows: allows(TWELVE.map(n => `Alice@${n}`)) }, { allows: 'Alice@#a,Bob@any' }, s => s.allows],
+    ['senders', { senders: rules(RULES) }, { senders: rules(RULES.slice(0, 2)) }, s => s.senders],
+    ['texts', { texts: rules(RULES) }, { texts: rules(RULES.slice(0, 2)) }, s => s.texts],
+    ['keys', { keys: 'A1B2C3D4 block, more: 2' }, { keys: 'A1B2C3D4 block, more: 2, 1122334455667788 60s' }, s => s.keyRules],
+    ['forged', { forged: ['011E,01C8,more: 3', '0490,more: 3'] }, { forged: ['011E,01C8,more: 3', '0490'] }, s => s.forgedHops],
+  ]
+
+  it('covers every list kind', () => {
+    expect(cases.map(c => c[0]).sort()).toEqual([...FILTER_LIST_KINDS].sort())
+  })
+
+  it.each(cases)('%s: remembers the cut and keeps what was read', (kind, clipped, whole, items) => {
+    const cut = read(clipped)
+    expect(cut.clipped).toEqual([kind])
+    expect(items(cut).length).toBeGreaterThan(0)
+    const full = read(whole)
+    expect(full.clipped).toBeUndefined()
+    expect(items(full).length).toBeGreaterThan(0)
+  })
+
+  it('leaves replies of older firmware and empty lists as they were', () => {
+    const s = read({ channels: '#a (A3),#b (5F)', senders: 'None', texts: '> Filter: command error', paths: '' })
+    expect(s.clipped).toBeUndefined()
+    expect(s.channels).toEqual(['#a', '#b'])
+  })
+
+  it('drops an entry the ".." marker cut into', () => {
+    // Without a comma in front of the marker the last rule may lack its percentage.
+    expect(parseFilterRules('A block,B throttle 60s..')).toEqual([{ pattern: 'A', secs: 0, prob: 100 }])
+    expect(parseFilterRules('A block,B throttle 60s,..')!.map(r => r.pattern)).toEqual(['A', 'B'])
+    expect(parseFilterChannels('#a (A3),#b (5..')).toEqual(['#a'])
+    expect(parseFilterChannels('#a (A3),#b (5F has..')).toEqual(['#a'])
+    // A full-length path reply may have lost the end of its last prefix.
+    const full = Array(17).fill('A1B2C3D4').join(',') + ',A1B2'
+    expect(full + '..').toHaveLength(159)
+    expect(parseFilterPaths(full + '..')).not.toContain('A1B2')
+  })
+
+  it('never reads a wrong entry, wherever the cut falls', () => {
+    for (let pad = 1; pad <= 30; pad++) {
+      const list = [`#${'x'.repeat(pad)}`, ...TWELVE]
+      for (const mode of ['', ' hash']) {
+        const reply = names(list, mode)
+        expect(read({ channels: reply }).clipped, reply).toEqual(['channels'])
+        expect(list, reply).toEqual(expect.arrayContaining(parseFilterChannels(reply)))
+        expect(parseFilterHashOnly(reply)).toEqual(mode ? parseFilterChannels(reply) : [])
+      }
+      const allowList = list.map(n => `Bob@${n}`)
+      const reply = allows(allowList)
+      expect(read({ allows: reply }).clipped, reply).toEqual(['allows'])
+      expect(allowList).toEqual(expect.arrayContaining(parseFilterAllows(reply)!.map(a => `${a.sender}@${a.channel}`)))
+      for (const cap of [160, 158]) {   // the companion's buffer is 158
+        const ruleList = [['y'.repeat(pad) + ' block'], ...Array.from({ length: 7 }, (_, i) => [`Spam${i} throttle 65535s`, ' 5%'])]
+        const text = rules(ruleList, cap)
+        expect(read({ texts: text }).clipped, text).toEqual(['texts'])
+        for (const r of parseFilterRules(text)!) if (r.pattern.startsWith('Spam')) expect([r.secs, r.prob], text).toEqual([65535, 5])
+      }
+    }
+  })
+
+  it('does not take a name that ends in ".." for a cut', () => {
+    const s = read({
+      channels: '#a (A3),#wait.. (5F)', whitelist: '#wait.. (5F)', watch: 'Public (11),ops.. (5F key)',
+      allows: 'Alice@Public,Bob@#wait..', senders: 'Bob.. block', texts: '.. block',
+    })
+    expect(s.clipped).toBeUndefined()
+    expect(s.channels).toEqual(['#a', '#wait..'])
+    expect(parseFilterWhitelist('#wait.. (5F)')!.channels).toEqual(['#wait..'])
+    expect(parseFilterWatch('Public (11),ops.. (5F key)')).toEqual(['ops..'])
+    expect(s.allows[1]).toEqual({ sender: 'Bob', channel: '#wait..' })
+    expect(s.senders[0].pattern).toBe('Bob..')
+  })
+
+  it('marks the rate limits the reply had no room for, and only those', () => {
+    const reply = rates(Array(12).fill('20,3600,10'))
+    expect(reply.endsWith('..')).toBe(true)
+    const s = read({ rate: reply })
+    const seen = parseFilterRate(reply)
+    s.perType.forEach((p, i) => expect(!!p.rateUnread, String(i)).toBe(seen[i] === undefined))
+    expect(s.perType[0].rateLimit).toBe(20)
+    expect(s.perType[11].rateUnread).toBe(true)
+    // Complete, and v1.17.1 without a marker: as before.
+    expect(read({ rate: rates(Array(12).fill('5,60,0')) }).perType.some(p => p.rateUnread)).toBe(false)
+    expect(read({ rate: '[TYPE: LIMIT,SECS]\n00: 5,60' }).perType.some(p => p.rateUnread)).toBe(false)
+  })
+
+  it('marks the key rules when a later page is lost', async () => {
+    const replies: Record<string, string> = {
+      'filter': '> Filter on: Blocked [ Hops: 0 | Rate: 0 | Channel: 0 | Hash: 0 | Malformed: 0 ]',
+      'filter stats': '> filter stats [top|air|<topic>]\n> topics: filter help [route]',
+      'filter help': '> filter [help]\n> filter help [route]',
+      'filter help route': '> filter [path|key]',
+      'filter key list': 'A1B2C3D4 block, more: 2',
+      'filter key list 2': '1122334455667788 60s',
+    }
+    const get = (r: Record<string, string>) => readFilterFromDevice(async c => r[c] ?? '> Filter: command error')
+    expect((await get(replies))!.settings.clipped).toBeUndefined()
+    const lost = (await get({ ...replies, 'filter key list 2': '' }))!
+    expect(lost.settings.clipped).toEqual(['keys'])
+    expect(lost.settings.keyRules).toEqual([{ prefix: 'A1B2C3D4', secs: 0 }])
+  })
+})
+
+/** A node with an entry in every list, all of them cut short. */
+function clippedNode(kinds: readonly FilterListKind[] = FILTER_LIST_KINDS): FilterSettings {
+  const s = defaultFilterSettings()
+  s.channels = ['#a', '#b']
+  s.hashOnly = ['#b']
+  s.whitelist = ['#w']
+  s.paths = ['A1B2']
+  s.watch = ['#bots']
+  s.senders = [{ pattern: 'Bob', secs: 0, prob: 100 }]
+  s.texts = [{ pattern: 'spam', secs: 0, prob: 100 }]
+  s.allows = [{ sender: 'Alice', channel: '' }]
+  s.keyRules = [{ prefix: 'A1B2C3D4', secs: 0 }]
+  s.forgedHops = ['011E']
+  if (kinds.length > 0) s.clipped = [...kinds]
+  return s
+}
+
+/** A profile that differs from it in every list. */
+function profile(): FilterSettings {
+  const s = defaultFilterSettings()
+  s.enabled = true
+  s.ageMins = 60
+  s.channels = ['#c']
+  s.whitelist = ['5A']
+  s.whitelistEnabled = true
+  s.paths = ['C3']
+  s.watch = ['#news']
+  s.senders = [{ pattern: 'Eve', secs: 60, prob: 100 }]
+  s.forgedHops = ['0490']
+  return s
+}
+
+describe('commands for a list that was cut short', () => {
+  it('sends nothing for any clipped list', () => {
+    const base = clippedNode()
+    for (const target of [profile(), defaultFilterSettings()]) {
+      const cmds = buildFilterCommands(target, base)
+      expect(cmds.filter(c => /^filter (channel|path|watch|sender|text|allow|key|forged|whitelist)\b/.test(c))).toEqual([])
+    }
+    expect(buildFilterCommands(profile(), base)).toEqual(['filter age 60', 'filter on'])
+  })
+
+  it.each([...FILTER_LIST_KINDS])('%s: leaves only that list alone', kind => {
+    const all = buildFilterCommands(profile(), clippedNode([]))
+    const cmds = buildFilterCommands(profile(), clippedNode([kind]))
+    expect(cmds.length).toBeLessThan(all.length)
+    expect(all).toEqual(expect.arrayContaining(cmds))
+    const topics: Record<FilterListKind, string> = {
+      channels: 'channel', whitelist: 'whitelist', paths: 'path', watch: 'watch', senders: 'sender',
+      texts: 'text', allows: 'allow', keys: 'key', forged: 'forged',
+    }
+    for (const c of all) if (!cmds.includes(c)) expect(c.split(' ')[1]).toBe(topics[kind])
+  })
+
+  it('still switches a clipped whitelist on and off by hand', () => {
+    const base = clippedNode(['whitelist'])
+    const next = cloneFilterSettings(base)
+    next.whitelistEnabled = true
+    next.whitelistLimit = 20
+    expect(buildFilterCommands(next, base)).toEqual(['filter whitelist limit 20', 'filter whitelist on'])
+  })
+
+  it('still sets the run of a clipped made-up hops list', () => {
+    const base = clippedNode(['forged'])
+    const next = cloneFilterSettings(base)
+    next.forgedRun = 4
+    expect(buildFilterCommands(next, base)).toEqual(['filter forged run 4'])
+  })
+
+  it('sends no rate limit for a type that was not read, and its hops as usual', () => {
+    const base = defaultFilterSettings()
+    base.perType[11].rateUnread = true
+    const next = defaultFilterSettings()
+    for (const i of [10, 11]) next.perType[i] = { hops: 4, rateLimit: 9, rateSecs: 30, soft: 0 }
+    expect(buildFilterCommands(next, base)).toEqual(['filter hops 10 4', 'filter hops 11 4', 'filter rate 10 9 30'])
+  })
+})
+
+describe('importing next to a clipped list', () => {
+  it('keeps the list of the node and says which lists were skipped', () => {
+    const base = clippedNode(['channels', 'whitelist'])
+    base.perType[11].rateUnread = true
+    const { settings, skipped } = keepClippedLists(profile(), base)
+    expect(settings.channels).toEqual(['#a', '#b'])
+    expect(settings.hashOnly).toEqual(['#b'])
+    expect(settings.clipped).toEqual(['channels', 'whitelist'])
+    expect(settings.perType[11].rateUnread).toBe(true)
+    expect(settings.paths).toEqual(['C3'])
+    expect(skipped).toEqual({ lists: ['channels', 'whitelist'], rates: [11], whitelistHeld: true })
+    // Not switched on with a list the profile did not write.
+    expect(settings.whitelistEnabled).toBe(false)
+    const text = skippedText(skipped, 'en')
+    expect(text).toMatch(/Blocked channels, Whitelisted channels, Rate limits \(CONTROL\)/)
+    expect(text).toMatch(/not switched on/)
+  })
+
+  it('has nothing to say about complete lists', () => {
+    const { settings, skipped } = keepClippedLists(profile(), clippedNode([]))
+    expect(settings).toEqual(profile())
+    expect(skippedText(skipped, 'en')).toBe('')
+  })
+
+  it('plans a template without the clipped list, and reports it', () => {
+    const plan = planSettings(profile(), clippedNode(['channels']))
+    expect(plan.send.filter(c => c.startsWith('filter channel'))).toEqual([])
+    expect(plan.skipped).toEqual([])
+    expect(plan.clipped.lists).toEqual(['channels'])
+    // The geofence generator starts from the node's own settings: nothing to report.
+    const own = cloneFilterSettings(clippedNode(['channels']))
+    own.paths = ['C3']
+    expect(planSettings(own, clippedNode(['channels'])).clipped.lists).toEqual([])
+  })
+
+  it('carries the mark in an export, so a partial list never replaces a whole one', () => {
+    const node = clippedNode(['channels'])
+    node.perType[11].rateUnread = true
+    const file = parseSharedFilterSettings(serializeFilterSettings(node))!
+    expect(file.clipped).toEqual(['channels'])
+    expect(file.perType[11].rateUnread).toBe(true)
+    const other = defaultFilterSettings()
+    other.channels = ['#a', '#z']
+    const cmds = buildFilterCommands(file, other)
+    expect(cmds.filter(c => /^filter (channel|rate)/.test(c))).toEqual([])
+    expect(cmds).toContain('filter path add A1B2')
+    expect(keepClippedLists(file, other).settings.clipped).toBeUndefined()
+    const template = parseFilterTemplate(serializeFilterTemplate(
+      { id: 'x', name: 'x', description: 'x', author: 'x', minFirmware: 'v1.19.0.1', tags: [] }, node))
+    expect(template.errors).toEqual([])
+    expect(template.template!.settings.clipped).toEqual(['channels'])
+    expect(parseSharedFilterSettings('{"enabled":true,"clipped":["nope",3]}')!.clipped).toBeUndefined()
+  })
+})
+
+describe('the filter form with a clipped list', () => {
+  function setup(start: FilterSettings, share = false) {
+    localStorage.setItem('meshcore-lang', 'en')
+    let last = start
+    function Harness() {
+      const [v, setV] = useState(start)
+      const set = (n: FilterSettings) => { setV(n); last = n }
+      return (
+        <LangProvider>
+          <FilterSettingsForm value={v} onChange={set} features={ALL_FILTER_FEATURES} />
+          {share && <FilterShareControls value={v} onImport={set} />}
+        </LangProvider>
+      )
+    }
+    render(<Harness />)
+    fireEvent.click(screen.getByRole('button', { name: /paths, senders/i }))
+    fireEvent.click(screen.getByRole('button', { name: /per payload type/i }))
+    return () => last
+  }
+  const group = (label: RegExp) => screen.getByText(label, { selector: 'label' }).closest('.field-group') as HTMLElement
+  const controls = (el: HTMLElement) => [...el.querySelectorAll('input, button')] as (HTMLInputElement | HTMLButtonElement)[]
+  const LABELS: Record<Exclude<FilterListKind, 'forged'>, RegExp> = {
+    channels: /^Blocked channels/, whitelist: /^Whitelisted channels/, paths: /^Blocked path prefixes/, watch: /^Watched #channels/,
+    senders: /^Sender rules/, texts: /^Text rules/, allows: /^Allow exceptions/, keys: /^Full-key rules/,
+  }
+
+  it.each(Object.entries(LABELS) as [Exclude<FilterListKind, 'forged'>, RegExp][])('%s: shows the entries, disabled, with the reason', (kind, label) => {
+    setup(clippedNode([kind]))
+    const own = group(label)
+    expect(own.textContent).toMatch(/1\+\/|2\+\//)
+    expect(controls(own).length).toBeGreaterThan(1)
+    expect(controls(own).every(x => x.disabled)).toBe(true)
+    expect(within(own).getByRole('note').textContent).toMatch(/could not send the whole list.*only.*commands/i)
+    for (const [other, l] of Object.entries(LABELS)) {
+      if (other !== kind) expect(controls(group(l)).some(x => !x.disabled), other).toBe(true)
+    }
+    expect(screen.getAllByRole('note')).toHaveLength(1)
+  })
+
+  it('locks the made-up hops but not their run', () => {
+    const last = setup(clippedNode(['forged']))
+    expect(screen.getByLabelText(/hop hashes/i)).toBeDisabled()
+    expect(screen.getByRole('button', { name: 'Remove 011E' })).toBeDisabled()
+    expect(screen.getByRole('button', { name: /dutch spam generator/i })).toBeDisabled()
+    fireEvent.change(screen.getByLabelText(/hops from the start/i), { target: { value: '4' } })
+    expect(last().forgedRun).toBe(4)
+  })
+
+  it('locks adding a private channel with the watch list', () => {
+    setup(clippedNode(['watch']))
+    fireEvent.change(screen.getByLabelText('Name'), { target: { value: 'ops' } })
+    fireEvent.change(screen.getByLabelText(/^Key \(/), { target: { value: 'a'.repeat(32) } })
+    expect(screen.getByRole('button', { name: /add private/i })).toBeDisabled()
+  })
+
+  it('shows an unread rate limit as empty and locked, and keeps its hops', () => {
+    const start = defaultFilterSettings()
+    start.perType[11].rateUnread = true
+    const last = setup(start)
+    const row = screen.getByText('CONTROL').closest('tr') as HTMLElement
+    const [hops, rate, secs, soft] = [...row.querySelectorAll('input')]
+    for (const x of [rate, secs, soft]) { expect(x).toBeDisabled(); expect(x.value).toBe('') }
+    fireEvent.change(hops, { target: { value: '4' } })
+    expect(last().perType[11].hops).toBe(4)
+    expect(screen.getByText('MULTIPART').closest('tr')!.querySelectorAll('input:disabled')).toHaveLength(0)
+    expect(screen.getByRole('note').textContent).toMatch(/could not send the whole table/i)
+  })
+
+  it('disables nothing for complete lists', () => {
+    setup(clippedNode([]))
+    expect(screen.queryByRole('note')).toBeNull()
+    expect(screen.getByRole('button', { name: 'Remove #a' })).toBeEnabled()
+  })
+
+  it('imports a shared profile without the clipped list and says so', () => {
+    const last = setup(clippedNode(['channels']), true)
+    fireEvent.change(screen.getByPlaceholderText(/paste shared settings/i), { target: { value: serializeFilterSettings(profile()) } })
+    fireEvent.click(screen.getByRole('button', { name: 'Load' }))
+    expect(last().channels).toEqual(['#a', '#b'])
+    expect(last().paths).toEqual(['C3'])
+    expect(screen.getByRole('status').textContent).toMatch(/skipped.*Blocked channels/i)
+    expect(buildFilterCommands(last(), clippedNode(['channels'])).filter(c => c.startsWith('filter channel'))).toEqual([])
+  })
+
+  it('shows the skipped list in the template import', () => {
+    localStorage.setItem('meshcore-lang', 'en')
+    const radio = {
+      supported: true, state: 'connected', busy: false,
+      radio: { settings: clippedNode(['channels']), features: ALL_FILTER_FEATURES, advertCache: null },
+    } as unknown as Parameters<typeof FilterImportPanel>[0]['radio']
+    render(<LangProvider><FilterImportPanel target={profile()} radio={radio} importing /></LangProvider>)
+    expect(screen.getByRole('status').textContent).toMatch(/skipped.*Blocked channels/i)
+    expect(screen.queryByText(/^filter channel/)).toBeNull()
+    expect(screen.getByText('filter path add C3')).toBeInTheDocument()
+  })
+})

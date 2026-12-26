@@ -9,8 +9,10 @@ import {
   readFilterFromDevice,
   cloneFilterSettings,
   parseSharedFilterSettings,
+  keepClippedLists,
   type FilterSettings,
   type FilterFeatures,
+  type SkippedLists,
 } from '../lib/config/filterCommands'
 import {
   regionSupported, isDcGateImplemented, assembleRegionSettings, cloneRegionSettings,
@@ -575,8 +577,10 @@ export function useSerialDevice() {
     URL.revokeObjectURL(url)
   }, [device])
 
-  const importFromJson = useCallback((json: string): boolean => {
-    if (!device) return false
+  /** Load a backup into the form. Returns the filter lists it had to leave alone; null without a device. */
+  const importFromJson = useCallback((json: string): SkippedLists | null => {
+    if (!device) return null
+    let skipped: SkippedLists = { lists: [], rates: [], whitelistHeld: false }
     const data = JSON.parse(json) // let caller catch
     if (!data.vars || typeof data.vars !== 'object') throw new Error('Invalid config file: missing vars.')
 
@@ -601,7 +605,7 @@ export function useSerialDevice() {
     // fields it does not have.
     if (data.filter && device.filter) {
       const filter = parseSharedFilterSettings(JSON.stringify(data.filter))
-      if (filter) patch.filter = filter
+      if (filter) ({ settings: patch.filter, skipped } = keepClippedLists(filter, device.filter))
     }
 
     // DMC MQTT observer settings - restore only on MQTT-capable firmware. Diff
@@ -648,7 +652,7 @@ export function useSerialDevice() {
     }
 
     setDevice(d => d ? { ...d, ...patch } : d)
-    return true
+    return skipped
   }, [device])
 
   return { supported, state, device, busy, connect, disconnect, setData, sendCommand, updateDevice, exportConfig, importFromJson, readMqtt, readFilter, readRegion }

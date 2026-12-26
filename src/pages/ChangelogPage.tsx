@@ -358,6 +358,15 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
     ],
     toolbox: [
       {
+        version: 'Filter: lists the node could not send whole',
+        date: '2026-12-27',
+        items: [
+          <>A node's reply holds at most 160 bytes, so a long filter list can arrive cut short. The filter panel used to take the part it got for the whole list, and editing it could lose or double the entries it never saw. It now shows the part that was read, says so and locks that list; everything else stays editable. Change such a list with commands.</>,
+          <>In the table per payload type only the rate limits that were not read are locked.</>,
+          <>Importing shared settings, a backup or a template skips such a list and names it. An export marks it, so the part is never taken for the whole list on another node.</>,
+        ],
+      },
+      {
         version: 'MQTT messages: made-up hops and airtime gate',
         date: '2026-12-26',
         items: [
@@ -970,6 +979,15 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
     ],
     toolbox: [
       {
+        version: 'Filter: lijsten die de node niet helemaal kon sturen',
+        date: '2026-12-27',
+        items: [
+          <>Een antwoord van een node is hoogstens 160 bytes, dus een lange filterlijst kan afgekapt binnenkomen. Het filterpaneel zag het ontvangen deel aan voor de hele lijst, en bij het bewerken konden regels die het nooit had gezien verdwijnen of dubbel komen te staan. Nu toont het paneel het gelezen deel, meldt het dat en vergrendelt het die lijst; al het andere blijft te bewerken. Wijzig zo'n lijst met opdrachten.</>,
+          <>In de tabel per payload-type zijn alleen de snelheidslimieten vergrendeld die niet gelezen zijn.</>,
+          <>Bij het importeren van gedeelde instellingen, een back-up of een sjabloon wordt zo'n lijst overgeslagen en genoemd. Een export markeert hem, zodat het deel op een andere node nooit voor de hele lijst doorgaat.</>,
+        ],
+      },
+      {
         version: 'MQTT-berichten: verzonnen hops en zendtijdlimiet',
         date: '2026-12-26',
         items: [
@@ -1581,6 +1599,15 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
       },
     ],
     toolbox: [
+      {
+        version: 'Filter: Listen, die der Node nicht ganz senden konnte',
+        date: '2026-12-27',
+        items: [
+          <>Eine Antwort eines Nodes hat höchstens 160 Bytes, eine lange Filterliste kann daher abgeschnitten ankommen. Das Filter-Panel hielt den empfangenen Teil für die ganze Liste, und beim Bearbeiten konnten Einträge, die es nie gesehen hatte, verloren gehen oder doppelt erscheinen. Jetzt zeigt es den gelesenen Teil, weist darauf hin und sperrt diese Liste; alles andere bleibt bearbeitbar. Ändere eine solche Liste mit Befehlen.</>,
+          <>In der Tabelle pro Payload-Typ sind nur die Ratenlimits gesperrt, die nicht gelesen wurden.</>,
+          <>Beim Import von geteilten Einstellungen, einem Backup oder einer Vorlage wird eine solche Liste übersprungen und genannt. Ein Export markiert sie, damit der Teil auf einem anderen Node nie als ganze Liste gilt.</>,
+        ],
+      },
       {
         version: 'MQTT-Nachrichten: erfundene Hops und Sendezeit-Sperre',
         date: '2026-12-26',

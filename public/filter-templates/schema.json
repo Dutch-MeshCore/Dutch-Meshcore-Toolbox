@@ -76,7 +76,8 @@
                   "hops": { "$ref": "#/definitions/hops" },
                   "rateLimit": { "type": "integer", "minimum": 0, "maximum": 65535 },
                   "rateSecs": { "type": "integer", "minimum": 0 },
-                  "soft": { "type": "integer", "minimum": 0, "description": "Below rateLimit; 0 = off" }
+                  "soft": { "type": "integer", "minimum": 0, "description": "Below rateLimit; 0 = off" },
+                  "rateUnread": { "type": "boolean", "description": "Set by an export: the radio could not send this type's rate limit, so an import leaves it alone" }
                 }
               }
             ]
@@ -139,6 +140,11 @@
           "description": "filter forged: made-up hop hashes of 2 or 3 bytes"
         },
         "forgedRun": { "type": "integer", "minimum": 2, "maximum": 8, "description": "filter forged run: hops from the start that must all be listed" },
+        "clipped": {
+          "type": "array",
+          "items": { "enum": ["channels", "whitelist", "paths", "watch", "senders", "texts", "allows", "keys", "forged"] },
+          "description": "Set by an export: lists the radio could not send whole, so an import leaves them alone"
+        },
         "keyRules": {
           "type": "array", "maxItems": 16,
           "items": {

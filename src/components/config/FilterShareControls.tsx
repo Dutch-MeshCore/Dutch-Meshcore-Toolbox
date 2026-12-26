@@ -1,7 +1,9 @@
 import { defineCopy, pickCopy } from '../../locales'
 import { useState } from 'react'
 import { useLang } from '../../hooks/useLang'
+import { skippedText } from './clippedLists'
 import {
+  keepClippedLists,
   serializeFilterSettings,
   parseSharedFilterSettings,
   type FilterSettings,
@@ -47,6 +49,8 @@ export default function FilterShareControls({ value, onImport, onToast }: Props)
   const { lang } = useLang()
   const c = pickCopy(copy, lang)
   const [pasteText, setPasteText] = useState('')
+  // Lists the last import left alone, since the node or the file has only part of them.
+  const [skipped, setSkipped] = useState('')
 
   function toast(msg: string, kind: 'ok' | 'err') { onToast?.(msg, kind) }
 
@@ -72,7 +76,9 @@ export default function FilterShareControls({ value, onImport, onToast }: Props)
   function applyImported(text: string): boolean {
     const parsed = parseSharedFilterSettings(text)
     if (!parsed) { toast(c.importErr, 'err'); return false }
-    onImport(parsed)
+    const kept = keepClippedLists(parsed, value)
+    onImport(kept.settings)
+    setSkipped(skippedText(kept.skipped, lang))
     toast(c.imported, 'ok')
     return true
   }
@@ -115,6 +121,7 @@ export default function FilterShareControls({ value, onImport, onToast }: Props)
           {c.load}
         </button>
       </div>
+      {skipped && <p className="note" role="status">{skipped}</p>}
     </div>
   )
 }

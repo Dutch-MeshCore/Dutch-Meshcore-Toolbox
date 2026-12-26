@@ -123,7 +123,18 @@ export interface PerTypePrefs {
   rateSecs: number
   /** Soft cutoff: below `rateLimit`, drops probabilistically from here up. 0 = off. */
   soft: number
+  /**
+   * The node's `filter rate` reply had no room for this type: the three rate values are
+   * not what the node has. The hop limit is not affected.
+   */
+  rateUnread?: boolean
 }
+
+/** The lists a node sends in a reply of at most 160 bytes, or in pages. */
+export const FILTER_LIST_KINDS = [
+  'channels', 'whitelist', 'paths', 'watch', 'senders', 'texts', 'allows', 'keys', 'forged',
+] as const
+export type FilterListKind = (typeof FILTER_LIST_KINDS)[number]
 
 /** A sender or text rule. secs 0 = block, 1-65535 = throttle; prob 1-100 = dosing. */
 export interface FilterRule {
@@ -201,6 +212,11 @@ export interface FilterSettings {
   forgedHops: string[]
   /** `filter forged run <2-8>`: how many hops from the start must all be listed. */
   forgedRun: number
+  /**
+   * Lists the node could not send whole: they hold only the entries that were read. No
+   * command may come from them (see keepClippedLists). Absent when every list is whole.
+   */
+  clipped?: FilterListKind[]
 }
 
 /** `filter allow add <sender> [channel]`; channel '' means every channel the rules read. */
@@ -417,7 +433,66 @@ export function cloneFilterSettings(s: FilterSettings): FilterSettings {
     airLimit: s.airLimit ?? 0,
     forgedHops: [...(s.forgedHops ?? [])],
     forgedRun: s.forgedRun ?? FILTER_FORGED_RUN_DEFAULT,
+    ...(s.clipped?.length ? { clipped: [...s.clipped] } : {}),
   }
+}
+
+/** The settings each list kind is made of. */
+const LIST_FIELDS: Record<FilterListKind, (keyof FilterSettings)[]> = {
+  channels: ['channels', 'hashOnly'],
+  whitelist: ['whitelist', 'whitelistHashOnly'],
+  paths: ['paths'],
+  watch: ['watch', 'watchKeys'],
+  senders: ['senders'],
+  texts: ['texts'],
+  allows: ['allows'],
+  keys: ['keyRules'],
+  forged: ['forgedHops'],
+}
+
+/** What keepClippedLists left as it was. */
+export interface SkippedLists {
+  lists: FilterListKind[]
+  /** Payload types whose rate limit was not read. */
+  rates: number[]
+  /** The whitelist was to come on, but stays off because its list was skipped. */
+  whitelistHeld: boolean
+}
+
+/**
+ * `next` with every list that was cut short, in `base` (what the node has) or in `next`
+ * itself, put back to what `base` holds: nobody knows the rest of such a list, so nothing
+ * may be added to it or removed from it. `skipped` names what `next` wanted there; a list
+ * `next` took over from the node unchanged is not in it.
+ */
+export function keepClippedLists(next: FilterSettings, base: FilterSettings): { settings: FilterSettings; skipped: SkippedLists } {
+  const settings = cloneFilterSettings(next)
+  const from = cloneFilterSettings(base)
+  const skipped: SkippedLists = { lists: [], rates: [], whitelistHeld: false }
+  delete settings.clipped
+  if (from.clipped) settings.clipped = from.clipped
+  for (const kind of FILTER_LIST_KINDS) {
+    const inNext = next.clipped?.includes(kind) ?? false
+    const inBase = base.clipped?.includes(kind) ?? false
+    if (!inNext && !inBase) continue
+    const fields = LIST_FIELDS[kind]
+    const same = fields.every(f => JSON.stringify(settings[f]) === JSON.stringify(from[f]))
+    if (!(inNext && inBase && same)) skipped.lists.push(kind)
+    Object.assign(settings, Object.fromEntries(fields.map(f => [f, from[f]])))
+  }
+  // The whitelist never comes on with another list than the one it was meant for.
+  if (skipped.lists.includes('whitelist') && settings.whitelistEnabled && !from.whitelistEnabled) {
+    settings.whitelistEnabled = false
+    skipped.whitelistHeld = true
+  }
+  settings.perType.forEach((n, i) => {
+    const b = from.perType[i]
+    if (!n.rateUnread && !b.rateUnread) return
+    const same = n.rateLimit === b.rateLimit && n.rateSecs === b.rateSecs && n.soft === b.soft
+    if (!(n.rateUnread && b.rateUnread && same)) skipped.rates.push(i)
+    settings.perType[i] = { ...b, hops: n.hops }
+  })
+  return { settings, skipped }
 }
 
 /** A private watch channel: listed by its own name, not a `#name`. */
@@ -483,15 +558,17 @@ function sameRules(a: FilterRule[], b: FilterRule[]): boolean {
  * Minimal ordered list of `filter ...` commands to turn `base` into `next`.
  * For the generator, pass base = defaultFilterSettings(); for the live block,
  * pass base = the snapshot read from the device plus its features, so nothing
- * the firmware does not understand is sent. Enable/disable is emitted last so
+ * the firmware does not understand is sent. Nothing is sent for a list that was cut
+ * short (keepClippedLists). Enable/disable is emitted last so
  * the configuration is in place before the filter is switched on.
  */
 export function buildFilterCommands(
-  next: FilterSettings,
+  target: FilterSettings,
   base: FilterSettings,
   features: FilterFeatures = ALL_FILTER_FEATURES,
 ): string[] {
   const cmds: string[] = []
+  const next = keepClippedLists(target, base).settings
   // hops, rate, channel, hash and watch only exist in the repeater packet filter.
   const repeater = !features.companion
 
@@ -710,12 +787,16 @@ export function parseFilterHops(reply: string): number[] {
  * Parse `filter rate`. Current firmware prints `NN: limit,secs,soft` under a
  * `[TYPE: LIMIT,SECS,SOFT]` header; v1.17.1 printed `NN: limit,secs`. When the
  * header announces SOFT, two-value lines are ignored: the reply is capped at 160
- * bytes, so a truncated last line would otherwise parse as a wrong value.
+ * bytes, so a truncated last line would otherwise parse as a wrong value. A reply that
+ * ends in `..` misses the types that did not fit (isClipped).
  */
 export function parseFilterRate(reply: string): { limit: number; secs: number; soft: number }[] {
   const out: { limit: number; secs: number; soft: number }[] = []
   const hasSoft = /LIMIT,SECS,SOFT/i.test(reply)
-  for (const line of reply.split('\n')) {
+  const text = reply.trim()
+  const lines = text.replace(/\.\.$/, '').split('\n')
+  if (isClipped(text) && isFull(text)) lines.pop()
+  for (const line of lines) {
     const m = line.match(/^\s*(\d{1,2})\s*:\s*(\d+)\s*,\s*(\d+)\s*(?:,\s*(\d+)\s*)?$/)
     if (!m || (hasSoft && m[4] === undefined)) continue
     out[parseInt(m[1], 10)] = {
@@ -727,21 +808,59 @@ export function parseFilterRate(reply: string): { limit: number; secs: number; s
   return out
 }
 
+/** The longest reply the firmware sends, in bytes: a 160-byte buffer with its terminator. */
+const FILTER_REPLY_MAX = 159
+
+/** True when a text ends in the marker of a reply that was cut short. */
+const isClipped = (text: string) => text.endsWith('..')
+
+/** True for a reply as long as they get: the `..` may have replaced the end of the last entry. */
+const isFull = (text: string) => new TextEncoder().encode(text).length >= FILTER_REPLY_MAX
+
+/**
+ * How a list prints its entries, which decides what a `..` at the end means:
+ * - `names`: `#nl (23)`, `#bot (23 hash)`. A whole list ends in `)`.
+ * - `rules`: `Bob throttle 60s 50%`. A whole list ends in `block`, `s` or `%`. The comma
+ *   and the percentage are added on their own, so a last rule without a comma behind it
+ *   may miss its percentage.
+ * - `allows`: `Bob@#nl`. A whole list can end in a channel name with dots, so only a `..`
+ *   after a comma, or at the end of a full reply, counts.
+ * - `plain`: hex only.
+ */
+type ListFormat = 'names' | 'rules' | 'allows' | 'plain'
+
 /**
  * Split a comma-separated list reply (`None` = empty). Entries that do not fit the
- * reply are left out by the firmware, which then ends it with `..`.
+ * reply are left out by the firmware, which then ends it with `..`; an entry that may be
+ * damaged by that is dropped. Firmware before v1.18 cuts a reply without a mark.
  */
-function listItems(reply: string): string[] {
-  const body = reply.replace(/^>\s*/, '').trim().replace(/\.\.$/, '')
-  if (!body || /^none$/i.test(body)) return []
-  return body.split(',').map(s => s.trim()).filter(Boolean)
+function readList(reply: string, format: ListFormat): { items: string[]; clipped: boolean } {
+  const body = reply.replace(/^>\s*/, '').trim()
+  if (!body || /^none$/i.test(body)) return { items: [], clipped: false }
+  let clipped = isClipped(body)
+  let damaged = isFull(body)
+  if (format === 'names') {
+    // `#nl (23).` / `#nl (2..` / `#nl (23 has..`: the marker replaced one or two characters.
+    damaged = /\((?:[0-9a-f]{1,2}|[0-9a-f]{2} (?:hash?|key?))\.\.$/i.test(body)
+    clipped = damaged || body.endsWith(')..')
+  } else if (format === 'rules') {
+    damaged = !body.endsWith(',..')
+  } else if (format === 'allows') {
+    clipped = body.endsWith(',..') || (clipped && damaged)
+  }
+  const items = (clipped ? body.slice(0, -2) : body).split(',').map(s => s.trim())
+  if (clipped && damaged) items.pop()
+  return { items: items.filter(Boolean), clipped }
 }
 
-/** The names in a list reply, dropping `(hex)` / `(hex hash)` / `(hex key)` / `: count` suffixes. */
+/** The name of an entry, without its `(hex)` / `(hex hash)` / `(hex key)` / `: count` suffix. */
+function entryName(item: string): string {
+  return item.replace(/\s*:\s*\d+.*$/, '').replace(/\s*\([0-9a-fA-F]{1,2}(?: hash| key)?\)$/, '').trim()
+}
+
+/** The names in a list reply. */
 function parseNameList(reply: string): string[] {
-  return listItems(reply)
-    .map(s => s.replace(/\s*:\s*\d+.*$/, '').replace(/\s*\([0-9a-fA-F]{1,2}(?: hash| key)?\)$/, '').trim())
-    .filter(Boolean)
+  return readList(reply, 'names').items.map(entryName).filter(Boolean)
 }
 
 export function parseFilterChannels(reply: string): string[] {
@@ -750,7 +869,7 @@ export function parseFilterChannels(reply: string): string[] {
 
 /** The channels `filter channel list` marks as hash only: `#nl (23),#bot (23 hash)`. */
 export function parseFilterHashOnly(reply: string): string[] {
-  return parseNameList(listItems(reply).filter(s => /\([0-9a-fA-F]{1,2} hash\)$/.test(s)).join(','))
+  return readList(reply, 'names').items.filter(s => /\([0-9a-fA-F]{1,2} hash\)$/.test(s)).map(entryName)
 }
 
 export function parseFilterHash(reply: string): number | null {
@@ -917,7 +1036,7 @@ export function isValidKeyPrefix(p: string): boolean {
 export function parseFilterKeys(reply: string): KeyRule[] | null {
   if (!isListReply(reply)) return null
   const out: KeyRule[] = []
-  for (const item of listItems(reply)) {
+  for (const item of readList(reply, 'plain').items) {
     const m = item.match(/^([0-9a-fA-F]{8,16})\s+(?:block|(\d+)s)(?:\s*:\s*\d+)?$/i)
     if (m && isValidKeyPrefix(m[1])) out.push({ prefix: m[1].toUpperCase(), secs: m[2] === undefined ? 0 : parseInt(m[2], 10) })
   }
@@ -1100,7 +1219,7 @@ export function parseFilterWhitelist(reply: string): { channels: string[]; hashO
 export function parseFilterAllows(reply: string): FilterAllow[] | null {
   if (!isListReply(reply)) return null
   const out: FilterAllow[] = []
-  for (const item of listItems(reply)) {
+  for (const item of readList(reply, 'allows').items) {
     const s = item.replace(/\s*:\s*\d+.*$/, '')
     const at = s.lastIndexOf('@')
     if (at <= 0) continue
@@ -1129,17 +1248,15 @@ function isListReply(reply: string): boolean {
 /** `filter path list`: `A1B2,C3` or `None`; null when unsupported. */
 export function parseFilterPaths(reply: string): string[] | null {
   if (!isListReply(reply)) return null
-  return parseNameList(reply).map(p => p.toUpperCase()).filter(p => /^(?:[0-9A-F]{2}){1,4}$/.test(p))
+  return readList(reply, 'plain').items.map(p => p.toUpperCase()).filter(p => /^(?:[0-9A-F]{2}){1,4}$/.test(p))
 }
 
 /** `filter sender list` / `filter text list`: `Bob throttle 60s,Bot* block 50%` or `None`. */
 export function parseFilterRules(reply: string): FilterRule[] | null {
   if (!isListReply(reply)) return null
-  const body = reply.replace(/^>\s*/, '').trim()
-  if (/^none$/i.test(body)) return []
   const out: FilterRule[] = []
-  for (const item of body.split(',')) {
-    const m = item.trim().match(/^(\S+)\s+(?:throttle\s+(\d+)s|block)(?:\s+(\d+)%)?$/i)
+  for (const item of readList(reply, 'rules').items) {
+    const m = item.match(/^(\S+)\s+(?:throttle\s+(\d+)s|block)(?:\s+(\d+)%)?$/i)
     if (!m) continue
     out.push({
       pattern: m[1],
@@ -1207,6 +1324,25 @@ function forgedFromPages(pages: string[] | undefined): string[] | null {
   return [...new Set((parsed as string[][]).flat())]
 }
 
+/** The lists that the replies do not hold whole. */
+function clippedLists(replies: FilterReplies): FilterListKind[] {
+  const cut = (reply: string | undefined, format: ListFormat) => isListReply(reply ?? '') && readList(reply ?? '', format).clipped
+  // A paged list is whole when its last page does not point to a next one.
+  const more = (reply: string | undefined) => /more:\s*\d+\s*$/i.test(reply ?? '')
+  const clipped: Record<FilterListKind, boolean> = {
+    channels: cut(replies.channels, 'names'),
+    whitelist: cut(replies.whitelist, 'names'),
+    paths: cut(replies.paths, 'plain'),
+    watch: cut(replies.watch, 'names'),
+    senders: cut(replies.senders, 'rules'),
+    texts: cut(replies.texts, 'rules'),
+    allows: cut(replies.allows, 'allows'),
+    keys: more(replies.keys),
+    forged: more(replies.forged?.[replies.forged.length - 1]),
+  }
+  return FILTER_LIST_KINDS.filter(k => clipped[k])
+}
+
 /** Build a full FilterSettings from raw device replies, overlaying onto defaults. */
 export function assembleFilterSettings(replies: FilterReplies): FilterSettings {
   const s = defaultFilterSettings()
@@ -1219,6 +1355,8 @@ export function assembleFilterSettings(replies: FilterReplies): FilterSettings {
       s.perType[i].rateLimit = rate[i].limit
       s.perType[i].rateSecs = rate[i].secs
       s.perType[i].soft = rate[i].soft
+    } else if (isClipped(replies.rate.trim())) {
+      s.perType[i].rateUnread = true
     }
   }
   s.channels = parseFilterChannels(replies.channels)
@@ -1253,6 +1391,8 @@ export function assembleFilterSettings(replies: FilterReplies): FilterSettings {
   s.airLimit = parseFilterAirLimit(replies.airLimit ?? '') ?? 0
   s.forgedHops = forgedFromPages(replies.forged) ?? []
   s.forgedRun = parseFilterForgedRun(replies.forgedRun ?? '') ?? FILTER_FORGED_RUN_DEFAULT
+  const clipped = clippedLists(replies)
+  if (clipped.length > 0) s.clipped = clipped
   return s
 }
 
@@ -1362,7 +1502,7 @@ export async function readFilterFromDevice(
   }
   if (names.has('key')) {
     const pages = await readListPages(send, 'filter key list')
-    replies.keys = pages.map(p => p.replace(/^>\s*/, '').trim()).filter(p => !/^none$/i.test(p)).join(', ') || pages[0]
+    replies.keys = pages.map(p => p.replace(/^>\s*/, '').trim()).filter(p => p && !/^none$/i.test(p)).join(', ') || pages[0]
   }
   if (names.has('forged')) {
     replies.forged = await readListPages(send, 'filter forged list')
@@ -1381,7 +1521,8 @@ const SHARE_VERSION = 1
 
 /**
  * Serialize filter settings into a shareable, tagged JSON string. Private watch keys
- * are left out: a shared file must not hand out a channel key.
+ * are left out: a shared file must not hand out a channel key. Lists the node could not
+ * send whole keep their mark, so an import never takes them for the whole list.
  */
 export function serializeFilterSettings(s: FilterSettings): string {
   const { watchKeys: _keys, ...shared } = s
@@ -1605,8 +1746,11 @@ export function parseSharedFilterSettings(text: string): FilterSettings | null {
       if (rateSecs !== null) s.perType[i].rateSecs = rateSecs
       // The firmware rejects a soft cutoff at or above the limit.
       if (soft !== null) s.perType[i].soft = soft < s.perType[i].rateLimit ? soft : 0
+      if (pt.rateUnread === true) s.perType[i].rateUnread = true
     }
   }
+  const clipped = FILTER_LIST_KINDS.filter(k => Array.isArray(raw.clipped) && raw.clipped.includes(k))
+  if (clipped.length > 0) s.clipped = clipped
 
   return s
 }
