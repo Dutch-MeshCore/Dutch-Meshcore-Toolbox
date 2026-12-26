@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-26T10:47:43.070Z",
+  "generated": "2026-12-26T17:21:08.938Z",
   "staticPath": "",
   "role": {
     "companion_radio_ble": {
@@ -34389,7 +34389,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre10/Heltec_E213_companion_radio_usb_tcp-v1.19.0.1-pre10-ef99568.bin",
+                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre11/Heltec_E213_companion_radio_usb_tcp-v1.19.0.1-pre11-9890897.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -34399,27 +34399,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre10/Heltec_E213_companion_radio_usb_tcp-v1.19.0.1-pre10-ef99568-merged.bin",
-                  "title": "Full flash – merged binary (bootloader + partition + app)"
-                }
-              ],
-              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
-            },
-            "v1.18.0.1-dev – App update": {
-              "files": [
-                {
-                  "type": "flash-update",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.18.0.1-pre8/Heltec_E213_companion_radio_usb_tcp-v1.18.0.1-pre8-a509c90.bin",
-                  "title": "App update – keeps bootloader, partition table & config"
-                }
-              ],
-              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
-            },
-            "v1.18.0.1-dev – Full flash": {
-              "files": [
-                {
-                  "type": "flash-wipe",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.18.0.1-pre8/Heltec_E213_companion_radio_usb_tcp-v1.18.0.1-pre8-a509c90-merged.bin",
+                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre11/Heltec_E213_companion_radio_usb_tcp-v1.19.0.1-pre11-9890897-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -34446,7 +34426,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre10/Heltec_E290_companion_radio_usb_tcp-v1.19.0.1-pre10-ef99568.bin",
+                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre11/Heltec_E290_companion_radio_usb_tcp-v1.19.0.1-pre11-9890897.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -34456,27 +34436,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre10/Heltec_E290_companion_radio_usb_tcp-v1.19.0.1-pre10-ef99568-merged.bin",
-                  "title": "Full flash – merged binary (bootloader + partition + app)"
-                }
-              ],
-              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
-            },
-            "v1.18.0.1-dev – App update": {
-              "files": [
-                {
-                  "type": "flash-update",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.18.0.1-pre8/Heltec_E290_companion_radio_usb_tcp-v1.18.0.1-pre8-a509c90.bin",
-                  "title": "App update – keeps bootloader, partition table & config"
-                }
-              ],
-              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
-            },
-            "v1.18.0.1-dev – Full flash": {
-              "files": [
-                {
-                  "type": "flash-wipe",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.18.0.1-pre8/Heltec_E290_companion_radio_usb_tcp-v1.18.0.1-pre8-a509c90-merged.bin",
+                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre11/Heltec_E290_companion_radio_usb_tcp-v1.19.0.1-pre11-9890897-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -34503,7 +34463,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre10/heltec_rc32_companion_radio_usb_tcp-v1.19.0.1-pre10-ef99568.bin",
+                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre11/heltec_rc32_companion_radio_usb_tcp-v1.19.0.1-pre11-9890897.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -34513,27 +34473,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre10/heltec_rc32_companion_radio_usb_tcp-v1.19.0.1-pre10-ef99568-merged.bin",
-                  "title": "Full flash – merged binary (bootloader + partition + app)"
-                }
-              ],
-              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
-            },
-            "v1.18.0.1-dev – App update": {
-              "files": [
-                {
-                  "type": "flash-update",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.18.0.1-pre8/heltec_rc32_companion_radio_usb_tcp-v1.18.0.1-pre8-a509c90.bin",
-                  "title": "App update – keeps bootloader, partition table & config"
-                }
-              ],
-              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
-            },
-            "v1.18.0.1-dev – Full flash": {
-              "files": [
-                {
-                  "type": "flash-wipe",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.18.0.1-pre8/heltec_rc32_companion_radio_usb_tcp-v1.18.0.1-pre8-a509c90-merged.bin",
+                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre11/heltec_rc32_companion_radio_usb_tcp-v1.19.0.1-pre11-9890897-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -34559,16 +34499,7 @@
               "files": [
                 {
                   "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre10/Heltec_t096_companion_radio_ble-v1.19.0.1-pre10-ef99568.zip",
-                  "title": "Firmware update"
-                }
-              ]
-            },
-            "v1.18.0.1-dev": {
-              "files": [
-                {
-                  "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.18.0.1-pre8/Heltec_t096_companion_radio_ble-v1.18.0.1-pre8-a509c90.zip",
+                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre11/Heltec_t096_companion_radio_ble-v1.19.0.1-pre11-9890897.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -34585,16 +34516,7 @@
               "files": [
                 {
                   "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre10/Heltec_t096_companion_radio_usb-v1.19.0.1-pre10-ef99568.zip",
-                  "title": "Firmware update"
-                }
-              ]
-            },
-            "v1.18.0.1-dev": {
-              "files": [
-                {
-                  "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.18.0.1-pre8/Heltec_t096_companion_radio_usb-v1.18.0.1-pre8-a509c90.zip",
+                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre11/Heltec_t096_companion_radio_usb-v1.19.0.1-pre11-9890897.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -34619,16 +34541,7 @@
               "files": [
                 {
                   "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre10/Heltec_t1_companion_radio_ble-v1.19.0.1-pre10-ef99568.zip",
-                  "title": "Firmware update"
-                }
-              ]
-            },
-            "v1.18.0.1-dev": {
-              "files": [
-                {
-                  "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.18.0.1-pre8/Heltec_t1_companion_radio_ble-v1.18.0.1-pre8-a509c90.zip",
+                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre11/Heltec_t1_companion_radio_ble-v1.19.0.1-pre11-9890897.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -34645,16 +34558,7 @@
               "files": [
                 {
                   "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre10/Heltec_t1_companion_radio_usb-v1.19.0.1-pre10-ef99568.zip",
-                  "title": "Firmware update"
-                }
-              ]
-            },
-            "v1.18.0.1-dev": {
-              "files": [
-                {
-                  "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.18.0.1-pre8/Heltec_t1_companion_radio_usb-v1.18.0.1-pre8-a509c90.zip",
+                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre11/Heltec_t1_companion_radio_usb-v1.19.0.1-pre11-9890897.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -34679,16 +34583,7 @@
               "files": [
                 {
                   "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre10/Heltec_t114_companion_radio_ble-v1.19.0.1-pre10-ef99568.zip",
-                  "title": "Firmware update"
-                }
-              ]
-            },
-            "v1.18.0.1-dev": {
-              "files": [
-                {
-                  "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.18.0.1-pre8/Heltec_t114_companion_radio_ble-v1.18.0.1-pre8-a509c90.zip",
+                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre11/Heltec_t114_companion_radio_ble-v1.19.0.1-pre11-9890897.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -34705,16 +34600,7 @@
               "files": [
                 {
                   "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre10/Heltec_t114_companion_radio_usb-v1.19.0.1-pre10-ef99568.zip",
-                  "title": "Firmware update"
-                }
-              ]
-            },
-            "v1.18.0.1-dev": {
-              "files": [
-                {
-                  "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.18.0.1-pre8/Heltec_t114_companion_radio_usb-v1.18.0.1-pre8-a509c90.zip",
+                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre11/Heltec_t114_companion_radio_usb-v1.19.0.1-pre11-9890897.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -34740,7 +34626,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre10/Heltec_T190_companion_radio_usb_tcp-v1.19.0.1-pre10-ef99568.bin",
+                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre11/Heltec_T190_companion_radio_usb_tcp-v1.19.0.1-pre11-9890897.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -34750,27 +34636,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre10/Heltec_T190_companion_radio_usb_tcp-v1.19.0.1-pre10-ef99568-merged.bin",
-                  "title": "Full flash – merged binary (bootloader + partition + app)"
-                }
-              ],
-              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
-            },
-            "v1.18.0.1-dev – App update": {
-              "files": [
-                {
-                  "type": "flash-update",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.18.0.1-pre8/Heltec_T190_companion_radio_usb_tcp-v1.18.0.1-pre8-a509c90.bin",
-                  "title": "App update – keeps bootloader, partition table & config"
-                }
-              ],
-              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
-            },
-            "v1.18.0.1-dev – Full flash": {
-              "files": [
-                {
-                  "type": "flash-wipe",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.18.0.1-pre8/Heltec_T190_companion_radio_usb_tcp-v1.18.0.1-pre8-a509c90-merged.bin",
+                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre11/Heltec_T190_companion_radio_usb_tcp-v1.19.0.1-pre11-9890897-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -34797,7 +34663,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre10/heltec_tracker_v2_companion_radio_usb_tcp-v1.19.0.1-pre10-ef99568.bin",
+                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre11/heltec_tracker_v2_companion_radio_usb_tcp-v1.19.0.1-pre11-9890897.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -34807,27 +34673,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre10/heltec_tracker_v2_companion_radio_usb_tcp-v1.19.0.1-pre10-ef99568-merged.bin",
-                  "title": "Full flash – merged binary (bootloader + partition + app)"
-                }
-              ],
-              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
-            },
-            "v1.18.0.1-dev – App update": {
-              "files": [
-                {
-                  "type": "flash-update",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.18.0.1-pre8/heltec_tracker_v2_companion_radio_usb_tcp-v1.18.0.1-pre8-a509c90.bin",
-                  "title": "App update – keeps bootloader, partition table & config"
-                }
-              ],
-              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
-            },
-            "v1.18.0.1-dev – Full flash": {
-              "files": [
-                {
-                  "type": "flash-wipe",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.18.0.1-pre8/heltec_tracker_v2_companion_radio_usb_tcp-v1.18.0.1-pre8-a509c90-merged.bin",
+                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre11/heltec_tracker_v2_companion_radio_usb_tcp-v1.19.0.1-pre11-9890897-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -34854,7 +34700,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre10/Heltec_v3_companion_radio_usb_tcp-v1.19.0.1-pre10-ef99568.bin",
+                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre11/Heltec_v3_companion_radio_usb_tcp-v1.19.0.1-pre11-9890897.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -34864,27 +34710,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre10/Heltec_v3_companion_radio_usb_tcp-v1.19.0.1-pre10-ef99568-merged.bin",
-                  "title": "Full flash – merged binary (bootloader + partition + app)"
-                }
-              ],
-              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
-            },
-            "v1.18.0.1-dev – App update": {
-              "files": [
-                {
-                  "type": "flash-update",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.18.0.1-pre8/Heltec_v3_companion_radio_usb_tcp-v1.18.0.1-pre8-a509c90.bin",
-                  "title": "App update – keeps bootloader, partition table & config"
-                }
-              ],
-              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
-            },
-            "v1.18.0.1-dev – Full flash": {
-              "files": [
-                {
-                  "type": "flash-wipe",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.18.0.1-pre8/Heltec_v3_companion_radio_usb_tcp-v1.18.0.1-pre8-a509c90-merged.bin",
+                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre11/Heltec_v3_companion_radio_usb_tcp-v1.19.0.1-pre11-9890897-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -34911,7 +34737,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre10/heltec_v4_companion_radio_usb_tcp-v1.19.0.1-pre10-ef99568.bin",
+                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre11/heltec_v4_companion_radio_usb_tcp-v1.19.0.1-pre11-9890897.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -34921,27 +34747,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre10/heltec_v4_companion_radio_usb_tcp-v1.19.0.1-pre10-ef99568-merged.bin",
-                  "title": "Full flash – merged binary (bootloader + partition + app)"
-                }
-              ],
-              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
-            },
-            "v1.18.0.1-dev – App update": {
-              "files": [
-                {
-                  "type": "flash-update",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.18.0.1-pre8/heltec_v4_companion_radio_usb_tcp-v1.18.0.1-pre8-a509c90.bin",
-                  "title": "App update – keeps bootloader, partition table & config"
-                }
-              ],
-              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
-            },
-            "v1.18.0.1-dev – Full flash": {
-              "files": [
-                {
-                  "type": "flash-wipe",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.18.0.1-pre8/heltec_v4_companion_radio_usb_tcp-v1.18.0.1-pre8-a509c90-merged.bin",
+                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre11/heltec_v4_companion_radio_usb_tcp-v1.19.0.1-pre11-9890897-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -34968,7 +34774,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre10/heltec_v4_r8_companion_radio_usb_tcp-v1.19.0.1-pre10-ef99568.bin",
+                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre11/heltec_v4_r8_companion_radio_usb_tcp-v1.19.0.1-pre11-9890897.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -34978,27 +34784,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre10/heltec_v4_r8_companion_radio_usb_tcp-v1.19.0.1-pre10-ef99568-merged.bin",
-                  "title": "Full flash – merged binary (bootloader + partition + app)"
-                }
-              ],
-              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
-            },
-            "v1.18.0.1-dev – App update": {
-              "files": [
-                {
-                  "type": "flash-update",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.18.0.1-pre8/heltec_v4_r8_companion_radio_usb_tcp-v1.18.0.1-pre8-a509c90.bin",
-                  "title": "App update – keeps bootloader, partition table & config"
-                }
-              ],
-              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
-            },
-            "v1.18.0.1-dev – Full flash": {
-              "files": [
-                {
-                  "type": "flash-wipe",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.18.0.1-pre8/heltec_v4_r8_companion_radio_usb_tcp-v1.18.0.1-pre8-a509c90-merged.bin",
+                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre11/heltec_v4_r8_companion_radio_usb_tcp-v1.19.0.1-pre11-9890897-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -35025,7 +34811,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre10/heltec_v4_r8_tft_companion_radio_usb_tcp-v1.19.0.1-pre10-ef99568.bin",
+                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre11/heltec_v4_r8_tft_companion_radio_usb_tcp-v1.19.0.1-pre11-9890897.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -35035,27 +34821,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre10/heltec_v4_r8_tft_companion_radio_usb_tcp-v1.19.0.1-pre10-ef99568-merged.bin",
-                  "title": "Full flash – merged binary (bootloader + partition + app)"
-                }
-              ],
-              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
-            },
-            "v1.18.0.1-dev – App update": {
-              "files": [
-                {
-                  "type": "flash-update",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.18.0.1-pre8/heltec_v4_r8_tft_companion_radio_usb_tcp-v1.18.0.1-pre8-a509c90.bin",
-                  "title": "App update – keeps bootloader, partition table & config"
-                }
-              ],
-              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
-            },
-            "v1.18.0.1-dev – Full flash": {
-              "files": [
-                {
-                  "type": "flash-wipe",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.18.0.1-pre8/heltec_v4_r8_tft_companion_radio_usb_tcp-v1.18.0.1-pre8-a509c90-merged.bin",
+                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre11/heltec_v4_r8_tft_companion_radio_usb_tcp-v1.19.0.1-pre11-9890897-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -35082,7 +34848,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre10/heltec_v4_tft_companion_radio_usb_tcp-v1.19.0.1-pre10-ef99568.bin",
+                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre11/heltec_v4_tft_companion_radio_usb_tcp-v1.19.0.1-pre11-9890897.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -35092,27 +34858,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre10/heltec_v4_tft_companion_radio_usb_tcp-v1.19.0.1-pre10-ef99568-merged.bin",
-                  "title": "Full flash – merged binary (bootloader + partition + app)"
-                }
-              ],
-              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
-            },
-            "v1.18.0.1-dev – App update": {
-              "files": [
-                {
-                  "type": "flash-update",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.18.0.1-pre8/heltec_v4_tft_companion_radio_usb_tcp-v1.18.0.1-pre8-a509c90.bin",
-                  "title": "App update – keeps bootloader, partition table & config"
-                }
-              ],
-              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
-            },
-            "v1.18.0.1-dev – Full flash": {
-              "files": [
-                {
-                  "type": "flash-wipe",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.18.0.1-pre8/heltec_v4_tft_companion_radio_usb_tcp-v1.18.0.1-pre8-a509c90-merged.bin",
+                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre11/heltec_v4_tft_companion_radio_usb_tcp-v1.19.0.1-pre11-9890897-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -35139,7 +34885,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre10/Heltec_Wireless_Paper_companion_radio_usb_tcp-v1.19.0.1-pre10-ef99568.bin",
+                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre11/Heltec_Wireless_Paper_companion_radio_usb_tcp-v1.19.0.1-pre11-9890897.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -35149,27 +34895,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre10/Heltec_Wireless_Paper_companion_radio_usb_tcp-v1.19.0.1-pre10-ef99568-merged.bin",
-                  "title": "Full flash – merged binary (bootloader + partition + app)"
-                }
-              ],
-              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
-            },
-            "v1.18.0.1-dev – App update": {
-              "files": [
-                {
-                  "type": "flash-update",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.18.0.1-pre8/Heltec_Wireless_Paper_companion_radio_usb_tcp-v1.18.0.1-pre8-a509c90.bin",
-                  "title": "App update – keeps bootloader, partition table & config"
-                }
-              ],
-              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
-            },
-            "v1.18.0.1-dev – Full flash": {
-              "files": [
-                {
-                  "type": "flash-wipe",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.18.0.1-pre8/Heltec_Wireless_Paper_companion_radio_usb_tcp-v1.18.0.1-pre8-a509c90-merged.bin",
+                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre11/Heltec_Wireless_Paper_companion_radio_usb_tcp-v1.19.0.1-pre11-9890897-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -35196,7 +34922,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre10/Heltec_Wireless_Tracker_companion_radio_usb_tcp-v1.19.0.1-pre10-ef99568.bin",
+                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre11/Heltec_Wireless_Tracker_companion_radio_usb_tcp-v1.19.0.1-pre11-9890897.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -35206,27 +34932,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre10/Heltec_Wireless_Tracker_companion_radio_usb_tcp-v1.19.0.1-pre10-ef99568-merged.bin",
-                  "title": "Full flash – merged binary (bootloader + partition + app)"
-                }
-              ],
-              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
-            },
-            "v1.18.0.1-dev – App update": {
-              "files": [
-                {
-                  "type": "flash-update",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.18.0.1-pre8/Heltec_Wireless_Tracker_companion_radio_usb_tcp-v1.18.0.1-pre8-a509c90.bin",
-                  "title": "App update – keeps bootloader, partition table & config"
-                }
-              ],
-              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
-            },
-            "v1.18.0.1-dev – Full flash": {
-              "files": [
-                {
-                  "type": "flash-wipe",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.18.0.1-pre8/Heltec_Wireless_Tracker_companion_radio_usb_tcp-v1.18.0.1-pre8-a509c90-merged.bin",
+                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre11/Heltec_Wireless_Tracker_companion_radio_usb_tcp-v1.19.0.1-pre11-9890897-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -35253,7 +34959,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre10/Heltec_WSL3_companion_radio_usb_tcp-v1.19.0.1-pre10-ef99568.bin",
+                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre11/Heltec_WSL3_companion_radio_usb_tcp-v1.19.0.1-pre11-9890897.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -35263,27 +34969,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre10/Heltec_WSL3_companion_radio_usb_tcp-v1.19.0.1-pre10-ef99568-merged.bin",
-                  "title": "Full flash – merged binary (bootloader + partition + app)"
-                }
-              ],
-              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
-            },
-            "v1.18.0.1-dev – App update": {
-              "files": [
-                {
-                  "type": "flash-update",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.18.0.1-pre8/Heltec_WSL3_companion_radio_usb_tcp-v1.18.0.1-pre8-a509c90.bin",
-                  "title": "App update – keeps bootloader, partition table & config"
-                }
-              ],
-              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
-            },
-            "v1.18.0.1-dev – Full flash": {
-              "files": [
-                {
-                  "type": "flash-wipe",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.18.0.1-pre8/Heltec_WSL3_companion_radio_usb_tcp-v1.18.0.1-pre8-a509c90-merged.bin",
+                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre11/Heltec_WSL3_companion_radio_usb_tcp-v1.19.0.1-pre11-9890897-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -35309,16 +34995,7 @@
               "files": [
                 {
                   "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre10/KeepteenLT1_companion_radio_ble-v1.19.0.1-pre10-ef99568.zip",
-                  "title": "Firmware update"
-                }
-              ]
-            },
-            "v1.18.0.1-dev": {
-              "files": [
-                {
-                  "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.18.0.1-pre8/KeepteenLT1_companion_radio_ble-v1.18.0.1-pre8-a509c90.zip",
+                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre11/KeepteenLT1_companion_radio_ble-v1.19.0.1-pre11-9890897.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -35335,16 +35012,7 @@
               "files": [
                 {
                   "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre10/KeepteenLT1_companion_radio_usb-v1.19.0.1-pre10-ef99568.zip",
-                  "title": "Firmware update"
-                }
-              ]
-            },
-            "v1.18.0.1-dev": {
-              "files": [
-                {
-                  "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.18.0.1-pre8/KeepteenLT1_companion_radio_usb-v1.18.0.1-pre8-a509c90.zip",
+                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre11/KeepteenLT1_companion_radio_usb-v1.19.0.1-pre11-9890897.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -35370,7 +35038,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre10/LilyGo_TBeam_1W_companion_radio_usb_tcp-v1.19.0.1-pre10-ef99568.bin",
+                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre11/LilyGo_TBeam_1W_companion_radio_usb_tcp-v1.19.0.1-pre11-9890897.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -35380,27 +35048,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre10/LilyGo_TBeam_1W_companion_radio_usb_tcp-v1.19.0.1-pre10-ef99568-merged.bin",
-                  "title": "Full flash – merged binary (bootloader + partition + app)"
-                }
-              ],
-              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
-            },
-            "v1.18.0.1-dev – App update": {
-              "files": [
-                {
-                  "type": "flash-update",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.18.0.1-pre8/LilyGo_TBeam_1W_companion_radio_usb_tcp-v1.18.0.1-pre8-a509c90.bin",
-                  "title": "App update – keeps bootloader, partition table & config"
-                }
-              ],
-              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
-            },
-            "v1.18.0.1-dev – Full flash": {
-              "files": [
-                {
-                  "type": "flash-wipe",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.18.0.1-pre8/LilyGo_TBeam_1W_companion_radio_usb_tcp-v1.18.0.1-pre8-a509c90-merged.bin",
+                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre11/LilyGo_TBeam_1W_companion_radio_usb_tcp-v1.19.0.1-pre11-9890897-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -35426,16 +35074,7 @@
               "files": [
                 {
                   "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre10/LilyGo_T-Echo_companion_radio_ble-v1.19.0.1-pre10-ef99568.zip",
-                  "title": "Firmware update"
-                }
-              ]
-            },
-            "v1.18.0.1-dev": {
-              "files": [
-                {
-                  "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.18.0.1-pre8/LilyGo_T-Echo_companion_radio_ble-v1.18.0.1-pre8-a509c90.zip",
+                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre11/LilyGo_T-Echo_companion_radio_ble-v1.19.0.1-pre11-9890897.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -35452,16 +35091,7 @@
               "files": [
                 {
                   "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre10/LilyGo_T-Echo_companion_radio_usb-v1.19.0.1-pre10-ef99568.zip",
-                  "title": "Firmware update"
-                }
-              ]
-            },
-            "v1.18.0.1-dev": {
-              "files": [
-                {
-                  "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.18.0.1-pre8/LilyGo_T-Echo_companion_radio_usb-v1.18.0.1-pre8-a509c90.zip",
+                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre11/LilyGo_T-Echo_companion_radio_usb-v1.19.0.1-pre11-9890897.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -35486,16 +35116,7 @@
               "files": [
                 {
                   "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre10/LilyGo_T-Echo_Card_companion_radio_ble-v1.19.0.1-pre10-ef99568.zip",
-                  "title": "Firmware update"
-                }
-              ]
-            },
-            "v1.18.0.1-dev": {
-              "files": [
-                {
-                  "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.18.0.1-pre8/LilyGo_T-Echo_Card_companion_radio_ble-v1.18.0.1-pre8-a509c90.zip",
+                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre11/LilyGo_T-Echo_Card_companion_radio_ble-v1.19.0.1-pre11-9890897.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -35512,16 +35133,7 @@
               "files": [
                 {
                   "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre10/LilyGo_T-Echo_Card_companion_radio_usb-v1.19.0.1-pre10-ef99568.zip",
-                  "title": "Firmware update"
-                }
-              ]
-            },
-            "v1.18.0.1-dev": {
-              "files": [
-                {
-                  "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.18.0.1-pre8/LilyGo_T-Echo_Card_companion_radio_usb-v1.18.0.1-pre8-a509c90.zip",
+                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre11/LilyGo_T-Echo_Card_companion_radio_usb-v1.19.0.1-pre11-9890897.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -35546,16 +35158,7 @@
               "files": [
                 {
                   "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre10/LilyGo_T-Echo-Lite_companion_radio_ble-v1.19.0.1-pre10-ef99568.zip",
-                  "title": "Firmware update"
-                }
-              ]
-            },
-            "v1.18.0.1-dev": {
-              "files": [
-                {
-                  "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.18.0.1-pre8/LilyGo_T-Echo-Lite_companion_radio_ble-v1.18.0.1-pre8-a509c90.zip",
+                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre11/LilyGo_T-Echo-Lite_companion_radio_ble-v1.19.0.1-pre11-9890897.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -35572,16 +35175,7 @@
               "files": [
                 {
                   "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre10/LilyGo_T-Echo-Lite_companion_radio_usb-v1.19.0.1-pre10-ef99568.zip",
-                  "title": "Firmware update"
-                }
-              ]
-            },
-            "v1.18.0.1-dev": {
-              "files": [
-                {
-                  "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.18.0.1-pre8/LilyGo_T-Echo-Lite_companion_radio_usb-v1.18.0.1-pre8-a509c90.zip",
+                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre11/LilyGo_T-Echo-Lite_companion_radio_usb-v1.19.0.1-pre11-9890897.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -35606,16 +35200,7 @@
               "files": [
                 {
                   "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre10/LilyGo_T-Echo-Lite_non_shell_companion_radio_ble-v1.19.0.1-pre10-ef99568.zip",
-                  "title": "Firmware update"
-                }
-              ]
-            },
-            "v1.18.0.1-dev": {
-              "files": [
-                {
-                  "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.18.0.1-pre8/LilyGo_T-Echo-Lite_non_shell_companion_radio_ble-v1.18.0.1-pre8-a509c90.zip",
+                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre11/LilyGo_T-Echo-Lite_non_shell_companion_radio_ble-v1.19.0.1-pre11-9890897.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -35632,16 +35217,7 @@
               "files": [
                 {
                   "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre10/LilyGo_T-Echo-Lite_non_shell_companion_radio_usb-v1.19.0.1-pre10-ef99568.zip",
-                  "title": "Firmware update"
-                }
-              ]
-            },
-            "v1.18.0.1-dev": {
-              "files": [
-                {
-                  "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.18.0.1-pre8/LilyGo_T-Echo-Lite_non_shell_companion_radio_usb-v1.18.0.1-pre8-a509c90.zip",
+                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre11/LilyGo_T-Echo-Lite_non_shell_companion_radio_usb-v1.19.0.1-pre11-9890897.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -35667,7 +35243,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre10/LilyGo_TETH_Elite_sx1262_companion_radio_usb_tcp-v1.19.0.1-pre10-ef99568.bin",
+                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre11/LilyGo_TETH_Elite_sx1262_companion_radio_usb_tcp-v1.19.0.1-pre11-9890897.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -35677,27 +35253,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre10/LilyGo_TETH_Elite_sx1262_companion_radio_usb_tcp-v1.19.0.1-pre10-ef99568-merged.bin",
-                  "title": "Full flash – merged binary (bootloader + partition + app)"
-                }
-              ],
-              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
-            },
-            "v1.18.0.1-dev – App update": {
-              "files": [
-                {
-                  "type": "flash-update",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.18.0.1-pre8/LilyGo_TETH_Elite_sx1262_companion_radio_usb_tcp-v1.18.0.1-pre8-a509c90.bin",
-                  "title": "App update – keeps bootloader, partition table & config"
-                }
-              ],
-              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
-            },
-            "v1.18.0.1-dev – Full flash": {
-              "files": [
-                {
-                  "type": "flash-wipe",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.18.0.1-pre8/LilyGo_TETH_Elite_sx1262_companion_radio_usb_tcp-v1.18.0.1-pre8-a509c90-merged.bin",
+                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre11/LilyGo_TETH_Elite_sx1262_companion_radio_usb_tcp-v1.19.0.1-pre11-9890897-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -35723,16 +35279,7 @@
               "files": [
                 {
                   "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre10/Mesh_pocket_companion_radio_ble-v1.19.0.1-pre10-ef99568.zip",
-                  "title": "Firmware update"
-                }
-              ]
-            },
-            "v1.18.0.1-dev": {
-              "files": [
-                {
-                  "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.18.0.1-pre8/Mesh_pocket_companion_radio_ble-v1.18.0.1-pre8-a509c90.zip",
+                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre11/Mesh_pocket_companion_radio_ble-v1.19.0.1-pre11-9890897.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -35749,16 +35296,7 @@
               "files": [
                 {
                   "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre10/Mesh_pocket_companion_radio_usb-v1.19.0.1-pre10-ef99568.zip",
-                  "title": "Firmware update"
-                }
-              ]
-            },
-            "v1.18.0.1-dev": {
-              "files": [
-                {
-                  "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.18.0.1-pre8/Mesh_pocket_companion_radio_usb-v1.18.0.1-pre8-a509c90.zip",
+                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre11/Mesh_pocket_companion_radio_usb-v1.19.0.1-pre11-9890897.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -35784,7 +35322,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre10/meshnology_w12_companion_radio_usb_tcp-v1.19.0.1-pre10-ef99568.bin",
+                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre11/meshnology_w12_companion_radio_usb_tcp-v1.19.0.1-pre11-9890897.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -35794,27 +35332,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre10/meshnology_w12_companion_radio_usb_tcp-v1.19.0.1-pre10-ef99568-merged.bin",
-                  "title": "Full flash – merged binary (bootloader + partition + app)"
-                }
-              ],
-              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
-            },
-            "v1.18.0.1-dev – App update": {
-              "files": [
-                {
-                  "type": "flash-update",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.18.0.1-pre8/meshnology_w12_companion_radio_usb_tcp-v1.18.0.1-pre8-a509c90.bin",
-                  "title": "App update – keeps bootloader, partition table & config"
-                }
-              ],
-              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
-            },
-            "v1.18.0.1-dev – Full flash": {
-              "files": [
-                {
-                  "type": "flash-wipe",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.18.0.1-pre8/meshnology_w12_companion_radio_usb_tcp-v1.18.0.1-pre8-a509c90-merged.bin",
+                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre11/meshnology_w12_companion_radio_usb_tcp-v1.19.0.1-pre11-9890897-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -35840,16 +35358,7 @@
               "files": [
                 {
                   "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre10/Nano_G2_Ultra_companion_radio_ble-v1.19.0.1-pre10-ef99568.zip",
-                  "title": "Firmware update"
-                }
-              ]
-            },
-            "v1.18.0.1-dev": {
-              "files": [
-                {
-                  "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.18.0.1-pre8/Nano_G2_Ultra_companion_radio_ble-v1.18.0.1-pre8-a509c90.zip",
+                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre11/Nano_G2_Ultra_companion_radio_ble-v1.19.0.1-pre11-9890897.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -35866,16 +35375,7 @@
               "files": [
                 {
                   "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre10/Nano_G2_Ultra_companion_radio_usb-v1.19.0.1-pre10-ef99568.zip",
-                  "title": "Firmware update"
-                }
-              ]
-            },
-            "v1.18.0.1-dev": {
-              "files": [
-                {
-                  "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.18.0.1-pre8/Nano_G2_Ultra_companion_radio_usb-v1.18.0.1-pre8-a509c90.zip",
+                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre11/Nano_G2_Ultra_companion_radio_usb-v1.19.0.1-pre11-9890897.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -35900,16 +35400,7 @@
               "files": [
                 {
                   "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre10/ProMicro_companion_radio_ble-v1.19.0.1-pre10-ef99568.zip",
-                  "title": "Firmware update"
-                }
-              ]
-            },
-            "v1.18.0.1-dev": {
-              "files": [
-                {
-                  "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.18.0.1-pre8/ProMicro_companion_radio_ble-v1.18.0.1-pre8-a509c90.zip",
+                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre11/ProMicro_companion_radio_ble-v1.19.0.1-pre11-9890897.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -35926,16 +35417,7 @@
               "files": [
                 {
                   "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre10/ProMicro_companion_radio_usb-v1.19.0.1-pre10-ef99568.zip",
-                  "title": "Firmware update"
-                }
-              ]
-            },
-            "v1.18.0.1-dev": {
-              "files": [
-                {
-                  "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.18.0.1-pre8/ProMicro_companion_radio_usb-v1.18.0.1-pre8-a509c90.zip",
+                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre11/ProMicro_companion_radio_usb-v1.19.0.1-pre11-9890897.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -35960,16 +35442,7 @@
               "files": [
                 {
                   "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre10/RAK_3401_companion_radio_ble-v1.19.0.1-pre10-ef99568.zip",
-                  "title": "Firmware update"
-                }
-              ]
-            },
-            "v1.18.0.1-dev": {
-              "files": [
-                {
-                  "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.18.0.1-pre8/RAK_3401_companion_radio_ble-v1.18.0.1-pre8-a509c90.zip",
+                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre11/RAK_3401_companion_radio_ble-v1.19.0.1-pre11-9890897.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -35986,16 +35459,7 @@
               "files": [
                 {
                   "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre10/RAK_3401_companion_radio_usb-v1.19.0.1-pre10-ef99568.zip",
-                  "title": "Firmware update"
-                }
-              ]
-            },
-            "v1.18.0.1-dev": {
-              "files": [
-                {
-                  "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.18.0.1-pre8/RAK_3401_companion_radio_usb-v1.18.0.1-pre8-a509c90.zip",
+                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre11/RAK_3401_companion_radio_usb-v1.19.0.1-pre11-9890897.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -36021,7 +35485,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre10/RAK_3112_companion_radio_usb_tcp-v1.19.0.1-pre10-ef99568.bin",
+                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre11/RAK_3112_companion_radio_usb_tcp-v1.19.0.1-pre11-9890897.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -36031,27 +35495,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre10/RAK_3112_companion_radio_usb_tcp-v1.19.0.1-pre10-ef99568-merged.bin",
-                  "title": "Full flash – merged binary (bootloader + partition + app)"
-                }
-              ],
-              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
-            },
-            "v1.18.0.1-dev – App update": {
-              "files": [
-                {
-                  "type": "flash-update",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.18.0.1-pre8/RAK_3112_companion_radio_usb_tcp-v1.18.0.1-pre8-a509c90.bin",
-                  "title": "App update – keeps bootloader, partition table & config"
-                }
-              ],
-              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
-            },
-            "v1.18.0.1-dev – Full flash": {
-              "files": [
-                {
-                  "type": "flash-wipe",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.18.0.1-pre8/RAK_3112_companion_radio_usb_tcp-v1.18.0.1-pre8-a509c90-merged.bin",
+                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre11/RAK_3112_companion_radio_usb_tcp-v1.19.0.1-pre11-9890897-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -36077,16 +35521,7 @@
               "files": [
                 {
                   "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre10/RAK_4631_companion_radio_ble-v1.19.0.1-pre10-ef99568.zip",
-                  "title": "Firmware update"
-                }
-              ]
-            },
-            "v1.18.0.1-dev": {
-              "files": [
-                {
-                  "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.18.0.1-pre8/RAK_4631_companion_radio_ble-v1.18.0.1-pre8-a509c90.zip",
+                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre11/RAK_4631_companion_radio_ble-v1.19.0.1-pre11-9890897.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -36103,16 +35538,7 @@
               "files": [
                 {
                   "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre10/RAK_4631_companion_radio_usb-v1.19.0.1-pre10-ef99568.zip",
-                  "title": "Firmware update"
-                }
-              ]
-            },
-            "v1.18.0.1-dev": {
-              "files": [
-                {
-                  "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.18.0.1-pre8/RAK_4631_companion_radio_usb-v1.18.0.1-pre8-a509c90.zip",
+                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre11/RAK_4631_companion_radio_usb-v1.19.0.1-pre11-9890897.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -36138,7 +35564,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre10/Station_G2_companion_radio_usb_tcp-v1.19.0.1-pre10-ef99568.bin",
+                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre11/Station_G2_companion_radio_usb_tcp-v1.19.0.1-pre11-9890897.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -36148,27 +35574,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre10/Station_G2_companion_radio_usb_tcp-v1.19.0.1-pre10-ef99568-merged.bin",
-                  "title": "Full flash – merged binary (bootloader + partition + app)"
-                }
-              ],
-              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
-            },
-            "v1.18.0.1-dev – App update": {
-              "files": [
-                {
-                  "type": "flash-update",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.18.0.1-pre8/Station_G2_companion_radio_usb_tcp-v1.18.0.1-pre8-a509c90.bin",
-                  "title": "App update – keeps bootloader, partition table & config"
-                }
-              ],
-              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
-            },
-            "v1.18.0.1-dev – Full flash": {
-              "files": [
-                {
-                  "type": "flash-wipe",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.18.0.1-pre8/Station_G2_companion_radio_usb_tcp-v1.18.0.1-pre8-a509c90-merged.bin",
+                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre11/Station_G2_companion_radio_usb_tcp-v1.19.0.1-pre11-9890897-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -36195,7 +35601,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre10/Station_G3_ESP32_companion_radio_usb_tcp-v1.19.0.1-pre10-ef99568.bin",
+                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre11/Station_G3_ESP32_companion_radio_usb_tcp-v1.19.0.1-pre11-9890897.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -36205,27 +35611,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre10/Station_G3_ESP32_companion_radio_usb_tcp-v1.19.0.1-pre10-ef99568-merged.bin",
-                  "title": "Full flash – merged binary (bootloader + partition + app)"
-                }
-              ],
-              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
-            },
-            "v1.18.0.1-dev – App update": {
-              "files": [
-                {
-                  "type": "flash-update",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.18.0.1-pre8/Station_G3_ESP32_companion_radio_usb_tcp-v1.18.0.1-pre8-a509c90.bin",
-                  "title": "App update – keeps bootloader, partition table & config"
-                }
-              ],
-              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
-            },
-            "v1.18.0.1-dev – Full flash": {
-              "files": [
-                {
-                  "type": "flash-wipe",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.18.0.1-pre8/Station_G3_ESP32_companion_radio_usb_tcp-v1.18.0.1-pre8-a509c90-merged.bin",
+                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre11/Station_G3_ESP32_companion_radio_usb_tcp-v1.19.0.1-pre11-9890897-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -36252,7 +35638,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre10/T_Beam_S3_Supreme_SX1262_companion_radio_usb_tcp-v1.19.0.1-pre10-ef99568.bin",
+                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre11/T_Beam_S3_Supreme_SX1262_companion_radio_usb_tcp-v1.19.0.1-pre11-9890897.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -36262,27 +35648,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre10/T_Beam_S3_Supreme_SX1262_companion_radio_usb_tcp-v1.19.0.1-pre10-ef99568-merged.bin",
-                  "title": "Full flash – merged binary (bootloader + partition + app)"
-                }
-              ],
-              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
-            },
-            "v1.18.0.1-dev – App update": {
-              "files": [
-                {
-                  "type": "flash-update",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.18.0.1-pre8/T_Beam_S3_Supreme_SX1262_companion_radio_usb_tcp-v1.18.0.1-pre8-a509c90.bin",
-                  "title": "App update – keeps bootloader, partition table & config"
-                }
-              ],
-              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
-            },
-            "v1.18.0.1-dev – Full flash": {
-              "files": [
-                {
-                  "type": "flash-wipe",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.18.0.1-pre8/T_Beam_S3_Supreme_SX1262_companion_radio_usb_tcp-v1.18.0.1-pre8-a509c90-merged.bin",
+                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre11/T_Beam_S3_Supreme_SX1262_companion_radio_usb_tcp-v1.19.0.1-pre11-9890897-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -36308,16 +35674,7 @@
               "files": [
                 {
                   "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre10/t1000e_companion_radio_ble-v1.19.0.1-pre10-ef99568.zip",
-                  "title": "Firmware update"
-                }
-              ]
-            },
-            "v1.18.0.1-dev": {
-              "files": [
-                {
-                  "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.18.0.1-pre8/t1000e_companion_radio_ble-v1.18.0.1-pre8-a509c90.zip",
+                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre11/t1000e_companion_radio_ble-v1.19.0.1-pre11-9890897.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -36334,16 +35691,7 @@
               "files": [
                 {
                   "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre10/t1000e_companion_radio_usb-v1.19.0.1-pre10-ef99568.zip",
-                  "title": "Firmware update"
-                }
-              ]
-            },
-            "v1.18.0.1-dev": {
-              "files": [
-                {
-                  "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.18.0.1-pre8/t1000e_companion_radio_usb-v1.18.0.1-pre8-a509c90.zip",
+                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre11/t1000e_companion_radio_usb-v1.19.0.1-pre11-9890897.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -36368,16 +35716,7 @@
               "files": [
                 {
                   "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre10/ThinkNode_M1_companion_radio_ble-v1.19.0.1-pre10-ef99568.zip",
-                  "title": "Firmware update"
-                }
-              ]
-            },
-            "v1.18.0.1-dev": {
-              "files": [
-                {
-                  "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.18.0.1-pre8/ThinkNode_M1_companion_radio_ble-v1.18.0.1-pre8-a509c90.zip",
+                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre11/ThinkNode_M1_companion_radio_ble-v1.19.0.1-pre11-9890897.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -36394,16 +35733,7 @@
               "files": [
                 {
                   "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre10/ThinkNode_M1_companion_radio_usb-v1.19.0.1-pre10-ef99568.zip",
-                  "title": "Firmware update"
-                }
-              ]
-            },
-            "v1.18.0.1-dev": {
-              "files": [
-                {
-                  "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.18.0.1-pre8/ThinkNode_M1_companion_radio_usb-v1.18.0.1-pre8-a509c90.zip",
+                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre11/ThinkNode_M1_companion_radio_usb-v1.19.0.1-pre11-9890897.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -36429,7 +35759,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre10/ThinkNode_M7_companion_radio_ble-v1.19.0.1-pre10-ef99568.bin",
+                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre11/ThinkNode_M7_companion_radio_ble-v1.19.0.1-pre11-9890897.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -36439,27 +35769,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre10/ThinkNode_M7_companion_radio_ble-v1.19.0.1-pre10-ef99568-merged.bin",
-                  "title": "Full flash – merged binary (bootloader + partition + app)"
-                }
-              ],
-              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
-            },
-            "v1.18.0.1-dev – App update": {
-              "files": [
-                {
-                  "type": "flash-update",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.18.0.1-pre8/ThinkNode_M7_companion_radio_ble-v1.18.0.1-pre8-a509c90.bin",
-                  "title": "App update – keeps bootloader, partition table & config"
-                }
-              ],
-              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
-            },
-            "v1.18.0.1-dev – Full flash": {
-              "files": [
-                {
-                  "type": "flash-wipe",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.18.0.1-pre8/ThinkNode_M7_companion_radio_ble-v1.18.0.1-pre8-a509c90-merged.bin",
+                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre11/ThinkNode_M7_companion_radio_ble-v1.19.0.1-pre11-9890897-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -36478,7 +35788,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre10/ThinkNode_M7_companion_radio_ethernet-v1.19.0.1-pre10-ef99568.bin",
+                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre11/ThinkNode_M7_companion_radio_ethernet-v1.19.0.1-pre11-9890897.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -36488,27 +35798,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre10/ThinkNode_M7_companion_radio_ethernet-v1.19.0.1-pre10-ef99568-merged.bin",
-                  "title": "Full flash – merged binary (bootloader + partition + app)"
-                }
-              ],
-              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
-            },
-            "v1.18.0.1-dev – App update": {
-              "files": [
-                {
-                  "type": "flash-update",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.18.0.1-pre8/ThinkNode_M7_companion_radio_ethernet-v1.18.0.1-pre8-a509c90.bin",
-                  "title": "App update – keeps bootloader, partition table & config"
-                }
-              ],
-              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
-            },
-            "v1.18.0.1-dev – Full flash": {
-              "files": [
-                {
-                  "type": "flash-wipe",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.18.0.1-pre8/ThinkNode_M7_companion_radio_ethernet-v1.18.0.1-pre8-a509c90-merged.bin",
+                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre11/ThinkNode_M7_companion_radio_ethernet-v1.19.0.1-pre11-9890897-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -36534,16 +35824,7 @@
               "files": [
                 {
                   "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre10/ThinkNode_M8_companion_radio_ble-v1.19.0.1-pre10-ef99568.zip",
-                  "title": "Firmware update"
-                }
-              ]
-            },
-            "v1.18.0.1-dev": {
-              "files": [
-                {
-                  "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.18.0.1-pre8/ThinkNode_M8_companion_radio_ble-v1.18.0.1-pre8-a509c90.zip",
+                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre11/ThinkNode_M8_companion_radio_ble-v1.19.0.1-pre11-9890897.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -36560,16 +35841,7 @@
               "files": [
                 {
                   "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre10/ThinkNode_M8_companion_radio_usb-v1.19.0.1-pre10-ef99568.zip",
-                  "title": "Firmware update"
-                }
-              ]
-            },
-            "v1.18.0.1-dev": {
-              "files": [
-                {
-                  "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.18.0.1-pre8/ThinkNode_M8_companion_radio_usb-v1.18.0.1-pre8-a509c90.zip",
+                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre11/ThinkNode_M8_companion_radio_usb-v1.19.0.1-pre11-9890897.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -36595,7 +35867,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre10/ThinkNode_M9_companion_radio_usb_tcp-v1.19.0.1-pre10-ef99568.bin",
+                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre11/ThinkNode_M9_companion_radio_usb_tcp-v1.19.0.1-pre11-9890897.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -36605,27 +35877,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre10/ThinkNode_M9_companion_radio_usb_tcp-v1.19.0.1-pre10-ef99568-merged.bin",
-                  "title": "Full flash – merged binary (bootloader + partition + app)"
-                }
-              ],
-              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
-            },
-            "v1.18.0.1-dev – App update": {
-              "files": [
-                {
-                  "type": "flash-update",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.18.0.1-pre8/ThinkNode_M9_companion_radio_usb_tcp-v1.18.0.1-pre8-a509c90.bin",
-                  "title": "App update – keeps bootloader, partition table & config"
-                }
-              ],
-              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
-            },
-            "v1.18.0.1-dev – Full flash": {
-              "files": [
-                {
-                  "type": "flash-wipe",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.18.0.1-pre8/ThinkNode_M9_companion_radio_usb_tcp-v1.18.0.1-pre8-a509c90-merged.bin",
+                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre11/ThinkNode_M9_companion_radio_usb_tcp-v1.19.0.1-pre11-9890897-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -36651,16 +35903,7 @@
               "files": [
                 {
                   "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre10/WioTrackerL1_companion_radio_ble-v1.19.0.1-pre10-ef99568.zip",
-                  "title": "Firmware update"
-                }
-              ]
-            },
-            "v1.18.0.1-dev": {
-              "files": [
-                {
-                  "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.18.0.1-pre8/WioTrackerL1_companion_radio_ble-v1.18.0.1-pre8-a509c90.zip",
+                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre11/WioTrackerL1_companion_radio_ble-v1.19.0.1-pre11-9890897.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -36677,16 +35920,7 @@
               "files": [
                 {
                   "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre10/WioTrackerL1_companion_radio_usb-v1.19.0.1-pre10-ef99568.zip",
-                  "title": "Firmware update"
-                }
-              ]
-            },
-            "v1.18.0.1-dev": {
-              "files": [
-                {
-                  "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.18.0.1-pre8/WioTrackerL1_companion_radio_usb-v1.18.0.1-pre8-a509c90.zip",
+                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre11/WioTrackerL1_companion_radio_usb-v1.19.0.1-pre11-9890897.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -36712,7 +35946,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre10/Xiao_S3_companion_radio_usb_tcp-v1.19.0.1-pre10-ef99568.bin",
+                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre11/Xiao_S3_companion_radio_usb_tcp-v1.19.0.1-pre11-9890897.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -36722,27 +35956,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre10/Xiao_S3_companion_radio_usb_tcp-v1.19.0.1-pre10-ef99568-merged.bin",
-                  "title": "Full flash – merged binary (bootloader + partition + app)"
-                }
-              ],
-              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
-            },
-            "v1.18.0.1-dev – App update": {
-              "files": [
-                {
-                  "type": "flash-update",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.18.0.1-pre8/Xiao_S3_companion_radio_usb_tcp-v1.18.0.1-pre8-a509c90.bin",
-                  "title": "App update – keeps bootloader, partition table & config"
-                }
-              ],
-              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
-            },
-            "v1.18.0.1-dev – Full flash": {
-              "files": [
-                {
-                  "type": "flash-wipe",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.18.0.1-pre8/Xiao_S3_companion_radio_usb_tcp-v1.18.0.1-pre8-a509c90-merged.bin",
+                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre11/Xiao_S3_companion_radio_usb_tcp-v1.19.0.1-pre11-9890897-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -36769,7 +35983,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre10/Xiao_S3_WIO_companion_radio_usb_tcp-v1.19.0.1-pre10-ef99568.bin",
+                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre11/Xiao_S3_WIO_companion_radio_usb_tcp-v1.19.0.1-pre11-9890897.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -36779,27 +35993,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre10/Xiao_S3_WIO_companion_radio_usb_tcp-v1.19.0.1-pre10-ef99568-merged.bin",
-                  "title": "Full flash – merged binary (bootloader + partition + app)"
-                }
-              ],
-              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
-            },
-            "v1.18.0.1-dev – App update": {
-              "files": [
-                {
-                  "type": "flash-update",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.18.0.1-pre8/Xiao_S3_WIO_companion_radio_usb_tcp-v1.18.0.1-pre8-a509c90.bin",
-                  "title": "App update – keeps bootloader, partition table & config"
-                }
-              ],
-              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
-            },
-            "v1.18.0.1-dev – Full flash": {
-              "files": [
-                {
-                  "type": "flash-wipe",
-                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.18.0.1-pre8/Xiao_S3_WIO_companion_radio_usb_tcp-v1.18.0.1-pre8-a509c90-merged.bin",
+                  "name": "https://github.com/Elektr0Vodka/meshcomod/releases/download/companion-v1.19.0.1-pre11/Xiao_S3_WIO_companion_radio_usb_tcp-v1.19.0.1-pre11-9890897-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
