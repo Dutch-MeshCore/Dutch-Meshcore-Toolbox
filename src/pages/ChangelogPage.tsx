@@ -358,6 +358,13 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
     ],
     toolbox: [
       {
+        version: 'MQTT messages: made-up hops and airtime gate',
+        date: '2026-12-26',
+        items: [
+          <>The <code>filter</code> example on the MQTT page has the new <code>forged</code> and <code>air_gate</code> counters, with a note on how to read them and their SNMP numbers.</>,
+        ],
+      },
+      {
         version: 'Filter: made-up hops',
         date: '2026-12-26',
         items: [
@@ -963,6 +970,13 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
     ],
     toolbox: [
       {
+        version: 'MQTT-berichten: verzonnen hops en zendtijdlimiet',
+        date: '2026-12-26',
+        items: [
+          <>Het <code>filter</code>-voorbeeld op de MQTT-pagina bevat de nieuwe tellers <code>forged</code> en <code>air_gate</code>, met uitleg hoe je ze leest en hun SNMP-nummers.</>,
+        ],
+      },
+      {
         version: 'Filter: verzonnen hops',
         date: '2026-12-26',
         items: [
@@ -1567,6 +1581,13 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
       },
     ],
     toolbox: [
+      {
+        version: 'MQTT-Nachrichten: erfundene Hops und Sendezeit-Sperre',
+        date: '2026-12-26',
+        items: [
+          <>Das <code>filter</code>-Beispiel auf der MQTT-Seite enthält die neuen Zähler <code>forged</code> und <code>air_gate</code>, mit einer Erklärung und ihren SNMP-Nummern.</>,
+        ],
+      },
       {
         version: 'Filter: erfundene Hops',
         date: '2026-12-26',

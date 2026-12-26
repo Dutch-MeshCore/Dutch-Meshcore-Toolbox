@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest'
 import { render, screen, fireEvent } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import MqttMessageExamples from '../components/mqtt/MqttMessageExamples'
+import { copyBlocks } from '../locales'
 import { MQTT_EXAMPLES } from '../data/mqttMessages'
 
 const types = (fw: keyof typeof MQTT_EXAMPLES) => MQTT_EXAMPLES[fw].map(e => e.type)
@@ -45,6 +46,26 @@ describe('MQTT message examples', () => {
     expect(Object.keys(f.flow)).toEqual(['enabled', 'direct', 'acl_mult', 'classes', 'direct_drops', 'evicted', 'table', 'sweep', 'dead'])
     expect(Object.keys(f.flow.sweep)).toEqual(['targets', 'mins', 'drops', 'tracked'])
     expect(Object.keys(f.flow.dead)).toEqual(['requests', 'mins', 'drops', 'revived', 'tracked', 'held'])
+  })
+
+  it('carries the made-up hops and airtime gate counters', () => {
+    const f = MQTT_EXAMPLES.repeater.find(e => e.type === 'filter')!.payload as Record<string, any>
+    expect(Object.keys(f.totals).slice(-2)).toEqual(['forged', 'air_gate'])
+    expect(f.totals.forged).toBeTypeOf('number')
+    expect(f.totals.air_gate).toBeTypeOf('number')
+    expect(f.forged).toEqual({ listed: 52, run: 3 })
+    expect(f.air_gate).toEqual({ enabled: true, limit: 10, over: 1 })
+    const keys = Object.keys(f)
+    expect(keys.slice(keys.indexOf('path_first'), keys.indexOf('keys') + 1)).toEqual(['path_first', 'forged', 'air_gate', 'keys'])
+  })
+
+  it('explains the two counters in every written language', () => {
+    const copy = copyBlocks().get('mqttMessages') as Record<'en' | 'nl' | 'de', { notes: string[] }>
+    for (const lang of ['en', 'nl', 'de'] as const) {
+      const note = copy[lang].notes.find(n => n.includes('totals.forged'))
+      expect(note, lang).toContain('air_gate.limit')
+      expect(note, lang).toContain('null')
+    }
   })
 
   it('names the role in each status message', () => {
