@@ -45,6 +45,14 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
       {
         version: 'v1.19.0.1 · dev',
         date: '2026-12-26',
+        title: 'Made-up hops',
+        items: [
+          <><strong>Made-up hops</strong> (<code>filter forged add &lt;hash,hash,...&gt;</code>, <code>remove</code>, <code>list [from]</code>, <code>clear</code>, <code>run &lt;2-8&gt;</code>): a channel flood whose first 3 hops are all on your list is not relayed. Meant for the spam generator that puts hops it never took in front of its path. The list is empty until you fill it, and holds up to 128 hashes of 2 or 3 bytes. Drops in <code>filter stats forged</code>. Not on STM32 boards.</>,
+        ],
+      },
+      {
+        version: 'v1.19.0.1 · dev',
+        date: '2026-12-26',
         title: 'Airtime per neighbour',
         items: [
           <><strong>Airtime per neighbour</strong> (<code>filter air</code>, <code>filter air clear</code>): how much of the past hour each neighbour was transmitting, busiest first. It always runs. Told apart by the first 2 bytes of the hash, so floods with 1-byte hops are not counted.</>,
@@ -350,6 +358,20 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
     ],
     toolbox: [
       {
+        version: 'MQTT messages: made-up hops and airtime gate',
+        date: '2026-12-26',
+        items: [
+          <>The <code>filter</code> example on the MQTT page has the new <code>forged</code> and <code>air_gate</code> counters, with a note on how to read them and their SNMP numbers.</>,
+        ],
+      },
+      {
+        version: 'Filter: made-up hops',
+        date: '2026-12-26',
+        items: [
+          <>The filter panel, the CLI generator and filter templates can fill the made-up hops list: paste hashes, or add the list for the Dutch spam generator (52 hashes) with one button. The CLI reference and the filter guide explain it.</>,
+        ],
+      },
+      {
         version: 'Filter: airtime per neighbour',
         date: '2026-12-26',
         items: [
@@ -632,6 +654,14 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
   },
   nl: {
     firmware: [
+      {
+        version: 'v1.19.0.1 · dev',
+        date: '2026-12-26',
+        title: 'Verzonnen hops',
+        items: [
+          <><strong>Verzonnen hops</strong> (<code>filter forged add &lt;hash,hash,...&gt;</code>, <code>remove</code>, <code>list [from]</code>, <code>clear</code>, <code>run &lt;2-8&gt;</code>): een kanaalflood waarvan de eerste 3 hops allemaal op je lijst staan, wordt niet doorgestuurd. Bedoeld voor de spamgenerator die hops voor zijn pad zet die hij nooit heeft genomen. De lijst is leeg tot je hem vult en houdt maximaal 128 hashes van 2 of 3 bytes. Drops in <code>filter stats forged</code>. Niet op STM32-boards.</>,
+        ],
+      },
       {
         version: 'v1.19.0.1 · dev',
         date: '2026-12-26',
@@ -940,6 +970,20 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
     ],
     toolbox: [
       {
+        version: 'MQTT-berichten: verzonnen hops en zendtijdlimiet',
+        date: '2026-12-26',
+        items: [
+          <>Het <code>filter</code>-voorbeeld op de MQTT-pagina bevat de nieuwe tellers <code>forged</code> en <code>air_gate</code>, met uitleg hoe je ze leest en hun SNMP-nummers.</>,
+        ],
+      },
+      {
+        version: 'Filter: verzonnen hops',
+        date: '2026-12-26',
+        items: [
+          <>Het filterpaneel, de CLI-generator en filtersjablonen kunnen de lijst met verzonnen hops vullen: plak hashes, of voeg met één knop de lijst voor de Nederlandse spamgenerator toe (52 hashes). De CLI-referentie en de filtergids leggen het uit.</>,
+        ],
+      },
+      {
         version: 'Filter: zendtijd per buur',
         date: '2026-12-26',
         items: [
@@ -1222,6 +1266,14 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
   },
   de: {
     firmware: [
+      {
+        version: 'v1.19.0.1 · dev',
+        date: '2026-12-26',
+        title: 'Erfundene Hops',
+        items: [
+          <><strong>Erfundene Hops</strong> (<code>filter forged add &lt;hash,hash,...&gt;</code>, <code>remove</code>, <code>list [from]</code>, <code>clear</code>, <code>run &lt;2-8&gt;</code>): Ein Kanal-Flood, dessen erste 3 Hops alle auf deiner Liste stehen, wird nicht weitergeleitet. Gedacht für den Spam-Generator, der Hops vor seinen Pfad setzt, die er nie genommen hat. Die Liste ist leer, bis du sie füllst, und fasst bis zu 128 Hashes aus 2 oder 3 Bytes. Drops in <code>filter stats forged</code>. Nicht auf STM32-Boards.</>,
+        ],
+      },
       {
         version: 'v1.19.0.1 · dev',
         date: '2026-12-26',
@@ -1529,6 +1581,20 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
       },
     ],
     toolbox: [
+      {
+        version: 'MQTT-Nachrichten: erfundene Hops und Sendezeit-Sperre',
+        date: '2026-12-26',
+        items: [
+          <>Das <code>filter</code>-Beispiel auf der MQTT-Seite enthält die neuen Zähler <code>forged</code> und <code>air_gate</code>, mit einer Erklärung und ihren SNMP-Nummern.</>,
+        ],
+      },
+      {
+        version: 'Filter: erfundene Hops',
+        date: '2026-12-26',
+        items: [
+          <>Das Filter-Panel, der CLI-Generator und die Filter-Vorlagen können die Liste erfundener Hops füllen: Hashes einfügen oder mit einem Knopf die Liste für den niederländischen Spam-Generator (52 Hashes) hinzufügen. Die CLI-Referenz und die Filter-Anleitung erklären es.</>,
+        ],
+      },
       {
         version: 'Filter: Sendezeit pro Nachbar',
         date: '2026-12-26',
