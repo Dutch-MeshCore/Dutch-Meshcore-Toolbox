@@ -552,6 +552,13 @@ export const DMC_REPEATER_COMMANDS: CliCommand[] = [
   { cmd: 'filter key clear', category: 'filter', deviceTypes: ['repeater'], desc: 'Remove every full-key rule.', sinceVersion: 'v1.19.0.1-dev' },
   { cmd: 'filter flow sweep ', category: 'filter', deviceTypes: ['repeater'], placeholder: 'filter flow sweep ', desc: 'Login sweep budget: one key may log in to at most <targets 1-8> nodes per <minutes 1-1440>; off turns it off (the default). Nodes on the access list are exempt. Example: filter flow sweep 4 60', sinceVersion: 'v1.19.0.1-dev' },
   { cmd: 'filter flow dead ', category: 'filter', deviceTypes: ['repeater'], placeholder: 'filter flow dead ', desc: 'Dead-target hold: after <requests 1-50> flooded requests from A to B without a reply, let one through per <minutes 1-1440>; off turns it off (the default). Example: filter flow dead 5 10', sinceVersion: 'v1.19.0.1-dev' },
+  { cmd: 'filter air', category: 'filter', deviceTypes: ['repeater'], desc: 'Show how much of the past hour each neighbour was transmitting, busiest first, with the limit and the gate state. The meter always runs, also with the filter off.', sinceVersion: 'v1.19.0.1-dev' },
+  { cmd: 'filter air gate on', category: 'filter', deviceTypes: ['repeater'], desc: 'Stop relaying channel messages, channel data and adverts from a neighbour that reached the airtime limit, until enough of it is over an hour old. Direct messages, logins and channels on an active whitelist still pass. Off by default.', sinceVersion: 'v1.19.0.1-dev' },
+  { cmd: 'filter air gate off', category: 'filter', deviceTypes: ['repeater'], desc: 'Turn the airtime gate off (the default). The meter keeps running.', sinceVersion: 'v1.19.0.1-dev' },
+  { cmd: 'filter air limit', category: 'filter', deviceTypes: ['repeater'], desc: 'Show the airtime limit.', sinceVersion: 'v1.19.0.1-dev' },
+  { cmd: 'filter air limit ', category: 'filter', deviceTypes: ['repeater'], placeholder: 'filter air limit ', desc: 'The airtime limit in percent of an hour: 1-100, or auto (the default) for the legal limit of the tuned frequency, 10% on 869.4-869.65 MHz. Example: filter air limit 10', sinceVersion: 'v1.19.0.1-dev' },
+  { cmd: 'filter air clear', category: 'filter', deviceTypes: ['repeater'], desc: 'Forget the measured airtime of every neighbour.', sinceVersion: 'v1.19.0.1-dev' },
+  { cmd: 'filter stats air gate', category: 'filter', deviceTypes: ['repeater'], desc: 'Show the airtime gate\'s drops and the neighbours over the limit. filter stats air is something else: the airtime the whole filter saved.', sinceVersion: 'v1.19.0.1-dev' },
 ]
 
 // DutchMeshCore MQTT / observer build: additions ON TOP of the repeater build.

@@ -44,6 +44,15 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
     firmware: [
       {
         version: 'v1.19.0.1 · dev',
+        date: '2026-12-26',
+        title: 'Airtime per neighbour',
+        items: [
+          <><strong>Airtime per neighbour</strong> (<code>filter air</code>, <code>filter air clear</code>): how much of the past hour each neighbour was transmitting, busiest first. It always runs. Told apart by the first 2 bytes of the hash, so floods with 1-byte hops are not counted.</>,
+          <><strong>Optional airtime gate</strong> (<code>filter air gate on|off</code>, <code>filter air limit &lt;1-100|auto&gt;</code>), off by default: a neighbour that reaches the limit gets its channel messages, channel data and adverts no longer relayed until it drops below it again. <code>auto</code> is the legal limit, 10% on 869.4-869.65 MHz. Direct messages, logins and channels on an active whitelist still pass. Drops in <code>filter stats air gate</code>. Not on STM32 boards.</>,
+        ],
+      },
+      {
+        version: 'v1.19.0.1 · dev',
         date: '2026-12-18',
         title: 'Repeater packet filter',
         items: [
@@ -341,6 +350,13 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
     ],
     toolbox: [
       {
+        version: 'Filter: airtime per neighbour',
+        date: '2026-12-26',
+        items: [
+          <>The filter panel shows the measured airtime per neighbour and sets the airtime gate and its limit; the CLI generator, the CLI reference, the filter guide and filter templates know them too. They are only read from and sent to firmware that has them.</>,
+        ],
+      },
+      {
         version: 'Third-party firmware: MeshCore FUOTA',
         date: '2026-12-19',
         items: [
@@ -616,6 +632,15 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
   },
   nl: {
     firmware: [
+      {
+        version: 'v1.19.0.1 · dev',
+        date: '2026-12-26',
+        title: 'Zendtijd per buur',
+        items: [
+          <><strong>Zendtijd per buur</strong> (<code>filter air</code>, <code>filter air clear</code>): hoeveel van het afgelopen uur elke buur aan het zenden was, drukste eerst. Dit loopt altijd. Buren worden herkend aan de eerste 2 bytes van de hash, dus floods met 1-byte hops tellen niet mee.</>,
+          <><strong>Optionele zendtijdlimiet</strong> (<code>filter air gate on|off</code>, <code>filter air limit &lt;1-100|auto&gt;</code>), standaard uit: van een buur die de limiet bereikt, worden kanaalberichten, kanaaldata en advertenties niet meer doorgestuurd tot hij er weer onder zit. <code>auto</code> is de wettelijke limiet, 10% op 869,4-869,65 MHz. Directe berichten, logins en kanalen op een actieve whitelist gaan er nog door. Drops in <code>filter stats air gate</code>. Niet op STM32-boards.</>,
+        ],
+      },
       {
         version: 'v1.19.0.1 · dev',
         date: '2026-12-18',
@@ -915,6 +940,13 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
     ],
     toolbox: [
       {
+        version: 'Filter: zendtijd per buur',
+        date: '2026-12-26',
+        items: [
+          <>Het filterpaneel toont de gemeten zendtijd per buur en stelt de zendtijdlimiet in; ook de CLI-generator, de CLI-referentie, de filtergids en filtersjablonen kennen ze. Ze worden alleen gelezen van en gestuurd naar firmware die ze heeft.</>,
+        ],
+      },
+      {
         version: 'Firmware van derden: MeshCore FUOTA',
         date: '2026-12-19',
         items: [
@@ -1190,6 +1222,15 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
   },
   de: {
     firmware: [
+      {
+        version: 'v1.19.0.1 · dev',
+        date: '2026-12-26',
+        title: 'Sendezeit pro Nachbar',
+        items: [
+          <><strong>Sendezeit pro Nachbar</strong> (<code>filter air</code>, <code>filter air clear</code>): wie viel der letzten Stunde jeder Nachbar gesendet hat, der aktivste zuerst. Das läuft immer. Nachbarn werden an den ersten 2 Bytes des Hashes unterschieden, Floods mit 1-Byte-Hops zählen daher nicht mit.</>,
+          <><strong>Optionale Sendezeit-Sperre</strong> (<code>filter air gate on|off</code>, <code>filter air limit &lt;1-100|auto&gt;</code>), standardmäßig aus: Von einem Nachbarn, der das Limit erreicht, werden Kanalnachrichten, Kanaldaten und Adverts nicht mehr weitergeleitet, bis er wieder darunter liegt. <code>auto</code> ist das gesetzliche Limit, 10 % auf 869,4-869,65 MHz. Direktnachrichten, Logins und Kanäle auf einer aktiven Whitelist kommen weiter durch. Drops in <code>filter stats air gate</code>. Nicht auf STM32-Boards.</>,
+        ],
+      },
       {
         version: 'v1.19.0.1 · dev',
         date: '2026-12-18',
@@ -1488,6 +1529,13 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
       },
     ],
     toolbox: [
+      {
+        version: 'Filter: Sendezeit pro Nachbar',
+        date: '2026-12-26',
+        items: [
+          <>Das Filter-Panel zeigt die gemessene Sendezeit pro Nachbar und stellt die Sendezeit-Sperre und ihr Limit ein; auch der CLI-Generator, die CLI-Referenz, die Filter-Anleitung und die Filter-Vorlagen kennen sie. Sie werden nur von Firmware gelesen und an Firmware gesendet, die sie hat.</>,
+        ],
+      },
       {
         version: 'Firmware von Dritten: MeshCore FUOTA',
         date: '2026-12-19',

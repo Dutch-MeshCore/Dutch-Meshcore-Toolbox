@@ -182,6 +182,7 @@ export function useSerialDevice() {
     let filterDevice: FilterSettings | undefined
     let filterFeatures: FilterFeatures | undefined
     let filterAdvertCache: SerialDeviceInfo['filterAdvertCache']
+    let filterAirMeter: SerialDeviceInfo['filterAirMeter']
     try {
       const read = await readFilterFromDevice(async cmd => {
         if (cmd !== 'filter') setBusy(tr('busy_reading_filter'))
@@ -192,6 +193,7 @@ export function useSerialDevice() {
         filterDevice = cloneFilterSettings(read.settings)
         filterFeatures = read.features
         filterAdvertCache = read.advertCache
+        filterAirMeter = read.airMeter
       }
     } catch { /* filter is optional; ignore if unsupported or unresponsive */ }
 
@@ -297,7 +299,7 @@ export function useSerialDevice() {
 
     setDevice(prev => ({
       version: vers, clock, role, pubKey, prvKey, password: '', vars, varsDevice, companion,
-      filter, filterDevice, filterFeatures, filterAdvertCache, mqttCapable,
+      filter, filterDevice, filterFeatures, filterAdvertCache, filterAirMeter, mqttCapable,
       region, regionDevice, dcGateSupported,
       // Preserve already-loaded MQTT settings across re-reads (e.g. after save) and
       // resync the base snapshot to the current values so the diff stays clean.
@@ -339,7 +341,7 @@ export function useSerialDevice() {
       const filter = read.settings
       setDevice(d => (d ? {
         ...d, filter, filterDevice: cloneFilterSettings(filter), filterFeatures: read.features,
-        filterAdvertCache: read.advertCache,
+        filterAdvertCache: read.advertCache, filterAirMeter: read.airMeter,
       } : d))
     } finally {
       setBusy('')

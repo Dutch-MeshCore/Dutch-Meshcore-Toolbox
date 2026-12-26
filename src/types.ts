@@ -1,4 +1,4 @@
-import type { FilterSettings, FilterFeatures, AdvertCache } from './lib/config/filterCommands'
+import type { FilterSettings, FilterFeatures, AdvertCache, AirMeter } from './lib/config/filterCommands'
 import type { RegionSettings } from './lib/config/regionCommands'
 import type { MqttSettings } from './lib/config/mqttCommands'
 import type { HardwareSettings } from './lib/config/hardwareCommands'
@@ -213,6 +213,7 @@ export interface SerialDeviceInfo {
   batGateDevice?: BatteryGateSettings
   // The advert window's cache fill (`cache N/M` of `filter advert`), when the filter has it.
   filterAdvertCache?: AdvertCache | null
+  filterAirMeter?: AirMeter | null
   // DMC repeater mesh clock sync (`clock mesh`), only set when the firmware answers
   // with a status line. meshClockDevice is the snapshot the save diff is computed against.
   meshClock?: MeshClockSettings

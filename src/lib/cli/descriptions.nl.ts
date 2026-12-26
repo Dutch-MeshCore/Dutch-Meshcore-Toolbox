@@ -629,4 +629,11 @@ export const CLI_DESC_NL: Record<string, string> = {
   "filter key clear": "Verwijder alle volledige-sleutelregels.",
   "filter flow sweep ": "Budget voor login-sweeps: één sleutel mag per <minutes 1-1440> op hoogstens <targets 1-8> nodes inloggen; off zet het uit (de standaard). Nodes op de toegangslijst tellen niet mee. Voorbeeld: filter flow sweep 4 60",
   "filter flow dead ": "Dood-doelblokkade: na <requests 1-50> geflood verzoeken van A naar B zonder antwoord nog één per <minutes 1-1440> doorlaten; off zet het uit (de standaard). Voorbeeld: filter flow dead 5 10",
+  "filter air": "Toon hoeveel van het afgelopen uur elke buur aan het zenden was, drukste eerst, met de limiet en of de zendtijdlimiet aanstaat. De meter loopt altijd, ook met het filter uit.",
+  "filter air gate on": "Kanaalberichten, kanaaldata en advertenties van een buur die de zendtijdlimiet heeft bereikt niet meer doorsturen, tot genoeg daarvan ouder is dan een uur. Directe berichten, logins en kanalen op een actieve whitelist gaan er nog door. Standaard uit.",
+  "filter air gate off": "Zet de zendtijdlimiet per buur uit (de standaard). De meter blijft lopen.",
+  "filter air limit": "Toon de zendtijdlimiet.",
+  "filter air limit ": "De zendtijdlimiet in procenten van een uur: 1-100, of auto (de standaard) voor de wettelijke limiet van de ingestelde frequentie, 10% op 869,4-869,65 MHz. Voorbeeld: filter air limit 10",
+  "filter air clear": "Vergeet de gemeten zendtijd van alle buren.",
+  "filter stats air gate": "Toon de drops van de zendtijdlimiet per buur en de buren boven de limiet. filter stats air is iets anders: de zendtijd die het hele filter bespaarde.",
 }

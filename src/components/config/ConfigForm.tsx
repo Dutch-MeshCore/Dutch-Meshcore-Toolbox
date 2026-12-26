@@ -579,6 +579,7 @@ export default function ConfigForm({
         onChange={f => onUpdate({ filter: f })}
         features={device.filterFeatures}
         advertCache={device.filterAdvertCache}
+        airMeter={device.filterAirMeter}
       />
       <button
         className="btn mt-6"
