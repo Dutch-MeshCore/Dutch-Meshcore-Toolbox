@@ -19,7 +19,7 @@ const TEMPLATE_FILES = Object.keys(FILES).filter(f => f !== 'index.json' && f !=
  * out the rules below. Prefab templates must work on it too.
  */
 const DMC_DEV = {
-  ...ALL_FILTER_FEATURES, lite: true, flow: false, guard: false, air: false, whitelist: false, whitelistLimit: false,
+  ...ALL_FILTER_FEATURES, lite: true, flow: false, guard: false, air: false, forged: false, whitelist: false, whitelistLimit: false,
   unscoped: false, watch: false, allow: false, pathFirst: false, key: false,
 }
 

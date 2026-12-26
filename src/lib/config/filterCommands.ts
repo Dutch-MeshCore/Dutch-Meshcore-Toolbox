@@ -5,7 +5,7 @@
 // whitelist, and (dev builds after 18 December 2026) the un-scoped hop limits, the
 // multipart check, the advert time check, the per-flow limits, the whitelist's daily
 // limit, first-hops path matching, full-key rules and the login sweep / dead-target
-// checks, and the airtime gate per neighbour. Older DMC builds (v1.17.1) lack some of these, and the STM32 "lite" builds
+// checks, the airtime gate per neighbour and the made-up hops list. Older DMC builds (v1.17.1) lack some of these, and the STM32 "lite" builds
 // (DMC_FILTER_LITE) leave several out; see FilterFeatures.
 
 export interface PayloadType {
@@ -65,6 +65,25 @@ export const FILTER_DEAD_REQUESTS_MAX = 50
 export const FILTER_GUARD_MINS_MAX = 1440
 /** `filter air limit <1-100|auto>`, in percent of an hour. */
 export const FILTER_AIR_LIMIT_MAX = 100
+/** `filter forged`: hashes on the list, and how many hops from the start must be on it. */
+export const FILTER_FORGED_MAX = 128
+export const FILTER_FORGED_RUN_MIN = 2
+export const FILTER_FORGED_RUN_MAX = 8
+export const FILTER_FORGED_RUN_DEFAULT = 3
+/** Hashes per `filter forged add`: 18 of 3 bytes still fit the firmware's 160-byte command buffer. */
+const FORGED_PER_CMD = 18
+
+/**
+ * The made-up hops of the spam generator on the Dutch channels, from the firmware's
+ * docs/packet_filter_reference.md (measured 2026-12-25). 6ED2 and 9DF4 are left out on
+ * purpose: real 2-byte routes in Noord-Holland start with them.
+ */
+export const FORGED_HOPS_NL: readonly string[] = [
+  '011E', '01C8', '0490', '055F', '0990', '0C1E', '1113', '133E', '238F', '2519', '3131', '38C9', '4747',
+  '47DD', '54B7', '5531', '57BA', '5A1C', '64D4', '66C2', '6767', '6A61', '7167', '77A8', '79E9', '7D01',
+  '7E57', '8364', '8888', '89E4', '8B47', '94F0', '9633', '985D', '9A31', 'A299', 'A303', 'AD3F', 'B133',
+  'B464', 'B4F5', 'BF0C', 'CCE5', 'D2AF', 'D2DE', 'DED4', 'E280', 'F0CB', 'F1E4', 'F4CD', 'F6C1', 'FB74',
+]
 
 /** The per-flow limiter classes, in the firmware's order. */
 export const FLOW_CLASSES = ['req', 'conv', 'group', 'anon'] as const
@@ -178,6 +197,10 @@ export interface FilterSettings {
   airGate: boolean
   /** `filter air limit <1-100|auto>`: percent of an hour; 0 = auto, the legal limit. */
   airLimit: number
+  /** `filter forged`: made-up hops, upper-case hex of 2 or 3 bytes; the order means nothing. */
+  forgedHops: string[]
+  /** `filter forged run <2-8>`: how many hops from the start must all be listed. */
+  forgedRun: number
 }
 
 /** `filter allow add <sender> [channel]`; channel '' means every channel the rules read. */
@@ -226,6 +249,8 @@ export interface FilterFeatures {
   guard: boolean
   /** `filter air`: airtime per neighbour, with an optional gate. */
   air: boolean
+  /** `filter forged`: channel floods that start with made-up hops. */
+  forged: boolean
   /**
    * A small-flash build (STM32, DMC_FILTER_LITE): it answers some commands with
    * `<name> not supported on this board`. Those features are false here.
@@ -242,14 +267,14 @@ export interface FilterFeatures {
 export const ALL_FILTER_FEATURES: FilterFeatures = {
   soft: true, channelHash: true, dryrun: true, advert: true, age: true, path: true, rules: true,
   allow: true, snr: true, loop: true, whitelist: true, unscoped: true, flow: true, watch: true,
-  whitelistLimit: true, pathFirst: true, longPathList: true, key: true, guard: true, air: true, lite: false, companion: false,
+  whitelistLimit: true, pathFirst: true, longPathList: true, key: true, guard: true, air: true, forged: true, lite: false, companion: false,
 }
 
 /** What the companion receive filter supports (meshcomod companion-v1.18.0.1-pre2). */
 export const COMPANION_FILTER_FEATURES: FilterFeatures = {
   soft: false, channelHash: false, dryrun: false, advert: false, age: true, path: true, rules: true,
   allow: false, snr: false, loop: false, whitelist: false, unscoped: false, flow: false, watch: false,
-  whitelistLimit: false, pathFirst: false, longPathList: false, key: false, guard: false, air: false, lite: false, companion: true,
+  whitelistLimit: false, pathFirst: false, longPathList: false, key: false, guard: false, air: false, forged: false, lite: false, companion: true,
 }
 
 /** How many path prefixes the firmware holds. */
@@ -349,6 +374,8 @@ export function defaultFilterSettings(): FilterSettings {
     keyRules: [],
     airGate: false,
     airLimit: 0,
+    forgedHops: [],
+    forgedRun: FILTER_FORGED_RUN_DEFAULT,
   }
 }
 
@@ -385,9 +412,11 @@ export function cloneFilterSettings(s: FilterSettings): FilterSettings {
     whitelistLimitHour: s.whitelistLimitHour === undefined ? 0 : s.whitelistLimitHour,
     pathFirst: s.pathFirst ?? 0,
     keyRules: (s.keyRules ?? []).map(r => ({ ...r })),
-    // absent in settings saved before #169
+    // absent in settings saved before #169 and #163
     airGate: s.airGate ?? false,
     airLimit: s.airLimit ?? 0,
+    forgedHops: [...(s.forgedHops ?? [])],
+    forgedRun: s.forgedRun ?? FILTER_FORGED_RUN_DEFAULT,
   }
 }
 
@@ -617,6 +646,21 @@ export function buildFilterCommands(
     }
     // Last, so the buckets are set before the limiter comes on.
     if (n.enabled !== b.enabled) cmds.push(`filter flow ${n.enabled ? 'on' : 'off'}`)
+  }
+  if (features.forged && repeater) {
+    const run = next.forgedRun ?? FILTER_FORGED_RUN_DEFAULT
+    if (run !== (base.forgedRun ?? FILTER_FORGED_RUN_DEFAULT)) cmds.push(`filter forged run ${run}`)
+    const nextHops = next.forgedHops ?? []
+    const baseHops = base.forgedHops ?? []
+    const batches = (verb: string, hops: string[]) => {
+      for (let i = 0; i < hops.length; i += FORGED_PER_CMD) {
+        cmds.push(`filter forged ${verb} ${hops.slice(i, i + FORGED_PER_CMD).join(',')}`)
+      }
+    }
+    // Removals first, so the list never runs full.
+    if (nextHops.length === 0 && baseHops.length > 0) cmds.push('filter forged clear')
+    else batches('remove', baseHops.filter(h => !nextHops.includes(h)))
+    batches('add', nextHops.filter(h => !baseHops.includes(h)))
   }
   if (features.key && repeater) {
     // Removals first, so the list never runs full; adding a listed prefix changes its secs.
@@ -886,6 +930,37 @@ export function filterKeyListMore(reply: string): number | null {
   return m ? parseInt(m[1], 10) : null
 }
 
+/** A made-up hop hash: 2 or 3 bytes of hex. */
+export function isValidForgedHop(h: string): boolean {
+  return /^(?:[0-9a-fA-F]{2}){2,3}$/.test(h)
+}
+
+/** Hashes as people paste them, split on commas and white space; `bad` holds what is not one. */
+export function splitForgedHops(text: string): { hops: string[]; bad: string[] } {
+  const words = text.split(/[\s,]+/).filter(Boolean)
+  return {
+    hops: [...new Set(words.filter(isValidForgedHop).map(h => h.toUpperCase()))],
+    bad: words.filter(h => !isValidForgedHop(h)),
+  }
+}
+
+/**
+ * One page of `filter forged list [from]`: `011E,01C8,more: 30` or `None`. The `more: <n>`
+ * item is skipped; `filterKeyListMore` reads it. Null for anything else.
+ */
+export function parseFilterForged(reply: string): string[] | null {
+  const body = reply.replace(/^\s*>\s*/, '').trim()
+  if (/^none$/i.test(body)) return []
+  const items = body.split(',').map(i => i.trim()).filter(i => !/^more:\s*\d+$/i.test(i))
+  return items.length > 0 && items.every(isValidForgedHop) ? items.map(h => h.toUpperCase()) : null
+}
+
+/** `filter forged run`: `> Filter: forged run 3`; null when unsupported. */
+export function parseFilterForgedRun(reply: string): number | null {
+  const m = reply.match(/Filter:\s*forged run (\d+)/i)
+  return m ? parseInt(m[1], 10) : null
+}
+
 /** `filter air limit`: `> Filter: air limit auto (10%)` (0) or `... air limit 25%`; null when unsupported. */
 export function parseFilterAirLimit(reply: string): number | null {
   if (/Filter:\s*air limit auto\b/i.test(reply)) return 0
@@ -1118,6 +1193,18 @@ export interface FilterReplies {
   air?: string
   /** `filter air limit`. */
   airLimit?: string
+  /** Every page of `filter forged list`. */
+  forged?: string[]
+  /** `filter forged run`. */
+  forgedRun?: string
+}
+
+/** The whole made-up hops list from its pages; null when unsupported or a page is missing. */
+function forgedFromPages(pages: string[] | undefined): string[] | null {
+  if (!pages || pages.length === 0) return null
+  const parsed = pages.map(parseFilterForged)
+  if (parsed.some(p => p === null)) return null
+  return [...new Set((parsed as string[][]).flat())]
 }
 
 /** Build a full FilterSettings from raw device replies, overlaying onto defaults. */
@@ -1164,6 +1251,8 @@ export function assembleFilterSettings(replies: FilterReplies): FilterSettings {
   s.keyRules = parseFilterKeys(replies.keys ?? '') ?? []
   s.airGate = parseFilterAir(replies.air ?? '')?.gate ?? false
   s.airLimit = parseFilterAirLimit(replies.airLimit ?? '') ?? 0
+  s.forgedHops = forgedFromPages(replies.forged) ?? []
+  s.forgedRun = parseFilterForgedRun(replies.forgedRun ?? '') ?? FILTER_FORGED_RUN_DEFAULT
   return s
 }
 
@@ -1194,9 +1283,22 @@ export function detectFilterFeatures(replies: FilterReplies): FilterFeatures {
     key: parseFilterKeys(replies.keys ?? '') !== null,
     guard: hasFlowGuard(replies.flow ?? ''),
     air: parseFilterAir(replies.air ?? '') !== null && parseFilterAirLimit(replies.airLimit ?? '') !== null,
-    lite: absentNames(Object.values(replies)).length > 0,
+    forged: forgedFromPages(replies.forged) !== null && parseFilterForgedRun(replies.forgedRun ?? '') !== null,
+    lite: absentNames(Object.values(replies).flat()).length > 0,
     companion: isCompanionFilterReply(replies.status),
   }
+}
+
+/** Every page of a list that does not fit one reply: each but the last ends in `more: <n>`. */
+async function readListPages(send: (cmd: string) => Promise<string>, cmd: string): Promise<string[]> {
+  const pages = [await send(cmd)]
+  for (let more = filterKeyListMore(pages[0]); more !== null && pages.length <= FILTER_KEY_MAX; ) {
+    const page = await send(`${cmd} ${more}`)
+    pages.push(page)
+    const next = filterKeyListMore(page)
+    more = next !== null && next > more ? next : null
+  }
+  return pages
 }
 
 /**
@@ -1259,15 +1361,12 @@ export async function readFilterFromDevice(
     replies.airLimit = await send('filter air limit')
   }
   if (names.has('key')) {
-    // 16 long prefixes do not fit one reply: the list comes in pages ending `more: <n>`.
-    const pages = [await send('filter key list')]
-    for (let more = filterKeyListMore(pages[0]); more !== null && pages.length <= FILTER_KEY_MAX; ) {
-      const page = await send(`filter key list ${more}`)
-      pages.push(page)
-      const next = filterKeyListMore(page)
-      more = next !== null && next > more ? next : null
-    }
+    const pages = await readListPages(send, 'filter key list')
     replies.keys = pages.map(p => p.replace(/^>\s*/, '').trim()).filter(p => !/^none$/i.test(p)).join(', ') || pages[0]
+  }
+  if (names.has('forged')) {
+    replies.forged = await readListPages(send, 'filter forged list')
+    replies.forgedRun = await send('filter forged run')
   }
   return {
     settings: assembleFilterSettings(replies),
@@ -1485,6 +1584,10 @@ export function parseSharedFilterSettings(text: string): FilterSettings | null {
   s.keyRules = cleanKeyRules(raw.keyRules)
   if (typeof raw.airGate === 'boolean') s.airGate = raw.airGate
   s.airLimit = clampInt(raw.airLimit, 0, FILTER_AIR_LIMIT_MAX) ?? 0
+  s.forgedHops = cleanNames(
+    (Array.isArray(raw.forgedHops) ? raw.forgedHops : []).map(h => (typeof h === 'string' ? h.toUpperCase() : h)),
+    FILTER_FORGED_MAX, isValidForgedHop)
+  s.forgedRun = clampInt(raw.forgedRun, FILTER_FORGED_RUN_MIN, FILTER_FORGED_RUN_MAX) ?? FILTER_FORGED_RUN_DEFAULT
   s.senders = cleanRules(raw.senders, FILTER_SENDER_LEN)
   s.texts = cleanRules(raw.texts, FILTER_TEXT_LEN)
 

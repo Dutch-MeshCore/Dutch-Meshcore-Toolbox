@@ -133,6 +133,12 @@
         "pathFirst": { "type": "integer", "minimum": 0, "maximum": 3, "description": "filter path first: match only the first 1-3 hops; 0 = any hop" },
         "airGate": { "type": "boolean", "description": "filter air gate: stop relaying channel traffic and adverts from a neighbour over the airtime limit" },
         "airLimit": { "type": "integer", "minimum": 0, "maximum": 100, "description": "filter air limit: percent of an hour; 0 = auto, the legal limit" },
+        "forgedHops": {
+          "type": "array", "maxItems": 128,
+          "items": { "type": "string", "pattern": "^(?:[0-9A-Fa-f]{2}){2,3}$" },
+          "description": "filter forged: made-up hop hashes of 2 or 3 bytes"
+        },
+        "forgedRun": { "type": "integer", "minimum": 2, "maximum": 8, "description": "filter forged run: hops from the start that must all be listed" },
         "keyRules": {
           "type": "array", "maxItems": 16,
           "items": {

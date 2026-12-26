@@ -9,7 +9,9 @@ import {
   normalizeWhitelistEntry, isWhitelistHashByte,
   FILTER_ADVERT_SKEW_MAX, FILTER_FLOW_BURST_MAX, FILTER_FLOW_SECS_MAX, FILTER_FLOW_ACL_MAX, FLOW_CLASSES,
   FILTER_WHITELIST_LIMIT_MAX, FILTER_PATH_FIRST_MAX, FILTER_KEY_MAX, FILTER_KEY_MAX_DIGITS,
-  FILTER_SWEEP_TARGETS_MAX, FILTER_DEAD_REQUESTS_MAX, FILTER_GUARD_MINS_MAX, FILTER_AIR_LIMIT_MAX, filterPathMax, isValidKeyPrefix,
+  FILTER_SWEEP_TARGETS_MAX, FILTER_DEAD_REQUESTS_MAX, FILTER_GUARD_MINS_MAX, FILTER_AIR_LIMIT_MAX, filterPathMax,
+  FILTER_FORGED_MAX, FILTER_FORGED_RUN_MIN, FILTER_FORGED_RUN_MAX, FORGED_HOPS_NL, splitForgedHops,
+  isValidKeyPrefix,
   isValidWatchKey, isValidPrivateWatchName, isValidAllowSender, isValidAllowChannel, isPrivateWatch, normalizeSnr,
   type FilterSettings, type FilterFeatures, type FilterRule, type AdvertCache, type AirMeter, type KeyRule,
 } from '../../lib/config/filterCommands'
@@ -100,7 +102,7 @@ const copy = defineCopy('filterSettings', {
     allowChannel: 'Channel (empty = any)',
     allowHint: 'An exception lets a sender past every sender and text rule, on one channel or all. Rate limits, the age limit and channel blocking still apply.',
     patternHint: 'Patterns: [a-z] or [^0-9] one character from a set, x{2,4} a count, .{0,6} any characters, a|b either, $ at the end of a text rule, \\s a space (dev build from 12 December 2026), \\c the character c literally.',
-    liteNote: 'This radio runs a small-flash (STM32) build. It leaves out the per-flow limits, login sweep and dead-target hold, channel whitelist, advert time check, un-scoped hop limits, multipart check, watch list, allow exceptions, first-hops path matching, full-key rules and the airtime gate per neighbour, so they are not shown here. Everything else works as on other repeaters.',
+    liteNote: 'This radio runs a small-flash (STM32) build. It leaves out the per-flow limits, login sweep and dead-target hold, channel whitelist, advert time check, un-scoped hop limits, multipart check, watch list, allow exceptions, first-hops path matching, full-key rules, the made-up hops list and the airtime gate per neighbour, so they are not shown here. Everything else works as on other repeaters.',
     whitelistLimit: 'Daily limit for unlisted channels (group packets a day, 0 = off)',
     whitelistLimitHour: 'Daily check (UTC hour, 0–23)',
     whitelistLimitHint: 'Lets an unlisted channel send this many group packets a day. One that goes over stays blocked until the day after the next check. Channels are counted by hash byte, so channels that share one share the budget. Needs the whitelist on and not empty.',
@@ -125,6 +127,13 @@ const copy = defineCopy('filterSettings', {
     airOver: 'over',
     airNoLimit: 'This frequency has no legal limit, so the gate does nothing until you set one.',
     airHint: 'The repeater measures how long each neighbour transmits. Direct messages, logins and channels on an active whitelist still pass. A busy, well-placed repeater mostly sends other people\'s traffic, and a message dropped here is not relayed when it arrives another way: watch the numbers for a few days first.',
+    forged: 'Made-up hops (channel floods)',
+    forgedPlaceholder: 'hop hashes, e.g. 011E,01C8',
+    forgedRun: 'Hops from the start that must all be listed (2–8, default 3)',
+    forgedBad: 'Not a hash of 4 or 6 hex digits: {list}. Nothing was added.',
+    forgedFull: 'That is more than the {n} hashes that fit. Nothing was added.',
+    forgedNl: 'Add the list for the Dutch spam generator ({n})',
+    forgedHint: 'Drops a channel message or channel data when its first hops are all on this list: a spam generator puts hops it never took in front of its path. These are real repeaters, so a sender whose traffic really starts at that many of them in a row is dropped too. A lower number of hops catches more genuine messages. Try it in dry-run first, and take out the hashes that real routes near you start with. Paths with 1-byte hops never match.',
   },
   nl: {
     enable: 'Pakketfilter inschakelen',
@@ -199,7 +208,7 @@ const copy = defineCopy('filterSettings', {
     allowChannel: 'Kanaal (leeg = alle)',
     allowHint: 'Een uitzondering laat een afzender langs alle afzender- en tekstregels, op één kanaal of alle. Snelheidslimieten, de leeftijdsgrens en kanaalblokkades gelden nog wel.',
     patternHint: 'Patronen: [a-z] of [^0-9] één teken uit een set, x{2,4} een aantal, .{0,6} willekeurige tekens, a|b het een of het ander, $ aan het eind van een tekstregel, \\s een spatie (dev-build vanaf 12 december 2026), \\c het teken c letterlijk.',
-    liteNote: 'Deze radio draait een build voor weinig flash (STM32). Die laat de limieten per gesprek, login-sweep en dood-doelblokkade, kanaal-whitelist, advertentietijd-controle, hop-limieten zonder scope, multipart-controle, volglijst, uitzonderingen, eerste-hops-padmatching, volledige-sleutelregels en de zendtijdlimiet per buur weg, dus die staan hier niet. Al het andere werkt zoals op andere repeaters.',
+    liteNote: 'Deze radio draait een build voor weinig flash (STM32). Die laat de limieten per gesprek, login-sweep en dood-doelblokkade, kanaal-whitelist, advertentietijd-controle, hop-limieten zonder scope, multipart-controle, volglijst, uitzonderingen, eerste-hops-padmatching, volledige-sleutelregels, de lijst met verzonnen hops en de zendtijdlimiet per buur weg, dus die staan hier niet. Al het andere werkt zoals op andere repeaters.',
     whitelistLimit: 'Daglimiet voor kanalen buiten de whitelist (groepspakketten per dag, 0 = uit)',
     whitelistLimitHour: 'Dagelijkse controle (UTC-uur, 0–23)',
     whitelistLimitHint: 'Laat een kanaal dat niet op de whitelist staat zoveel groepspakketten per dag sturen. Een kanaal dat erover gaat, blijft geblokkeerd tot de dag na de volgende controle. Kanalen worden per hash-byte geteld, dus kanalen met dezelfde byte delen het budget. Werkt alleen met de whitelist aan en niet leeg.',
@@ -224,6 +233,13 @@ const copy = defineCopy('filterSettings', {
     airOver: 'erboven',
     airNoLimit: 'Voor deze frequentie is er geen wettelijke limiet; zonder eigen limiet doet dit niets.',
     airHint: 'De repeater meet hoe lang elke buur zendt. Directe berichten, logins en kanalen op een actieve whitelist gaan er nog door. Een drukke, goed geplaatste repeater zendt vooral verkeer van anderen, en een bericht dat hier wegvalt, wordt ook niet doorgestuurd als het via een andere weg binnenkomt: kijk eerst een paar dagen naar de cijfers.',
+    forged: 'Verzonnen hops (kanaalfloods)',
+    forgedPlaceholder: 'hop-hashes, bijv. 011E,01C8',
+    forgedRun: 'Aantal hops vanaf het begin dat op de lijst moet staan (2–8, standaard 3)',
+    forgedBad: 'Geen hash van 4 of 6 hex-tekens: {list}. Er is niets toegevoegd.',
+    forgedFull: 'Dat zijn er meer dan de {n} hashes die passen. Er is niets toegevoegd.',
+    forgedNl: 'Lijst voor de Nederlandse spamgenerator toevoegen ({n})',
+    forgedHint: 'Laat een kanaalbericht of kanaaldata vallen als de eerste hops allemaal op deze lijst staan: een spamgenerator zet hops voor zijn pad die hij nooit heeft genomen. Het zijn hashes van echte repeaters, dus een afzender van wie het verkeer echt bij zoveel van deze repeaters op rij begint, valt ook weg. Een lager aantal hops raakt meer echte berichten. Probeer het eerst in dry-run en haal de hashes weg waarmee echte routes bij jou in de buurt beginnen. Paden met 1-byte hops worden nooit geraakt.',
   },
   de: {
     enable: 'Paketfilter aktivieren',
@@ -298,7 +314,7 @@ const copy = defineCopy('filterSettings', {
     allowChannel: 'Kanal (leer = alle)',
     allowHint: 'Eine Ausnahme lässt einen Absender an allen Absender- und Textregeln vorbei, auf einem Kanal oder allen. Ratenlimits, die Altersgrenze und Kanalsperren gelten weiter.',
     patternHint: 'Muster: [a-z] oder [^0-9] ein Zeichen aus einer Menge, x{2,4} eine Anzahl, .{0,6} beliebige Zeichen, a|b das eine oder andere, $ am Ende einer Textregel, \\s ein Leerzeichen (Dev-Build ab 12. Dezember 2026), \\c das Zeichen c wörtlich.',
-    liteNote: 'Dieses Funkgerät läuft mit einem Build für wenig Flash (STM32). Es lässt die Limits pro Fluss, Login-Sweep und Dead-Target-Sperre, Kanal-Whitelist, Advert-Zeitprüfung, Hop-Limits ohne Scope, Multipart-Prüfung, Beobachtungsliste, Ausnahmen, Erste-Hops-Pfadabgleich, Vollschlüssel-Regeln und die Sendezeit-Sperre pro Nachbar weg, daher fehlen sie hier. Alles andere funktioniert wie auf anderen Repeatern.',
+    liteNote: 'Dieses Funkgerät läuft mit einem Build für wenig Flash (STM32). Es lässt die Limits pro Fluss, Login-Sweep und Dead-Target-Sperre, Kanal-Whitelist, Advert-Zeitprüfung, Hop-Limits ohne Scope, Multipart-Prüfung, Beobachtungsliste, Ausnahmen, Erste-Hops-Pfadabgleich, Vollschlüssel-Regeln, die Liste erfundener Hops und die Sendezeit-Sperre pro Nachbar weg, daher fehlen sie hier. Alles andere funktioniert wie auf anderen Repeatern.',
     whitelistLimit: 'Tageslimit für Kanäle außerhalb der Whitelist (Gruppenpakete pro Tag, 0 = aus)',
     whitelistLimitHour: 'Tägliche Prüfung (UTC-Stunde, 0–23)',
     whitelistLimitHint: 'Lässt einen nicht gelisteten Kanal so viele Gruppenpakete pro Tag senden. Ein Kanal, der darüber geht, bleibt bis zum Tag nach der nächsten Prüfung gesperrt. Kanäle werden per Hash-Byte gezählt, Kanäle mit demselben Byte teilen sich das Budget. Wirkt nur mit eingeschalteter, nicht leerer Whitelist.',
@@ -323,6 +339,13 @@ const copy = defineCopy('filterSettings', {
     airOver: 'darüber',
     airNoLimit: 'Für diese Frequenz gibt es kein gesetzliches Limit; ohne eigenes Limit bewirkt die Sperre nichts.',
     airHint: 'Der Repeater misst, wie lange jeder Nachbar sendet. Direktnachrichten, Logins und Kanäle auf einer aktiven Whitelist kommen weiter durch. Ein gut gelegener, viel genutzter Repeater sendet vor allem fremden Verkehr, und eine hier verworfene Nachricht wird auch nicht weitergeleitet, wenn sie auf anderem Weg ankommt: erst ein paar Tage die Werte beobachten.',
+    forged: 'Erfundene Hops (Kanal-Floods)',
+    forgedPlaceholder: 'Hop-Hashes, z. B. 011E,01C8',
+    forgedRun: 'Anzahl der ersten Hops, die alle auf der Liste stehen müssen (2–8, Standard 3)',
+    forgedBad: 'Kein Hash aus 4 oder 6 Hex-Ziffern: {list}. Nichts wurde hinzugefügt.',
+    forgedFull: 'Das sind mehr als die {n} Hashes, die passen. Nichts wurde hinzugefügt.',
+    forgedNl: 'Liste für den niederländischen Spam-Generator hinzufügen ({n})',
+    forgedHint: 'Verwirft eine Kanalnachricht oder Kanaldaten, wenn die ersten Hops alle auf dieser Liste stehen: Ein Spam-Generator setzt Hops vor seinen Pfad, die er nie genommen hat. Es sind Hashes echter Repeater, daher wird auch ein Absender verworfen, dessen Verkehr wirklich bei so vielen davon hintereinander beginnt. Eine kleinere Anzahl Hops trifft mehr echte Nachrichten. Erst im Dry-Run testen und die Hashes entfernen, mit denen echte Routen in deiner Nähe beginnen. Pfade mit 1-Byte-Hops sind nie betroffen.',
   },
 } as const)
 
@@ -523,6 +546,71 @@ function KeyRuleTable({ c, rules, onChange }: {
   )
 }
 
+/** Made-up hop hashes: one input takes a whole pasted list, all or nothing as in the firmware. */
+function ForgedHops({ c, hops, run, onHops, onRun }: {
+  c: Copy
+  hops: string[]
+  run: number
+  onHops: (next: string[]) => void
+  onRun: (next: number) => void
+}) {
+  const [input, setInput] = useState('')
+  const [error, setError] = useState('')
+  function merge(more: readonly string[]): boolean {
+    const next = [...new Set([...hops, ...more])]
+    if (next.length > FILTER_FORGED_MAX) {
+      setError(c.forgedFull.replace('{n}', String(FILTER_FORGED_MAX)))
+      return false
+    }
+    setError('')
+    if (next.length > hops.length) onHops(next)
+    return true
+  }
+  function add() {
+    const { hops: more, bad } = splitForgedHops(input)
+    if (bad.length > 0) setError(c.forgedBad.replace('{list}', bad.slice(0, 5).join(', ')))
+    else if (merge(more)) setInput('')
+  }
+  return (
+    <div className="field-group mt-5">
+      <label>{c.forged} ({hops.length}/{FILTER_FORGED_MAX})</label>
+      <div className="filter-channel-list">
+        {hops.length === 0 && <span className="field-hint">{c.none}</span>}
+        {hops.map(h => (
+          <span key={h} className="filter-channel-chip">
+            <span>{h}</span>
+            <button
+              type="button" className="chip-remove" aria-label={c.remove.replace('{ch}', h)}
+              onClick={() => onHops(hops.filter(x => x !== h))}
+            >×</button>
+          </span>
+        ))}
+      </div>
+      <div className="filter-channel-add">
+        <input
+          value={input} spellCheck={false} aria-label={c.forgedPlaceholder} placeholder={c.forgedPlaceholder}
+          onChange={e => setInput(e.target.value)}
+          onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); add() } }}
+        />
+        <button type="button" className="btn" onClick={add} disabled={hops.length >= FILTER_FORGED_MAX}>{c.add}</button>
+      </div>
+      {error && <p className="note" role="alert">{error}</p>}
+      <div>
+        <button
+          type="button" className="btn mt-5" disabled={FORGED_HOPS_NL.every(h => hops.includes(h))}
+          onClick={() => merge(FORGED_HOPS_NL)}
+        >{c.forgedNl.replace('{n}', String(FORGED_HOPS_NL.length))}</button>
+      </div>
+      <label htmlFor="filter-forged-run" className="mt-5">{c.forgedRun}</label>
+      <input
+        id="filter-forged-run" type="number" min={FILTER_FORGED_RUN_MIN} max={FILTER_FORGED_RUN_MAX} value={run}
+        onChange={e => onRun(clampInt(e.target.value, FILTER_FORGED_RUN_MIN, FILTER_FORGED_RUN_MAX))}
+      />
+      <span className="field-hint">{c.forgedHint}</span>
+    </div>
+  )
+}
+
 /** Private watch channel: a name and its key, added to the watch list on Save. */
 function PrivateWatchAdd({ c, disabled, onAdd }: {
   c: Copy
@@ -607,7 +695,7 @@ export default function FilterSettingsForm({ value, onChange, features = ALL_FIL
   const c = pickCopy(copy, lang)
   const [advancedOpen, setAdvancedOpen] = useState(false)
   const [rulesOpen, setRulesOpen] = useState(false)
-  const hasRuleSection = features.path || features.rules || (features.key && !features.companion)
+  const hasRuleSection = features.path || features.rules || ((features.key || features.forged) && !features.companion)
   // The companion filter has no hash, channel, per-type or watch settings.
   const repeater = !features.companion
 
@@ -1089,6 +1177,13 @@ export default function FilterSettingsForm({ value, onChange, features = ALL_FIL
           )}
           {repeater && features.key && (
             <KeyRuleTable c={c} rules={value.keyRules} onChange={keyRules => patch(s => { s.keyRules = keyRules })} />
+          )}
+          {repeater && features.forged && (
+            <ForgedHops
+              c={c} hops={value.forgedHops} run={value.forgedRun}
+              onHops={forgedHops => patch(s => { s.forgedHops = forgedHops })}
+              onRun={forgedRun => patch(s => { s.forgedRun = forgedRun })}
+            />
           )}
           {features.rules && (
             <>
