@@ -194,7 +194,7 @@ describe('buildFilterCommands', () => {
     next.ageMins = 5
     next.paths = ['AA']
     next.senders = [{ pattern: 'X', secs: 0, prob: 100 }]
-    const none = { soft: false, channelHash: false, dryrun: false, advert: false, age: false, path: false, rules: false, allow: false, snr: false, loop: false, whitelist: false, unscoped: false, flow: false, watch: false, whitelistLimit: false, pathFirst: false, longPathList: false, key: false, guard: false, lite: false, companion: false }
+    const none = { soft: false, channelHash: false, dryrun: false, advert: false, age: false, path: false, rules: false, allow: false, snr: false, loop: false, whitelist: false, unscoped: false, flow: false, watch: false, whitelistLimit: false, pathFirst: false, longPathList: false, key: false, guard: false, air: false, lite: false, companion: false }
     expect(buildFilterCommands(next, base, none)).toEqual([])
   })
 
@@ -339,6 +339,8 @@ describe('filter reply parsers', () => {
       whitelistLimit: '> Filter: whitelist limit off',
       pathFirst: '> Filter: path match any hop',
       keys: 'None',
+      air: '> Air: limit 10%, gate off\nno neighbours heard',
+      airLimit: '> Filter: air limit auto (10%)',
     }
     const s = assembleFilterSettings(replies)
     expect(s.perType[5].soft).toBe(10)
@@ -359,7 +361,7 @@ describe('filter reply parsers', () => {
       hops: '', rate: '[TYPE: LIMIT,SECS]\n00: 5,60', channels: 'None', hash: '', malformed: '',
       dryrun: err, advert: err, age: err, paths: err, senders: err, texts: err, watch: err,
     })
-    expect(f).toEqual({ soft: false, channelHash: false, dryrun: false, advert: false, age: false, path: false, rules: false, allow: false, snr: false, loop: false, whitelist: false, unscoped: false, flow: false, watch: false, whitelistLimit: false, pathFirst: false, longPathList: false, key: false, guard: false, lite: false, companion: false })
+    expect(f).toEqual({ soft: false, channelHash: false, dryrun: false, advert: false, age: false, path: false, rules: false, allow: false, snr: false, loop: false, whitelist: false, unscoped: false, flow: false, watch: false, whitelistLimit: false, pathFirst: false, longPathList: false, key: false, guard: false, air: false, lite: false, companion: false })
   })
 })
 

@@ -9,9 +9,9 @@ import {
   normalizeWhitelistEntry, isWhitelistHashByte,
   FILTER_ADVERT_SKEW_MAX, FILTER_FLOW_BURST_MAX, FILTER_FLOW_SECS_MAX, FILTER_FLOW_ACL_MAX, FLOW_CLASSES,
   FILTER_WHITELIST_LIMIT_MAX, FILTER_PATH_FIRST_MAX, FILTER_KEY_MAX, FILTER_KEY_MAX_DIGITS,
-  FILTER_SWEEP_TARGETS_MAX, FILTER_DEAD_REQUESTS_MAX, FILTER_GUARD_MINS_MAX, filterPathMax, isValidKeyPrefix,
+  FILTER_SWEEP_TARGETS_MAX, FILTER_DEAD_REQUESTS_MAX, FILTER_GUARD_MINS_MAX, FILTER_AIR_LIMIT_MAX, filterPathMax, isValidKeyPrefix,
   isValidWatchKey, isValidPrivateWatchName, isValidAllowSender, isValidAllowChannel, isPrivateWatch, normalizeSnr,
-  type FilterSettings, type FilterFeatures, type FilterRule, type AdvertCache, type KeyRule,
+  type FilterSettings, type FilterFeatures, type FilterRule, type AdvertCache, type AirMeter, type KeyRule,
 } from '../../lib/config/filterCommands'
 import { useLang } from '../../hooks/useLang'
 
@@ -22,6 +22,8 @@ interface Props {
   features?: FilterFeatures
   /** The advert window's cache fill as the node reported it. */
   advertCache?: AdvertCache | null
+  /** The airtime per neighbour as the node reported it. */
+  airMeter?: AirMeter | null
 }
 
 const copy = defineCopy('filterSettings', {
@@ -98,7 +100,7 @@ const copy = defineCopy('filterSettings', {
     allowChannel: 'Channel (empty = any)',
     allowHint: 'An exception lets a sender past every sender and text rule, on one channel or all. Rate limits, the age limit and channel blocking still apply.',
     patternHint: 'Patterns: [a-z] or [^0-9] one character from a set, x{2,4} a count, .{0,6} any characters, a|b either, $ at the end of a text rule, \\s a space (dev build from 12 December 2026), \\c the character c literally.',
-    liteNote: 'This radio runs a small-flash (STM32) build. It leaves out the per-flow limits, login sweep and dead-target hold, channel whitelist, advert time check, un-scoped hop limits, multipart check, watch list, allow exceptions, first-hops path matching and full-key rules, so they are not shown here. Everything else works as on other repeaters.',
+    liteNote: 'This radio runs a small-flash (STM32) build. It leaves out the per-flow limits, login sweep and dead-target hold, channel whitelist, advert time check, un-scoped hop limits, multipart check, watch list, allow exceptions, first-hops path matching, full-key rules and the airtime gate per neighbour, so they are not shown here. Everything else works as on other repeaters.',
     whitelistLimit: 'Daily limit for unlisted channels (group packets a day, 0 = off)',
     whitelistLimitHour: 'Daily check (UTC hour, 0–23)',
     whitelistLimitHint: 'Lets an unlisted channel send this many group packets a day. One that goes over stays blocked until the day after the next check. Channels are counted by hash byte, so channels that share one share the budget. Needs the whitelist on and not empty.',
@@ -116,6 +118,13 @@ const copy = defineCopy('filterSettings', {
     keyPlaceholder: 'key prefix, 8–16 hex',
     keySecs: 'Throttle (s, 0 = block)',
     keysHint: 'Matches the start of the full public key an advert or login carries, so it hits one node, not everyone that shares its hash byte. The longest matching prefix decides. Checked before every other rule, also for direct-routed logins.',
+    airGate: 'Airtime gate: stop relaying channel messages and adverts from a neighbour over the airtime limit',
+    airLimit: 'Airtime limit (% of an hour, 0 = auto: the legal limit)',
+    airHeard: 'Past hour: {list}',
+    airNone: 'Past hour: no neighbours heard yet',
+    airOver: 'over',
+    airNoLimit: 'This frequency has no legal limit, so the gate does nothing until you set one.',
+    airHint: 'The repeater measures how long each neighbour transmits. Direct messages, logins and channels on an active whitelist still pass. A busy, well-placed repeater mostly sends other people\'s traffic, and a message dropped here is not relayed when it arrives another way: watch the numbers for a few days first.',
   },
   nl: {
     enable: 'Pakketfilter inschakelen',
@@ -190,7 +199,7 @@ const copy = defineCopy('filterSettings', {
     allowChannel: 'Kanaal (leeg = alle)',
     allowHint: 'Een uitzondering laat een afzender langs alle afzender- en tekstregels, op één kanaal of alle. Snelheidslimieten, de leeftijdsgrens en kanaalblokkades gelden nog wel.',
     patternHint: 'Patronen: [a-z] of [^0-9] één teken uit een set, x{2,4} een aantal, .{0,6} willekeurige tekens, a|b het een of het ander, $ aan het eind van een tekstregel, \\s een spatie (dev-build vanaf 12 december 2026), \\c het teken c letterlijk.',
-    liteNote: 'Deze radio draait een build voor weinig flash (STM32). Die laat de limieten per gesprek, login-sweep en dood-doelblokkade, kanaal-whitelist, advertentietijd-controle, hop-limieten zonder scope, multipart-controle, volglijst, uitzonderingen, eerste-hops-padmatching en volledige-sleutelregels weg, dus die staan hier niet. Al het andere werkt zoals op andere repeaters.',
+    liteNote: 'Deze radio draait een build voor weinig flash (STM32). Die laat de limieten per gesprek, login-sweep en dood-doelblokkade, kanaal-whitelist, advertentietijd-controle, hop-limieten zonder scope, multipart-controle, volglijst, uitzonderingen, eerste-hops-padmatching, volledige-sleutelregels en de zendtijdlimiet per buur weg, dus die staan hier niet. Al het andere werkt zoals op andere repeaters.',
     whitelistLimit: 'Daglimiet voor kanalen buiten de whitelist (groepspakketten per dag, 0 = uit)',
     whitelistLimitHour: 'Dagelijkse controle (UTC-uur, 0–23)',
     whitelistLimitHint: 'Laat een kanaal dat niet op de whitelist staat zoveel groepspakketten per dag sturen. Een kanaal dat erover gaat, blijft geblokkeerd tot de dag na de volgende controle. Kanalen worden per hash-byte geteld, dus kanalen met dezelfde byte delen het budget. Werkt alleen met de whitelist aan en niet leeg.',
@@ -208,6 +217,13 @@ const copy = defineCopy('filterSettings', {
     keyPlaceholder: 'sleutelprefix, 8–16 hex',
     keySecs: 'Afremmen (s, 0 = blokkeren)',
     keysHint: 'Vergelijkt het begin van de volledige publieke sleutel in een advertentie of login, dus het raakt één node en niet iedereen met dezelfde hash-byte. Het langste passende prefix beslist. Wordt vóór alle andere regels gecontroleerd, ook voor direct gerouteerde logins.',
+    airGate: 'Zendtijdlimiet per buur: kanaalberichten en advertenties van een buur boven de limiet niet doorsturen',
+    airLimit: 'Zendtijdlimiet (% van een uur, 0 = auto: de wettelijke limiet)',
+    airHeard: 'Afgelopen uur: {list}',
+    airNone: 'Afgelopen uur: nog geen buren gehoord',
+    airOver: 'erboven',
+    airNoLimit: 'Voor deze frequentie is er geen wettelijke limiet; zonder eigen limiet doet dit niets.',
+    airHint: 'De repeater meet hoe lang elke buur zendt. Directe berichten, logins en kanalen op een actieve whitelist gaan er nog door. Een drukke, goed geplaatste repeater zendt vooral verkeer van anderen, en een bericht dat hier wegvalt, wordt ook niet doorgestuurd als het via een andere weg binnenkomt: kijk eerst een paar dagen naar de cijfers.',
   },
   de: {
     enable: 'Paketfilter aktivieren',
@@ -282,7 +298,7 @@ const copy = defineCopy('filterSettings', {
     allowChannel: 'Kanal (leer = alle)',
     allowHint: 'Eine Ausnahme lässt einen Absender an allen Absender- und Textregeln vorbei, auf einem Kanal oder allen. Ratenlimits, die Altersgrenze und Kanalsperren gelten weiter.',
     patternHint: 'Muster: [a-z] oder [^0-9] ein Zeichen aus einer Menge, x{2,4} eine Anzahl, .{0,6} beliebige Zeichen, a|b das eine oder andere, $ am Ende einer Textregel, \\s ein Leerzeichen (Dev-Build ab 12. Dezember 2026), \\c das Zeichen c wörtlich.',
-    liteNote: 'Dieses Funkgerät läuft mit einem Build für wenig Flash (STM32). Es lässt die Limits pro Fluss, Login-Sweep und Dead-Target-Sperre, Kanal-Whitelist, Advert-Zeitprüfung, Hop-Limits ohne Scope, Multipart-Prüfung, Beobachtungsliste, Ausnahmen, Erste-Hops-Pfadabgleich und Vollschlüssel-Regeln weg, daher fehlen sie hier. Alles andere funktioniert wie auf anderen Repeatern.',
+    liteNote: 'Dieses Funkgerät läuft mit einem Build für wenig Flash (STM32). Es lässt die Limits pro Fluss, Login-Sweep und Dead-Target-Sperre, Kanal-Whitelist, Advert-Zeitprüfung, Hop-Limits ohne Scope, Multipart-Prüfung, Beobachtungsliste, Ausnahmen, Erste-Hops-Pfadabgleich, Vollschlüssel-Regeln und die Sendezeit-Sperre pro Nachbar weg, daher fehlen sie hier. Alles andere funktioniert wie auf anderen Repeatern.',
     whitelistLimit: 'Tageslimit für Kanäle außerhalb der Whitelist (Gruppenpakete pro Tag, 0 = aus)',
     whitelistLimitHour: 'Tägliche Prüfung (UTC-Stunde, 0–23)',
     whitelistLimitHint: 'Lässt einen nicht gelisteten Kanal so viele Gruppenpakete pro Tag senden. Ein Kanal, der darüber geht, bleibt bis zum Tag nach der nächsten Prüfung gesperrt. Kanäle werden per Hash-Byte gezählt, Kanäle mit demselben Byte teilen sich das Budget. Wirkt nur mit eingeschalteter, nicht leerer Whitelist.',
@@ -300,6 +316,13 @@ const copy = defineCopy('filterSettings', {
     keyPlaceholder: 'Schlüsselpräfix, 8–16 Hex',
     keySecs: 'Drosseln (s, 0 = blockieren)',
     keysHint: 'Vergleicht den Anfang des vollen öffentlichen Schlüssels in einem Advert oder Login und trifft so einen Node, nicht alle mit demselben Hash-Byte. Das längste passende Präfix entscheidet. Wird vor allen anderen Regeln geprüft, auch bei direkt gerouteten Logins.',
+    airGate: 'Sendezeit-Sperre: Kanalnachrichten und Adverts eines Nachbarn über dem Limit nicht weiterleiten',
+    airLimit: 'Sendezeit-Limit (% einer Stunde, 0 = auto: das gesetzliche Limit)',
+    airHeard: 'Letzte Stunde: {list}',
+    airNone: 'Letzte Stunde: noch keine Nachbarn gehört',
+    airOver: 'darüber',
+    airNoLimit: 'Für diese Frequenz gibt es kein gesetzliches Limit; ohne eigenes Limit bewirkt die Sperre nichts.',
+    airHint: 'Der Repeater misst, wie lange jeder Nachbar sendet. Direktnachrichten, Logins und Kanäle auf einer aktiven Whitelist kommen weiter durch. Ein gut gelegener, viel genutzter Repeater sendet vor allem fremden Verkehr, und eine hier verworfene Nachricht wird auch nicht weitergeleitet, wenn sie auf anderem Weg ankommt: erst ein paar Tage die Werte beobachten.',
   },
 } as const)
 
@@ -579,7 +602,7 @@ function AllowList({ c, value, onChange }: {
   )
 }
 
-export default function FilterSettingsForm({ value, onChange, features = ALL_FILTER_FEATURES, advertCache }: Props) {
+export default function FilterSettingsForm({ value, onChange, features = ALL_FILTER_FEATURES, advertCache, airMeter }: Props) {
   const { lang, t } = useLang()
   const c = pickCopy(copy, lang)
   const [advancedOpen, setAdvancedOpen] = useState(false)
@@ -811,6 +834,33 @@ export default function FilterSettingsForm({ value, onChange, features = ALL_FIL
             {c.loop}
           </label>
           <span className="field-hint">{c.loopHint}</span>
+        </div>
+      )}
+
+      {repeater && features.air && (
+        <div className="field-group mt-5">
+          <label className="check-row">
+            <input
+              type="checkbox"
+              checked={value.airGate}
+              onChange={e => patch(s => { s.airGate = e.target.checked })}
+            />
+            {c.airGate}
+          </label>
+          <label htmlFor="filter-air-limit">{c.airLimit}</label>
+          <input
+            id="filter-air-limit" type="number" min={0} max={FILTER_AIR_LIMIT_MAX}
+            value={value.airLimit}
+            onChange={e => patch(s => { s.airLimit = clampInt(e.target.value, 0, FILTER_AIR_LIMIT_MAX) })}
+          />
+          {airMeter && (
+            <span className="field-hint">
+              {airMeter.neighbours.length === 0 ? c.airNone : c.airHeard.replace('{list}', airMeter.neighbours
+                .map(n => `${n.id} ${n.percent.toFixed(1)}%${n.over ? ` (${c.airOver})` : ''}`).join(', '))}
+            </span>
+          )}
+          {airMeter?.limit === null && value.airGate && value.airLimit === 0 && <p className="note">{c.airNoLimit}</p>}
+          <span className="field-hint">{c.airHint}</span>
         </div>
       )}
 

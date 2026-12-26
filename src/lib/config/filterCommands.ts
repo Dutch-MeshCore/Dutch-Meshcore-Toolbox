@@ -5,7 +5,7 @@
 // whitelist, and (dev builds after 18 December 2026) the un-scoped hop limits, the
 // multipart check, the advert time check, the per-flow limits, the whitelist's daily
 // limit, first-hops path matching, full-key rules and the login sweep / dead-target
-// checks. Older DMC builds (v1.17.1) lack some of these, and the STM32 "lite" builds
+// checks, and the airtime gate per neighbour. Older DMC builds (v1.17.1) lack some of these, and the STM32 "lite" builds
 // (DMC_FILTER_LITE) leave several out; see FilterFeatures.
 
 export interface PayloadType {
@@ -63,6 +63,8 @@ export const FILTER_KEY_MAX_DIGITS = 16
 export const FILTER_SWEEP_TARGETS_MAX = 8
 export const FILTER_DEAD_REQUESTS_MAX = 50
 export const FILTER_GUARD_MINS_MAX = 1440
+/** `filter air limit <1-100|auto>`, in percent of an hour. */
+export const FILTER_AIR_LIMIT_MAX = 100
 
 /** The per-flow limiter classes, in the firmware's order. */
 export const FLOW_CLASSES = ['req', 'conv', 'group', 'anon'] as const
@@ -172,6 +174,10 @@ export interface FilterSettings {
   pathFirst: number
   /** `filter key`: full public key rules for adverts and logins. */
   keyRules: KeyRule[]
+  /** `filter air gate`: stop relaying channel traffic and adverts from a neighbour at the limit. */
+  airGate: boolean
+  /** `filter air limit <1-100|auto>`: percent of an hour; 0 = auto, the legal limit. */
+  airLimit: number
 }
 
 /** `filter allow add <sender> [channel]`; channel '' means every channel the rules read. */
@@ -218,6 +224,8 @@ export interface FilterFeatures {
   key: boolean
   /** `filter flow sweep` and `filter flow dead`. */
   guard: boolean
+  /** `filter air`: airtime per neighbour, with an optional gate. */
+  air: boolean
   /**
    * A small-flash build (STM32, DMC_FILTER_LITE): it answers some commands with
    * `<name> not supported on this board`. Those features are false here.
@@ -234,14 +242,14 @@ export interface FilterFeatures {
 export const ALL_FILTER_FEATURES: FilterFeatures = {
   soft: true, channelHash: true, dryrun: true, advert: true, age: true, path: true, rules: true,
   allow: true, snr: true, loop: true, whitelist: true, unscoped: true, flow: true, watch: true,
-  whitelistLimit: true, pathFirst: true, longPathList: true, key: true, guard: true, lite: false, companion: false,
+  whitelistLimit: true, pathFirst: true, longPathList: true, key: true, guard: true, air: true, lite: false, companion: false,
 }
 
 /** What the companion receive filter supports (meshcomod companion-v1.18.0.1-pre2). */
 export const COMPANION_FILTER_FEATURES: FilterFeatures = {
   soft: false, channelHash: false, dryrun: false, advert: false, age: true, path: true, rules: true,
   allow: false, snr: false, loop: false, whitelist: false, unscoped: false, flow: false, watch: false,
-  whitelistLimit: false, pathFirst: false, longPathList: false, key: false, guard: false, lite: false, companion: true,
+  whitelistLimit: false, pathFirst: false, longPathList: false, key: false, guard: false, air: false, lite: false, companion: true,
 }
 
 /** How many path prefixes the firmware holds. */
@@ -339,6 +347,8 @@ export function defaultFilterSettings(): FilterSettings {
     whitelistLimitHour: 0,
     pathFirst: 0,
     keyRules: [],
+    airGate: false,
+    airLimit: 0,
   }
 }
 
@@ -375,6 +385,9 @@ export function cloneFilterSettings(s: FilterSettings): FilterSettings {
     whitelistLimitHour: s.whitelistLimitHour === undefined ? 0 : s.whitelistLimitHour,
     pathFirst: s.pathFirst ?? 0,
     keyRules: (s.keyRules ?? []).map(r => ({ ...r })),
+    // absent in settings saved before #169
+    airGate: s.airGate ?? false,
+    airLimit: s.airLimit ?? 0,
   }
 }
 
@@ -616,6 +629,12 @@ export function buildFilterCommands(
       const old = baseKeys.find(k => k.prefix === r.prefix)
       if (!old || old.secs !== r.secs) cmds.push(`filter key add ${r.prefix}${r.secs > 0 ? ` ${r.secs}` : ''}`)
     }
+  }
+  if (features.air && repeater) {
+    // The limit first, so the gate never works with the old one.
+    const limit = next.airLimit ?? 0
+    if (limit !== (base.airLimit ?? 0)) cmds.push(`filter air limit ${limit > 0 ? limit : 'auto'}`)
+    if ((next.airGate ?? false) !== (base.airGate ?? false)) cmds.push(`filter air gate ${next.airGate ? 'on' : 'off'}`)
   }
   if (features.age && next.ageMins !== base.ageMins) {
     cmds.push(`filter age ${next.ageMins > 0 ? next.ageMins : 'off'}`)
@@ -867,6 +886,40 @@ export function filterKeyListMore(reply: string): number | null {
   return m ? parseInt(m[1], 10) : null
 }
 
+/** `filter air limit`: `> Filter: air limit auto (10%)` (0) or `... air limit 25%`; null when unsupported. */
+export function parseFilterAirLimit(reply: string): number | null {
+  if (/Filter:\s*air limit auto\b/i.test(reply)) return 0
+  const m = reply.match(/Filter:\s*air limit (\d+)%/i)
+  return m ? parseInt(m[1], 10) : null
+}
+
+/** One neighbour of `filter air`: the first 2 bytes of its hash and its share of the past hour. */
+export interface AirNeighbour {
+  id: string
+  percent: number
+  over: boolean
+}
+
+/** What `filter air` shows: the gate, the limit in force (null = none) and the busiest neighbours. */
+export interface AirMeter {
+  gate: boolean
+  limit: string | null
+  neighbours: AirNeighbour[]
+}
+
+/**
+ * `filter air`: `> Air: limit 10%, gate off`, then `A1B2 11.4% over, C3D4 4.1%` or
+ * `no neighbours heard`. Null when unsupported.
+ */
+export function parseFilterAir(reply: string): AirMeter | null {
+  const head = reply.match(/Air:\s*limit (none|[\d.]+%),\s*gate (on|off)\b/i)
+  if (!head) return null
+  const rest = reply.slice(head.index! + head[0].length)
+  const neighbours = [...rest.matchAll(/\b([0-9A-F]{4}) (\d+\.\d)%( over)?/gi)]
+    .map(m => ({ id: m[1].toUpperCase(), percent: parseFloat(m[2]), over: m[3] !== undefined }))
+  return { gate: head[2].toLowerCase() === 'on', limit: head[1].toLowerCase() === 'none' ? null : head[1], neighbours }
+}
+
 /** The words of every `[a|b|c]` list on the reply's lines that start with `head` (`> ` optional). */
 export function bracketWords(reply: string, head: string): string[] {
   const out: string[] = []
@@ -929,9 +982,10 @@ export async function readFilterNames(send: (cmd: string) => Promise<string>): P
   if (!isGroupedFilterHelp(stats)) {
     const flat = bracketWords(stats, 'filter stats')
     // A flat list names topics beyond `top` and `air`; anything else may be grouped.
-    if (flat.some(w => w !== 'top' && w !== 'air')) return new Set(flat)
+    // Its `air` is the airtime the filter saved, not the `filter air` rule (#169).
+    if (flat.some(w => w !== 'top' && w !== 'air')) return new Set(flat.filter(w => w !== 'air'))
     help = await send('filter help')
-    if (!isGroupedFilterHelp(help)) return new Set(flat)
+    if (!isGroupedFilterHelp(help)) return new Set(flat.filter(w => w !== 'air'))
   } else {
     help = await send('filter help')
   }
@@ -1060,6 +1114,10 @@ export interface FilterReplies {
   pathFirst?: string
   /** Every page of `filter key list`, joined with `, `. */
   keys?: string
+  /** `filter air`: the gate and the meter. */
+  air?: string
+  /** `filter air limit`. */
+  airLimit?: string
 }
 
 /** Build a full FilterSettings from raw device replies, overlaying onto defaults. */
@@ -1104,6 +1162,8 @@ export function assembleFilterSettings(replies: FilterReplies): FilterSettings {
   if (wlLimit) { s.whitelistLimit = wlLimit.limit; s.whitelistLimitHour = wlLimit.hour }
   s.pathFirst = parseFilterPathFirst(replies.pathFirst ?? '') ?? 0
   s.keyRules = parseFilterKeys(replies.keys ?? '') ?? []
+  s.airGate = parseFilterAir(replies.air ?? '')?.gate ?? false
+  s.airLimit = parseFilterAirLimit(replies.airLimit ?? '') ?? 0
   return s
 }
 
@@ -1133,6 +1193,7 @@ export function detectFilterFeatures(replies: FilterReplies): FilterFeatures {
     longPathList: parseFilterPathFirst(replies.pathFirst ?? '') !== null || isAbsentReply(replies.pathFirst ?? ''),
     key: parseFilterKeys(replies.keys ?? '') !== null,
     guard: hasFlowGuard(replies.flow ?? ''),
+    air: parseFilterAir(replies.air ?? '') !== null && parseFilterAirLimit(replies.airLimit ?? '') !== null,
     lite: absentNames(Object.values(replies)).length > 0,
     companion: isCompanionFilterReply(replies.status),
   }
@@ -1145,7 +1206,7 @@ export function detectFilterFeatures(replies: FilterReplies): FilterFeatures {
  */
 export async function readFilterFromDevice(
   send: (cmd: string) => Promise<string>,
-): Promise<{ settings: FilterSettings; features: FilterFeatures; advertCache: AdvertCache | null } | null> {
+): Promise<{ settings: FilterSettings; features: FilterFeatures; advertCache: AdvertCache | null; airMeter: AirMeter | null } | null> {
   const status = await send('filter')
   if (!isFilterStatusReply(status)) return null
   if (isCompanionFilterReply(status)) {
@@ -1158,7 +1219,7 @@ export async function readFilterFromDevice(
       senders: await send('filter sender list'),
       texts: await send('filter text list'),
     }
-    return { settings: assembleFilterSettings(replies), features: detectFilterFeatures(replies), advertCache: null }
+    return { settings: assembleFilterSettings(replies), features: detectFilterFeatures(replies), advertCache: null, airMeter: null }
   }
   const replies: FilterReplies = {
     status,
@@ -1193,6 +1254,10 @@ export async function readFilterFromDevice(
     replies.advertTime = await send('filter advert time')
   }
   if (topics.flow) replies.flow = await send('filter flow')
+  if (names.has('air')) {
+    replies.air = await send('filter air')
+    replies.airLimit = await send('filter air limit')
+  }
   if (names.has('key')) {
     // 16 long prefixes do not fit one reply: the list comes in pages ending `more: <n>`.
     const pages = [await send('filter key list')]
@@ -1208,6 +1273,7 @@ export async function readFilterFromDevice(
     settings: assembleFilterSettings(replies),
     features: detectFilterFeatures(replies),
     advertCache: parseFilterAdvertCache(replies.advert ?? ''),
+    airMeter: parseFilterAir(replies.air ?? ''),
   }
 }
 
@@ -1417,6 +1483,8 @@ export function parseSharedFilterSettings(text: string): FilterSettings | null {
   s.whitelistLimitHour = clampInt(raw.whitelistLimitHour, 0, 23) ?? 0
   s.pathFirst = clampInt(raw.pathFirst, 0, FILTER_PATH_FIRST_MAX) ?? 0
   s.keyRules = cleanKeyRules(raw.keyRules)
+  if (typeof raw.airGate === 'boolean') s.airGate = raw.airGate
+  s.airLimit = clampInt(raw.airLimit, 0, FILTER_AIR_LIMIT_MAX) ?? 0
   s.senders = cleanRules(raw.senders, FILTER_SENDER_LEN)
   s.texts = cleanRules(raw.texts, FILTER_TEXT_LEN)
 

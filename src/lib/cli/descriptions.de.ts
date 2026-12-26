@@ -628,4 +628,11 @@ export const CLI_DESC_DE: Record<string, string> = {
   "filter key clear": "Alle Vollschlüssel-Regeln entfernen.",
   "filter flow sweep ": "Budget für Login-Sweeps: ein Schlüssel darf sich pro <minutes 1-1440> bei höchstens <targets 1-8> Nodes anmelden; off schaltet es aus (Standard). Nodes auf der Zugriffsliste sind ausgenommen. Beispiel: filter flow sweep 4 60",
   "filter flow dead ": "Dead-Target-Sperre: nach <requests 1-50> gefluteten Anfragen von A an B ohne Antwort nur noch eine pro <minutes 1-1440> durchlassen; off schaltet sie aus (Standard). Beispiel: filter flow dead 5 10",
+  "filter air": "Anzeigen, wie viel der letzten Stunde jeder Nachbar gesendet hat, der aktivste zuerst, mit Limit und Zustand der Sperre. Die Messung läuft immer, auch bei ausgeschaltetem Filter.",
+  "filter air gate on": "Kanalnachrichten, Kanaldaten und Adverts eines Nachbarn, der das Sendezeit-Limit erreicht hat, nicht mehr weiterleiten, bis genug davon älter als eine Stunde ist. Direktnachrichten, Logins und Kanäle auf einer aktiven Whitelist kommen weiter durch. Standardmäßig aus.",
+  "filter air gate off": "Die Sendezeit-Sperre ausschalten (Standard). Die Messung läuft weiter.",
+  "filter air limit": "Das Sendezeit-Limit anzeigen.",
+  "filter air limit ": "Das Sendezeit-Limit in Prozent einer Stunde: 1-100 oder auto (Standard) für das gesetzliche Limit der eingestellten Frequenz, 10 % auf 869,4-869,65 MHz. Beispiel: filter air limit 10",
+  "filter air clear": "Die gemessene Sendezeit aller Nachbarn vergessen.",
+  "filter stats air gate": "Die Drops der Sendezeit-Sperre und die Nachbarn über dem Limit anzeigen. filter stats air ist etwas anderes: die Sendezeit, die der ganze Filter gespart hat.",
 }

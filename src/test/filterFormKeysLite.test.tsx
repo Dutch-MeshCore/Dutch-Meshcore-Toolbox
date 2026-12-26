@@ -27,7 +27,7 @@ function setup(features?: FilterFeatures) {
 const LITE: FilterFeatures = {
   ...ALL_FILTER_FEATURES,
   flow: false, whitelist: false, whitelistLimit: false, unscoped: false, watch: false, allow: false,
-  pathFirst: false, key: false, guard: false, lite: true,
+  pathFirst: false, key: false, guard: false, air: false, lite: true,
 }
 
 describe('FilterSettingsForm on current firmware', () => {
