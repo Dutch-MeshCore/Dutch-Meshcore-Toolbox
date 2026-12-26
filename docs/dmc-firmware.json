@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-26T04:06:37.603Z",
+  "generated": "2026-12-26T04:39:12.162Z",
   "staticPath": "",
   "role": {
     "companion_radio_ble": {
@@ -16831,7 +16831,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Ebyte_EoRa-S3_repeater_observer_mqtt-v1.19.0.1-36debfe.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Ebyte_EoRa-S3_repeater_observer_mqtt-v1.19.0.1-f26aa17.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -16841,7 +16841,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Ebyte_EoRa-S3_repeater_observer_mqtt-v1.19.0.1-36debfe-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Ebyte_EoRa-S3_repeater_observer_mqtt-v1.19.0.1-f26aa17-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -16916,26 +16916,6 @@
           "title": "DutchMeshCore Roomserver MQTT",
           "subTitle": "Room Server + MQTT",
           "version": {
-            "1.19.0.1-dev – App update": {
-              "files": [
-                {
-                  "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Ebyte_EoRa-S3_room_server_observer_mqtt-v1.19.0.1-36debfe.bin",
-                  "title": "App update – keeps bootloader, partition table & config"
-                }
-              ],
-              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
-            },
-            "1.19.0.1-dev – Full flash": {
-              "files": [
-                {
-                  "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Ebyte_EoRa-S3_room_server_observer_mqtt-v1.19.0.1-36debfe-merged.bin",
-                  "title": "Full flash – merged binary (bootloader + partition + app)"
-                }
-              ],
-              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
-            },
             "1.19.0 – App update": {
               "files": [
                 {
@@ -16993,26 +16973,6 @@
           "title": "DutchMeshCore MQTT",
           "subTitle": "Repeater + Observer + MQTT",
           "version": {
-            "1.19.0.1-dev – App update": {
-              "files": [
-                {
-                  "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Heltec_E213_repeater_observer_mqtt-v1.19.0.1-36debfe.bin",
-                  "title": "App update – keeps bootloader, partition table & config"
-                }
-              ],
-              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
-            },
-            "1.19.0.1-dev – Full flash": {
-              "files": [
-                {
-                  "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Heltec_E213_repeater_observer_mqtt-v1.19.0.1-36debfe-merged.bin",
-                  "title": "Full flash – merged binary (bootloader + partition + app)"
-                }
-              ],
-              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
-            },
             "1.19.0.1 – App update": {
               "files": [
                 {
@@ -17082,26 +17042,6 @@
           "title": "DutchMeshCore Roomserver MQTT",
           "subTitle": "Room Server + MQTT",
           "version": {
-            "1.19.0.1-dev – App update": {
-              "files": [
-                {
-                  "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Heltec_E213_room_server_observer_mqtt-v1.19.0.1-36debfe.bin",
-                  "title": "App update – keeps bootloader, partition table & config"
-                }
-              ],
-              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
-            },
-            "1.19.0.1-dev – Full flash": {
-              "files": [
-                {
-                  "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Heltec_E213_room_server_observer_mqtt-v1.19.0.1-36debfe-merged.bin",
-                  "title": "Full flash – merged binary (bootloader + partition + app)"
-                }
-              ],
-              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
-            },
             "1.19.0 – App update": {
               "files": [
                 {
@@ -17159,26 +17099,6 @@
           "title": "DutchMeshCore MQTT",
           "subTitle": "Repeater + Observer + MQTT",
           "version": {
-            "1.19.0.1-dev – App update": {
-              "files": [
-                {
-                  "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Heltec_E290_repeater_observer_mqtt-v1.19.0.1-36debfe.bin",
-                  "title": "App update – keeps bootloader, partition table & config"
-                }
-              ],
-              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
-            },
-            "1.19.0.1-dev – Full flash": {
-              "files": [
-                {
-                  "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Heltec_E290_repeater_observer_mqtt-v1.19.0.1-36debfe-merged.bin",
-                  "title": "Full flash – merged binary (bootloader + partition + app)"
-                }
-              ],
-              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
-            },
             "1.19.0.1 – App update": {
               "files": [
                 {
@@ -17248,26 +17168,6 @@
           "title": "DutchMeshCore Roomserver MQTT",
           "subTitle": "Room Server + MQTT",
           "version": {
-            "1.19.0.1-dev – App update": {
-              "files": [
-                {
-                  "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Heltec_E290_room_server_observer_mqtt-v1.19.0.1-36debfe.bin",
-                  "title": "App update – keeps bootloader, partition table & config"
-                }
-              ],
-              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
-            },
-            "1.19.0.1-dev – Full flash": {
-              "files": [
-                {
-                  "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Heltec_E290_room_server_observer_mqtt-v1.19.0.1-36debfe-merged.bin",
-                  "title": "Full flash – merged binary (bootloader + partition + app)"
-                }
-              ],
-              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
-            },
             "1.19.0 – App update": {
               "files": [
                 {
@@ -17325,26 +17225,6 @@
           "title": "DutchMeshCore MQTT",
           "subTitle": "Repeater + Observer + MQTT",
           "version": {
-            "1.19.0.1-dev – App update": {
-              "files": [
-                {
-                  "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_rc32_repeater_observer_mqtt-v1.19.0.1-36debfe.bin",
-                  "title": "App update – keeps bootloader, partition table & config"
-                }
-              ],
-              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
-            },
-            "1.19.0.1-dev – Full flash": {
-              "files": [
-                {
-                  "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_rc32_repeater_observer_mqtt-v1.19.0.1-36debfe-merged.bin",
-                  "title": "Full flash – merged binary (bootloader + partition + app)"
-                }
-              ],
-              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
-            },
             "1.19.0.1 – App update": {
               "files": [
                 {
@@ -17414,26 +17294,6 @@
           "title": "DutchMeshCore Roomserver MQTT",
           "subTitle": "Room Server + MQTT",
           "version": {
-            "1.19.0.1-dev – App update": {
-              "files": [
-                {
-                  "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_rc32_room_server_observer_mqtt-v1.19.0.1-36debfe.bin",
-                  "title": "App update – keeps bootloader, partition table & config"
-                }
-              ],
-              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
-            },
-            "1.19.0.1-dev – Full flash": {
-              "files": [
-                {
-                  "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_rc32_room_server_observer_mqtt-v1.19.0.1-36debfe-merged.bin",
-                  "title": "Full flash – merged binary (bootloader + partition + app)"
-                }
-              ],
-              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
-            },
             "1.19.0 – App update": {
               "files": [
                 {
@@ -17491,26 +17351,6 @@
           "title": "DutchMeshCore MQTT",
           "subTitle": "Repeater + Observer + MQTT",
           "version": {
-            "1.19.0.1-dev – App update": {
-              "files": [
-                {
-                  "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_rc32_without_display_repeater_observer_mqtt-v1.19.0.1-36debfe.bin",
-                  "title": "App update – keeps bootloader, partition table & config"
-                }
-              ],
-              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
-            },
-            "1.19.0.1-dev – Full flash": {
-              "files": [
-                {
-                  "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_rc32_without_display_repeater_observer_mqtt-v1.19.0.1-36debfe-merged.bin",
-                  "title": "Full flash – merged binary (bootloader + partition + app)"
-                }
-              ],
-              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
-            },
             "1.19.0.1 – App update": {
               "files": [
                 {
@@ -17580,26 +17420,6 @@
           "title": "DutchMeshCore Roomserver MQTT",
           "subTitle": "Room Server + MQTT",
           "version": {
-            "1.19.0.1-dev – App update": {
-              "files": [
-                {
-                  "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_rc32_without_display_room_server_observer_mqtt-v1.19.0.1-36debfe.bin",
-                  "title": "App update – keeps bootloader, partition table & config"
-                }
-              ],
-              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
-            },
-            "1.19.0.1-dev – Full flash": {
-              "files": [
-                {
-                  "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_rc32_without_display_room_server_observer_mqtt-v1.19.0.1-36debfe-merged.bin",
-                  "title": "Full flash – merged binary (bootloader + partition + app)"
-                }
-              ],
-              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
-            },
             "1.19.0 – App update": {
               "files": [
                 {
@@ -17657,26 +17477,6 @@
           "title": "DutchMeshCore MQTT",
           "subTitle": "Repeater + Observer + MQTT",
           "version": {
-            "1.19.0.1-dev – App update": {
-              "files": [
-                {
-                  "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Heltec_T190_repeater_observer_mqtt-v1.19.0.1-36debfe.bin",
-                  "title": "App update – keeps bootloader, partition table & config"
-                }
-              ],
-              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
-            },
-            "1.19.0.1-dev – Full flash": {
-              "files": [
-                {
-                  "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Heltec_T190_repeater_observer_mqtt-v1.19.0.1-36debfe-merged.bin",
-                  "title": "Full flash – merged binary (bootloader + partition + app)"
-                }
-              ],
-              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
-            },
             "1.19.0.1 – App update": {
               "files": [
                 {
@@ -17790,7 +17590,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Heltec_T190_room_server_observer_mqtt-v1.19.0.1-36debfe.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Heltec_T190_room_server_observer_mqtt-v1.19.0.1-f26aa17.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -17800,7 +17600,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Heltec_T190_room_server_observer_mqtt-v1.19.0.1-36debfe-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Heltec_T190_room_server_observer_mqtt-v1.19.0.1-f26aa17-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -17907,7 +17707,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_tracker_v1_1_repeater_observer_mqtt-v1.19.0.1-36debfe.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_tracker_v1_1_repeater_observer_mqtt-v1.19.0.1-f26aa17.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -17917,7 +17717,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_tracker_v1_1_repeater_observer_mqtt-v1.19.0.1-36debfe-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_tracker_v1_1_repeater_observer_mqtt-v1.19.0.1-f26aa17-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -18016,7 +17816,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_tracker_v1_1_room_server_observer_mqtt-v1.19.0.1-36debfe.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_tracker_v1_1_room_server_observer_mqtt-v1.19.0.1-f26aa17.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -18026,7 +17826,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_tracker_v1_1_room_server_observer_mqtt-v1.19.0.1-36debfe-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_tracker_v1_1_room_server_observer_mqtt-v1.19.0.1-f26aa17-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -18109,26 +17909,6 @@
           "title": "DutchMeshCore MQTT",
           "subTitle": "Repeater + Observer + MQTT",
           "version": {
-            "1.19.0.1-dev – App update": {
-              "files": [
-                {
-                  "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_tracker_v2_repeater_observer_mqtt-v1.19.0.1-36debfe.bin",
-                  "title": "App update – keeps bootloader, partition table & config"
-                }
-              ],
-              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
-            },
-            "1.19.0.1-dev – Full flash": {
-              "files": [
-                {
-                  "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_tracker_v2_repeater_observer_mqtt-v1.19.0.1-36debfe-merged.bin",
-                  "title": "Full flash – merged binary (bootloader + partition + app)"
-                }
-              ],
-              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
-            },
             "1.19.0.1 – App update": {
               "files": [
                 {
@@ -18218,26 +17998,6 @@
           "title": "DutchMeshCore Roomserver MQTT",
           "subTitle": "Room Server + MQTT",
           "version": {
-            "1.19.0.1-dev – App update": {
-              "files": [
-                {
-                  "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_tracker_v2_room_server_observer_mqtt-v1.19.0.1-36debfe.bin",
-                  "title": "App update – keeps bootloader, partition table & config"
-                }
-              ],
-              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
-            },
-            "1.19.0.1-dev – Full flash": {
-              "files": [
-                {
-                  "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_tracker_v2_room_server_observer_mqtt-v1.19.0.1-36debfe-merged.bin",
-                  "title": "Full flash – merged binary (bootloader + partition + app)"
-                }
-              ],
-              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
-            },
             "1.19.0 – App update": {
               "files": [
                 {
@@ -18315,26 +18075,6 @@
           "title": "DutchMeshCore MQTT",
           "subTitle": "Repeater + Observer + MQTT",
           "version": {
-            "1.19.0.1-dev – App update": {
-              "files": [
-                {
-                  "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Heltec_v2_repeater_observer_mqtt-v1.19.0.1-36debfe.bin",
-                  "title": "App update – keeps bootloader, partition table & config"
-                }
-              ],
-              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
-            },
-            "1.19.0.1-dev – Full flash": {
-              "files": [
-                {
-                  "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Heltec_v2_repeater_observer_mqtt-v1.19.0.1-36debfe-merged.bin",
-                  "title": "Full flash – merged binary (bootloader + partition + app)"
-                }
-              ],
-              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
-            },
             "1.19.0.1 – App update": {
               "files": [
                 {
@@ -18404,26 +18144,6 @@
           "title": "DutchMeshCore Roomserver MQTT",
           "subTitle": "Room Server + MQTT",
           "version": {
-            "1.19.0.1-dev – App update": {
-              "files": [
-                {
-                  "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Heltec_v2_room_server_observer_mqtt-v1.19.0.1-36debfe.bin",
-                  "title": "App update – keeps bootloader, partition table & config"
-                }
-              ],
-              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
-            },
-            "1.19.0.1-dev – Full flash": {
-              "files": [
-                {
-                  "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Heltec_v2_room_server_observer_mqtt-v1.19.0.1-36debfe-merged.bin",
-                  "title": "Full flash – merged binary (bootloader + partition + app)"
-                }
-              ],
-              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
-            },
             "1.19.0 – App update": {
               "files": [
                 {
@@ -18505,7 +18225,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Heltec_v3_repeater_observer_mqtt-v1.19.0.1-36debfe.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Heltec_v3_repeater_observer_mqtt-v1.19.0.1-f26aa17.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -18515,7 +18235,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Heltec_v3_repeater_observer_mqtt-v1.19.0.1-36debfe-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Heltec_v3_repeater_observer_mqtt-v1.19.0.1-f26aa17-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -18634,7 +18354,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Heltec_v3_room_server_observer_mqtt-v1.19.0.1-36debfe.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Heltec_v3_room_server_observer_mqtt-v1.19.0.1-f26aa17.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -18644,7 +18364,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Heltec_v3_room_server_observer_mqtt-v1.19.0.1-36debfe-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Heltec_v3_room_server_observer_mqtt-v1.19.0.1-f26aa17-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -18771,7 +18491,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_v4_repeater_observer_mqtt-v1.19.0.1-36debfe.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_v4_repeater_observer_mqtt-v1.19.0.1-f26aa17.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -18781,7 +18501,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_v4_repeater_observer_mqtt-v1.19.0.1-36debfe-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_v4_repeater_observer_mqtt-v1.19.0.1-f26aa17-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -18900,7 +18620,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_v4_room_server_observer_mqtt-v1.19.0.1-36debfe.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_v4_room_server_observer_mqtt-v1.19.0.1-f26aa17.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -18910,7 +18630,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_v4_room_server_observer_mqtt-v1.19.0.1-36debfe-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_v4_room_server_observer_mqtt-v1.19.0.1-f26aa17-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -19037,7 +18757,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_v4_expansionkit_repeater_observer_mqtt-v1.19.0.1-36debfe.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_v4_expansionkit_repeater_observer_mqtt-v1.19.0.1-f26aa17.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -19047,7 +18767,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_v4_expansionkit_repeater_observer_mqtt-v1.19.0.1-36debfe-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_v4_expansionkit_repeater_observer_mqtt-v1.19.0.1-f26aa17-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -19166,7 +18886,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_v4_expansionkit_room_server_observer_mqtt-v1.19.0.1-36debfe.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_v4_expansionkit_room_server_observer_mqtt-v1.19.0.1-f26aa17.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -19176,7 +18896,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_v4_expansionkit_room_server_observer_mqtt-v1.19.0.1-36debfe-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_v4_expansionkit_room_server_observer_mqtt-v1.19.0.1-f26aa17-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -19303,7 +19023,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_v4_r8_repeater_observer_mqtt-v1.19.0.1-36debfe.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_v4_r8_repeater_observer_mqtt-v1.19.0.1-f26aa17.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -19313,7 +19033,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_v4_r8_repeater_observer_mqtt-v1.19.0.1-36debfe-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_v4_r8_repeater_observer_mqtt-v1.19.0.1-f26aa17-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -19392,7 +19112,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_v4_r8_room_server_observer_mqtt-v1.19.0.1-36debfe.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_v4_r8_room_server_observer_mqtt-v1.19.0.1-f26aa17.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -19402,7 +19122,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_v4_r8_room_server_observer_mqtt-v1.19.0.1-36debfe-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_v4_r8_room_server_observer_mqtt-v1.19.0.1-f26aa17-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -19485,26 +19205,6 @@
               ],
               "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
             },
-            "1.19.0.1-dev – App update": {
-              "files": [
-                {
-                  "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_v4_r8_tft_repeater_observer_mqtt-v1.19.0.1-36debfe.bin",
-                  "title": "App update – keeps bootloader, partition table & config"
-                }
-              ],
-              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
-            },
-            "1.19.0.1-dev – Full flash": {
-              "files": [
-                {
-                  "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_v4_r8_tft_repeater_observer_mqtt-v1.19.0.1-36debfe-merged.bin",
-                  "title": "Full flash – merged binary (bootloader + partition + app)"
-                }
-              ],
-              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
-            },
             "1.19.0.1 – App update": {
               "files": [
                 {
@@ -19574,26 +19274,6 @@
           "title": "DutchMeshCore Roomserver MQTT",
           "subTitle": "Room Server + MQTT",
           "version": {
-            "1.19.0.1-dev – App update": {
-              "files": [
-                {
-                  "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_v4_r8_tft_room_server_observer_mqtt-v1.19.0.1-36debfe.bin",
-                  "title": "App update – keeps bootloader, partition table & config"
-                }
-              ],
-              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
-            },
-            "1.19.0.1-dev – Full flash": {
-              "files": [
-                {
-                  "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_v4_r8_tft_room_server_observer_mqtt-v1.19.0.1-36debfe-merged.bin",
-                  "title": "Full flash – merged binary (bootloader + partition + app)"
-                }
-              ],
-              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
-            },
             "1.19.0 – App update": {
               "files": [
                 {
@@ -19671,26 +19351,6 @@
               ],
               "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
             },
-            "1.19.0.1-dev – App update": {
-              "files": [
-                {
-                  "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_v4_r8_tft_portrait_repeater_observer_mqtt-v1.19.0.1-36debfe.bin",
-                  "title": "App update – keeps bootloader, partition table & config"
-                }
-              ],
-              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
-            },
-            "1.19.0.1-dev – Full flash": {
-              "files": [
-                {
-                  "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_v4_r8_tft_portrait_repeater_observer_mqtt-v1.19.0.1-36debfe-merged.bin",
-                  "title": "Full flash – merged binary (bootloader + partition + app)"
-                }
-              ],
-              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
-            },
             "1.19.0.1 – App update": {
               "files": [
                 {
@@ -19760,26 +19420,6 @@
           "title": "DutchMeshCore Roomserver MQTT",
           "subTitle": "Room Server + MQTT",
           "version": {
-            "1.19.0.1-dev – App update": {
-              "files": [
-                {
-                  "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_v4_r8_tft_portrait_room_server_observer_mqtt-v1.19.0.1-36debfe.bin",
-                  "title": "App update – keeps bootloader, partition table & config"
-                }
-              ],
-              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
-            },
-            "1.19.0.1-dev – Full flash": {
-              "files": [
-                {
-                  "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/heltec_v4_r8_tft_portrait_room_server_observer_mqtt-v1.19.0.1-36debfe-merged.bin",
-                  "title": "Full flash – merged binary (bootloader + partition + app)"
-                }
-              ],
-              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
-            },
             "1.19.0 – App update": {
               "files": [
                 {
@@ -19841,7 +19481,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Heltec_Wireless_Paper_repeater_observer_mqtt-v1.19.0.1-36debfe.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Heltec_Wireless_Paper_repeater_observer_mqtt-v1.19.0.1-f26aa17.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -19851,7 +19491,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Heltec_Wireless_Paper_repeater_observer_mqtt-v1.19.0.1-36debfe-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Heltec_Wireless_Paper_repeater_observer_mqtt-v1.19.0.1-f26aa17-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -19930,7 +19570,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Heltec_Wireless_Paper_room_server_observer_mqtt-v1.19.0.1-36debfe.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Heltec_Wireless_Paper_room_server_observer_mqtt-v1.19.0.1-f26aa17.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -19940,7 +19580,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Heltec_Wireless_Paper_room_server_observer_mqtt-v1.19.0.1-36debfe-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Heltec_Wireless_Paper_room_server_observer_mqtt-v1.19.0.1-f26aa17-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -20007,7 +19647,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Heltec_Wireless_Tracker_repeater_observer_mqtt-v1.19.0.1-36debfe.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Heltec_Wireless_Tracker_repeater_observer_mqtt-v1.19.0.1-f26aa17.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -20017,7 +19657,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Heltec_Wireless_Tracker_repeater_observer_mqtt-v1.19.0.1-36debfe-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Heltec_Wireless_Tracker_repeater_observer_mqtt-v1.19.0.1-f26aa17-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -20112,26 +19752,6 @@
           "title": "DutchMeshCore Roomserver MQTT",
           "subTitle": "Room Server + MQTT",
           "version": {
-            "1.19.0.1-dev – App update": {
-              "files": [
-                {
-                  "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Heltec_Wireless_Tracker_room_server_observer_mqtt-v1.19.0.1-36debfe.bin",
-                  "title": "App update – keeps bootloader, partition table & config"
-                }
-              ],
-              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
-            },
-            "1.19.0.1-dev – Full flash": {
-              "files": [
-                {
-                  "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Heltec_Wireless_Tracker_room_server_observer_mqtt-v1.19.0.1-36debfe-merged.bin",
-                  "title": "Full flash – merged binary (bootloader + partition + app)"
-                }
-              ],
-              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
-            },
             "1.19.0 – App update": {
               "files": [
                 {
@@ -20213,7 +19833,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Heltec_WSL3_repeater_observer_mqtt-v1.19.0.1-36debfe.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Heltec_WSL3_repeater_observer_mqtt-v1.19.0.1-f26aa17.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -20223,7 +19843,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Heltec_WSL3_repeater_observer_mqtt-v1.19.0.1-36debfe-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Heltec_WSL3_repeater_observer_mqtt-v1.19.0.1-f26aa17-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -20338,26 +19958,6 @@
           "title": "DutchMeshCore Roomserver MQTT",
           "subTitle": "Room Server + MQTT",
           "version": {
-            "1.19.0.1-dev – App update": {
-              "files": [
-                {
-                  "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Heltec_WSL3_room_server_observer_mqtt-v1.19.0.1-36debfe.bin",
-                  "title": "App update – keeps bootloader, partition table & config"
-                }
-              ],
-              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
-            },
-            "1.19.0.1-dev – Full flash": {
-              "files": [
-                {
-                  "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Heltec_WSL3_room_server_observer_mqtt-v1.19.0.1-36debfe-merged.bin",
-                  "title": "Full flash – merged binary (bootloader + partition + app)"
-                }
-              ],
-              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
-            },
             "1.19.0 – App update": {
               "files": [
                 {
@@ -20459,7 +20059,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/LilyGo_TBeam_1W_repeater_observer_mqtt-v1.19.0.1-36debfe.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/LilyGo_TBeam_1W_repeater_observer_mqtt-v1.19.0.1-f26aa17.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -20469,7 +20069,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/LilyGo_TBeam_1W_repeater_observer_mqtt-v1.19.0.1-36debfe-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/LilyGo_TBeam_1W_repeater_observer_mqtt-v1.19.0.1-f26aa17-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -20568,7 +20168,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/LilyGo_TBeam_1W_room_server_observer_mqtt-v1.19.0.1-36debfe.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/LilyGo_TBeam_1W_room_server_observer_mqtt-v1.19.0.1-f26aa17.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -20578,7 +20178,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/LilyGo_TBeam_1W_room_server_observer_mqtt-v1.19.0.1-36debfe-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/LilyGo_TBeam_1W_room_server_observer_mqtt-v1.19.0.1-f26aa17-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -20661,26 +20261,6 @@
           "title": "DutchMeshCore MQTT",
           "subTitle": "Repeater + Observer + MQTT",
           "version": {
-            "1.19.0.1-dev – App update": {
-              "files": [
-                {
-                  "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/LilyGo_TETH_Elite_sx1262_repeater_observer_mqtt-v1.19.0.1-36debfe.bin",
-                  "title": "App update – keeps bootloader, partition table & config"
-                }
-              ],
-              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
-            },
-            "1.19.0.1-dev – Full flash": {
-              "files": [
-                {
-                  "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/LilyGo_TETH_Elite_sx1262_repeater_observer_mqtt-v1.19.0.1-36debfe-merged.bin",
-                  "title": "Full flash – merged binary (bootloader + partition + app)"
-                }
-              ],
-              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
-            },
             "1.19.0.1 – App update": {
               "files": [
                 {
@@ -20750,26 +20330,6 @@
           "title": "DutchMeshCore Roomserver MQTT",
           "subTitle": "Room Server + MQTT",
           "version": {
-            "1.19.0.1-dev – App update": {
-              "files": [
-                {
-                  "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/LilyGo_TETH_Elite_sx1262_room_server_observer_mqtt-v1.19.0.1-36debfe.bin",
-                  "title": "App update – keeps bootloader, partition table & config"
-                }
-              ],
-              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
-            },
-            "1.19.0.1-dev – Full flash": {
-              "files": [
-                {
-                  "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/LilyGo_TETH_Elite_sx1262_room_server_observer_mqtt-v1.19.0.1-36debfe-merged.bin",
-                  "title": "Full flash – merged binary (bootloader + partition + app)"
-                }
-              ],
-              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
-            },
             "1.19.0 – App update": {
               "files": [
                 {
@@ -20831,7 +20391,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/LilyGo_TLora_V2_1_1_6_repeater_observer_mqtt-v1.19.0.1-36debfe.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/LilyGo_TLora_V2_1_1_6_repeater_observer_mqtt-v1.19.0.1-f26aa17.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -20841,7 +20401,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/LilyGo_TLora_V2_1_1_6_repeater_observer_mqtt-v1.19.0.1-36debfe-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/LilyGo_TLora_V2_1_1_6_repeater_observer_mqtt-v1.19.0.1-f26aa17-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -20940,7 +20500,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/LilyGo_TLora_V2_1_1_6_room_server_observer_mqtt-v1.19.0.1-36debfe.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/LilyGo_TLora_V2_1_1_6_room_server_observer_mqtt-v1.19.0.1-f26aa17.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -20950,7 +20510,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/LilyGo_TLora_V2_1_1_6_room_server_observer_mqtt-v1.19.0.1-36debfe-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/LilyGo_TLora_V2_1_1_6_room_server_observer_mqtt-v1.19.0.1-f26aa17-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -21037,7 +20597,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/LilyGo_T3S3_sx1262_repeater_observer_mqtt-v1.19.0.1-36debfe.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/LilyGo_T3S3_sx1262_repeater_observer_mqtt-v1.19.0.1-f26aa17.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -21047,7 +20607,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/LilyGo_T3S3_sx1262_repeater_observer_mqtt-v1.19.0.1-36debfe-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/LilyGo_T3S3_sx1262_repeater_observer_mqtt-v1.19.0.1-f26aa17-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -21166,7 +20726,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/LilyGo_T3S3_sx1262_room_server_observer_mqtt-v1.19.0.1-36debfe.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/LilyGo_T3S3_sx1262_room_server_observer_mqtt-v1.19.0.1-f26aa17.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -21176,7 +20736,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/LilyGo_T3S3_sx1262_room_server_observer_mqtt-v1.19.0.1-36debfe-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/LilyGo_T3S3_sx1262_room_server_observer_mqtt-v1.19.0.1-f26aa17-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -21279,26 +20839,6 @@
           "title": "DutchMeshCore MQTT",
           "subTitle": "Repeater + Observer + MQTT",
           "version": {
-            "1.19.0.1-dev – App update": {
-              "files": [
-                {
-                  "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/LilyGo_T3S3_sx1276_repeater_observer_mqtt-v1.19.0.1-36debfe.bin",
-                  "title": "App update – keeps bootloader, partition table & config"
-                }
-              ],
-              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
-            },
-            "1.19.0.1-dev – Full flash": {
-              "files": [
-                {
-                  "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/LilyGo_T3S3_sx1276_repeater_observer_mqtt-v1.19.0.1-36debfe-merged.bin",
-                  "title": "Full flash – merged binary (bootloader + partition + app)"
-                }
-              ],
-              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
-            },
             "1.19.0.1 – App update": {
               "files": [
                 {
@@ -21368,26 +20908,6 @@
           "title": "DutchMeshCore Roomserver MQTT",
           "subTitle": "Room Server + MQTT",
           "version": {
-            "1.19.0.1-dev – App update": {
-              "files": [
-                {
-                  "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/LilyGo_T3S3_sx1276_room_server_observer_mqtt-v1.19.0.1-36debfe.bin",
-                  "title": "App update – keeps bootloader, partition table & config"
-                }
-              ],
-              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
-            },
-            "1.19.0.1-dev – Full flash": {
-              "files": [
-                {
-                  "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/LilyGo_T3S3_sx1276_room_server_observer_mqtt-v1.19.0.1-36debfe-merged.bin",
-                  "title": "Full flash – merged binary (bootloader + partition + app)"
-                }
-              ],
-              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
-            },
             "1.19.0 – App update": {
               "files": [
                 {
@@ -21445,26 +20965,6 @@
           "title": "DutchMeshCore MQTT",
           "subTitle": "Repeater + Observer + MQTT",
           "version": {
-            "1.19.0.1-dev – App update": {
-              "files": [
-                {
-                  "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/meshnology_w12_repeater_observer_mqtt-v1.19.0.1-36debfe.bin",
-                  "title": "App update – keeps bootloader, partition table & config"
-                }
-              ],
-              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
-            },
-            "1.19.0.1-dev – Full flash": {
-              "files": [
-                {
-                  "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/meshnology_w12_repeater_observer_mqtt-v1.19.0.1-36debfe-merged.bin",
-                  "title": "Full flash – merged binary (bootloader + partition + app)"
-                }
-              ],
-              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
-            },
             "1.19.0.1 – App update": {
               "files": [
                 {
@@ -21534,26 +21034,6 @@
           "title": "DutchMeshCore Roomserver MQTT",
           "subTitle": "Room Server + MQTT",
           "version": {
-            "1.19.0.1-dev – App update": {
-              "files": [
-                {
-                  "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/meshnology_w12_room_server_observer_mqtt-v1.19.0.1-36debfe.bin",
-                  "title": "App update – keeps bootloader, partition table & config"
-                }
-              ],
-              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
-            },
-            "1.19.0.1-dev – Full flash": {
-              "files": [
-                {
-                  "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/meshnology_w12_room_server_observer_mqtt-v1.19.0.1-36debfe-merged.bin",
-                  "title": "Full flash – merged binary (bootloader + partition + app)"
-                }
-              ],
-              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
-            },
             "1.19.0 – App update": {
               "files": [
                 {
@@ -21615,7 +21095,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/RAK_3112_repeater_observer_mqtt-v1.19.0.1-36debfe.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/RAK_3112_repeater_observer_mqtt-v1.19.0.1-f26aa17.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -21625,7 +21105,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/RAK_3112_repeater_observer_mqtt-v1.19.0.1-36debfe-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/RAK_3112_repeater_observer_mqtt-v1.19.0.1-f26aa17-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -21744,7 +21224,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/RAK_3112_room_server_observer_mqtt-v1.19.0.1-36debfe.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/RAK_3112_room_server_observer_mqtt-v1.19.0.1-f26aa17.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -21754,7 +21234,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/RAK_3112_room_server_observer_mqtt-v1.19.0.1-36debfe-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/RAK_3112_room_server_observer_mqtt-v1.19.0.1-f26aa17-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -21881,7 +21361,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Station_G2_repeater_observer_mqtt-v1.19.0.1-36debfe.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Station_G2_repeater_observer_mqtt-v1.19.0.1-f26aa17.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -21891,7 +21371,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Station_G2_repeater_observer_mqtt-v1.19.0.1-36debfe-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Station_G2_repeater_observer_mqtt-v1.19.0.1-f26aa17-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -22010,7 +21490,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Station_G2_room_server_observer_mqtt-v1.19.0.1-36debfe.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Station_G2_room_server_observer_mqtt-v1.19.0.1-f26aa17.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -22020,7 +21500,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Station_G2_room_server_observer_mqtt-v1.19.0.1-36debfe-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Station_G2_room_server_observer_mqtt-v1.19.0.1-f26aa17-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -22147,7 +21627,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Station_G3_ESP32_repeater_observer_mqtt-v1.19.0.1-36debfe.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Station_G3_ESP32_repeater_observer_mqtt-v1.19.0.1-f26aa17.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -22157,7 +21637,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Station_G3_ESP32_repeater_observer_mqtt-v1.19.0.1-36debfe-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Station_G3_ESP32_repeater_observer_mqtt-v1.19.0.1-f26aa17-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -22256,7 +21736,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Station_G3_ESP32_room_server_observer_mqtt-v1.19.0.1-36debfe.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Station_G3_ESP32_room_server_observer_mqtt-v1.19.0.1-f26aa17.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -22266,7 +21746,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Station_G3_ESP32_room_server_observer_mqtt-v1.19.0.1-36debfe-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Station_G3_ESP32_room_server_observer_mqtt-v1.19.0.1-f26aa17-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -22369,26 +21849,6 @@
               ],
               "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
             },
-            "1.19.0.1-dev – App update": {
-              "files": [
-                {
-                  "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Station_G3_ESP32_r2_repeater_observer_mqtt-v1.19.0.1-36debfe.bin",
-                  "title": "App update – keeps bootloader, partition table & config"
-                }
-              ],
-              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
-            },
-            "1.19.0.1-dev – Full flash": {
-              "files": [
-                {
-                  "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Station_G3_ESP32_r2_repeater_observer_mqtt-v1.19.0.1-36debfe-merged.bin",
-                  "title": "Full flash – merged binary (bootloader + partition + app)"
-                }
-              ],
-              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
-            },
             "1.19.0.1 – App update": {
               "files": [
                 {
@@ -22458,26 +21918,6 @@
           "title": "DutchMeshCore Roomserver MQTT",
           "subTitle": "Room Server + MQTT",
           "version": {
-            "1.19.0.1-dev – App update": {
-              "files": [
-                {
-                  "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Station_G3_ESP32_r2_room_server_observer_mqtt-v1.19.0.1-36debfe.bin",
-                  "title": "App update – keeps bootloader, partition table & config"
-                }
-              ],
-              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
-            },
-            "1.19.0.1-dev – Full flash": {
-              "files": [
-                {
-                  "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Station_G3_ESP32_r2_room_server_observer_mqtt-v1.19.0.1-36debfe-merged.bin",
-                  "title": "Full flash – merged binary (bootloader + partition + app)"
-                }
-              ],
-              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
-            },
             "1.19.0 – App update": {
               "files": [
                 {
@@ -22559,7 +21999,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/T_Beam_S3_Supreme_SX1262_repeater_observer_mqtt-v1.19.0.1-36debfe.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/T_Beam_S3_Supreme_SX1262_repeater_observer_mqtt-v1.19.0.1-f26aa17.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -22569,7 +22009,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/T_Beam_S3_Supreme_SX1262_repeater_observer_mqtt-v1.19.0.1-36debfe-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/T_Beam_S3_Supreme_SX1262_repeater_observer_mqtt-v1.19.0.1-f26aa17-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -22684,26 +22124,6 @@
           "title": "DutchMeshCore Roomserver MQTT",
           "subTitle": "Room Server + MQTT",
           "version": {
-            "1.19.0.1-dev – App update": {
-              "files": [
-                {
-                  "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/T_Beam_S3_Supreme_SX1262_room_server_observer_mqtt-v1.19.0.1-36debfe.bin",
-                  "title": "App update – keeps bootloader, partition table & config"
-                }
-              ],
-              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
-            },
-            "1.19.0.1-dev – Full flash": {
-              "files": [
-                {
-                  "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/T_Beam_S3_Supreme_SX1262_room_server_observer_mqtt-v1.19.0.1-36debfe-merged.bin",
-                  "title": "Full flash – merged binary (bootloader + partition + app)"
-                }
-              ],
-              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
-            },
             "1.19.0 – App update": {
               "files": [
                 {
@@ -22805,7 +22225,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Tbeam_SX1262_repeater_observer_mqtt-v1.19.0.1-36debfe.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Tbeam_SX1262_repeater_observer_mqtt-v1.19.0.1-f26aa17.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -22815,7 +22235,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Tbeam_SX1262_repeater_observer_mqtt-v1.19.0.1-36debfe-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Tbeam_SX1262_repeater_observer_mqtt-v1.19.0.1-f26aa17-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -22934,7 +22354,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Tbeam_SX1262_room_server_observer_mqtt-v1.19.0.1-36debfe.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Tbeam_SX1262_room_server_observer_mqtt-v1.19.0.1-f26aa17.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -22944,7 +22364,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Tbeam_SX1262_room_server_observer_mqtt-v1.19.0.1-36debfe-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Tbeam_SX1262_room_server_observer_mqtt-v1.19.0.1-f26aa17-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -23051,7 +22471,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Tbeam_SX1276_repeater_observer_mqtt-v1.19.0.1-36debfe.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Tbeam_SX1276_repeater_observer_mqtt-v1.19.0.1-f26aa17.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -23061,7 +22481,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Tbeam_SX1276_repeater_observer_mqtt-v1.19.0.1-36debfe-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Tbeam_SX1276_repeater_observer_mqtt-v1.19.0.1-f26aa17-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -23180,7 +22600,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Tbeam_SX1276_room_server_observer_mqtt-v1.19.0.1-36debfe.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Tbeam_SX1276_room_server_observer_mqtt-v1.19.0.1-f26aa17.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -23190,7 +22610,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Tbeam_SX1276_room_server_observer_mqtt-v1.19.0.1-36debfe-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Tbeam_SX1276_room_server_observer_mqtt-v1.19.0.1-f26aa17-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -23317,7 +22737,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/ThinkNode_M7_repeater_observer_mqtt-v1.19.0.1-36debfe.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/ThinkNode_M7_repeater_observer_mqtt-v1.19.0.1-f26aa17.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -23327,7 +22747,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/ThinkNode_M7_repeater_observer_mqtt-v1.19.0.1-36debfe-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/ThinkNode_M7_repeater_observer_mqtt-v1.19.0.1-f26aa17-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -23426,7 +22846,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/ThinkNode_M7_room_server_observer_mqtt-v1.19.0.1-36debfe.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/ThinkNode_M7_room_server_observer_mqtt-v1.19.0.1-f26aa17.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -23436,7 +22856,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/ThinkNode_M7_room_server_observer_mqtt-v1.19.0.1-36debfe-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/ThinkNode_M7_room_server_observer_mqtt-v1.19.0.1-f26aa17-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -23519,26 +22939,6 @@
           "title": "DutchMeshCore MQTT",
           "subTitle": "Repeater + Observer + MQTT",
           "version": {
-            "1.19.0.1-dev – App update": {
-              "files": [
-                {
-                  "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Waveshare_S3_LR1121_repeater_observer_mqtt-v1.19.0.1-36debfe.bin",
-                  "title": "App update – keeps bootloader, partition table & config"
-                }
-              ],
-              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
-            },
-            "1.19.0.1-dev – Full flash": {
-              "files": [
-                {
-                  "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Waveshare_S3_LR1121_repeater_observer_mqtt-v1.19.0.1-36debfe-merged.bin",
-                  "title": "Full flash – merged binary (bootloader + partition + app)"
-                }
-              ],
-              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
-            },
             "1.19.0.1 – App update": {
               "files": [
                 {
@@ -23608,26 +23008,6 @@
           "title": "DutchMeshCore Roomserver MQTT",
           "subTitle": "Room Server + MQTT",
           "version": {
-            "1.19.0.1-dev – App update": {
-              "files": [
-                {
-                  "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Waveshare_S3_LR1121_room_server_observer_mqtt-v1.19.0.1-36debfe.bin",
-                  "title": "App update – keeps bootloader, partition table & config"
-                }
-              ],
-              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
-            },
-            "1.19.0.1-dev – Full flash": {
-              "files": [
-                {
-                  "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Waveshare_S3_LR1121_room_server_observer_mqtt-v1.19.0.1-36debfe-merged.bin",
-                  "title": "Full flash – merged binary (bootloader + partition + app)"
-                }
-              ],
-              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
-            },
             "1.19.0 – App update": {
               "files": [
                 {
@@ -23705,26 +23085,6 @@
               ],
               "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
             },
-            "1.19.0.1-dev – App update": {
-              "files": [
-                {
-                  "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Xiao_S3_repeater_observer_mqtt-v1.19.0.1-36debfe.bin",
-                  "title": "App update – keeps bootloader, partition table & config"
-                }
-              ],
-              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
-            },
-            "1.19.0.1-dev – Full flash": {
-              "files": [
-                {
-                  "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Xiao_S3_repeater_observer_mqtt-v1.19.0.1-36debfe-merged.bin",
-                  "title": "Full flash – merged binary (bootloader + partition + app)"
-                }
-              ],
-              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
-            },
             "1.19.0.1 – App update": {
               "files": [
                 {
@@ -23794,26 +23154,6 @@
           "title": "DutchMeshCore Roomserver MQTT",
           "subTitle": "Room Server + MQTT",
           "version": {
-            "1.19.0.1-dev – App update": {
-              "files": [
-                {
-                  "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Xiao_S3_room_server_observer_mqtt-v1.19.0.1-36debfe.bin",
-                  "title": "App update – keeps bootloader, partition table & config"
-                }
-              ],
-              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
-            },
-            "1.19.0.1-dev – Full flash": {
-              "files": [
-                {
-                  "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Xiao_S3_room_server_observer_mqtt-v1.19.0.1-36debfe-merged.bin",
-                  "title": "Full flash – merged binary (bootloader + partition + app)"
-                }
-              ],
-              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
-            },
             "1.19.0 – App update": {
               "files": [
                 {
@@ -23895,7 +23235,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Xiao_S3_WIO_repeater_observer_mqtt-v1.19.0.1-36debfe.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Xiao_S3_WIO_repeater_observer_mqtt-v1.19.0.1-f26aa17.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -23905,7 +23245,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Xiao_S3_WIO_repeater_observer_mqtt-v1.19.0.1-36debfe-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Xiao_S3_WIO_repeater_observer_mqtt-v1.19.0.1-f26aa17-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -24024,7 +23364,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Xiao_S3_WIO_room_server_observer_mqtt-v1.19.0.1-36debfe.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Xiao_S3_WIO_room_server_observer_mqtt-v1.19.0.1-f26aa17.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -24034,7 +23374,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Xiao_S3_WIO_room_server_observer_mqtt-v1.19.0.1-36debfe-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/Xiao_S3_WIO_room_server_observer_mqtt-v1.19.0.1-f26aa17-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
