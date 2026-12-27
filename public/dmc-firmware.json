@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-27T19:27:57.600Z",
+  "generated": "2026-12-27T19:32:41.321Z",
   "staticPath": "",
   "role": {
     "companion_radio_ble": {
@@ -20144,6 +20144,26 @@
                 {
                   "type": "flash-wipe",
                   "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-poll/LilyGo_TBeam_1W_repeater_observer_mqtt-v1.19.0.1-bd43bef-merged.bin",
+                  "title": "Full flash – merged binary (bootloader + partition + app)"
+                }
+              ],
+              "notes": "Flashes the complete merged binary to 0x0. Use for new devices or factory resets. ⚠ Overwrites all existing firmware."
+            },
+            "1.19.0.1-dev – App update": {
+              "files": [
+                {
+                  "type": "flash-update",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/LilyGo_TBeam_1W_repeater_observer_mqtt-v1.19.0.1-73e9ec0.bin",
+                  "title": "App update – keeps bootloader, partition table & config"
+                }
+              ],
+              "notes": "Updates firmware only. Bootloader and saved settings are preserved."
+            },
+            "1.19.0.1-dev – Full flash": {
+              "files": [
+                {
+                  "type": "flash-wipe",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/observer-mqtt-dev/LilyGo_TBeam_1W_repeater_observer_mqtt-v1.19.0.1-73e9ec0-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
