@@ -39,7 +39,7 @@ const copy = defineCopy('filterSettings', {
     hashOnlyTitle: 'Block every channel with the same hash byte',
     hashOnlyHint: 'A blocked channel matches by its key. "Hash only" blocks every channel that shares its hash byte (about 1 in 256). Firmware without this option would block a channel named "hash" instead: it needs a DMC dev build from 1 December 2026 or newer.',
     none: 'None',
-    clipped: 'The node could not send the whole list, so this list can only be changed with commands.',
+    clipped: 'The whole list could not be read, so it can only be changed with commands.',
     clippedRates: 'The node could not send the whole table. The rate limits in the empty fields can only be changed with commands.',
     channelPlaceholder: '#channel or Public',
     add: 'Add',
@@ -147,7 +147,7 @@ const copy = defineCopy('filterSettings', {
     hashOnlyTitle: 'Blokkeer elk kanaal met dezelfde hash-byte',
     hashOnlyHint: 'Een geblokkeerd kanaal wordt herkend aan zijn sleutel. "Alleen hash" blokkeert elk kanaal met dezelfde hash-byte (ongeveer 1 op 256). Firmware zonder deze optie zou een kanaal met de naam "hash" blokkeren: er is een DMC-dev-build van 1 december 2026 of nieuwer nodig.',
     none: 'Geen',
-    clipped: 'De node kon niet de hele lijst sturen; deze lijst is daarom alleen met opdrachten te wijzigen.',
+    clipped: 'De hele lijst kon niet gelezen worden; hij is daarom alleen met opdrachten te wijzigen.',
     clippedRates: 'De node kon niet de hele tabel sturen. De snelheidslimieten in de lege velden zijn alleen met opdrachten te wijzigen.',
     channelPlaceholder: '#kanaal of Public',
     add: 'Toevoegen',
@@ -255,7 +255,7 @@ const copy = defineCopy('filterSettings', {
     hashOnlyTitle: 'Jeden Kanal mit demselben Hash-Byte blockieren',
     hashOnlyHint: 'Ein blockierter Kanal wird an seinem Schlüssel erkannt. "Nur Hash" blockiert jeden Kanal mit demselben Hash-Byte (etwa 1 von 256). Firmware ohne diese Option würde stattdessen einen Kanal namens "hash" blockieren: nötig ist ein DMC-Dev-Build vom 1. Dezember 2026 oder neuer.',
     none: 'Keine',
-    clipped: 'Der Node konnte nicht die ganze Liste senden; sie lässt sich daher nur mit Befehlen ändern.',
+    clipped: 'Die Liste konnte nicht vollständig gelesen werden; sie lässt sich daher nur mit Befehlen ändern.',
     clippedRates: 'Der Node konnte nicht die ganze Tabelle senden. Die Ratenlimits in den leeren Feldern lassen sich nur mit Befehlen ändern.',
     channelPlaceholder: '#Kanal oder Public',
     add: 'Hinzufügen',
@@ -448,8 +448,8 @@ function RuleTable({ label, rules, maxLen, placeholder, c, clipped, onChange }: 
   const [input, setInput] = useState('')
   function add() {
     const p = input.trim()
-    // The device splits on spaces and lists rules comma-separated.
-    if (!p || /[\s,]/.test(p) || p.length > maxLen || rules.length >= FILTER_RULE_MAX) return
+    // The device splits a command on spaces.
+    if (!p || /\s/.test(p) || p.length > maxLen || rules.length >= FILTER_RULE_MAX) return
     if (!rules.some(r => r.pattern === p)) onChange([...rules, { pattern: p, secs: 0, prob: 100 }])
     setInput('')
   }

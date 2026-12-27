@@ -27,7 +27,7 @@
       "type": "object",
       "required": ["pattern"],
       "properties": {
-        "pattern": { "type": "string", "pattern": "^[^\\s,]+$" },
+        "pattern": { "type": "string", "pattern": "^\\S+$" },
         "secs": { "type": "integer", "minimum": 0, "maximum": 65535 },
         "prob": { "type": "integer", "minimum": 1, "maximum": 100 }
       }

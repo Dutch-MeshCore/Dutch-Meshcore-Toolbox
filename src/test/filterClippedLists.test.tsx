@@ -13,6 +13,7 @@ import {
   readFilterFromDevice, serializeFilterSettings, type FilterListKind, type FilterReplies, type FilterSettings,
 } from '../lib/config/filterCommands'
 import { LangProvider } from '../hooks/useLang'
+import schema from '../../public/filter-templates/schema.json'
 
 // FilterStat::Buf (FilterStats.h on dmc-dev): a 160-byte buffer that refuses a fragment
 // that does not fit, and markTruncated("..") which cuts into the text when it has to.
@@ -208,6 +209,71 @@ function profile(): FilterSettings {
   s.forgedHops = ['0490']
   return s
 }
+
+describe('rules with a comma in the pattern', () => {
+  const COMMA = 'x{2,4} block,Bob throttle 60s,.{100,} block 50%,a,b throttle 5s 20%'
+  const PARSED = [
+    { pattern: 'x{2,4}', secs: 0, prob: 100 }, { pattern: 'Bob', secs: 60, prob: 100 },
+    { pattern: '.{100,}', secs: 0, prob: 50 }, { pattern: 'a,b', secs: 5, prob: 20 },
+  ]
+
+  it('reads them as one rule', () => {
+    expect(parseFilterRules(COMMA)).toEqual(PARSED)
+    expect(read({ texts: COMMA, senders: COMMA }).clipped).toBeUndefined()
+    // Words of the grammar inside a pattern.
+    expect(parseFilterRules('block block,x,block throttle 5s,>y block')!.map(r => r.pattern)).toEqual(['block', 'x,block', '>y'])
+  })
+
+  it('changes one rule without touching the others', () => {
+    const base = read({ texts: 'x{2,4} block,Bob throttle 60s' })
+    const next = cloneFilterSettings(base)
+    next.texts[1].secs = 120
+    expect(buildFilterCommands(next, base)).toEqual(['filter text remove Bob', 'filter text add Bob 120'])
+  })
+
+  it('reads a cut list up to the cut, wherever that falls', () => {
+    const list = ['x{2,4}', 'y,,', ',z', '.{100,}', 'a{1,2}b{3,}', 'q,block', 'Bob', 'w{2,3}'].map(p => [`${p} throttle 65535s`, ' 5%'])
+    for (let pad = 1; pad <= 30; pad++) for (const cap of [160, 158]) {
+      const all = [['p'.repeat(pad) + ' block'], ...list]
+      const text = rules(all, cap)
+      expect(read({ texts: text }).clipped, text).toEqual(['texts'])
+      const got = parseFilterRules(text)!
+      expect(got.length).toBeGreaterThan(2)
+      got.forEach((r, i) => expect(all[i].join(''), text).toBe(`${r.pattern} ${r.secs ? `throttle ${r.secs}s 5%` : 'block'}`))
+    }
+  })
+
+  it.each([
+    'A block,B throttle', 'A block,B', 'A block,', 'A block,B blocks,C block', 'A block;B block', 'A block B block',
+  ])('locks the list when part of %j is not a rule', reply => {
+    const s = read({ senders: reply })
+    expect(s.clipped).toEqual(['senders'])
+    expect(s.senders.every(r => r.pattern === 'A')).toBe(true)
+  })
+
+  it('locks the allow exceptions when a comma makes them unreadable', () => {
+    const s = read({ allows: 'Alice@any,x{2,4}@any,Bob@#nl' })
+    expect(s.clipped).toEqual(['allows'])
+    expect(s.allows).toEqual([{ sender: 'Alice', channel: '' }])
+  })
+
+  it('survives a shared file, a template and the schema', () => {
+    const s = defaultFilterSettings()
+    s.texts = PARSED
+    s.senders = PARSED
+    const file = parseSharedFilterSettings(serializeFilterSettings(s))!
+    expect([file.texts, file.senders]).toEqual([PARSED, PARSED])
+    const t = parseFilterTemplate(serializeFilterTemplate(
+      { id: 'x', name: 'x', description: 'x', author: 'x', minFirmware: 'v1.19.0.1', tags: [] }, s))
+    expect(t.template!.settings.texts).toEqual(PARSED)
+    const pattern = new RegExp(schema.definitions.rule.properties.pattern.pattern)
+    for (const r of PARSED) expect(r.pattern).toMatch(pattern)
+    expect('a b').not.toMatch(pattern)
+    expect(parseSharedFilterSettings('{"enabled":true,"texts":[{"pattern":"a b"}]}')!.texts).toEqual([])
+    // The firmware splits a command on spaces only.
+    expect(buildFilterCommands(file, defaultFilterSettings())).toContain('filter text add .{100,} 0 50')
+  })
+})
 
 describe('commands for a list that was cut short', () => {
   it('sends nothing for any clipped list', () => {
@@ -437,11 +503,19 @@ describe('the filter form with a clipped list', () => {
     expect(own.textContent).toMatch(/1\+\/|2\+\//)
     expect(controls(own).length).toBeGreaterThan(1)
     expect(controls(own).every(x => x.disabled)).toBe(true)
-    expect(within(own).getByRole('note').textContent).toMatch(/could not send the whole list.*only.*commands/i)
+    expect(within(own).getByRole('note').textContent).toMatch(/whole list could not be read.*only.*commands/i)
     for (const [other, l] of Object.entries(LABELS)) {
       if (other !== kind) expect(controls(group(l)).some(x => !x.disabled), other).toBe(true)
     }
     expect(screen.getAllByRole('note')).toHaveLength(1)
+  })
+
+  it('takes a rule with a comma', () => {
+    const last = setup(defaultFilterSettings())
+    const own = group(LABELS.texts)
+    fireEvent.change(within(own).getByRole('textbox'), { target: { value: 'x{2,4}' } })
+    fireEvent.click(within(own).getByRole('button', { name: /add/i }))
+    expect(last().texts).toEqual([{ pattern: 'x{2,4}', secs: 0, prob: 100 }])
   })
 
   it('locks the made-up hops but not their run', () => {

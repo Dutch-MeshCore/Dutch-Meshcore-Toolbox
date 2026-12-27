@@ -582,9 +582,25 @@ function ruleArgs(r: FilterRule): string {
   return ''
 }
 
-function sameRules(a: FilterRule[], b: FilterRule[]): boolean {
-  return a.length === b.length &&
-    a.every((r, i) => r.pattern === b[i].pattern && r.secs === b[i].secs && r.prob === b[i].prob)
+/**
+ * The rules to remove and then add to turn `base` into `next`. A changed rule is both,
+ * because `add` refuses a pattern that is already there. The firmware evaluates the rules
+ * in order and puts a new one in the first free slot, so the list is rebuilt whole when
+ * only that gives the order of `next`.
+ */
+function ruleChanges(next: FilterRule[], base: FilterRule[]): { remove: FilterRule[]; add: FilterRule[] } {
+  const has = (list: FilterRule[], r: FilterRule) =>
+    list.some(x => x.pattern === r.pattern && x.secs === r.secs && x.prob === r.prob)
+  const remove = base.filter(r => !has(next, r))
+  const add = next.filter(r => !has(base, r))
+  const slots: (FilterRule | null)[] = base.map(r => (remove.includes(r) ? null : r))
+  for (const r of add) {
+    const free = slots.indexOf(null)
+    if (free < 0) slots.push(r)
+    else slots[free] = r
+  }
+  const inOrder = slots.filter(r => r !== null).every((r, i) => r.pattern === next[i].pattern)
+  return inOrder ? { remove, add } : { remove: base, add: next }
 }
 
 /**
@@ -709,14 +725,12 @@ export function buildFilterCommands(
         if (features.allow && key && isValidWatchKey(key)) cmds.push(`filter watch add ${w} ${key}`)
       }
     }
-    // Rules are evaluated in order and `add` of an existing pattern fails, so any
-    // change rebuilds the whole list.
     for (const kind of ['sender', 'text'] as const) {
       const n = kind === 'sender' ? next.senders : next.texts
       const b = kind === 'sender' ? base.senders : base.texts
-      if (sameRules(n, b)) continue
-      for (const r of b) cmds.push(`filter ${kind} remove ${r.pattern}`)
-      for (const r of n) cmds.push(`filter ${kind} add ${r.pattern}${ruleArgs(r)}`)
+      const { remove, add } = ruleChanges(n, b)
+      for (const r of remove) cmds.push(`filter ${kind} remove ${r.pattern}`)
+      for (const r of add) cmds.push(`filter ${kind} add ${r.pattern}${ruleArgs(r)}`)
     }
   }
   if (features.allow && repeater) {
@@ -853,14 +867,13 @@ const isFull = (text: string) => new TextEncoder().encode(text).length >= FILTER
 /**
  * How a list prints its entries, which decides what a `..` at the end means:
  * - `names`: `#nl (23)`, `#bot (23 hash)`. A whole list ends in `)`.
- * - `rules`: `Bob throttle 60s 50%`. A whole list ends in `block`, `s` or `%`. The comma
- *   and the percentage are added on their own, so a last rule without a comma behind it
- *   may miss its percentage.
  * - `allows`: `Bob@#nl`. A whole list can end in a channel name with dots, so only a `..`
  *   after a comma, or at the end of a full reply, counts.
  * - `plain`: hex only.
+ *
+ * Sender and text rules can have a comma in their pattern: see readRules.
  */
-type ListFormat = 'names' | 'rules' | 'allows' | 'plain'
+type ListFormat = 'names' | 'allows' | 'plain'
 
 /**
  * Split a comma-separated list reply (`None` = empty). Entries that do not fit the
@@ -876,14 +889,59 @@ function readList(reply: string, format: ListFormat): { items: string[]; clipped
     // `#nl (23).` / `#nl (2..` / `#nl (23 has..`: the marker replaced one or two characters.
     damaged = /\((?:[0-9a-f]{1,2}|[0-9a-f]{2} (?:hash?|key?))\.\.$/i.test(body)
     clipped = damaged || body.endsWith(')..')
-  } else if (format === 'rules') {
-    damaged = !body.endsWith(',..')
   } else if (format === 'allows') {
     clipped = body.endsWith(',..') || (clipped && damaged)
   }
   const items = (clipped ? body.slice(0, -2) : body).split(',').map(s => s.trim())
   if (clipped && damaged) items.pop()
   return { items: items.filter(Boolean), clipped }
+}
+
+/**
+ * Read a rule list from left to right: `x{2,4} block,Bob throttle 60s 50%`. A pattern can
+ * hold a comma but never a space, so there is one way to read it. What does not fit that
+ * grammar leaves the list `clipped`, like a list that was cut short. The firmware adds the
+ * comma and the percentage on their own, so the last rule before a `..` only counts with a
+ * comma behind it: without one its percentage may be missing.
+ */
+function readRules(reply: string): { rules: FilterRule[]; clipped: boolean } {
+  const body = reply.trim().replace(/^>\s+/, '')
+  if (!body || /^none$/i.test(body)) return { rules: [], clipped: false }
+  const cut = isClipped(body)
+  const text = cut ? body.slice(0, -2) : body
+  const rules: FilterRule[] = []
+  const entry = /\s*(\S+)\s+(?:throttle\s+(\d+)s|block)(?:\s+(\d+)%)?(,|$)/iy
+  let comma = true
+  while (comma) {
+    const m = entry.exec(text)
+    if (!m) return { rules, clipped: true }
+    comma = m[4] === ','
+    if (cut && !comma) break
+    rules.push({
+      pattern: m[1],
+      secs: m[2] === undefined ? 0 : parseInt(m[2], 10),
+      prob: m[3] === undefined ? 100 : parseInt(m[3], 10),
+    })
+  }
+  return { rules, clipped: cut }
+}
+
+/**
+ * Read an allow list: `Alice@any,Bot*@#nl`. A sender can hold a comma, and then the text
+ * does not tell where its entry starts: the list stops there and counts as `clipped`.
+ * The channel is after the last `@`; `any` (every channel) becomes ''.
+ */
+function readAllows(reply: string): { allows: FilterAllow[]; clipped: boolean } {
+  const { items, clipped } = readList(reply, 'allows')
+  const allows: FilterAllow[] = []
+  for (const item of items) {
+    const s = item.replace(/\s*:\s*\d+.*$/, '')
+    const at = s.lastIndexOf('@')
+    if (at <= 0) return { allows, clipped: true }
+    const channel = s.slice(at + 1)
+    allows.push({ sender: s.slice(0, at), channel: channel.toLowerCase() === 'any' ? '' : channel })
+  }
+  return { allows, clipped }
 }
 
 /** The name of an entry, without its `(hex)` / `(hex hash)` / `(hex key)` / `: count` suffix. */
@@ -1247,19 +1305,9 @@ export function parseFilterWhitelist(reply: string): { channels: string[]; hashO
 
 /**
  * `filter allow list`: `PA1XYZ@Public,Bot*@any` or `None`; null when unsupported.
- * The channel is after the last `@`; `any` (every channel) becomes ''.
  */
 export function parseFilterAllows(reply: string): FilterAllow[] | null {
-  if (!isListReply(reply)) return null
-  const out: FilterAllow[] = []
-  for (const item of readList(reply, 'allows').items) {
-    const s = item.replace(/\s*:\s*\d+.*$/, '')
-    const at = s.lastIndexOf('@')
-    if (at <= 0) continue
-    const channel = s.slice(at + 1)
-    out.push({ sender: s.slice(0, at), channel: channel.toLowerCase() === 'any' ? '' : channel })
-  }
-  return out
+  return isListReply(reply) ? readAllows(reply).allows : null
 }
 
 /**
@@ -1299,18 +1347,7 @@ export function parseFilterPaths(reply: string): string[] | null {
 
 /** `filter sender list` / `filter text list`: `Bob throttle 60s,Bot* block 50%` or `None`. */
 export function parseFilterRules(reply: string): FilterRule[] | null {
-  if (!isListReply(reply)) return null
-  const out: FilterRule[] = []
-  for (const item of readList(reply, 'rules').items) {
-    const m = item.match(/^(\S+)\s+(?:throttle\s+(\d+)s|block)(?:\s+(\d+)%)?$/i)
-    if (!m) continue
-    out.push({
-      pattern: m[1],
-      secs: m[2] === undefined ? 0 : parseInt(m[2], 10),
-      prob: m[3] === undefined ? 100 : parseInt(m[3], 10),
-    })
-  }
-  return out
+  return isListReply(reply) ? readRules(reply).rules : null
 }
 
 /** `filter watch list`: `Public (11),#bots (a3),ops (5f key)`; Public is implicit and dropped. */
@@ -1370,9 +1407,10 @@ function forgedFromPages(pages: string[] | undefined): string[] | null {
   return [...new Set((parsed as string[][]).flat())]
 }
 
-/** The lists that the replies do not hold whole. */
+/** The lists that the replies do not hold whole, or that could not be read to the end. */
 function clippedLists(replies: FilterReplies): FilterListKind[] {
-  const cut = (reply: string | undefined, format: ListFormat) => isListReply(reply ?? '') && readList(reply ?? '', format).clipped
+  const list = (reply: string | undefined) => (reply !== undefined && isListReply(reply) ? reply : '')
+  const cut = (reply: string | undefined, format: ListFormat) => readList(list(reply), format).clipped
   // A paged list is whole when its last page does not point to a next one.
   const more = (reply: string | undefined) => /more:\s*\d+\s*$/i.test(reply ?? '')
   const clipped: Record<FilterListKind, boolean> = {
@@ -1380,9 +1418,9 @@ function clippedLists(replies: FilterReplies): FilterListKind[] {
     whitelist: cut(replies.whitelist, 'names'),
     paths: cut(replies.paths, 'plain'),
     watch: cut(replies.watch, 'names'),
-    senders: cut(replies.senders, 'rules'),
-    texts: cut(replies.texts, 'rules'),
-    allows: cut(replies.allows, 'allows'),
+    senders: readRules(list(replies.senders)).clipped,
+    texts: readRules(list(replies.texts)).clipped,
+    allows: readAllows(list(replies.allows)).clipped,
     keys: more(replies.keys),
     forged: more(replies.forged?.[replies.forged.length - 1]),
   }
@@ -1602,7 +1640,7 @@ function cleanRules(v: unknown, maxLen: number): FilterRule[] {
     if (!r || typeof r !== 'object') continue
     const rr = r as Record<string, unknown>
     const pattern = typeof rr.pattern === 'string' ? rr.pattern : ''
-    if (!pattern || /[\s,]/.test(pattern) || pattern.length > maxLen || seen.has(pattern)) continue
+    if (!pattern || /\s/.test(pattern) || pattern.length > maxLen || seen.has(pattern)) continue
     seen.add(pattern)
     out.push({
       pattern,
