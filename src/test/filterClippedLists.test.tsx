@@ -34,8 +34,9 @@ const BASE: FilterReplies = { status: '> Filter on: Blocked [ Hops: 0 ]', hops: 
 const read = (r: Partial<FilterReplies>) => assembleFilterSettings({ ...BASE, ...r })
 const TWELVE = Array.from({ length: 12 }, (_, i) => `#channel-${String(i).padStart(2, '0')}`)
 
+const RULES = Array.from({ length: 8 }, (_, i) => [`Spammer-${i}* throttle 600s`, ' 50%'])
+
 describe('a list reply that was cut short', () => {
-  const RULES = Array.from({ length: 8 }, (_, i) => [`Spammer-${i}* throttle 600s`, ' 50%'])
   const cases: [FilterListKind, Partial<FilterReplies>, Partial<FilterReplies>, (s: FilterSettings) => unknown[]][] = [
     ['channels', { channels: names(TWELVE) }, { channels: names(TWELVE.slice(0, 3)) }, s => s.channels],
     ['whitelist', { whitelist: names(TWELVE) }, { whitelist: names(TWELVE.slice(0, 3)) }, s => s.whitelist],
@@ -114,6 +115,38 @@ describe('a list reply that was cut short', () => {
     expect(s.senders[0].pattern).toBe('Bob..')
   })
 
+  it('takes a name with the word "unknown" for a name, not for an error reply', () => {
+    const list = ['#unknown', ...TWELVE]
+    const s = read({
+      channels: names(list), whitelist: names(list), watch: names(['Public', ...list]),
+      allows: allows(list.map(n => `unknown@${n}`)),
+      senders: rules([['unknown block'], ...RULES]), texts: rules([['unknown block'], ...RULES]),
+    })
+    expect(s.clipped).toEqual(['channels', 'whitelist', 'watch', 'senders', 'texts', 'allows'])
+    expect([s.channels[0], s.whitelist[0], s.watch[0]]).toEqual(['#unknown', '#unknown', '#unknown'])
+    expect([s.senders[0].pattern, s.texts[0].pattern, s.allows[0].sender]).toEqual(['unknown', 'unknown', 'unknown'])
+    // Whole lists, also with the words the firmware starts its other replies with.
+    expect(parseFilterRules('unknown block,Bob block')!.map(r => r.pattern)).toEqual(['unknown', 'Bob'])
+    expect(parseFilterRules('filter block')!.map(r => r.pattern)).toEqual(['filter'])
+    expect(parseFilterRules('Filter: throttle 60s')!.map(r => r.pattern)).toEqual(['Filter:'])
+    expect(parseFilterRules('Error: block')!.map(r => r.pattern)).toEqual(['Error:'])
+  })
+
+  it.each([
+    'Unknown command', '> Unknown command', 'Error: unknown command', 'Error: unsupported', 'unknown config: filter',
+    '> Filter: command error', "> Filter: syntax error 'filter loop <on | off>'", '> Filter: error channel is #name or Public',
+    '> Filter: allow not supported on this board', '> filter sender|text [ list | add <pattern> [secs] [prob] | remove <pattern> ]',
+    'Failed', '',
+  ])('takes %j for a reply without a list', reply => {
+    expect(parseFilterRules(reply)).toBeNull()
+    expect(parseFilterAllows(reply)).toBeNull()
+    expect(parseFilterPaths(reply)).toBeNull()
+    expect(parseFilterWatch(reply)).toBeNull()
+    expect(parseFilterWhitelist(reply)).toBeNull()
+    expect(read({ channels: reply, senders: reply, keys: reply }).clipped).toBeUndefined()
+    expect(read({ channels: reply }).channels).toEqual([])
+  })
+
   it('marks the rate limits the reply had no room for, and only those', () => {
     const reply = rates(Array(12).fill('20,3600,10'))
     expect(reply.endsWith('..')).toBe(true)
@@ -183,7 +216,8 @@ describe('commands for a list that was cut short', () => {
       const cmds = buildFilterCommands(target, base)
       expect(cmds.filter(c => /^filter (channel|path|watch|sender|text|allow|key|forged|whitelist)\b/.test(c))).toEqual([])
     }
-    expect(buildFilterCommands(profile(), base)).toEqual(['filter age 60', 'filter on'])
+    // Not `filter on` either: that would put the old sender and text rules to work.
+    expect(buildFilterCommands(profile(), base)).toEqual(['filter age 60'])
   })
 
   it.each([...FILTER_LIST_KINDS])('%s: leaves only that list alone', kind => {
@@ -191,11 +225,13 @@ describe('commands for a list that was cut short', () => {
     const cmds = buildFilterCommands(profile(), clippedNode([kind]))
     expect(cmds.length).toBeLessThan(all.length)
     expect(all).toEqual(expect.arrayContaining(cmds))
-    const topics: Record<FilterListKind, string> = {
-      channels: 'channel', whitelist: 'whitelist', paths: 'path', watch: 'watch', senders: 'sender',
-      texts: 'text', allows: 'allow', keys: 'key', forged: 'forged',
+    // Sender rules, text rules and allow exceptions only work together.
+    const rulesAndAllows = ['sender', 'text', 'allow', 'on']
+    const topics: Record<FilterListKind, string[]> = {
+      channels: ['channel'], whitelist: ['whitelist'], paths: ['path'], watch: ['watch'], senders: rulesAndAllows,
+      texts: rulesAndAllows, allows: rulesAndAllows, keys: ['key'], forged: ['forged'],
     }
-    for (const c of all) if (!cmds.includes(c)) expect(c.split(' ')[1]).toBe(topics[kind])
+    for (const c of all) if (!cmds.includes(c)) expect(topics[kind]).toContain(c.split(' ')[1])
   })
 
   it('still switches a clipped whitelist on and off by hand', () => {
@@ -232,7 +268,7 @@ describe('importing next to a clipped list', () => {
     expect(settings.clipped).toEqual(['channels', 'whitelist'])
     expect(settings.perType[11].rateUnread).toBe(true)
     expect(settings.paths).toEqual(['C3'])
-    expect(skipped).toEqual({ lists: ['channels', 'whitelist'], rates: [11], whitelistHeld: true })
+    expect(skipped).toEqual({ lists: ['channels', 'whitelist'], rates: [11], whitelistHeld: true, rulesHeld: false, filterHeld: false })
     // Not switched on with a list the profile did not write.
     expect(settings.whitelistEnabled).toBe(false)
     const text = skippedText(skipped, 'en')
@@ -241,9 +277,101 @@ describe('importing next to a clipped list', () => {
   })
 
   it('has nothing to say about complete lists', () => {
-    const { settings, skipped } = keepClippedLists(profile(), clippedNode([]))
+    const { settings, skipped } = keepClippedLists(profile(), clippedNode([]), true)
     expect(settings).toEqual(profile())
     expect(skippedText(skipped, 'en')).toBe('')
+  })
+
+  /** Blocks everybody, except eight senders. */
+  function blockAll(): FilterSettings {
+    const s = defaultFilterSettings()
+    s.enabled = true
+    s.ageMins = 60
+    s.senders = [{ pattern: '*', secs: 0, prob: 100 }]
+    s.allows = Array.from({ length: 8 }, (_, i) => ({ sender: `PA${i}XYZ-Home`, channel: '#dutch-chat' }))
+    return s
+  }
+  /** The same as its node can send it: 6 of the 8 exceptions. */
+  function blockAllCut(): FilterSettings {
+    const s = blockAll()
+    s.allows = s.allows.slice(0, 6)
+    s.clipped = ['allows']
+    return s
+  }
+
+  it('leaves sender and text rules alone when their exceptions are not all known', () => {
+    const file = parseSharedFilterSettings(serializeFilterSettings(blockAllCut()))!
+    const { settings, skipped } = keepClippedLists(file, defaultFilterSettings(), true)
+    expect(settings.senders).toEqual([])
+    expect(skipped).toMatchObject({ lists: ['allows'], rulesHeld: true, filterHeld: false })
+    expect(skippedText(skipped, 'en')).toMatch(/Allow exceptions.*work together/)
+    expect(buildFilterCommands(file, defaultFilterSettings())).toEqual(['filter age 60', 'filter on'])
+    // The other way round: the exceptions of the node are the ones that were cut.
+    const node = defaultFilterSettings()
+    node.allows = [{ sender: 'Bob', channel: '' }]
+    node.clipped = ['allows']
+    const target = blockAll()
+    target.allows = [{ sender: 'Alice', channel: '' }]
+    expect(planSettings(target, node).send).toEqual(['filter age 60', 'filter on'])
+  })
+
+  it('keeps the exceptions of rules that could not be read', () => {
+    const node = blockAll()
+    node.clipped = ['senders']
+    const target = defaultFilterSettings()
+    target.enabled = true
+    target.senders = [{ pattern: 'Eve', secs: 0, prob: 100 }]
+    const { settings, skipped } = keepClippedLists(target, node, true)
+    expect(settings.allows).toHaveLength(8)
+    expect(skipped).toMatchObject({ lists: ['senders'], rulesHeld: true, filterHeld: false })
+    expect(buildFilterCommands(target, node)).toEqual(['filter age off'])
+  })
+
+  it('skips a list the file has only in part, also when the node shows the same part', () => {
+    // Both could be cut at the same place and still differ in what follows.
+    const node = defaultFilterSettings()
+    node.allows = blockAllCut().allows
+    node.clipped = ['allows']
+    const { settings, skipped } = keepClippedLists(blockAllCut(), node, true)
+    expect(settings.senders).toEqual([])
+    expect(skipped).toMatchObject({ lists: ['allows'], rulesHeld: true })
+    expect(planSettings(blockAllCut(), node).send.filter(c => c.startsWith('filter sender'))).toEqual([])
+  })
+
+  it('still edits the rules of a node with cut exceptions by hand', () => {
+    const next = cloneFilterSettings(blockAllCut())
+    next.senders.push({ pattern: 'Eve', secs: 0, prob: 100 })
+    expect(buildFilterCommands(next, blockAllCut())).toContain('filter sender add Eve')
+  })
+
+  it('does not switch the filter on when that starts a whitelist it could not replace', () => {
+    const node = defaultFilterSettings()
+    node.whitelistEnabled = true
+    node.whitelist = ['#old']
+    node.clipped = ['whitelist']
+    const target = defaultFilterSettings()
+    target.enabled = true
+    target.whitelistEnabled = true
+    target.whitelist = ['#new']
+    const { settings, skipped } = keepClippedLists(target, node, true)
+    expect(settings.enabled).toBe(false)
+    expect(skipped).toMatchObject({ whitelistHeld: false, filterHeld: true })
+    expect(skippedText(skipped, 'en')).toMatch(/filter was not switched on/)
+    expect(planSettings(target, node).send).toEqual([])
+    // Without a whitelist in the profile, or with the filter already on, nothing old starts.
+    expect(planSettings({ ...target, whitelistEnabled: false }, node).send).toEqual(['filter whitelist off', 'filter on'])
+    expect(keepClippedLists(target, { ...node, enabled: true }, true)).toMatchObject({ settings: { enabled: true }, skipped: { filterHeld: false } })
+    // By hand it still goes on.
+    expect(buildFilterCommands({ ...node, enabled: true }, node)).toEqual(['filter on'])
+  })
+
+  it('does not switch the filter on when that starts old sender or text rules', () => {
+    const node = { ...blockAllCut(), enabled: false }
+    const target = defaultFilterSettings()
+    target.enabled = true
+    const plan = planSettings(target, node)
+    expect(plan.send).toEqual(['filter age off'])
+    expect(plan.clipped.filterHeld).toBe(true)
   })
 
   it('plans a template without the clipped list, and reports it', () => {
@@ -254,7 +382,7 @@ describe('importing next to a clipped list', () => {
     // The geofence generator starts from the node's own settings: nothing to report.
     const own = cloneFilterSettings(clippedNode(['channels']))
     own.paths = ['C3']
-    expect(planSettings(own, clippedNode(['channels'])).clipped.lists).toEqual([])
+    expect(planSettings(own, clippedNode(['channels']), ALL_FILTER_FEATURES, false, false).clipped.lists).toEqual([])
   })
 
   it('carries the mark in an export, so a partial list never replaces a whole one', () => {

@@ -210,14 +210,18 @@ export function planTemplate(
   return planSettings(template.settings, base, features, dryRunFirst)
 }
 
-/** planTemplate for any target settings (the geofence generator builds its own). */
+/**
+ * planTemplate for any target settings. `imported` is false for settings that were made
+ * from those of the radio itself, as the geofence generator does.
+ */
 export function planSettings(
   target: FilterSettings,
   base: FilterSettings = defaultFilterSettings(),
   features: FilterFeatures = ALL_FILTER_FEATURES,
   dryRunFirst = false,
+  imported = true,
 ): TemplatePlan {
-  const { settings: next, skipped: clipped } = keepClippedLists(target, base)
+  const { settings: next, skipped: clipped } = keepClippedLists(target, base, imported)
   const dry = dryRunFirst && features.dryrun
   if (dry) next.dryrun = true
   const all = buildFilterCommands(next, base, ALL_FILTER_FEATURES)

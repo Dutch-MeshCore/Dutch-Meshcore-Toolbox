@@ -371,6 +371,8 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
           <>A node's reply holds at most 160 bytes, so a long filter list can arrive cut short. The filter panel used to take the part it got for the whole list, and editing it could lose or double the entries it never saw. It now shows the part that was read, says so and locks that list; everything else stays editable. Change such a list with commands.</>,
           <>In the table per payload type only the rate limits that were not read are locked.</>,
           <>Importing shared settings, a backup or a template skips such a list and names it. An export marks it, so the part is never taken for the whole list on another node.</>,
+          <>Sender rules, text rules and allow exceptions work together: when one of them has to be skipped, an import leaves all three alone. An import also does not switch the filter on when that would start an old whitelist or old rules on the node. The note says so.</>,
+          <>The filter templates page tells you which lists a template of your radio does not have whole.</>,
         ],
       },
       {
@@ -999,6 +1001,8 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
           <>Een antwoord van een node is hoogstens 160 bytes, dus een lange filterlijst kan afgekapt binnenkomen. Het filterpaneel zag het ontvangen deel aan voor de hele lijst, en bij het bewerken konden regels die het nooit had gezien verdwijnen of dubbel komen te staan. Nu toont het paneel het gelezen deel, meldt het dat en vergrendelt het die lijst; al het andere blijft te bewerken. Wijzig zo'n lijst met opdrachten.</>,
           <>In de tabel per payload-type zijn alleen de snelheidslimieten vergrendeld die niet gelezen zijn.</>,
           <>Bij het importeren van gedeelde instellingen, een back-up of een sjabloon wordt zo'n lijst overgeslagen en genoemd. Een export markeert hem, zodat het deel op een andere node nooit voor de hele lijst doorgaat.</>,
+          <>Afzenderregels, tekstregels en uitzonderingen horen bij elkaar: moet een daarvan worden overgeslagen, dan laat een import ze alle drie met rust. Een import schakelt het filter ook niet in als daardoor een oude whitelist of oude regels op de node gaan werken. De melding vertelt dat erbij.</>,
+          <>De pagina met filtersjablonen vertelt welke lijsten niet helemaal in een sjabloon van je radio staan.</>,
         ],
       },
       {
@@ -1627,6 +1631,8 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
           <>Eine Antwort eines Nodes hat höchstens 160 Bytes, eine lange Filterliste kann daher abgeschnitten ankommen. Das Filter-Panel hielt den empfangenen Teil für die ganze Liste, und beim Bearbeiten konnten Einträge, die es nie gesehen hatte, verloren gehen oder doppelt erscheinen. Jetzt zeigt es den gelesenen Teil, weist darauf hin und sperrt diese Liste; alles andere bleibt bearbeitbar. Ändere eine solche Liste mit Befehlen.</>,
           <>In der Tabelle pro Payload-Typ sind nur die Ratenlimits gesperrt, die nicht gelesen wurden.</>,
           <>Beim Import von geteilten Einstellungen, einem Backup oder einer Vorlage wird eine solche Liste übersprungen und genannt. Ein Export markiert sie, damit der Teil auf einem anderen Node nie als ganze Liste gilt.</>,
+          <>Absenderregeln, Textregeln und Ausnahmen gehören zusammen: Muss eine davon übersprungen werden, lässt ein Import alle drei unverändert. Ein Import schaltet den Filter auch nicht ein, wenn dadurch eine alte Whitelist oder alte Regeln auf dem Node wirksam würden. Der Hinweis sagt das dazu.</>,
+          <>Die Seite mit den Filter-Vorlagen zeigt, welche Listen eine Vorlage deines Funkgeräts nicht vollständig enthält.</>,
         ],
       },
       {

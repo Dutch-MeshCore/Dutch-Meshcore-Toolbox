@@ -580,7 +580,7 @@ export function useSerialDevice() {
   /** Load a backup into the form. Returns the filter lists it had to leave alone; null without a device. */
   const importFromJson = useCallback((json: string): SkippedLists | null => {
     if (!device) return null
-    let skipped: SkippedLists = { lists: [], rates: [], whitelistHeld: false }
+    let skipped: SkippedLists = { lists: [], rates: [], whitelistHeld: false, rulesHeld: false, filterHeld: false }
     const data = JSON.parse(json) // let caller catch
     if (!data.vars || typeof data.vars !== 'object') throw new Error('Invalid config file: missing vars.')
 
@@ -605,7 +605,7 @@ export function useSerialDevice() {
     // fields it does not have.
     if (data.filter && device.filter) {
       const filter = parseSharedFilterSettings(JSON.stringify(data.filter))
-      if (filter) ({ settings: patch.filter, skipped } = keepClippedLists(filter, device.filter))
+      if (filter) ({ settings: patch.filter, skipped } = keepClippedLists(filter, device.filter, true))
     }
 
     // DMC MQTT observer settings - restore only on MQTT-capable firmware. Diff

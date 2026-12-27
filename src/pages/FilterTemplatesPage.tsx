@@ -10,6 +10,7 @@ import Toast from '../components/ui/Toast'
 import { useFilterRadio } from '../hooks/useFilterRadio'
 import FilterImportPanel from '../components/config/FilterImportPanel'
 import FilterRadioConnect from '../components/config/FilterRadioConnect'
+import { partialExportText } from '../components/config/clippedLists'
 import {
   loadPrefabTemplates, parseFilterTemplate, serializeFilterTemplate, templateIdFrom,
   templateKeys, templateText, type FilterTemplate,
@@ -135,6 +136,7 @@ export default function FilterTemplatesPage() {
   }, [])
 
   const connected = radio.state === 'connected' && !!radio.radio
+  const partial = radio.radio ? partialExportText(radio.radio.settings, lang) : ''
 
   const all = useMemo(() => [
     ...(prefab ?? []).map(t => ({ key: `prefab:${t.id}`, t, local: false })),
@@ -200,6 +202,7 @@ export default function FilterTemplatesPage() {
                     <label htmlFor="tpl-desc">{c.exportDesc}</label>
                     <input id="tpl-desc" value={exp.description} maxLength={400} onChange={e => setExp({ ...exp, description: e.target.value })} />
                   </div>
+                  {partial && <p className="note mt-5" role="note">{partial}</p>}
                   <button type="button" className="btn mt-5" onClick={exportRadio}>{c.exportBtn}</button>
                 </div>
               )}

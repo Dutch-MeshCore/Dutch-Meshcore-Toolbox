@@ -465,6 +465,7 @@ export default function FilterGuidePage() {
 
               <FilterShareControls
                 value={device.filter}
+                lastRead={device.filterDevice}
                 onImport={f => updateDevice({ filter: f })}
                 onToast={toast}
               />

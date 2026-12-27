@@ -457,39 +457,72 @@ export interface SkippedLists {
   rates: number[]
   /** The whitelist was to come on, but stays off because its list was skipped. */
   whitelistHeld: boolean
+  /** One of RULE_LISTS was skipped, and the others stay as they are because of that. */
+  rulesHeld: boolean
+  /** The filter was to come on, but stays off: it would start old lists that were skipped. */
+  filterHeld: boolean
 }
+
+/**
+ * Lists that only make sense together: the firmware tests the allow exceptions before the
+ * sender and text rules, so a rule without its exceptions drops more than was meant.
+ */
+const RULE_LISTS: readonly FilterListKind[] = ['senders', 'texts', 'allows']
 
 /**
  * `next` with every list that was cut short, in `base` (what the node has) or in `next`
  * itself, put back to what `base` holds: nobody knows the rest of such a list, so nothing
  * may be added to it or removed from it. `skipped` names what `next` wanted there; a list
  * `next` took over from the node unchanged is not in it.
+ *
+ * Skipping a list never makes the node drop more than `next` or the node itself would:
+ * see RULE_LISTS, `whitelistHeld` and `filterHeld`.
+ *
+ * Set `imported` when `next` comes from a file: a list the file has only in part is then
+ * always skipped, since the same entries here say nothing about the ones that are missing.
  */
-export function keepClippedLists(next: FilterSettings, base: FilterSettings): { settings: FilterSettings; skipped: SkippedLists } {
+export function keepClippedLists(
+  next: FilterSettings,
+  base: FilterSettings,
+  imported = false,
+): { settings: FilterSettings; skipped: SkippedLists } {
   const settings = cloneFilterSettings(next)
   const from = cloneFilterSettings(base)
-  const skipped: SkippedLists = { lists: [], rates: [], whitelistHeld: false }
+  const skipped: SkippedLists = { lists: [], rates: [], whitelistHeld: false, rulesHeld: false, filterHeld: false }
+  const same = (kind: FilterListKind) => LIST_FIELDS[kind].every(f => JSON.stringify(settings[f]) === JSON.stringify(from[f]))
+  const keep = (kind: FilterListKind) => Object.assign(settings, Object.fromEntries(LIST_FIELDS[kind].map(f => [f, from[f]])))
   delete settings.clipped
   if (from.clipped) settings.clipped = from.clipped
   for (const kind of FILTER_LIST_KINDS) {
     const inNext = next.clipped?.includes(kind) ?? false
     const inBase = base.clipped?.includes(kind) ?? false
     if (!inNext && !inBase) continue
-    const fields = LIST_FIELDS[kind]
-    const same = fields.every(f => JSON.stringify(settings[f]) === JSON.stringify(from[f]))
-    if (!(inNext && inBase && same)) skipped.lists.push(kind)
-    Object.assign(settings, Object.fromEntries(fields.map(f => [f, from[f]])))
+    if (imported || !(inNext && inBase && same(kind))) skipped.lists.push(kind)
+    keep(kind)
+  }
+  const rulesSkipped = skipped.lists.some(k => RULE_LISTS.includes(k))
+  if (rulesSkipped) {
+    skipped.rulesHeld = RULE_LISTS.some(k => !same(k))
+    RULE_LISTS.forEach(keep)
   }
   // The whitelist never comes on with another list than the one it was meant for.
   if (skipped.lists.includes('whitelist') && settings.whitelistEnabled && !from.whitelistEnabled) {
     settings.whitelistEnabled = false
     skipped.whitelistHeld = true
   }
+  // With the filter off the old lists of the node do nothing. Switching it on would start
+  // a whitelist that drops everything else, or rules that may block every sender.
+  const startsWhitelist = skipped.lists.includes('whitelist') && settings.whitelistEnabled
+  const startsRules = rulesSkipped && settings.senders.length + settings.texts.length > 0
+  if (settings.enabled && !from.enabled && (startsWhitelist || startsRules)) {
+    settings.enabled = false
+    skipped.filterHeld = true
+  }
   settings.perType.forEach((n, i) => {
     const b = from.perType[i]
     if (!n.rateUnread && !b.rateUnread) return
-    const same = n.rateLimit === b.rateLimit && n.rateSecs === b.rateSecs && n.soft === b.soft
-    if (!(n.rateUnread && b.rateUnread && same)) skipped.rates.push(i)
+    const sameRate = n.rateLimit === b.rateLimit && n.rateSecs === b.rateSecs && n.soft === b.soft
+    if (imported || !(n.rateUnread && b.rateUnread && sameRate)) skipped.rates.push(i)
     settings.perType[i] = { ...b, hops: n.hops }
   })
   return { settings, skipped }
@@ -1239,10 +1272,23 @@ export function parseFilterAge(reply: string): number | null {
   return m ? parseInt(m[1], 10) : null
 }
 
+/**
+ * The replies without a list: an error, or the usage line of a command. Matched from the
+ * start and with the words that follow, because a list can hold the same words: `#unknown`,
+ * or a rule for the sender `Error:` or the text `filter`.
+ */
+const NO_LIST_REPLY = new RegExp('^(?:>\\s*)?(?:' + [
+  'Filter:\\s+(?:command error|syntax error|error\\s|.+ not supported on this board)',
+  '(?:Error:\\s+)?unknown (?:command|config)\\b',
+  'Error:\\s+unsupported',
+  'Failed$',
+  'filter\\s+(?!block\\b|throttle\\b)',
+].join('|') + ')', 'i')
+
 /** True if a list reply came from firmware that knows the subcommand. */
 function isListReply(reply: string): boolean {
-  const body = reply.replace(/^>\s*/, '').trim()
-  return body.length > 0 && !isAbsentReply(body) && !/command error|unknown|syntax error|^filter\s/i.test(body)
+  const body = reply.trim()
+  return body.length > 0 && !NO_LIST_REPLY.test(body)
 }
 
 /** `filter path list`: `A1B2,C3` or `None`; null when unsupported. */
@@ -1359,8 +1405,10 @@ export function assembleFilterSettings(replies: FilterReplies): FilterSettings {
       s.perType[i].rateUnread = true
     }
   }
-  s.channels = parseFilterChannels(replies.channels)
-  s.hashOnly = parseFilterHashOnly(replies.channels)
+  if (isListReply(replies.channels)) {
+    s.channels = parseFilterChannels(replies.channels)
+    s.hashOnly = parseFilterHashOnly(replies.channels)
+  }
   const hash = parseFilterHash(replies.hash)
   if (hash !== null) s.minHashBytes = hash
   s.malformed = parseFilterMalformed(replies.malformed)
