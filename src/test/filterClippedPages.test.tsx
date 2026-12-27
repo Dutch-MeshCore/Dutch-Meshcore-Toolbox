@@ -56,7 +56,7 @@ function profile(): FilterSettings {
   const s = defaultFilterSettings()
   s.enabled = true
   s.channels = ['#c']
-  s.ageMins = 60
+  s.malformed = true
   return s
 }
 const backup = (filter: unknown) => JSON.stringify({ vars: {}, filter })
@@ -73,11 +73,12 @@ describe('a backup import next to a clipped list', () => {
     expect(result.current.device!.filter!.clipped).toEqual(['channels'])
     let skipped: ReturnType<typeof result.current.importFromJson> = null
     act(() => { skipped = result.current.importFromJson(backup(profile())) })
-    expect(skipped).toMatchObject({ lists: ['channels'], rulesHeld: false, filterHeld: false })
+    expect(skipped).toEqual({ lists: ['channels'], rates: [], kept: ['enabled'] })
     expect(result.current.device!.filter!.channels).toEqual(['#a', '#b'])
     fake.sent = []
     await act(async () => { await result.current.setData() })
-    expect(fake.sent).toContain('filter on')
+    expect(fake.sent).toContain('filter malformed on')
+    expect(fake.sent).not.toContain('filter on')
     expect(fake.sent.filter(c => /^filter channel (add|remove)/.test(c))).toEqual([])
   })
 
@@ -88,7 +89,7 @@ describe('a backup import next to a clipped list', () => {
     cut.senders = [{ pattern: '*', secs: 0, prob: 100 }]
     cut.allows = [{ sender: 'Alice', channel: '' }]
     cut.clipped = ['allows']
-    act(() => { expect(result.current.importFromJson(backup(cut))).toMatchObject({ lists: ['allows'], rulesHeld: true }) })
+    act(() => { expect(result.current.importFromJson(backup(cut))).toMatchObject({ lists: ['allows'], kept: ['senders'] }) })
     fake.sent = []
     await act(async () => { await result.current.setData() })
     expect(fake.sent).toContain('filter channel add #c')

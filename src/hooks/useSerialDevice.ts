@@ -580,7 +580,7 @@ export function useSerialDevice() {
   /** Load a backup into the form. Returns the filter lists it had to leave alone; null without a device. */
   const importFromJson = useCallback((json: string): SkippedLists | null => {
     if (!device) return null
-    let skipped: SkippedLists = { lists: [], rates: [], whitelistHeld: false, rulesHeld: false, filterHeld: false }
+    let skipped: SkippedLists = { lists: [], rates: [], kept: [] }
     const data = JSON.parse(json) // let caller catch
     if (!data.vars || typeof data.vars !== 'object') throw new Error('Invalid config file: missing vars.')
 

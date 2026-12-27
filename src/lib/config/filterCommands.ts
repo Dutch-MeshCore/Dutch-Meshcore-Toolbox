@@ -455,19 +455,71 @@ export interface SkippedLists {
   lists: FilterListKind[]
   /** Payload types whose rate limit was not read. */
   rates: number[]
-  /** The whitelist was to come on, but stays off because its list was skipped. */
-  whitelistHeld: boolean
-  /** One of RULE_LISTS was skipped, and the others stay as they are because of that. */
-  rulesHeld: boolean
-  /** The filter was to come on, but stays off: it would start old lists that were skipped. */
-  filterHeld: boolean
+  /** Other settings that `next` wanted to change, but that decide what a skipped list does. */
+  kept: (keyof FilterSettings)[]
 }
 
 /**
  * Lists that only make sense together: the firmware tests the allow exceptions before the
- * sender and text rules, so a rule without its exceptions drops more than was meant.
+ * sender and text rules, and reads only the watched channels. A rule without its exceptions,
+ * or on another channel, drops more than was meant.
  */
-const RULE_LISTS: readonly FilterListKind[] = ['senders', 'texts', 'allows']
+const RULE_LISTS: readonly FilterListKind[] = ['watch', 'senders', 'texts', 'allows']
+
+/**
+ * For every setting: could an import that changes it make a skipped list drop more? Then
+ * the node keeps its own value. The types and a test require a decision for a new setting.
+ * - `free`: no, it works the same whatever is on the lists.
+ * - `start`: only switching it on can (or switching dry-run off), see startsOldLists.
+ * - `rates`: decided per payload type, by `rateUnread`.
+ * - `mark`: not a setting of the node.
+ * - `rules`: yes, when one of RULE_LISTS was skipped.
+ * - the name of a list: yes, when that list was skipped.
+ */
+export const SETTING_DEPENDS_ON: Record<
+  keyof FilterSettings,
+  'free' | 'start' | 'rates' | 'mark' | 'rules' | 'channels' | 'whitelist' | 'paths' | 'keys' | 'forged'
+> = {
+  enabled: 'start',
+  dryrun: 'start',
+  whitelistEnabled: 'start',
+  whitelist: 'whitelist',
+  whitelistHashOnly: 'whitelist',
+  // How much a channel that is not on the whitelist may still send.
+  whitelistLimit: 'whitelist',
+  whitelistLimitHour: 'whitelist',
+  // The gate lets channels on an active whitelist through.
+  airGate: 'whitelist',
+  airLimit: 'whitelist',
+  channels: 'channels',
+  hashOnly: 'channels',
+  paths: 'paths',
+  // How many hops of the path are compared with the prefixes.
+  pathFirst: 'paths',
+  forgedHops: 'forged',
+  forgedRun: 'forged',
+  keyRules: 'keys',
+  // Counts on the watched channels, so only when the node watches any.
+  ageMins: 'rules',
+  watch: 'rules',
+  watchKeys: 'rules',
+  senders: 'rules',
+  texts: 'rules',
+  allows: 'rules',
+  perType: 'rates',
+  unscopedHops: 'free',
+  multipart: 'free',
+  minHashBytes: 'free',
+  // Public only.
+  malformed: 'free',
+  advertHours: 'free',
+  advertTime: 'free',
+  advertSkewMins: 'free',
+  snrMin: 'free',
+  loopCheck: 'free',
+  flow: 'free',
+  clipped: 'mark',
+}
 
 /**
  * `next` with every list that was cut short, in `base` (what the node has) or in `next`
@@ -475,8 +527,8 @@ const RULE_LISTS: readonly FilterListKind[] = ['senders', 'texts', 'allows']
  * may be added to it or removed from it. `skipped` names what `next` wanted there; a list
  * `next` took over from the node unchanged is not in it.
  *
- * Skipping a list never makes the node drop more than `next` or the node itself would:
- * see RULE_LISTS, `whitelistHeld` and `filterHeld`.
+ * Skipping a list never makes it drop more than it did: the settings that decide what it
+ * does keep their value too, see SETTING_DEPENDS_ON.
  *
  * Set `imported` when `next` comes from a file: a list the file has only in part is then
  * always skipped, since the same entries here say nothing about the ones that are missing.
@@ -488,35 +540,17 @@ export function keepClippedLists(
 ): { settings: FilterSettings; skipped: SkippedLists } {
   const settings = cloneFilterSettings(next)
   const from = cloneFilterSettings(base)
-  const skipped: SkippedLists = { lists: [], rates: [], whitelistHeld: false, rulesHeld: false, filterHeld: false }
-  const same = (kind: FilterListKind) => LIST_FIELDS[kind].every(f => JSON.stringify(settings[f]) === JSON.stringify(from[f]))
-  const keep = (kind: FilterListKind) => Object.assign(settings, Object.fromEntries(LIST_FIELDS[kind].map(f => [f, from[f]])))
+  const skipped: SkippedLists = { lists: [], rates: [], kept: [] }
+  const same = (f: keyof FilterSettings) => JSON.stringify(settings[f]) === JSON.stringify(from[f])
+  const keep = (f: keyof FilterSettings) => Object.assign(settings, { [f]: from[f] })
   delete settings.clipped
   if (from.clipped) settings.clipped = from.clipped
   for (const kind of FILTER_LIST_KINDS) {
     const inNext = next.clipped?.includes(kind) ?? false
     const inBase = base.clipped?.includes(kind) ?? false
     if (!inNext && !inBase) continue
-    if (imported || !(inNext && inBase && same(kind))) skipped.lists.push(kind)
-    keep(kind)
-  }
-  const rulesSkipped = skipped.lists.some(k => RULE_LISTS.includes(k))
-  if (rulesSkipped) {
-    skipped.rulesHeld = RULE_LISTS.some(k => !same(k))
-    RULE_LISTS.forEach(keep)
-  }
-  // The whitelist never comes on with another list than the one it was meant for.
-  if (skipped.lists.includes('whitelist') && settings.whitelistEnabled && !from.whitelistEnabled) {
-    settings.whitelistEnabled = false
-    skipped.whitelistHeld = true
-  }
-  // With the filter off the old lists of the node do nothing. Switching it on would start
-  // a whitelist that drops everything else, or rules that may block every sender.
-  const startsWhitelist = skipped.lists.includes('whitelist') && settings.whitelistEnabled
-  const startsRules = rulesSkipped && settings.senders.length + settings.texts.length > 0
-  if (settings.enabled && !from.enabled && (startsWhitelist || startsRules)) {
-    settings.enabled = false
-    skipped.filterHeld = true
+    if (imported || !(inNext && inBase && LIST_FIELDS[kind].every(same))) skipped.lists.push(kind)
+    LIST_FIELDS[kind].forEach(keep)
   }
   settings.perType.forEach((n, i) => {
     const b = from.perType[i]
@@ -525,6 +559,38 @@ export function keepClippedLists(
     if (imported || !(n.rateUnread && b.rateUnread && sameRate)) skipped.rates.push(i)
     settings.perType[i] = { ...b, hops: n.hops }
   })
+  if (skipped.lists.length === 0 && skipped.rates.length === 0) return { settings, skipped }
+
+  const onList = (kind: FilterListKind) =>
+    (from.clipped?.includes(kind) ?? false) || LIST_FIELDS[kind].some(f => Object.keys(from[f] as object).length > 0)
+  const rulesSkipped = skipped.lists.some(k => RULE_LISTS.includes(k))
+  for (const f of Object.keys(SETTING_DEPENDS_ON) as (keyof FilterSettings)[]) {
+    const on = SETTING_DEPENDS_ON[f]
+    const held = on === 'rules' ? rulesSkipped && (f !== 'ageMins' || onList('watch'))
+      : f === 'whitelistEnabled' ? skipped.lists.includes('whitelist') && !from.whitelistEnabled
+        : (skipped.lists as string[]).includes(on)
+    if (!held || same(f)) continue
+    keep(f)
+    // An hour the node did not show is not a difference to report.
+    if (f !== 'whitelistLimitHour' || from.whitelistLimitHour !== null) skipped.kept.push(f)
+  }
+
+  // With the filter off, or in a dry run, the old lists of the node drop nothing. An import
+  // does not start them; a rate limit counts when it is unknown or not the firmware default.
+  const live = (s: FilterSettings) => s.enabled && !s.dryrun
+  const firmware = defaultPerType()
+  const startsOldLists = skipped.lists.some(k => !RULE_LISTS.includes(k) && onList(k) && (k !== 'whitelist' || settings.whitelistEnabled))
+    || (rulesSkipped && (onList('senders') || onList('texts')))
+    || skipped.rates.some(i => {
+      const b = from.perType[i]
+      const d = firmware[i]
+      return b.rateUnread || b.rateLimit !== d.rateLimit || b.rateSecs !== d.rateSecs || b.soft !== d.soft
+    })
+  if (live(settings) && !live(from) && startsOldLists) {
+    const start = (['enabled', 'dryrun'] as const).filter(f => !same(f))
+    start.forEach(keep)
+    skipped.kept.unshift(...start)
+  }
   return { settings, skipped }
 }
 
@@ -680,7 +746,7 @@ export function buildFilterCommands(
       const limit = next.whitelistLimit ?? 0
       const hour = next.whitelistLimitHour ?? 0
       const baseHour = base.whitelistLimitHour === undefined ? 0 : base.whitelistLimitHour
-      if (baseHour === null ? limit > 0 : hour !== baseHour) cmds.push(`filter whitelist limit hour ${hour}`)
+      if (next.whitelistLimitHour !== null && (baseHour === null ? limit > 0 : hour !== baseHour)) cmds.push(`filter whitelist limit hour ${hour}`)
       if (limit !== (base.whitelistLimit ?? 0)) cmds.push(`filter whitelist limit ${limit > 0 ? limit : 'off'}`)
     }
     // After the entries, so the whitelist never comes on half-filled.

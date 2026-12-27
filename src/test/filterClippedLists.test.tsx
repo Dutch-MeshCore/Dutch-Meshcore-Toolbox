@@ -7,7 +7,7 @@ import FilterImportPanel from '../components/config/FilterImportPanel'
 import { skippedText } from '../components/config/clippedLists'
 import { planSettings, serializeFilterTemplate, parseFilterTemplate } from '../lib/config/filterTemplates'
 import {
-  ALL_FILTER_FEATURES, FILTER_LIST_KINDS, assembleFilterSettings, buildFilterCommands, cloneFilterSettings,
+  ALL_FILTER_FEATURES, FILTER_LIST_KINDS, SETTING_DEPENDS_ON, assembleFilterSettings, buildFilterCommands, cloneFilterSettings,
   defaultFilterSettings, keepClippedLists, parseFilterAllows, parseFilterChannels, parseFilterHashOnly, parseFilterPaths,
   parseFilterRate, parseFilterRules, parseFilterWatch, parseFilterWhitelist, parseSharedFilterSettings,
   readFilterFromDevice, serializeFilterSettings, type FilterListKind, type FilterReplies, type FilterSettings,
@@ -282,8 +282,9 @@ describe('commands for a list that was cut short', () => {
       const cmds = buildFilterCommands(target, base)
       expect(cmds.filter(c => /^filter (channel|path|watch|sender|text|allow|key|forged|whitelist)\b/.test(c))).toEqual([])
     }
-    // Not `filter on` either: that would put the old sender and text rules to work.
-    expect(buildFilterCommands(profile(), base)).toEqual(['filter age 60'])
+    // Not `filter on` either: that would put the old lists to work. Nor the age limit, which
+    // would also count on the channels the node watches.
+    expect(buildFilterCommands(profile(), base)).toEqual([])
   })
 
   it.each([...FILTER_LIST_KINDS])('%s: leaves only that list alone', kind => {
@@ -291,11 +292,11 @@ describe('commands for a list that was cut short', () => {
     const cmds = buildFilterCommands(profile(), clippedNode([kind]))
     expect(cmds.length).toBeLessThan(all.length)
     expect(all).toEqual(expect.arrayContaining(cmds))
-    // Sender rules, text rules and allow exceptions only work together.
-    const rulesAndAllows = ['sender', 'text', 'allow', 'on']
+    // Rules, exceptions and watched channels only work together, and `filter on` starts them.
+    const rules = ['sender', 'text', 'allow', 'watch', 'age', 'on']
     const topics: Record<FilterListKind, string[]> = {
-      channels: ['channel'], whitelist: ['whitelist'], paths: ['path'], watch: ['watch'], senders: rulesAndAllows,
-      texts: rulesAndAllows, allows: rulesAndAllows, keys: ['key'], forged: ['forged'],
+      channels: ['channel', 'on'], whitelist: ['whitelist'], paths: ['path', 'on'], watch: rules, senders: rules,
+      texts: rules, allows: rules, keys: ['key', 'on'], forged: ['forged', 'on'],
     }
     for (const c of all) if (!cmds.includes(c)) expect(topics[kind]).toContain(c.split(' ')[1])
   })
@@ -334,12 +335,12 @@ describe('importing next to a clipped list', () => {
     expect(settings.clipped).toEqual(['channels', 'whitelist'])
     expect(settings.perType[11].rateUnread).toBe(true)
     expect(settings.paths).toEqual(['C3'])
-    expect(skipped).toEqual({ lists: ['channels', 'whitelist'], rates: [11], whitelistHeld: true, rulesHeld: false, filterHeld: false })
+    expect(skipped).toEqual({ lists: ['channels', 'whitelist'], rates: [11], kept: ['enabled', 'whitelistEnabled'] })
     // Not switched on with a list the profile did not write.
     expect(settings.whitelistEnabled).toBe(false)
     const text = skippedText(skipped, 'en')
     expect(text).toMatch(/Blocked channels, Whitelisted channels, Rate limits \(CONTROL\)/)
-    expect(text).toMatch(/not switched on/)
+    expect(text).toMatch(/Left unchanged.*could make a skipped list drop more: Filter on\/off, Whitelist on\/off\.$/)
   })
 
   it('has nothing to say about complete lists', () => {
@@ -369,8 +370,8 @@ describe('importing next to a clipped list', () => {
     const file = parseSharedFilterSettings(serializeFilterSettings(blockAllCut()))!
     const { settings, skipped } = keepClippedLists(file, defaultFilterSettings(), true)
     expect(settings.senders).toEqual([])
-    expect(skipped).toMatchObject({ lists: ['allows'], rulesHeld: true, filterHeld: false })
-    expect(skippedText(skipped, 'en')).toMatch(/Allow exceptions.*work together/)
+    expect(skipped).toMatchObject({ lists: ['allows'], kept: ['senders'] })
+    expect(skippedText(skipped, 'en')).toMatch(/Allow exceptions.*Left unchanged.*Sender rules/)
     expect(buildFilterCommands(file, defaultFilterSettings())).toEqual(['filter age 60', 'filter on'])
     // The other way round: the exceptions of the node are the ones that were cut.
     const node = defaultFilterSettings()
@@ -389,7 +390,7 @@ describe('importing next to a clipped list', () => {
     target.senders = [{ pattern: 'Eve', secs: 0, prob: 100 }]
     const { settings, skipped } = keepClippedLists(target, node, true)
     expect(settings.allows).toHaveLength(8)
-    expect(skipped).toMatchObject({ lists: ['senders'], rulesHeld: true, filterHeld: false })
+    expect(skipped).toMatchObject({ lists: ['senders'], kept: ['allows'] })
     expect(buildFilterCommands(target, node)).toEqual(['filter age off'])
   })
 
@@ -400,7 +401,7 @@ describe('importing next to a clipped list', () => {
     node.clipped = ['allows']
     const { settings, skipped } = keepClippedLists(blockAllCut(), node, true)
     expect(settings.senders).toEqual([])
-    expect(skipped).toMatchObject({ lists: ['allows'], rulesHeld: true })
+    expect(skipped).toMatchObject({ lists: ['allows'], kept: ['senders'] })
     expect(planSettings(blockAllCut(), node).send.filter(c => c.startsWith('filter sender'))).toEqual([])
   })
 
@@ -421,12 +422,11 @@ describe('importing next to a clipped list', () => {
     target.whitelist = ['#new']
     const { settings, skipped } = keepClippedLists(target, node, true)
     expect(settings.enabled).toBe(false)
-    expect(skipped).toMatchObject({ whitelistHeld: false, filterHeld: true })
-    expect(skippedText(skipped, 'en')).toMatch(/filter was not switched on/)
+    expect(skipped.kept).toEqual(['enabled'])
     expect(planSettings(target, node).send).toEqual([])
     // Without a whitelist in the profile, or with the filter already on, nothing old starts.
     expect(planSettings({ ...target, whitelistEnabled: false }, node).send).toEqual(['filter whitelist off', 'filter on'])
-    expect(keepClippedLists(target, { ...node, enabled: true }, true)).toMatchObject({ settings: { enabled: true }, skipped: { filterHeld: false } })
+    expect(keepClippedLists(target, { ...node, enabled: true }, true)).toMatchObject({ settings: { enabled: true }, skipped: { kept: [] } })
     // By hand it still goes on.
     expect(buildFilterCommands({ ...node, enabled: true }, node)).toEqual(['filter on'])
   })
@@ -437,7 +437,103 @@ describe('importing next to a clipped list', () => {
     target.enabled = true
     const plan = planSettings(target, node)
     expect(plan.send).toEqual(['filter age off'])
-    expect(plan.clipped.filterHeld).toBe(true)
+    expect(plan.clipped.kept).toEqual(['enabled', 'senders'])
+  })
+
+  it('has a decision for every setting', () => {
+    // A new setting: can changing it make a skipped list drop more? See SETTING_DEPENDS_ON.
+    expect(Object.keys(SETTING_DEPENDS_ON).sort()).toEqual([...Object.keys(defaultFilterSettings()), 'clipped'].sort())
+  })
+
+  /** A running node with every setting off its default, and a profile that changes them all. */
+  function runningNode(): FilterSettings {
+    const s = clippedNode([])
+    Object.assign(s, {
+      enabled: true, dryrun: true, whitelistEnabled: true, whitelistHashOnly: ['#w'], whitelistLimit: 200, whitelistLimitHour: 4,
+      airLimit: 50, pathFirst: 1, forgedRun: 4, ageMins: 600,
+    })
+    return s
+  }
+  function everythingElse(): FilterSettings {
+    const s = profile()
+    Object.assign(s, {
+      hashOnly: ['#c'], minHashBytes: 2, malformed: true, dryrun: false, advertHours: 12, snrMin: -5, loopCheck: true,
+      whitelistHashOnly: [], whitelistLimit: 0, whitelistLimitHour: 0, multipart: true, advertTime: true, advertSkewMins: 5,
+      texts: [{ pattern: 'x', secs: 0, prob: 100 }], allows: [], pathFirst: 0, keyRules: [{ prefix: '1122334455', secs: 5 }],
+      airGate: true, airLimit: 10, forgedRun: 2, unscopedHops: s.unscopedHops.map(() => 2),
+    })
+    s.flow.enabled = true
+    s.perType[2].hops = 3
+    return s
+  }
+
+  it.each([...FILTER_LIST_KINDS])('%s: keeps every setting that decides what the skipped list does', kind => {
+    const node = runningNode()
+    node.clipped = [kind]
+    const target = everythingElse()
+    const { settings, skipped } = keepClippedLists(target, node, true)
+    const group = ['senders', 'texts', 'allows', 'watch'].includes(kind) ? 'rules' : kind
+    for (const [f, on] of Object.entries(SETTING_DEPENDS_ON) as [keyof FilterSettings, string][]) {
+      // The filter and the whitelist are on in both.
+      if (['clipped', 'watchKeys', 'enabled', 'whitelistEnabled'].includes(f)) continue
+      expect(target[f], `${f} differs in the test data`).not.toEqual(runningNode()[f])
+      // Every list is in use, so leaving dry-run would always start one.
+      const kept = on === group || f === 'dryrun'
+      expect(settings[f], f).toEqual(kept ? node[f] : target[f])
+      if (kept) expect([...skipped.kept, ...skipped.lists.flatMap(k => LIST_OF[k])], f).toContain(f)
+    }
+    expect(skippedText(skipped, 'en')).not.toMatch(/undefined/)
+    expect(skippedText(skipped, 'nl')).toMatch(/Ongewijzigd gelaten.*Dry-run/)
+    expect(skippedText(skipped, 'de')).toMatch(/Unverändert gelassen.*Dry-run/)
+  })
+  const LIST_OF: Record<FilterListKind, string[]> = {
+    channels: ['channels', 'hashOnly'], whitelist: ['whitelist', 'whitelistHashOnly'], paths: ['paths'], watch: ['watch'],
+    senders: ['senders'], texts: ['texts'], allows: ['allows'], keys: ['keyRules'], forged: ['forgedHops'],
+  }
+
+  it('leaves dry-run on when old rules only counted until now', () => {
+    const node = { ...blockAllCut(), dryrun: true }
+    const target = { ...defaultFilterSettings(), enabled: true, ageMins: 60 }
+    expect(planSettings(target, node).send).toEqual([])
+    expect(planSettings(target, node).clipped.kept).toEqual(['dryrun', 'senders'])
+    // Not running yet: it may start as a dry run, but not for real.
+    const off = { ...blockAllCut(), enabled: false }
+    expect(planSettings(target, off).send).toEqual([])
+    expect(planSettings(target, off, ALL_FILTER_FEATURES, true).send).toEqual(['filter dryrun on', 'filter on'])
+    // By hand it goes live.
+    expect(buildFilterCommands({ ...node, dryrun: false }, node)).toEqual(['filter dryrun off'])
+  })
+
+  it('does not let old rules read another channel', () => {
+    const target = { ...defaultFilterSettings(), enabled: true, ageMins: 60, watch: ['#news'], senders: [{ pattern: 'Eve', secs: 0, prob: 100 }] }
+    const plan = planSettings(target, blockAllCut())
+    expect(plan.send).toEqual([])
+    expect(plan.clipped.kept).toEqual(['watch', 'senders'])
+    // The other way round: new rules, and a node that watches more channels than it could tell.
+    const node = { ...defaultFilterSettings(), enabled: true, watch: ['#a'], clipped: ['watch' as const] }
+    expect(planSettings(target, node).send).toEqual([])
+    expect(planSettings(target, node).clipped.kept).toEqual(['ageMins', 'senders'])
+  })
+
+  it('keeps the whitelist limit and the airtime gate of a node whose whitelist was cut', () => {
+    const node = { ...defaultFilterSettings(), enabled: true, whitelistEnabled: true, whitelist: ['#old'], whitelistLimit: 200, whitelistLimitHour: null, clipped: ['whitelist' as const] }
+    // The gate lets whitelisted channels through, so it depends on the list too.
+    const target = { ...defaultFilterSettings(), enabled: true, whitelistEnabled: true, whitelist: ['#news'], airGate: true }
+    const plan = planSettings(target, node)
+    expect(plan.send).toEqual([])
+    expect(plan.clipped.kept).toEqual(['whitelistLimit', 'airGate'])
+    expect(skippedText(plan.clipped, 'en')).toMatch(/Left unchanged.*: Whitelist limit, Airtime gate\.$/)
+  })
+
+  it('does not switch the filter on with a rate limit that is not known', () => {
+    const node = defaultFilterSettings()
+    node.perType[11].rateUnread = true
+    const target = { ...defaultFilterSettings(), enabled: true }
+    expect(planSettings(target, node).send).toEqual([])
+    // A node on the firmware default has nothing old to start.
+    const file = cloneFilterSettings(target)
+    file.perType[11].rateUnread = true
+    expect(planSettings(file, defaultFilterSettings()).send).toEqual(['filter on'])
   })
 
   it('plans a template without the clipped list, and reports it', () => {

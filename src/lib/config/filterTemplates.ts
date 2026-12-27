@@ -221,9 +221,8 @@ export function planSettings(
   dryRunFirst = false,
   imported = true,
 ): TemplatePlan {
-  const { settings: next, skipped: clipped } = keepClippedLists(target, base, imported)
   const dry = dryRunFirst && features.dryrun
-  if (dry) next.dryrun = true
+  const { settings: next, skipped: clipped } = keepClippedLists(dry ? { ...target, dryrun: true } : target, base, imported)
   const all = buildFilterCommands(next, base, ALL_FILTER_FEATURES)
   const gated = buildFilterCommands(next, base, features)
   const skipped = all.filter(c => !gated.includes(c))
