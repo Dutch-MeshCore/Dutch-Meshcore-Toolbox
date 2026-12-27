@@ -742,11 +742,13 @@ export function buildFilterCommands(
     }
     if (features.whitelistLimit) {
       // The check hour first, so a new limit starts counting towards the right hour.
-      // A node that does not show its hour (limit off, or no clock) gets it again.
+      // A node that does not show its hour (limit off, or no clock) gets it with a new limit
+      // or a new hour, not when both are as they were read.
       const limit = next.whitelistLimit ?? 0
       const hour = next.whitelistLimitHour ?? 0
       const baseHour = base.whitelistLimitHour === undefined ? 0 : base.whitelistLimitHour
-      if (next.whitelistLimitHour !== null && (baseHour === null ? limit > 0 : hour !== baseHour)) cmds.push(`filter whitelist limit hour ${hour}`)
+      const untouched = next.whitelistLimitHour === null && limit === (base.whitelistLimit ?? 0)
+      if (baseHour === null ? limit > 0 && !untouched : hour !== baseHour) cmds.push(`filter whitelist limit hour ${hour}`)
       if (limit !== (base.whitelistLimit ?? 0)) cmds.push(`filter whitelist limit ${limit > 0 ? limit : 'off'}`)
     }
     // After the entries, so the whitelist never comes on half-filled.
@@ -958,9 +960,30 @@ function readList(reply: string, format: ListFormat): { items: string[]; clipped
   } else if (format === 'allows') {
     clipped = body.endsWith(',..') || (clipped && damaged)
   }
-  const items = (clipped ? body.slice(0, -2) : body).split(',').map(s => s.trim())
+  const parts = (clipped ? body.slice(0, -2) : body).split(',')
+  const items = (format === 'names' ? joinNames(parts) : parts).map(s => s.trim())
   if (clipped && damaged) items.pop()
   return { items: items.filter(Boolean), clipped }
+}
+
+/** What ends an entry of a `names` list: ` (23)`, ` (23 hash)` or ` (5F key)`, maybe with a count. */
+const NAME_END = /\S\s+\([0-9a-f]{1,2}(?: hash| key)?\)(?:\s*:\s*\d+.*)?\s*$/i
+
+/**
+ * Put channel names that hold a comma back together: `#a,b (5F)` is one entry. A name holds
+ * no space, so only a comma behind a suffix ends an entry. A list without any suffix is
+ * left as it was split.
+ */
+function joinNames(parts: string[]): string[] {
+  if (!parts.some(p => NAME_END.test(p))) return parts
+  const items: string[] = []
+  let open = false
+  for (const part of parts) {
+    if (open) items[items.length - 1] += `,${part}`
+    else items.push(part)
+    open = !NAME_END.test(items[items.length - 1])
+  }
+  return items
 }
 
 /**

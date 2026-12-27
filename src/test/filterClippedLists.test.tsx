@@ -275,6 +275,42 @@ describe('rules with a comma in the pattern', () => {
   })
 })
 
+describe('channel names with a comma', () => {
+  it('reads them as one name in every list of channels', () => {
+    const s = read({
+      channels: '#a,b (5F),#c (A3 hash),#d,(1F),e (07 hash)', whitelist: '#a,b (5F),5A (5A hash),#x,y (A3 hash)',
+      watch: 'Public (11),#a,b (5F),ops (5F key),#z (A3)',
+    })
+    expect(s.channels).toEqual(['#a,b', '#c', '#d,(1F),e'])
+    expect(s.hashOnly).toEqual(['#c', '#d,(1F),e'])
+    expect(s.whitelist).toEqual(['#a,b', '5A', '#x,y'])
+    expect(s.whitelistHashOnly).toEqual(['#x,y'])
+    expect(s.watch).toEqual(['#a,b', 'ops', '#z'])
+    expect(s.clipped).toBeUndefined()
+    expect(parseFilterChannels('> Public (11), #a,b (5F)')).toEqual(['Public', '#a,b'])
+  })
+
+  it('reads a cut list up to the cut, wherever that falls', () => {
+    const list = ['#a,b', '#,', '#hash,(5F)', '#key,,x', ...TWELVE.map(n => `${n},z`)]
+    for (let pad = 1; pad <= 30; pad++) for (const mode of ['', ' hash', ' key']) {
+      const all = [`#${'p'.repeat(pad)},q`, ...list]
+      const reply = names(all, mode)
+      const got = parseFilterChannels(reply)
+      expect(got.length).toBeGreaterThan(3)
+      expect(got, reply).toEqual(all.slice(0, got.length))
+      expect(read({ channels: reply, whitelist: reply, watch: reply }).clipped, reply).toEqual(['channels', 'whitelist', 'watch'])
+    }
+  })
+
+  it('sends the whole name to another node', () => {
+    const node = read({ channels: '#a,b (5F)', whitelist: '#a,b (5F hash)' })
+    const file = parseSharedFilterSettings(serializeFilterSettings(node))!
+    const empty = { ...defaultFilterSettings(), enabled: node.enabled }
+    expect(buildFilterCommands(file, empty)).toEqual(['filter channel add #a,b', 'filter whitelist add hash #a,b'])
+    expect(buildFilterCommands(empty, node)).toEqual(['filter channel remove #a,b', 'filter whitelist remove #a,b'])
+  })
+})
+
 describe('commands for a list that was cut short', () => {
   it('sends nothing for any clipped list', () => {
     const base = clippedNode()

@@ -59,6 +59,9 @@ describe('whitelist daily limit (#137)', () => {
     expect(next.whitelistLimitHour).toBeNull()
     next.whitelistLimitHour = 0
     expect(buildFilterCommands(next, base)).toEqual(['filter whitelist limit hour 0'])
+    // Not when nobody touched it: the node may hold another hour.
+    expect(buildFilterCommands(cloneFilterSettings(base), base)).toEqual([])
+    expect(buildFilterCommands({ ...base, whitelistLimit: 30 }, base)).toEqual(['filter whitelist limit hour 0', 'filter whitelist limit 30'])
   })
 
   it('is left out without the feature', () => {
