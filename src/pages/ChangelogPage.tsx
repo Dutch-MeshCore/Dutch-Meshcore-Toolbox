@@ -44,6 +44,32 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
     firmware: [
       {
         version: 'v1.19.0.1 · dev',
+        date: '2026-12-27',
+        title: 'MQTT Observer: new settings page and a Neighbours tab',
+        items: [
+          <><strong>Neighbours tab</strong> on the settings page (WebConfig) of the MQTT observer: the repeaters your node heard directly, in a list and on a map, with name, distance, direction, signal and when they were last heard. The map also works without internet. Distances and the map need a position on your node, and a neighbour is on the map when its advert has one. The list starts empty after a restart.</>,
+          <>The settings page has the DMC look, in light and dark. Fields you changed but did not save yet get an amber bar.</>,
+          <><strong>Open the page by the IP address of the node</strong>, or by a local name that ends in <code>.local</code>, <code>.lan</code> or <code>.home</code>. The node only accepts changes from its own page. Behind a reverse proxy, let the proxy send the IP address of the node as <code>Host</code> and remove the <code>Origin</code> header.</>,
+        ],
+      },
+      {
+        version: 'v1.19.0.1 · dev',
+        date: '2026-12-27',
+        title: 'Login on the update page',
+        items: [
+          <>On ESP32 boards the page of <code>start ota</code> asks for a login: user <code>admin</code> and the node's admin password. This also counts for uploads with a script. Without an admin password the page stays closed; set one with <code>password &lt;new password&gt;</code>.</>,
+        ],
+      },
+      {
+        version: 'v1.19.0.1 · dev',
+        date: '2026-12-27',
+        title: 'Owner info always gets an answer',
+        items: [
+          <>An app gets the firmware version, node name and owner info of a repeater in one answer of at most 163 bytes. With a long name and a long owner info that did not fit: no answer came, and it could make the repeater unstable. Now the end of the owner info is left out of the answer. <code>get owner.info</code> still shows the whole text.</>,
+        ],
+      },
+      {
+        version: 'v1.19.0.1 · dev',
         date: '2026-12-26',
         title: 'Made-up hops',
         items: [
@@ -678,6 +704,32 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
     firmware: [
       {
         version: 'v1.19.0.1 · dev',
+        date: '2026-12-27',
+        title: 'MQTT Observer: nieuwe instellingenpagina met een tab voor buren',
+        items: [
+          <><strong>Tab met buren (Neighbours)</strong> op de instellingenpagina (WebConfig) van de MQTT-observer: de repeaters die je node rechtstreeks heeft gehoord, in een lijst en op een kaart, met naam, afstand, richting, signaal en wanneer ze voor het laatst zijn gehoord. De kaart werkt ook zonder internet. Voor afstanden en de kaart heeft je node een positie nodig, en een buur staat op de kaart als zijn advert een positie bevat. Na een herstart begint de lijst leeg.</>,
+          <>De instellingenpagina heeft het DMC-uiterlijk, licht en donker. Velden die je hebt gewijzigd maar nog niet opgeslagen, krijgen een amberkleurige balk.</>,
+          <><strong>Open de pagina via het IP-adres van de node</strong>, of via een lokale naam die eindigt op <code>.local</code>, <code>.lan</code> of <code>.home</code>. De node accepteert alleen wijzigingen vanaf zijn eigen pagina. Zit er een reverse proxy voor, laat die dan het IP-adres van de node meesturen als <code>Host</code> en de header <code>Origin</code> verwijderen.</>,
+        ],
+      },
+      {
+        version: 'v1.19.0.1 · dev',
+        date: '2026-12-27',
+        title: 'Inloggen op de updatepagina',
+        items: [
+          <>Op ESP32-borden vraagt de pagina van <code>start ota</code> om een login: gebruiker <code>admin</code> en het adminwachtwoord van de node. Dat geldt ook voor uploads met een script. Zonder adminwachtwoord blijft de pagina dicht; stel er een in met <code>password &lt;nieuw wachtwoord&gt;</code>.</>,
+        ],
+      },
+      {
+        version: 'v1.19.0.1 · dev',
+        date: '2026-12-27',
+        title: 'Altijd antwoord op eigenaarsinformatie',
+        items: [
+          <>Een app krijgt de firmwareversie, naam en eigenaarsinformatie van een repeater in één antwoord van hoogstens 163 bytes. Met een lange naam en een lange eigenaarstekst paste dat niet: er kwam geen antwoord, en de repeater kon er instabiel van worden. Nu valt het einde van de eigenaarstekst weg uit het antwoord. <code>get owner.info</code> toont nog steeds de hele tekst.</>,
+        ],
+      },
+      {
+        version: 'v1.19.0.1 · dev',
         date: '2026-12-26',
         title: 'Verzonnen hops',
         items: [
@@ -1310,6 +1362,32 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
   },
   de: {
     firmware: [
+      {
+        version: 'v1.19.0.1 · dev',
+        date: '2026-12-27',
+        title: 'MQTT Observer: neue Einstellungsseite mit einem Tab für Nachbarn',
+        items: [
+          <><strong>Tab für Nachbarn (Neighbours)</strong> auf der Einstellungsseite (WebConfig) des MQTT-Observers: die Repeater, die dein Node direkt gehört hat, in einer Liste und auf einer Karte, mit Name, Entfernung, Richtung, Signal und wann sie zuletzt gehört wurden. Die Karte funktioniert auch ohne Internet. Für Entfernungen und die Karte braucht dein Node eine Position, und ein Nachbar steht auf der Karte, wenn sein Advert eine Position enthält. Nach einem Neustart ist die Liste zuerst leer.</>,
+          <>Die Einstellungsseite hat das DMC-Aussehen, hell und dunkel. Felder, die du geändert, aber noch nicht gespeichert hast, bekommen einen bernsteinfarbenen Balken.</>,
+          <><strong>Öffne die Seite über die IP-Adresse des Nodes</strong> oder über einen lokalen Namen, der auf <code>.local</code>, <code>.lan</code> oder <code>.home</code> endet. Der Node nimmt Änderungen nur von seiner eigenen Seite an. Hinter einem Reverse Proxy muss der Proxy die IP-Adresse des Nodes als <code>Host</code> senden und den Header <code>Origin</code> entfernen.</>,
+        ],
+      },
+      {
+        version: 'v1.19.0.1 · dev',
+        date: '2026-12-27',
+        title: 'Anmeldung auf der Update-Seite',
+        items: [
+          <>Auf ESP32-Boards verlangt die Seite von <code>start ota</code> eine Anmeldung: Benutzer <code>admin</code> und das Admin-Passwort des Nodes. Das gilt auch für Uploads mit einem Skript. Ohne Admin-Passwort bleibt die Seite geschlossen; setze eines mit <code>password &lt;neues Passwort&gt;</code>.</>,
+        ],
+      },
+      {
+        version: 'v1.19.0.1 · dev',
+        date: '2026-12-27',
+        title: 'Immer eine Antwort auf Eigentümerinformationen',
+        items: [
+          <>Eine App bekommt Firmware-Version, Name und Eigentümerinformationen eines Repeaters in einer Antwort von höchstens 163 Bytes. Mit einem langen Namen und einem langen Eigentümertext passte das nicht: Es kam keine Antwort, und der Repeater konnte dadurch instabil werden. Jetzt fehlt in der Antwort das Ende des Eigentümertexts. <code>get owner.info</code> zeigt weiterhin den ganzen Text.</>,
+        ],
+      },
       {
         version: 'v1.19.0.1 · dev',
         date: '2026-12-26',
