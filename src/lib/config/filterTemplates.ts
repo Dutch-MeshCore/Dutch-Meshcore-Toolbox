@@ -6,9 +6,9 @@
 // and the tests run.
 
 import {
-  ALL_FILTER_FEATURES, buildFilterCommands, cloneFilterSettings, defaultFilterSettings,
-  isValidWatchKey, parseSharedFilterSettings, serializeFilterSettings,
-  type FilterFeatures, type FilterSettings,
+  ALL_FILTER_FEATURES, buildFilterCommands, defaultFilterSettings,
+  isValidWatchKey, keepClippedLists, parseSharedFilterSettings, serializeFilterSettings,
+  type FilterFeatures, type FilterSettings, type SkippedLists,
 } from './filterCommands'
 import type { Lang } from '../../i18n'
 
@@ -36,8 +36,8 @@ export interface FilterTemplate {
 export const TEMPLATE_FIELDS = ['$schema', 'type', 'version', 'id', 'name', 'description', 'author', 'minFirmware', 'tags', 'settings'] as const
 export const REQUIRED_TEMPLATE_FIELDS = ['type', 'version', 'id', 'name', 'description', 'author', 'minFirmware', 'tags', 'settings'] as const
 
-/** The keys a template's `settings` may use: those of FilterSettings. */
-export const SETTINGS_FIELDS = Object.keys(defaultFilterSettings()) as (keyof FilterSettings)[]
+/** The keys a template's `settings` may use: those of FilterSettings (`clipped` has no default). */
+export const SETTINGS_FIELDS = [...Object.keys(defaultFilterSettings()), 'clipped'] as (keyof FilterSettings)[]
 
 const ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
 const TAG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
@@ -191,6 +191,8 @@ export interface TemplatePlan {
   send: string[]
   /** Commands the template needs that this firmware does not have; never sent. */
   skipped: string[]
+  /** Lists left as they are because the radio or the file does not have them whole. */
+  clipped: SkippedLists
 }
 
 /**
@@ -208,22 +210,25 @@ export function planTemplate(
   return planSettings(template.settings, base, features, dryRunFirst)
 }
 
-/** planTemplate for any target settings (the geofence generator builds its own). */
+/**
+ * planTemplate for any target settings. `imported` is false for settings that were made
+ * from those of the radio itself, as the geofence generator does.
+ */
 export function planSettings(
   target: FilterSettings,
   base: FilterSettings = defaultFilterSettings(),
   features: FilterFeatures = ALL_FILTER_FEATURES,
   dryRunFirst = false,
+  imported = true,
 ): TemplatePlan {
-  const next = cloneFilterSettings(target)
   const dry = dryRunFirst && features.dryrun
-  if (dry) next.dryrun = true
+  const { settings: next, skipped: clipped } = keepClippedLists(dry ? { ...target, dryrun: true } : target, base, imported)
   const all = buildFilterCommands(next, base, ALL_FILTER_FEATURES)
   const gated = buildFilterCommands(next, base, features)
   const skipped = all.filter(c => !gated.includes(c))
-  if (!dry) return { send: gated, skipped }
+  if (!dry) return { send: gated, skipped, clipped }
   const rest = gated.filter(c => !c.startsWith('filter dryrun '))
-  return { send: ['filter dryrun on', ...rest], skipped }
+  return { send: ['filter dryrun on', ...rest], skipped, clipped }
 }
 
 /** The index of the prefab templates: public/filter-templates/index.json. */

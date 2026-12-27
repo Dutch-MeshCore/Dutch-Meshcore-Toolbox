@@ -495,7 +495,7 @@ export default function GeofencePage() {
             </div>
             <FilterImportPanel
               key={importing ? 'import' : 'preview'}
-              target={target} radio={radio} importing={importing}
+              target={target} radio={radio} importing={importing} fromRadio
               onCancel={() => setImporting(false)}
               onSent={msg => { toast(msg, 'ok'); setImporting(false) }}
             />

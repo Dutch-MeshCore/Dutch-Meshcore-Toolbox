@@ -1,7 +1,9 @@
 import { defineCopy, pickCopy } from '../../locales'
 import { useState } from 'react'
 import { useLang } from '../../hooks/useLang'
+import { skippedText } from './clippedLists'
 import {
+  keepClippedLists,
   serializeFilterSettings,
   parseSharedFilterSettings,
   type FilterSettings,
@@ -11,6 +13,8 @@ interface Props {
   value: FilterSettings
   onImport: (next: FilterSettings) => void
   onToast?: (msg: string, kind: 'ok' | 'err') => void
+  /** The settings as last read from the node: a new read clears the note of an import. */
+  lastRead?: FilterSettings
 }
 
 const copy = defineCopy('filterShare', {
@@ -43,10 +47,12 @@ const copy = defineCopy('filterShare', {
   },
 } as const)
 
-export default function FilterShareControls({ value, onImport, onToast }: Props) {
+export default function FilterShareControls({ value, onImport, onToast, lastRead }: Props) {
   const { lang } = useLang()
   const c = pickCopy(copy, lang)
   const [pasteText, setPasteText] = useState('')
+  // Lists the last import left alone, since the node or the file has only part of them.
+  const [skipped, setSkipped] = useState<{ text: string; read?: FilterSettings }>({ text: '' })
 
   function toast(msg: string, kind: 'ok' | 'err') { onToast?.(msg, kind) }
 
@@ -72,7 +78,9 @@ export default function FilterShareControls({ value, onImport, onToast }: Props)
   function applyImported(text: string): boolean {
     const parsed = parseSharedFilterSettings(text)
     if (!parsed) { toast(c.importErr, 'err'); return false }
-    onImport(parsed)
+    const kept = keepClippedLists(parsed, value, true)
+    onImport(kept.settings)
+    setSkipped({ text: skippedText(kept.skipped, lang), read: lastRead })
     toast(c.imported, 'ok')
     return true
   }
@@ -115,6 +123,7 @@ export default function FilterShareControls({ value, onImport, onToast }: Props)
           {c.load}
         </button>
       </div>
+      {skipped.text && skipped.read === lastRead && <p className="note" role="status">{skipped.text}</p>}
     </div>
   )
 }

@@ -157,17 +157,23 @@ describe('buildFilterCommands', () => {
     ])
   })
 
-  it('rebuilds a rule list in order when any rule changes', () => {
-    const base = defaultFilterSettings()
-    base.senders = [{ pattern: 'A', secs: 0, prob: 100 }, { pattern: 'B', secs: 0, prob: 100 }]
-    const next = cloneFilterSettings(base)
-    next.senders[0].secs = 30
-    expect(buildFilterCommands(next, base)).toEqual([
-      'filter sender remove A',
-      'filter sender remove B',
-      'filter sender add A 30',
-      'filter sender add B',
-    ])
+  it('sends only the rules that changed, and rebuilds the list when their order would change', () => {
+    const rule = (pattern: string, secs = 0) => ({ pattern, secs, prob: 100 })
+    const cmds = (from: string[], to: ReturnType<typeof rule>[]) => {
+      const base = defaultFilterSettings()
+      base.senders = from.map(p => rule(p))
+      const next = cloneFilterSettings(base)
+      next.senders = to
+      return buildFilterCommands(next, base).map(c => c.replace('filter sender ', ''))
+    }
+    // `add` takes the first free slot, which is the one the old rule left.
+    expect(cmds(['A', 'B', 'C'], [rule('A'), rule('B', 30), rule('C')])).toEqual(['remove B', 'add B 30'])
+    expect(cmds(['A', 'B', 'C'], [rule('A', 5), rule('B'), rule('C', 9)])).toEqual(['remove A', 'remove C', 'add A 5', 'add C 9'])
+    expect(cmds(['A', 'B'], [rule('A'), rule('B'), rule('C')])).toEqual(['add C'])
+    expect(cmds(['A', 'B'], [rule('B')])).toEqual(['remove A'])
+    // C would land in front of B.
+    expect(cmds(['A', 'B'], [rule('B'), rule('C')])).toEqual(['remove A', 'remove B', 'add B', 'add C'])
+    expect(cmds(['A', 'B'], [rule('B'), rule('A')])).toEqual(['remove A', 'remove B', 'add B', 'add A'])
   })
 
   it('removes paths and watch entries and turns the age limit off', () => {

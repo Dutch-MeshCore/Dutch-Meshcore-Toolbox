@@ -358,6 +358,28 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
     ],
     toolbox: [
       {
+        version: 'CLI reference: login of the update page',
+        date: '2026-12-27',
+        items: [
+          <>The descriptions of <code>start ota</code> and <code>start ota ap</code> say that on newer DMC builds the update page asks for a login: user <code>admin</code> and the node's admin password.</>,
+          <>The <strong>Start OTA</strong> button of USB Setup shows the node's own answer when it refuses, for example because no admin password is set. It used to say that the update had started.</>,
+        ],
+      },
+      {
+        version: 'Filter: lists the node could not send whole',
+        date: '2026-12-27',
+        items: [
+          <>A node's reply holds at most 160 bytes, so a long filter list can arrive cut short. The filter panel used to take the part it got for the whole list, and editing it could lose or double the entries it never saw. It now shows the part that was read, says so and locks that list; everything else stays editable. Change such a list with commands.</>,
+          <>In the table per payload type only the rate limits that were not read are locked.</>,
+          <>Importing shared settings, a backup or a template skips such a list and names it. An export marks it, so the part is never taken for the whole list on another node.</>,
+          <>An import also leaves the settings alone that decide what a skipped list does, such as filter on/off, dry-run, the whitelist limit and the allow exceptions of sender rules. Otherwise the node could drop more than you meant. The note names them.</>,
+          <>A sender or text rule with a comma, such as <code>{'x{2,4}'}</code>, is read as one rule. The panel used to split it, and saving could then replace it with another rule. You can now also add such a rule in the panel and keep it in a backup or template. Changing one rule sends only the commands for that rule.</>,
+          <>A channel name with a comma, such as <code>#a,b</code>, is now read as one name too.</>,
+          <>Did you make a backup earlier on a node with a comma in a rule or channel name? Make it again: the old backup holds the split parts instead of the rule or channel you had.</>,
+          <>The filter templates page tells you which lists a template of your radio does not have whole.</>,
+        ],
+      },
+      {
         version: 'MQTT messages: made-up hops and airtime gate',
         date: '2026-12-26',
         items: [
@@ -970,6 +992,28 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
     ],
     toolbox: [
       {
+        version: 'CLI-referentie: inloggen op de updatepagina',
+        date: '2026-12-27',
+        items: [
+          <>De beschrijvingen van <code>start ota</code> en <code>start ota ap</code> vermelden dat de updatepagina op nieuwere DMC-builds om een login vraagt: gebruiker <code>admin</code> en het adminwachtwoord van de node.</>,
+          <>De knop <strong>OTA starten</strong> in USB Setup toont het antwoord van de node als die weigert, bijvoorbeeld omdat er geen adminwachtwoord is ingesteld. Eerst stond er dan toch dat de update was gestart.</>,
+        ],
+      },
+      {
+        version: 'Filter: lijsten die de node niet helemaal kon sturen',
+        date: '2026-12-27',
+        items: [
+          <>Een antwoord van een node is hoogstens 160 bytes, dus een lange filterlijst kan afgekapt binnenkomen. Het filterpaneel zag het ontvangen deel aan voor de hele lijst, en bij het bewerken konden regels die het nooit had gezien verdwijnen of dubbel komen te staan. Nu toont het paneel het gelezen deel, meldt het dat en vergrendelt het die lijst; al het andere blijft te bewerken. Wijzig zo'n lijst met opdrachten.</>,
+          <>In de tabel per payload-type zijn alleen de snelheidslimieten vergrendeld die niet gelezen zijn.</>,
+          <>Bij het importeren van gedeelde instellingen, een back-up of een sjabloon wordt zo'n lijst overgeslagen en genoemd. Een export markeert hem, zodat het deel op een andere node nooit voor de hele lijst doorgaat.</>,
+          <>Een import laat ook de instellingen met rust die bepalen wat een overgeslagen lijst doet, zoals filter aan/uit, dry-run, de whitelistlimiet en de uitzonderingen op afzenderregels. Anders kan de node meer tegenhouden dan je bedoelde. De melding noemt ze.</>,
+          <>Een afzender- of tekstregel met een komma, zoals <code>{'x{2,4}'}</code>, wordt als één regel gelezen. Het paneel splitste zo'n regel, en bij het opslaan kon er dan een andere regel voor in de plaats komen. Je kunt zo'n regel nu ook in het paneel toevoegen en in een back-up of sjabloon bewaren. Wijzig je één regel, dan worden alleen de opdrachten voor die regel gestuurd.</>,
+          <>Ook een kanaalnaam met een komma, zoals <code>#a,b</code>, wordt nu als één naam gelezen.</>,
+          <>Heb je eerder een back-up gemaakt van een node met een komma in een regel of kanaalnaam? Maak die opnieuw: in de oude back-up staan de losse stukken in plaats van je eigen regel of kanaal.</>,
+          <>De pagina met filtersjablonen vertelt welke lijsten niet helemaal in een sjabloon van je radio staan.</>,
+        ],
+      },
+      {
         version: 'MQTT-berichten: verzonnen hops en zendtijdlimiet',
         date: '2026-12-26',
         items: [
@@ -1581,6 +1625,28 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
       },
     ],
     toolbox: [
+      {
+        version: 'CLI-Referenz: Anmeldung auf der Update-Seite',
+        date: '2026-12-27',
+        items: [
+          <>Die Beschreibungen von <code>start ota</code> und <code>start ota ap</code> erwähnen, dass die Update-Seite bei neueren DMC-Builds eine Anmeldung verlangt: Benutzer <code>admin</code> und das Admin-Passwort des Nodes.</>,
+          <>Der Knopf <strong>OTA starten</strong> im USB-Setup zeigt die Antwort des Nodes, wenn dieser ablehnt, zum Beispiel weil kein Admin-Passwort gesetzt ist. Bisher hieß es auch dann, das Update sei gestartet.</>,
+        ],
+      },
+      {
+        version: 'Filter: Listen, die der Node nicht ganz senden konnte',
+        date: '2026-12-27',
+        items: [
+          <>Eine Antwort eines Nodes hat höchstens 160 Bytes, eine lange Filterliste kann daher abgeschnitten ankommen. Das Filter-Panel hielt den empfangenen Teil für die ganze Liste, und beim Bearbeiten konnten Einträge, die es nie gesehen hatte, verloren gehen oder doppelt erscheinen. Jetzt zeigt es den gelesenen Teil, weist darauf hin und sperrt diese Liste; alles andere bleibt bearbeitbar. Ändere eine solche Liste mit Befehlen.</>,
+          <>In der Tabelle pro Payload-Typ sind nur die Ratenlimits gesperrt, die nicht gelesen wurden.</>,
+          <>Beim Import von geteilten Einstellungen, einem Backup oder einer Vorlage wird eine solche Liste übersprungen und genannt. Ein Export markiert sie, damit der Teil auf einem anderen Node nie als ganze Liste gilt.</>,
+          <>Ein Import lässt auch die Einstellungen unverändert, die bestimmen, was eine übersprungene Liste bewirkt, etwa Filter ein/aus, Dry-run, das Whitelist-Limit und die Ausnahmen für Absenderregeln. Sonst könnte der Node mehr verwerfen als gewollt. Der Hinweis nennt sie.</>,
+          <>Eine Absender- oder Textregel mit Komma, etwa <code>{'x{2,4}'}</code>, wird als eine Regel gelesen. Das Panel teilte sie bisher auf, und beim Speichern konnte eine andere Regel an ihre Stelle treten. Du kannst eine solche Regel jetzt auch im Panel hinzufügen und in einem Backup oder einer Vorlage behalten. Wer eine Regel ändert, sendet nur noch die Befehle für diese Regel.</>,
+          <>Auch ein Kanalname mit Komma, etwa <code>#a,b</code>, wird jetzt als ein Name gelesen.</>,
+          <>Hast du früher ein Backup von einem Node mit einem Komma in einer Regel oder einem Kanalnamen gemacht? Erstelle es neu: Im alten Backup stehen die einzelnen Teile statt deiner Regel oder deines Kanals.</>,
+          <>Die Seite mit den Filter-Vorlagen zeigt, welche Listen eine Vorlage deines Funkgeräts nicht vollständig enthält.</>,
+        ],
+      },
       {
         version: 'MQTT-Nachrichten: erfundene Hops und Sendezeit-Sperre',
         date: '2026-12-26',

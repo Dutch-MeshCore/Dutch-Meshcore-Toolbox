@@ -262,7 +262,7 @@ const MESHCORE_V118_COMMANDS: CliCommand[] = [
   { cmd: 'get wifi.ip',       category: 'wifi', deviceTypes: ['companion'], desc: 'Show the WiFi IP address, or (not connected).', sinceVersion: 'v1.18', note: 'build-dependent' },
 
   // OTA
-  { cmd: 'start ota', category: 'ota', deviceTypes: SERVER_ROLES, desc: 'Start OTA firmware update mode.' },
+  { cmd: 'start ota', category: 'ota', deviceTypes: SERVER_ROLES, desc: 'Start OTA firmware update mode. On newer DMC builds the update page asks for a login: user admin and the node\'s admin password.' },
 
   // Region
   { cmd: 'region',           category: 'region', deviceTypes: SERVER_ROLES,                desc: 'Show region hierarchy.' },
@@ -772,7 +772,7 @@ export const DMC_MQTT_COMMANDS: CliCommand[] = [
   { cmd: 'set radio.watchdog ',     category: 'radio', deviceTypes: ['repeater','roomserver'], placeholder: 'set radio.watchdog ', desc: 'Set radio-watchdog timeout in minutes (0-120, 0 = off). Default 5. No effect on a room server in v1.18.0.1.', sinceVersion: 'v1.16' },
 
   // Manual OTA on the hotspot: only the observer firmware parses the "ap" argument
-  { cmd: 'start ota ap', category: 'ota', deviceTypes: SERVER_ROLES, desc: 'Start OTA update mode on the MeshCore-OTA hotspot, even when joined to a WiFi network (for networks with client isolation).', sinceVersion: 'v1.17' },
+  { cmd: 'start ota ap', category: 'ota', deviceTypes: SERVER_ROLES, desc: 'Start OTA update mode on the MeshCore-OTA hotspot, even when joined to a WiFi network (for networks with client isolation). On newer DMC builds the update page asks for a login: user admin and the node\'s admin password.', sinceVersion: 'v1.17' },
 
   // Room servers with neighbour publishing (PSRAM boards) keep a neighbour table too
   { cmd: 'neighbors',          category: 'neighbors', deviceTypes: ['roomserver'], desc: 'List known neighbors.', note: 'build-dependent' },
