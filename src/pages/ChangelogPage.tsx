@@ -384,6 +384,14 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
     ],
     toolbox: [
       {
+        version: 'Filter templates: new hop limits',
+        date: '2026-12-27',
+        items: [
+          <>Three spam templates have new hop limits, measured again on Dutch traffic up to 26 December 2026. <strong>Spam: busy city repeater</strong>: direct messages from 20 to 24 hops, acknowledgements from 24 to 32. <strong>Spam: high site</strong>: responses from 20 to 24. <strong>Spam: entry area</strong>: responses from 24 to 20.</>,
+          <>In the test the city template now stops fewer ordinary floods: 2,396 instead of 2,567 of 97,825. The other two hardly change. The other four spam templates stay the same. If you use one of the three, import it again.</>,
+        ],
+      },
+      {
         version: 'CLI reference: login of the update page',
         date: '2026-12-27',
         items: [
@@ -1044,6 +1052,14 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
     ],
     toolbox: [
       {
+        version: 'Filtersjablonen: nieuwe hoplimieten',
+        date: '2026-12-27',
+        items: [
+          <>Drie spamsjablonen hebben nieuwe hoplimieten, opnieuw gemeten op Nederlands verkeer tot en met 26 december 2026. <strong>Spam: drukke stadsrepeater</strong>: directe berichten van 20 naar 24 hops, ontvangstbevestigingen van 24 naar 32. <strong>Spam: hoge locatie</strong>: antwoorden van 20 naar 24. <strong>Spam: instapgebied</strong>: antwoorden van 24 naar 20.</>,
+          <>In de test houdt het stadssjabloon nu minder gewone floods tegen: 2.396 in plaats van 2.567 van de 97.825. De andere twee veranderen nauwelijks. De overige vier spamsjablonen blijven gelijk. Gebruik je een van de drie, importeer hem dan opnieuw.</>,
+        ],
+      },
+      {
         version: 'CLI-referentie: inloggen op de updatepagina',
         date: '2026-12-27',
         items: [
@@ -1703,6 +1719,14 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
       },
     ],
     toolbox: [
+      {
+        version: 'Filtervorlagen: neue Hop-Limits',
+        date: '2026-12-27',
+        items: [
+          <>Drei Spam-Vorlagen haben neue Hop-Limits, neu gemessen am niederländischen Verkehr bis zum 26. Dezember 2026. <strong>Spam: belebter Stadt-Repeater</strong>: Direktnachrichten von 20 auf 24 Hops, Empfangsbestätigungen von 24 auf 32. <strong>Spam: hoher Standort</strong>: Antworten von 20 auf 24. <strong>Spam: Einstiegsgebiet</strong>: Antworten von 24 auf 20.</>,
+          <>Im Test stoppt die Stadtvorlage jetzt weniger gewöhnliche Floods: 2.396 statt 2.567 von 97.825. Die anderen beiden ändern sich kaum. Die übrigen vier Spam-Vorlagen bleiben gleich. Wenn du eine der drei nutzt, importiere sie erneut.</>,
+        ],
+      },
       {
         version: 'CLI-Referenz: Anmeldung auf der Update-Seite',
         date: '2026-12-27',
