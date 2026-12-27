@@ -74,7 +74,7 @@ export const CLI_DESC_DE: Record<string, string> = {
   "get guest.password": "Gastpasswort anzeigen.",
   "set guest.password ": "Gastpasswort einstellen.",
   "get owner.info": "Eigentümer-Info-String anzeigen.",
-  "set owner.info ": "Eigentümer-Info-String einstellen.",
+  "set owner.info ": "Eigentümer-Info-String einstellen. Apps bekommen ihn zusammen mit Version und Name in einer Antwort von höchstens 163 Bytes; bei neueren DMC-Builds fehlt das Ende, wenn es nicht passt.",
   "password ": "Admin-Passwort ändern.",
   "setperm ": "ACL-Rechte für einen Node einstellen. Beispiel: setperm <pubkey> <0-3>",
   "get acl": "Zugriffssteuerungsliste anzeigen (nur lokal seriell).",

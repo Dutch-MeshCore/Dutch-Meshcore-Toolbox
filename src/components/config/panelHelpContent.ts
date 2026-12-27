@@ -191,7 +191,7 @@ export const PANEL_HELP: Record<PanelHelpId, Record<BaseLang, HelpContent>> = {
       title: 'Eigenaarsinformatie',
       intro: 'Vrije tekst over de eigenaar van de node, plus de publieke sleutel die de node identificeert. De eigenaarsinformatie is zichtbaar voor anderen.',
       fields: [
-        { label: 'Eigenaarsinformatie', body: 'Vrije tekst, bijvoorbeeld naam en plaats. Een verticale streep ( | ) wordt op het apparaat een nieuwe regel. De byteteller bewaakt de limiet van 119 bytes.' },
+        { label: 'Eigenaarsinformatie', body: 'Vrije tekst, bijvoorbeeld naam en plaats. Een verticale streep ( | ) wordt op het apparaat een nieuwe regel. De byteteller bewaakt de limiet van 119 bytes. Een app krijgt versie, naam en deze tekst in één antwoord van hoogstens 163 bytes. Past dat niet, dan laten nieuwere DMC-builds het einde van de tekst weg.' },
         { label: 'Publieke sleutel', body: 'De unieke identiteit van de node. Met de knop Vanity kun je een sleutel genereren die met een gekozen reeks tekens begint.' },
       ],
     },
@@ -199,7 +199,7 @@ export const PANEL_HELP: Record<PanelHelpId, Record<BaseLang, HelpContent>> = {
       title: 'Owner info',
       intro: 'Free text about the owner of the node, plus the public key that identifies it. The owner info is visible to others.',
       fields: [
-        { label: 'Owner info', body: 'Free text, for example name and city. A vertical bar ( | ) becomes a new line on the device. The byte counter guards the 119-byte limit.' },
+        { label: 'Owner info', body: 'Free text, for example name and city. A vertical bar ( | ) becomes a new line on the device. The byte counter guards the 119-byte limit. An app gets the version, name and this text in one answer of at most 163 bytes. If that does not fit, newer DMC builds leave out the end of the text.' },
         { label: 'Public key', body: 'The unique identity of the node. The Vanity button lets you generate a key that starts with a chosen run of characters.' },
       ],
     },
@@ -207,7 +207,7 @@ export const PANEL_HELP: Record<PanelHelpId, Record<BaseLang, HelpContent>> = {
       title: 'Eigentümerinformationen',
       intro: 'Freier Text über den Eigentümer des Nodes sowie der öffentliche Schlüssel, der ihn identifiziert. Die Eigentümerinformationen sind für andere sichtbar.',
       fields: [
-        { label: 'Eigentümerinformationen', body: 'Freier Text, zum Beispiel Name und Ort. Ein senkrechter Strich ( | ) wird auf dem Gerät zu einer neuen Zeile. Der Byte-Zähler überwacht das Limit von 119 Bytes.' },
+        { label: 'Eigentümerinformationen', body: 'Freier Text, zum Beispiel Name und Ort. Ein senkrechter Strich ( | ) wird auf dem Gerät zu einer neuen Zeile. Der Byte-Zähler überwacht das Limit von 119 Bytes. Eine App bekommt Version, Name und diesen Text in einer Antwort von höchstens 163 Bytes. Passt das nicht, lassen neuere DMC-Builds das Ende des Textes weg.' },
         { label: 'Öffentlicher Schlüssel', body: 'Die eindeutige Identität des Nodes. Mit der Schaltfläche Vanity kannst du einen Schlüssel erzeugen, der mit einer gewählten Zeichenfolge beginnt.' },
       ],
     },

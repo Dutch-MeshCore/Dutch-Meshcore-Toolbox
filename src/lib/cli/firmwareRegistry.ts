@@ -225,7 +225,7 @@ const MESHCORE_V118_COMMANDS: CliCommand[] = [
   { cmd: 'get guest.password',  category: 'security', deviceTypes: SERVER_ROLES,                                   desc: 'Show guest password.' },
   { cmd: 'set guest.password ', category: 'security', deviceTypes: SERVER_ROLES, placeholder: 'set guest.password ',      desc: 'Set guest password.' },
   { cmd: 'get owner.info',      category: 'security', deviceTypes: SERVER_ROLES,                                   desc: 'Show owner info string.' },
-  { cmd: 'set owner.info ',     category: 'security', deviceTypes: SERVER_ROLES, placeholder: 'set owner.info ',          desc: 'Set owner info string.' },
+  { cmd: 'set owner.info ',     category: 'security', deviceTypes: SERVER_ROLES, placeholder: 'set owner.info ',          desc: 'Set owner info string. Apps get it together with the version and name in one answer of at most 163 bytes; on newer DMC builds the end is left out if it does not fit.' },
   { cmd: 'password ',           category: 'security', deviceTypes: SERVER_ROLES, placeholder: 'password ', desc: 'Change admin password.' },
   { cmd: 'setperm ',            category: 'security', deviceTypes: SERVER_ROLES, placeholder: 'setperm ', desc: 'Set ACL permissions for a node. Example: setperm <pubkey> <0-3>' },
   { cmd: 'get acl',             category: 'security', deviceTypes: SERVER_ROLES,                       desc: 'Show access control list (local serial only).', note: 'serial-only' },

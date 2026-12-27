@@ -75,7 +75,7 @@ export const CLI_DESC_NL: Record<string, string> = {
   "get guest.password": "Toon gastwachtwoord.",
   "set guest.password ": "Stel gastwachtwoord in.",
   "get owner.info": "Toon eigenaar-info-string.",
-  "set owner.info ": "Stel eigenaar-info-string in.",
+  "set owner.info ": "Stel eigenaar-info-string in. Apps krijgen die samen met de versie en naam in één antwoord van hoogstens 163 bytes; op nieuwere DMC-builds valt het einde weg als het niet past.",
   "password ": "Wijzig admin-wachtwoord.",
   "setperm ": "Stel ACL-rechten voor een node in. Voorbeeld: setperm <pubkey> <0-3>",
   "get acl": "Toon toegangscontrolelijst (alleen lokaal serieel).",
