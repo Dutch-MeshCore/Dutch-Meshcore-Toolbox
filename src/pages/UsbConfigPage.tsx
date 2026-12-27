@@ -58,8 +58,10 @@ export default function UsbConfigPage() {
   }
 
   async function handleStartOta() {
-    await sendCommand('start ota')
-    showToast(t('config_ota_started_toast'))
+    // A node that starts answers `Started: <url>` (ESP32) or `OK...` (nRF52). Anything
+    // else is a refusal, such as `Error: set an admin password first`: show it as it is.
+    const reply = (await sendCommand('start ota')).trim()
+    showToast(!reply || /^(?:>\s*)?(?:Started|OK)\b/i.test(reply) ? t('config_ota_started_toast') : reply)
   }
 
   async function handleReboot() {

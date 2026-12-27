@@ -129,6 +129,29 @@ describe('the note of an import', () => {
   })
 })
 
+describe('the OTA button of USB Setup', () => {
+  async function start(reply: string) {
+    fake.replies['start ota'] = reply
+    show(<UsbConfigPage />)
+    fireEvent.click(screen.getByRole('button', { name: /connect/i }))
+    fireEvent.click(await screen.findByRole('button', { name: 'Start OTA' }))
+    await waitFor(() => expect(document.querySelector('.toast')).not.toBeNull())
+    return document.querySelector('.toast')!.textContent
+  }
+
+  // The refusals of ESP32Board.cpp, CommonCLI.cpp and stock firmware without the command.
+  it.each([
+    'Error: set an admin password first', 'Error: single app slot build; update over USB', 'Error',
+    'ERR: usage start ota [ap]', 'Unknown command',
+  ])('shows the refusal %j', async reply => {
+    expect(await start(reply)).toBe(reply)
+  })
+
+  it.each(['Started: http://192.168.4.1/update', 'OK - mac: AA:BB:CC:DD:EE:FF', 'OK: 0x1234abcd', '> OK', ''])('reports a start for %j', async reply => {
+    expect(await start(reply)).toBe('OTA update started')
+  })
+})
+
 describe('saving the filter of a radio as a template', () => {
   async function open() {
     show(<FilterTemplatesPage />)

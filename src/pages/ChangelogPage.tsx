@@ -362,6 +362,7 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
         date: '2026-12-27',
         items: [
           <>The descriptions of <code>start ota</code> and <code>start ota ap</code> say that on newer DMC builds the update page asks for a login: user <code>admin</code> and the node's admin password.</>,
+          <>The <strong>Start OTA</strong> button of USB Setup shows the node's own answer when it refuses, for example because no admin password is set. It used to say that the update had started.</>,
         ],
       },
       {
@@ -992,6 +993,7 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
         date: '2026-12-27',
         items: [
           <>De beschrijvingen van <code>start ota</code> en <code>start ota ap</code> vermelden dat de updatepagina op nieuwere DMC-builds om een login vraagt: gebruiker <code>admin</code> en het adminwachtwoord van de node.</>,
+          <>De knop <strong>OTA starten</strong> in USB Setup toont het antwoord van de node als die weigert, bijvoorbeeld omdat er geen adminwachtwoord is ingesteld. Eerst stond er dan toch dat de update was gestart.</>,
         ],
       },
       {
@@ -1622,6 +1624,7 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
         date: '2026-12-27',
         items: [
           <>Die Beschreibungen von <code>start ota</code> und <code>start ota ap</code> erwähnen, dass die Update-Seite bei neueren DMC-Builds eine Anmeldung verlangt: Benutzer <code>admin</code> und das Admin-Passwort des Nodes.</>,
+          <>Der Knopf <strong>OTA starten</strong> im USB-Setup zeigt die Antwort des Nodes, wenn dieser ablehnt, zum Beispiel weil kein Admin-Passwort gesetzt ist. Bisher hieß es auch dann, das Update sei gestartet.</>,
         ],
       },
       {
