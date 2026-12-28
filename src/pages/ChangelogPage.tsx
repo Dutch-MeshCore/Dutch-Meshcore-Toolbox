@@ -384,6 +384,14 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
     ],
     toolbox: [
       {
+        version: 'Filter template: made-up hops',
+        date: '2026-12-28',
+        items: [
+          <>New template <strong>Spam: made-up hops</strong>. It fills the made-up hops list (<code>filter forged</code>) with the 52 hashes of the Dutch spam generator, next to the persona names, the malformed scan, the loop check and the limits for requests and direct messages.</>,
+          <>It is the first template that is not for every repeater: STM32 boards lack this rule, so the toolbox skips it there and says so. It needs firmware v1.19.0.1-dev. The hashes belong to real repeaters, so run it in dry-run first.</>,
+        ],
+      },
+      {
         version: 'Filter templates for companions',
         date: '2026-12-28',
         items: [
@@ -1060,6 +1068,14 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
     ],
     toolbox: [
       {
+        version: 'Filtersjabloon: verzonnen hops',
+        date: '2026-12-28',
+        items: [
+          <>Nieuw sjabloon <strong>Spam: verzonnen hops</strong>. Het vult de lijst met verzonnen hops (<code>filter forged</code>) met de 52 hashes van de Nederlandse spamgenerator, naast de persona-namen, de controle op ongeldige berichten, de loopcontrole en de limieten voor verzoeken en directe berichten.</>,
+          <>Het is het eerste sjabloon dat niet voor elke repeater is: STM32-borden missen deze regel, dus de toolbox slaat hem daar over en meldt dat. Het heeft firmware v1.19.0.1-dev nodig. De hashes zijn van echte repeaters, dus draai het eerst in dry-run.</>,
+        ],
+      },
+      {
         version: 'Filtersjablonen voor companions',
         date: '2026-12-28',
         items: [
@@ -1735,6 +1751,14 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
       },
     ],
     toolbox: [
+      {
+        version: 'Filtervorlage: erfundene Hops',
+        date: '2026-12-28',
+        items: [
+          <>Neue Vorlage <strong>Spam: erfundene Hops</strong>. Sie füllt die Liste erfundener Hops (<code>filter forged</code>) mit den 52 Hashes des niederländischen Spam-Generators, neben den Persona-Namen, der Prüfung auf fehlerhafte Nachrichten, der Schleifenprüfung und den Limits für Anfragen und Direktnachrichten.</>,
+          <>Sie ist die erste Vorlage, die nicht für jeden Repeater ist: STM32-Boards fehlt diese Regel, die Toolbox überspringt sie dort und meldet das. Sie braucht Firmware v1.19.0.1-dev. Die Hashes gehören echten Repeatern, also zuerst im Dry-run laufen lassen.</>,
+        ],
+      },
       {
         version: 'Filtervorlagen für Companions',
         date: '2026-12-28',
