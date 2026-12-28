@@ -9,9 +9,9 @@
     "de": "Spam auf den niederländischen Kanälen"
   },
   "description": {
-    "en": "Hides channel messages whose first 3 hops are all on a list of 52: the made-up hops the Dutch spam puts in front of its path. Also hides the six families of persona names and broken messages. The hops belong to real repeaters: if messages of someone you know go missing, remove their hashes from the list.",
-    "nl": "Verbergt kanaalberichten waarvan de eerste 3 hops op een lijst van 52 staan: de verzonnen hops die de Nederlandse spam voor zijn pad zet. Verbergt ook de zes families persona-namen en ongeldige berichten. De hops zijn van echte repeaters: mis je berichten van een bekende, haal die hashes dan van de lijst.",
-    "de": "Blendet Kanalnachrichten aus, deren erste 3 Hops auf einer Liste von 52 stehen: erfundene Hops, die der niederländische Spam vor seinen Pfad setzt. Blendet auch die sechs Familien von Persona-Namen und fehlerhafte Nachrichten aus. Es sind Hops echter Repeater: Fehlen Nachrichten von Bekannten, nimm deren Hashes von der Liste."
+    "en": "Hides channel messages whose first 3 hops are all on a list of 52: made-up hops the Dutch spam puts in front of its path. Also hides six families of persona names, broken messages, texts ending in two or more spaces, and texts without ordinary letters or digits (so also only Cyrillic, or three or more emoji). The hops belong to real repeaters: if you miss someone you know, remove their hashes.",
+    "nl": "Verbergt kanaalberichten waarvan de eerste 3 hops op een lijst van 52 staan: verzonnen hops van de Nederlandse spam. Verbergt ook zes families persona-namen, ongeldige berichten, teksten die op twee of meer spaties eindigen, en teksten zonder gewone letters of cijfers (ook alleen Cyrillisch of drie of meer emoji). De hops zijn van echte repeaters: mis je iemand, haal die hashes weg.",
+    "de": "Blendet Kanalnachrichten aus, deren erste 3 Hops auf einer 52er-Liste stehen: erfundene Hops des niederländischen Spams. Dazu sechs Familien von Persona-Namen, fehlerhafte Nachrichten, Texte mit mindestens zwei Leerzeichen am Ende und Texte ohne normale Buchstaben oder Ziffern (auch nur Kyrillisch oder drei oder mehr Emojis). Die Hops gehören echten Repeatern: Fehlt jemand, nimm die Hashes heraus."
   },
   "author": "EU MeshCore Analyzer spam study",
   "minFirmware": "v1.19.0.1-dev",
@@ -41,6 +41,14 @@
       },
       {
         "pattern": "B2-[0-9]*"
+      }
+    ],
+    "texts": [
+      {
+        "pattern": "\\s\\s$"
+      },
+      {
+        "pattern": "^[^!-~]{9,64}$"
       }
     ],
     "forgedHops": [

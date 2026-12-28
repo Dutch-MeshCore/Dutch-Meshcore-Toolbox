@@ -384,6 +384,14 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
     ],
     toolbox: [
       {
+        version: 'Companion template: two text rules',
+        date: '2026-12-29',
+        items: [
+          <>The template <strong>Spam on the Dutch channels</strong> also looks at the text. It hides messages that end in two or more spaces, which marks the copies the spam makes of real messages, and messages of 9 bytes or more without any ordinary letter, digit or punctuation mark, such as the random characters.</>,
+          <>In two weeks of traffic on six Dutch channels, 14 of 2,878 ordinary messages would have been hidden; without the two text rules, 7. A message of only emoji (three or more) or fully in another script, such as Cyrillic, is hidden too: leave out the second text rule if you want to read those.</>,
+        ],
+      },
+      {
         version: 'Filter template: made-up hops',
         date: '2026-12-28',
         items: [
@@ -1068,6 +1076,14 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
     ],
     toolbox: [
       {
+        version: 'Companion-sjabloon: twee tekstregels',
+        date: '2026-12-29',
+        items: [
+          <>Het sjabloon <strong>Spam op de Nederlandse kanalen</strong> kijkt nu ook naar de tekst. Het verbergt berichten die op twee of meer spaties eindigen, het kenmerk van de kopieën die de spam van echte berichten maakt, en berichten van 9 bytes of meer zonder één gewone letter, cijfer of leesteken, zoals de willekeurige tekens.</>,
+          <>In twee weken verkeer op zes Nederlandse kanalen zouden 14 van 2.878 gewone berichten zijn verborgen; zonder de twee tekstregels 7. Een bericht met alleen emoji (drie of meer) of geheel in een ander schrift, zoals Cyrillisch, wordt ook verborgen: laat de tweede tekstregel weg als je die wilt lezen.</>,
+        ],
+      },
+      {
         version: 'Filtersjabloon: verzonnen hops',
         date: '2026-12-28',
         items: [
@@ -1751,6 +1767,14 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
       },
     ],
     toolbox: [
+      {
+        version: 'Companion-Vorlage: zwei Textregeln',
+        date: '2026-12-29',
+        items: [
+          <>Die Vorlage <strong>Spam auf den niederländischen Kanälen</strong> achtet jetzt auch auf den Text. Sie blendet Nachrichten aus, die mit zwei oder mehr Leerzeichen enden, das Merkmal der Kopien, die der Spam von echten Nachrichten macht, und Nachrichten ab 9 Bytes ohne einen normalen Buchstaben, eine Ziffer oder ein Satzzeichen, wie die zufälligen Zeichen.</>,
+          <>In zwei Wochen Verkehr auf sechs niederländischen Kanälen wären 14 von 2.878 normalen Nachrichten ausgeblendet worden; ohne die beiden Textregeln 7. Eine Nachricht nur aus Emojis (drei oder mehr) oder ganz in einer anderen Schrift, etwa Kyrillisch, wird auch ausgeblendet: Lass die zweite Textregel weg, wenn du sie lesen willst.</>,
+        ],
+      },
       {
         version: 'Filtervorlage: erfundene Hops',
         date: '2026-12-28',

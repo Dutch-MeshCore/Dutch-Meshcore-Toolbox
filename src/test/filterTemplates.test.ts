@@ -148,6 +148,16 @@ describe('companion templates in public/filter-templates/companion', () => {
     expect(JSON.parse(COMPANION['spam-dutch-channels.json']).settings.forgedHops).toEqual([...FORGED_HOPS_NL])
   })
 
+  it('hides Dutch spam by its text too: spaces added at the end, and texts without ordinary characters', () => {
+    const { settings, description } = JSON.parse(COMPANION['spam-dutch-channels.json'])
+    // Two spaces, not one: one in seven ordinary messages ends in a single space.
+    // The filter counts bytes, so nine of them leaves one or two emoji alone.
+    expect(settings.texts).toEqual([{ pattern: '\\s\\s$' }, { pattern: '^[^!-~]{9,64}$' }])
+    expect(description.en).toContain('spaces')
+    expect(description.en).toContain('Cyrillic')
+    expect(description.en).toContain('emoji')
+  })
+
   it('names what a companion does not have', () => {
     const errors = companionTemplateErrors({ settings: {
       enabled: true, loopCheck: true, allows: [{ sender: 'Bob', channel: '#test' }], paths: Array.from({ length: 9 }, (_, i) => `A${i}`),
