@@ -12,7 +12,7 @@ import FilterImportPanel from '../components/config/FilterImportPanel'
 import FilterRadioConnect from '../components/config/FilterRadioConnect'
 import { partialExportText } from '../components/config/clippedLists'
 import {
-  loadPrefabTemplates, parseFilterTemplate, serializeFilterTemplate, templateIdFrom,
+  COMPANION_TEMPLATE_DIR, loadPrefabTemplates, parseFilterTemplate, serializeFilterTemplate, templateIdFrom,
   templateKeys, templateText, type FilterTemplate,
 } from '../lib/config/filterTemplates'
 
@@ -43,6 +43,8 @@ const copy = defineCopy('filterTemplates', {
     contribute: 'Add your own template to this list',
     guide: 'How the filter works',
     cli: 'Set the filter by hand',
+    companions: 'For companions',
+    companionsLead: 'For the receive filter of a DMC companion: it hides messages from you and changes nothing for others. On a companion with a web page, open its Settings, Filter Templates, and choose Get templates. On another companion, send the commands from its command console; firmware without a rule answers its command with an error.',
   },
   nl: {
     lead: 'Kant-en-klare pakketfilterinstellingen: bekijk de opdrachten, download ze, of stuur ze via USB naar je repeater.',
@@ -70,6 +72,8 @@ const copy = defineCopy('filterTemplates', {
     contribute: 'Je eigen sjabloon aan deze lijst toevoegen',
     guide: 'Hoe het filter werkt',
     cli: 'Het filter met de hand instellen',
+    companions: 'Voor companions',
+    companionsLead: 'Voor het ontvangstfilter van een DMC-companion: het verbergt berichten voor jou en verandert niets voor anderen. Open op een companion met een webpagina de Instellingen, Filtersjablonen, en kies Sjablonen ophalen. Stuur op een andere companion de opdrachten vanuit de opdrachtconsole; firmware zonder een regel antwoordt op die opdracht met een fout.',
   },
   de: {
     lead: 'Fertige Paketfilter-Einstellungen: Befehle ansehen, herunterladen oder per USB an deinen Repeater senden.',
@@ -97,6 +101,8 @@ const copy = defineCopy('filterTemplates', {
     contribute: 'Deine eigene Vorlage zu dieser Liste hinzufügen',
     guide: 'Wie der Filter funktioniert',
     cli: 'Den Filter von Hand einstellen',
+    companions: 'Für Companions',
+    companionsLead: 'Für den Empfangsfilter eines DMC-Companions: Er blendet Nachrichten für dich aus und ändert nichts für andere. Öffne auf einem Companion mit Webseite die Einstellungen, Filtervorlagen, und wähle Vorlagen holen. Sende auf einem anderen Companion die Befehle aus der Befehlskonsole; Firmware ohne eine Regel antwortet auf diesen Befehl mit einem Fehler.',
   },
 } as const)
 
@@ -110,6 +116,9 @@ function downloadText(name: string, text: string) {
   URL.revokeObjectURL(url)
 }
 
+/** The commands of a companion template are shown as they are: the connected radio is a repeater. */
+const NO_RADIO = { settings: null, state: 'disconnected', radio: null, busy: false } as unknown as ReturnType<typeof useFilterRadio>
+
 function fill(s: string, vars: Record<string, string | number>) {
   return s.replace(/\{(\w+)\}/g, (_, k) => String(vars[k] ?? ''))
 }
@@ -121,6 +130,7 @@ export default function FilterTemplatesPage() {
   const radio = useFilterRadio()
   const [prefab, setPrefab] = useState<FilterTemplate[] | null>(null)
   const [prefabErrors, setPrefabErrors] = useState<string[]>([])
+  const [companion, setCompanion] = useState<FilterTemplate[]>([])
   const [local, setLocal] = useState<FilterTemplate[]>([])
   const [localErrors, setLocalErrors] = useState<string[]>([])
   const [shown, setShown] = useState<string | null>(null)
@@ -130,8 +140,11 @@ export default function FilterTemplatesPage() {
   useEffect(() => {
     let live = true
     loadPrefabTemplates()
-      .then(r => { if (live) { setPrefab(r.templates); setPrefabErrors(r.errors) } })
+      .then(r => { if (live) { setPrefab(r.templates); setPrefabErrors(e => [...e, ...r.errors]) } })
       .catch(err => { if (live) { setPrefab([]); setPrefabErrors([String((err as Error).message)]) } })
+    loadPrefabTemplates(undefined, COMPANION_TEMPLATE_DIR)
+      .then(r => { if (live) { setCompanion(r.templates); setPrefabErrors(e => [...e, ...r.errors]) } })
+      .catch(err => { if (live) setPrefabErrors(e => [...e, String((err as Error).message)]) })
     return () => { live = false }
   }, [])
 
@@ -259,6 +272,32 @@ export default function FilterTemplatesPage() {
                   onSent={msg => { toast(msg, 'ok'); setImporting(null) }}
                 />
               )}
+            </div>
+          )
+        })}
+
+        {companion.length > 0 && (
+          <>
+            <SectionHeading id="companions" className="section-title">{c.companions}</SectionHeading>
+            <p>{c.companionsLead}</p>
+          </>
+        )}
+        {companion.map(t => {
+          const key = `companion:${t.id}`
+          return (
+            <div key={key} className="panel" data-template={t.id}>
+              <h3 className="panel-legend">{templateText(t.name, lang)}</h3>
+              <p className="field-hint">{fill(c.by, { author: t.author })} · {fill(c.minFw, { fw: t.minFirmware })}</p>
+              <p>{templateText(t.description, lang)}</p>
+              <div className="row">
+                <button type="button" className="btn" aria-expanded={shown === key} onClick={() => setShown(shown === key ? null : key)}>
+                  {shown === key ? c.hide : c.preview}
+                </button>
+                <button type="button" className="btn" onClick={() => downloadText(`${t.id}.json`, serializeFilterTemplate(t, t.settings))}>
+                  {c.download}
+                </button>
+              </div>
+              {shown === key && <FilterImportPanel target={t.settings} radio={NO_RADIO} importing={false} />}
             </div>
           )
         })}

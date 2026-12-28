@@ -1,0 +1,45 @@
+{
+  "$schema": "../schema.json",
+  "type": "dmc-filter-template",
+  "version": 1,
+  "id": "spam-persona-names",
+  "name": {
+    "en": "Spam: persona names only",
+    "nl": "Spam: alleen persona-namen",
+    "de": "Spam: nur Persona-Namen"
+  },
+  "description": {
+    "en": "Hides channel messages from the six persona name families of the 2026 spam: DeBaron, VluggeJapie, ClownBassie, and Robin, Adriaan or B2- followed by digits. Real users named Robin or Adriaan without digits still show.",
+    "nl": "Verbergt kanaalberichten van de zes families persona-namen uit de spam van 2026: DeBaron, VluggeJapie, ClownBassie, en Robin, Adriaan of B2- met cijfers erachter. Echte gebruikers die Robin of Adriaan heten zonder cijfers blijven zichtbaar.",
+    "de": "Blendet Kanalnachrichten der sechs Persona-Namensfamilien aus dem Spam von 2026 aus: DeBaron, VluggeJapie, ClownBassie und Robin, Adriaan oder B2- mit Ziffern dahinter. Echte Nutzer namens Robin oder Adriaan ohne Ziffern bleiben sichtbar."
+  },
+  "author": "EU MeshCore Analyzer spam study",
+  "minFirmware": "v1.19.0.1-dev",
+  "tags": [
+    "spam",
+    "personas"
+  ],
+  "settings": {
+    "enabled": true,
+    "senders": [
+      {
+        "pattern": "DeBaron*"
+      },
+      {
+        "pattern": "VluggeJapie*"
+      },
+      {
+        "pattern": "Robin[0-9]*"
+      },
+      {
+        "pattern": "ClownBassie*"
+      },
+      {
+        "pattern": "Adriaan[0-9]*"
+      },
+      {
+        "pattern": "B2-[0-9]*"
+      }
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "$comment": "Templates for the receive filter of a DMC companion, in the order its web page shows them. See FILTER_TEMPLATES.md.",
+  "templates": [
+    "spam-dutch-channels.json",
+    "spam-persona-names.json",
+    "broken-and-late.json"
+  ]
+}

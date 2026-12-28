@@ -57,6 +57,21 @@ A prefab template must not contain:
   every template against an STM32 lite build of `dmc-dev`;
 - settings that only fit one radio, such as the path prefix of your own neighbour.
 
+## Templates for a companion
+
+Templates for the receive filter of a DMC companion are in `public/filter-templates/companion/`, with an
+`index.json` of their own. The web page on a companion fetches that folder by itself (Settings, Filter
+Templates), so its address and format must stay the same.
+
+The format is that of a repeater template, with `"$schema": "../schema.json"`. `settings` can only have what a
+companion does: `enabled`, `malformed`, `ageMins`, `paths`, `pathFirst`, `senders`, `texts`, `allows` (without a
+channel), `keyRules`, `forgedHops` and `forgedRun`, with at most 8 of each kind of rule. The test checks this
+(`companionTemplateErrors`).
+
+On a companion a template is added to the rules the user already has, unless they choose to erase those first.
+A companion has no dry-run, so describe what goes missing. Name and description are in English, Dutch and German,
+like the page.
+
 ## Making one from a radio
 
 1. Set the filter on a repeater with USB Setup or the commands from **Set up the packet filter**, and run it in

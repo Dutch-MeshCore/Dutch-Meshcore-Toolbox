@@ -384,6 +384,14 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
     ],
     toolbox: [
       {
+        version: 'Filter templates for companions',
+        date: '2026-12-28',
+        items: [
+          <>New section <strong>For companions</strong> on Filter templates, with three templates for the receive filter of a DMC companion: spam on the Dutch channels, only the persona names, and a careful start with broken and late messages. They hide messages from you and change nothing for others.</>,
+          <>Look at the commands, copy them or download the file. The web page of a companion, now in testing, can load these templates by itself. The made-up hops need companion firmware with <code>filter forged</code>; older firmware answers that command with an error.</>,
+        ],
+      },
+      {
         version: 'Filter templates: new hop limits',
         date: '2026-12-27',
         items: [
@@ -1052,6 +1060,14 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
     ],
     toolbox: [
       {
+        version: 'Filtersjablonen voor companions',
+        date: '2026-12-28',
+        items: [
+          <>Nieuw deel <strong>Voor companions</strong> op Filtersjablonen, met drie sjablonen voor het ontvangstfilter van een DMC-companion: spam op de Nederlandse kanalen, alleen de persona-namen, en een voorzichtig begin met kapotte en late berichten. Ze verbergen berichten voor jou en veranderen niets voor anderen.</>,
+          <>Bekijk de opdrachten, kopieer ze of download het bestand. De webpagina van een companion, nu in de testfase, kan deze sjablonen zelf laden. De verzonnen hops hebben companion-firmware met <code>filter forged</code> nodig; oudere firmware antwoordt daarop met een fout.</>,
+        ],
+      },
+      {
         version: 'Filtersjablonen: nieuwe hoplimieten',
         date: '2026-12-27',
         items: [
@@ -1719,6 +1735,14 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
       },
     ],
     toolbox: [
+      {
+        version: 'Filtervorlagen für Companions',
+        date: '2026-12-28',
+        items: [
+          <>Neuer Abschnitt <strong>Für Companions</strong> bei Filtervorlagen, mit drei Vorlagen für den Empfangsfilter eines DMC-Companions: Spam auf den niederländischen Kanälen, nur die Persona-Namen, und ein vorsichtiger Anfang mit kaputten und späten Nachrichten. Sie blenden Nachrichten für dich aus und ändern nichts für andere.</>,
+          <>Sieh dir die Befehle an, kopiere sie oder lade die Datei herunter. Die Webseite eines Companions, jetzt in der Testphase, kann diese Vorlagen selbst laden. Die erfundenen Hops brauchen Companion-Firmware mit <code>filter forged</code>; ältere Firmware antwortet darauf mit einem Fehler.</>,
+        ],
+      },
       {
         version: 'Filtervorlagen: neue Hop-Limits',
         date: '2026-12-27',

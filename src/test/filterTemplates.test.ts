@@ -1,10 +1,10 @@
 import { describe, it, expect } from 'vitest'
 import {
   validateFilterTemplate, parseFilterTemplate, planTemplate, templateKeys, serializeFilterTemplate,
-  validateTemplateIndex, loadPrefabTemplates, templateIdFrom, templateText,
+  COMPANION_TEMPLATE_DIR, companionTemplateErrors, validateTemplateIndex, loadPrefabTemplates, templateIdFrom, templateText,
   REQUIRED_TEMPLATE_FIELDS, SETTINGS_FIELDS, TEMPLATE_TYPE,
 } from '../lib/config/filterTemplates'
-import { ALL_FILTER_FEATURES, defaultFilterSettings, cloneFilterSettings } from '../lib/config/filterCommands'
+import { ALL_FILTER_FEATURES, FORGED_HOPS_NL, defaultFilterSettings, cloneFilterSettings } from '../lib/config/filterCommands'
 import { TEMPLATE_EXAMPLE } from '../pages/FilterTemplatesGuidePage'
 
 // Every file in public/filter-templates, by file name.
@@ -84,6 +84,48 @@ describe('prefab templates in public/filter-templates', () => {
     })
     expect(errors).toEqual([])
     expect(templates.map(t => t.id)).toEqual(JSON.parse(FILES['index.json']).templates.map((f: string) => f.replace('.json', '')))
+  })
+})
+
+describe('companion templates in public/filter-templates/companion', () => {
+  const COMPANION = Object.fromEntries(
+    Object.entries(import.meta.glob('../../public/filter-templates/companion/*.json', { query: '?raw', import: 'default', eager: true }))
+      .map(([path, text]) => [path.split('/').pop()!, text as string]),
+  )
+  const names = Object.keys(COMPANION).filter(f => f !== 'index.json')
+
+  it('load through the same path the page uses, all of them', async () => {
+    const { templates, errors } = await loadPrefabTemplates(async p => {
+      expect(p.startsWith(`${COMPANION_TEMPLATE_DIR}/`)).toBe(true)
+      return COMPANION[p.split('/').pop()!]
+    }, COMPANION_TEMPLATE_DIR)
+    expect(errors).toEqual([])
+    expect(templates.map(t => `${t.id}.json`).sort()).toEqual([...names].sort())
+    expect(names.length).toBeGreaterThanOrEqual(1)
+  })
+
+  it.each(names)('%s only has what a companion can do, in three languages', file => {
+    expect(COMPANION[file]).not.toContain(String.fromCharCode(0x2014))
+    const raw = JSON.parse(COMPANION[file])
+    expect(companionTemplateErrors(raw)).toEqual([])
+    for (const text of [raw.name, raw.description]) expect(Object.keys(text)).toEqual(['en', 'nl', 'de'])
+    const { template } = parseFilterTemplate(COMPANION[file])
+    const { send } = planTemplate(template!)
+    expect(send.length).toBeGreaterThan(1)
+    // The companion refuses a longer command.
+    for (const line of send) expect(line.length).toBeLessThan(158)
+  })
+
+  it('has the measured list of made-up hops', () => {
+    expect(JSON.parse(COMPANION['spam-dutch-channels.json']).settings.forgedHops).toEqual([...FORGED_HOPS_NL])
+  })
+
+  it('names what a companion does not have', () => {
+    const errors = companionTemplateErrors({ settings: {
+      enabled: true, loopCheck: true, allows: [{ sender: 'Bob', channel: '#test' }], paths: Array.from({ length: 9 }, (_, i) => `A${i}`),
+    } })
+    expect(errors).toEqual(['settings.loopCheck: not on a companion', 'settings.paths: a companion has 8 places',
+      'settings.allows: a companion has no exception for one channel'])
   })
 })
 
