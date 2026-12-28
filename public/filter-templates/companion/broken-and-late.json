@@ -1,0 +1,26 @@
+{
+  "$schema": "../schema.json",
+  "type": "dmc-filter-template",
+  "version": 1,
+  "id": "broken-and-late",
+  "name": {
+    "en": "Broken and late messages",
+    "nl": "Kapotte en late berichten",
+    "de": "Kaputte und späte Nachrichten"
+  },
+  "description": {
+    "en": "A careful start: hides broken channel messages, and those stamped more than an hour ago or ahead. Nobody is hidden by name. Senders with a wrong clock do go missing.",
+    "nl": "Een voorzichtig begin: verbergt kapotte kanaalberichten, en berichten met een tijd van meer dan een uur geleden of vooruit. Niemand wordt op naam verborgen. Afzenders met een verkeerde klok vallen wel weg.",
+    "de": "Ein vorsichtiger Anfang: blendet kaputte Kanalnachrichten aus, und solche mit einer Zeit von mehr als einer Stunde zurück oder voraus. Niemand wird nach Namen ausgeblendet. Absender mit falscher Uhr fallen aber weg."
+  },
+  "author": "DutchMeshCore",
+  "minFirmware": "v1.19.0.1-dev",
+  "tags": [
+    "starter"
+  ],
+  "settings": {
+    "enabled": true,
+    "malformed": true,
+    "ageMins": 60
+  }
+}

@@ -16,6 +16,11 @@ export const TEMPLATE_TYPE = 'dmc-filter-template'
 export const TEMPLATE_VERSION = 1
 /** Where the prefab templates are served from (public/filter-templates). */
 export const TEMPLATE_DIR = 'filter-templates'
+/**
+ * Templates for the receive filter of a DMC companion. The web page on the companion fetches
+ * this folder by itself, so keep its address and format as they are.
+ */
+export const COMPANION_TEMPLATE_DIR = `${TEMPLATE_DIR}/companion`
 
 /** A text in English, optionally also in Dutch and German. A plain string is English. */
 export type TemplateText = string | { en: string; nl?: string; de?: string }
@@ -38,6 +43,26 @@ export const REQUIRED_TEMPLATE_FIELDS = ['type', 'version', 'id', 'name', 'descr
 
 /** The keys a template's `settings` may use: those of FilterSettings (`clipped` has no default). */
 export const SETTINGS_FIELDS = [...Object.keys(defaultFilterSettings()), 'clipped'] as (keyof FilterSettings)[]
+
+/** The settings a companion has. The rest of FilterSettings is for repeaters. */
+export const COMPANION_SETTINGS_FIELDS: readonly (keyof FilterSettings)[] = [
+  'enabled', 'malformed', 'ageMins', 'paths', 'pathFirst', 'senders', 'texts', 'allows', 'keyRules', 'forgedHops', 'forgedRun',
+]
+/** Places a companion has for each kind of rule. */
+const COMPANION_RULES_MAX = 8
+
+/** What in this template file a companion cannot do. Checks a file that validateFilterTemplate accepts. */
+export function companionTemplateErrors(data: { settings: Partial<FilterSettings> }): string[] {
+  const errors: string[] = []
+  for (const k of Object.keys(data.settings)) {
+    if (!(COMPANION_SETTINGS_FIELDS as string[]).includes(k)) errors.push(`settings.${k}: not on a companion`)
+  }
+  for (const k of ['paths', 'senders', 'texts', 'allows', 'keyRules'] as const) {
+    if ((data.settings[k]?.length ?? 0) > COMPANION_RULES_MAX) errors.push(`settings.${k}: a companion has ${COMPANION_RULES_MAX} places`)
+  }
+  if (data.settings.allows?.some(a => a.channel)) errors.push('settings.allows: a companion has no exception for one channel')
+  return errors
+}
 
 const ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
 const TAG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
@@ -257,13 +282,14 @@ export async function loadPrefabTemplates(
     if (!r.ok) throw new Error(`${p}: ${r.status}`)
     return r.text()
   },
+  dir: string = TEMPLATE_DIR,
 ): Promise<{ templates: FilterTemplate[]; errors: string[] }> {
-  const index = JSON.parse(await fetchText(`${TEMPLATE_DIR}/index.json`)) as TemplateIndex
+  const index = JSON.parse(await fetchText(`${dir}/index.json`)) as TemplateIndex
   const errors = validateTemplateIndex(index)
   const templates: FilterTemplate[] = []
   for (const file of Array.isArray(index.templates) ? index.templates : []) {
     try {
-      const { template, errors: e } = parseFilterTemplate(await fetchText(`${TEMPLATE_DIR}/${file}`))
+      const { template, errors: e } = parseFilterTemplate(await fetchText(`${dir}/${file}`))
       if (template) templates.push(template)
       else errors.push(...e.map(x => `${file}: ${x}`))
     } catch (err) {
