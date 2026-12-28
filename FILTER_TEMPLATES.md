@@ -69,7 +69,7 @@ channel), `keyRules`, `forgedHops` and `forgedRun`, with at most 8 of each kind 
 (`companionTemplateErrors`).
 
 On a companion a template is added to the rules the user already has, unless they choose to erase those first.
-A companion has no dry-run, so describe what goes missing. Name and description are in English, Dutch and German,
+A companion has `filter dryrun` too, but a template cannot turn it on, so describe what goes missing. Name and description are in English, Dutch and German,
 like the page.
 
 ## Making one from a radio
