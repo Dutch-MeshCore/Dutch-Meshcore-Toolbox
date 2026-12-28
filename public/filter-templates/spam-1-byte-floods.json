@@ -9,9 +9,9 @@
     "de": "Spam: Notbremse gegen 1-Byte-Floods"
   },
   "description": {
-    "en": "Drops every flood with 1-byte path hashes, as the 1-byte flood attacks of June to September 2026 sent them. Many ordinary nodes still use 1-byte hashes, so this also drops real traffic: use it only while such a flood runs, then switch back. Hop limits leave room for long ordinary routes. Try it in dry-run first.",
-    "nl": "Gooit elke flood met 1-byte-pad-hashes weg, zoals de 1-byte-floodaanvallen van juni tot september 2026 ze stuurden. Veel gewone nodes gebruiken nog 1-byte-hashes, dus dit raakt ook echt verkeer: gebruik het alleen zolang zo'n flood loopt en zet daarna terug. De hoplimieten laten lange gewone routes door. Probeer het eerst in dry-run.",
-    "de": "Verwirft jede Flood mit 1-Byte-Pfad-Hashes, wie die 1-Byte-Flood-Angriffe von Juni bis September 2026 sie schickten. Viele gewöhnliche Nodes nutzen noch 1-Byte-Hashes, das trifft also auch echten Verkehr: Nur einsetzen, solange so eine Flood läuft, danach zurückstellen. Die Hop-Limits lassen lange gewöhnliche Routen durch. Probiere es zuerst im Dry-run."
+    "en": "Drops every flood with 1-byte path hashes: the 1-byte flood attacks of June to September 2026, and the made-up node adverts and random-byte messages of May. Many ordinary nodes still use 1-byte hashes, so this also drops real traffic: use it only while such a flood runs, then switch back. Hop limits leave room for long ordinary routes. Try it in dry-run first.",
+    "nl": "Gooit elke flood met 1-byte-pad-hashes weg: de 1-byte-floodaanvallen van juni tot september 2026, en de adverts van verzonnen nodes en berichten met willekeurige bytes van mei. Veel gewone nodes gebruiken nog 1-byte-hashes, dus dit raakt ook echt verkeer: alleen gebruiken zolang zo'n flood loopt, daarna terugzetten. De hoplimieten laten lange gewone routes door. Probeer het eerst in dry-run.",
+    "de": "Verwirft jede Flood mit 1-Byte-Pfad-Hashes: die 1-Byte-Flood-Angriffe von Juni bis September 2026, die Adverts erfundener Nodes und Nachrichten aus Zufallsbytes vom Mai. Viele normale Nodes nutzen noch 1-Byte-Hashes, das trifft auch echten Verkehr: Nur einsetzen, solange so eine Flood läuft, dann zurückstellen. Die Hop-Limits lassen lange gewöhnliche Routen durch. Probiere es zuerst im Dry-run."
   },
   "author": "EU MeshCore Analyzer spam study",
   "minFirmware": "v1.19.0.1",
