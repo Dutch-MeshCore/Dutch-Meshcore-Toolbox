@@ -1,0 +1,148 @@
+{
+  "$schema": "./schema.json",
+  "type": "dmc-filter-template",
+  "version": 1,
+  "id": "spam-made-up-hops",
+  "name": {
+    "en": "Spam: made-up hops (not for STM32)",
+    "nl": "Spam: verzonnen hops (niet voor STM32)",
+    "de": "Spam: erfundene Hops (nicht für STM32)"
+  },
+  "description": {
+    "en": "Drops channel messages whose first 3 hops are all on a list of 52: the made-up hops the Dutch spam puts in front of its path. STM32 boards lack this rule. Also drops the persona names on Public, malformed Public messages and looped floods. Flooded direct messages and requests limited to 10 a minute (tapering from 6). The hops belong to real repeaters: try it in dry-run first.",
+    "nl": "Gooit kanaalberichten weg waarvan de eerste 3 hops op een lijst van 52 staan: de verzonnen hops die de Nederlandse spam voor zijn pad zet. STM32-borden missen deze regel. Gooit ook persona-namen op Public, ongeldige Public-berichten en floods in een loop weg. Directe berichten als flood en verzoeken: hooguit 10 per minuut (aflopend vanaf 6). De hops zijn van echte repeaters: probeer eerst dry-run.",
+    "de": "Verwirft Kanalnachrichten, deren erste 3 Hops auf einer Liste von 52 stehen: erfundene Hops, die der niederländische Spam vor seinen Pfad setzt. STM32-Boards fehlt diese Regel. Verwirft auch Persona-Namen auf Public, fehlerhafte Public-Nachrichten und Floods in Schleifen. Geflutete Direktnachrichten und Anfragen: maximal 10 pro Minute (abfallend ab 6). Es sind Hops echter Repeater: erst Dry-run."
+  },
+  "author": "EU MeshCore Analyzer spam study",
+  "minFirmware": "v1.19.0.1-dev",
+  "tags": [
+    "spam",
+    "made-up-hops",
+    "personas",
+    "rate-limits"
+  ],
+  "settings": {
+    "enabled": true,
+    "malformed": true,
+    "loopCheck": true,
+    "perType": [
+      {
+        "hops": 24,
+        "rateLimit": 10,
+        "rateSecs": 60,
+        "soft": 6
+      },
+      {
+        "hops": 24
+      },
+      {
+        "hops": 24,
+        "rateLimit": 10,
+        "rateSecs": 60,
+        "soft": 6
+      },
+      {
+        "hops": 24
+      },
+      {
+        "hops": 12
+      },
+      {
+        "hops": 24
+      },
+      {
+        "hops": 32
+      },
+      {
+        "hops": 24
+      },
+      {
+        "hops": 24
+      },
+      {
+        "hops": 24
+      },
+      {
+        "hops": 24
+      },
+      {
+        "hops": 24
+      }
+    ],
+    "senders": [
+      {
+        "pattern": "DeBaron*"
+      },
+      {
+        "pattern": "VluggeJapie*"
+      },
+      {
+        "pattern": "Robin[0-9]*"
+      },
+      {
+        "pattern": "ClownBassie*"
+      },
+      {
+        "pattern": "Adriaan[0-9]*"
+      },
+      {
+        "pattern": "B2-[0-9]*"
+      }
+    ],
+    "forgedHops": [
+      "011E",
+      "01C8",
+      "0490",
+      "055F",
+      "0990",
+      "0C1E",
+      "1113",
+      "133E",
+      "238F",
+      "2519",
+      "3131",
+      "38C9",
+      "4747",
+      "47DD",
+      "54B7",
+      "5531",
+      "57BA",
+      "5A1C",
+      "64D4",
+      "66C2",
+      "6767",
+      "6A61",
+      "7167",
+      "77A8",
+      "79E9",
+      "7D01",
+      "7E57",
+      "8364",
+      "8888",
+      "89E4",
+      "8B47",
+      "94F0",
+      "9633",
+      "985D",
+      "9A31",
+      "A299",
+      "A303",
+      "AD3F",
+      "B133",
+      "B464",
+      "B4F5",
+      "BF0C",
+      "CCE5",
+      "D2AF",
+      "D2DE",
+      "DED4",
+      "E280",
+      "F0CB",
+      "F1E4",
+      "F4CD",
+      "F6C1",
+      "FB74"
+    ],
+    "forgedRun": 3
+  }
+}

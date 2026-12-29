@@ -7,6 +7,7 @@
     "spam-persona-names.json",
     "spam-dm-floods.json",
     "spam-1-byte-floods.json",
+    "spam-made-up-hops.json",
     "spam-entry-area.json",
     "spam-city-hub.json",
     "spam-high-site.json",

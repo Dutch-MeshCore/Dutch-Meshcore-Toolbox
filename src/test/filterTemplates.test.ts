@@ -4,7 +4,9 @@ import {
   COMPANION_TEMPLATE_DIR, companionTemplateErrors, validateTemplateIndex, loadPrefabTemplates, templateIdFrom, templateText,
   REQUIRED_TEMPLATE_FIELDS, SETTINGS_FIELDS, TEMPLATE_TYPE,
 } from '../lib/config/filterTemplates'
-import { ALL_FILTER_FEATURES, FORGED_HOPS_NL, defaultFilterSettings, cloneFilterSettings } from '../lib/config/filterCommands'
+import {
+  ALL_FILTER_FEATURES, FILTER_FORGED_RUN_DEFAULT, FORGED_HOPS_NL, defaultFilterSettings, cloneFilterSettings,
+} from '../lib/config/filterCommands'
 import { TEMPLATE_EXAMPLE } from '../pages/FilterTemplatesGuidePage'
 
 // Every file in public/filter-templates, by file name.
@@ -16,11 +18,19 @@ const TEMPLATE_FILES = Object.keys(FILES).filter(f => f !== 'index.json' && f !=
 
 /**
  * The smallest current DMC repeater: an STM32 lite build on dmc-dev (26f5c08e), which leaves
- * out the rules below. Prefab templates must work on it too.
+ * out the rules below. Prefab templates must work on it too, except those in NOT_FOR_LITE.
  */
 const DMC_DEV = {
   ...ALL_FILTER_FEATURES, lite: true, flow: false, guard: false, air: false, forged: false, whitelist: false, whitelistLimit: false,
   unscoped: false, watch: false, allow: false, pathFirst: false, key: false,
+}
+
+/**
+ * Templates about a rule the STM32 lite builds leave out, and the commands those boards skip.
+ * Such a template must name the STM32 boards in its name and description.
+ */
+const NOT_FOR_LITE: Record<string, RegExp> = {
+  'spam-made-up-hops.json': /^filter forged add /,
 }
 
 const KEY = '8b3387e9c5cdea6ac9e5edbaa115cd72'
@@ -55,11 +65,29 @@ describe('prefab templates in public/filter-templates', () => {
     expect(templateText(template!.description, 'en').length).toBeGreaterThan(0)
   })
 
-  it.each(TEMPLATE_FILES)('%s sends commands and needs nothing an STM32 lite board lacks', file => {
+  it.each(TEMPLATE_FILES.filter(f => !(f in NOT_FOR_LITE)))('%s sends commands and needs nothing an STM32 lite board lacks', file => {
     const { template } = parseFilterTemplate(FILES[file])
     const plan = planTemplate(template!, defaultFilterSettings(), DMC_DEV)
     expect(plan.send.length).toBeGreaterThan(0)
     expect(plan.skipped).toEqual([])
+  })
+
+  it.each(Object.keys(NOT_FOR_LITE))('%s says it is not for STM32, which skips only the rule it is about', file => {
+    const { template } = parseFilterTemplate(FILES[file])
+    for (const lang of ['en', 'nl', 'de'] as const) {
+      expect(templateText(template!.name, lang)).toContain('STM32')
+      expect(templateText(template!.description, lang)).toContain('STM32')
+    }
+    const lite = planTemplate(template!, defaultFilterSettings(), DMC_DEV)
+    expect(lite.skipped.length).toBeGreaterThan(0)
+    for (const cmd of lite.skipped) expect(cmd).toMatch(NOT_FOR_LITE[file])
+    expect(planTemplate(template!, defaultFilterSettings()).skipped).toEqual([])
+  })
+
+  it('has the made-up hops list the filter panel offers', () => {
+    const { template } = parseFilterTemplate(FILES['spam-made-up-hops.json'])
+    expect([...template!.settings.forgedHops].sort()).toEqual([...FORGED_HOPS_NL].sort())
+    expect(template!.settings.forgedRun).toBe(FILTER_FORGED_RUN_DEFAULT)
   })
 
   it('shows a valid example in the contributor guide', () => {
@@ -118,6 +146,16 @@ describe('companion templates in public/filter-templates/companion', () => {
 
   it('has the measured list of made-up hops', () => {
     expect(JSON.parse(COMPANION['spam-dutch-channels.json']).settings.forgedHops).toEqual([...FORGED_HOPS_NL])
+  })
+
+  it('hides Dutch spam by its text too: spaces added at the end, and texts without ordinary characters', () => {
+    const { settings, description } = JSON.parse(COMPANION['spam-dutch-channels.json'])
+    // Two spaces, not one: one in seven ordinary messages ends in a single space.
+    // The filter counts bytes, so nine of them leaves one or two emoji alone.
+    expect(settings.texts).toEqual([{ pattern: '\\s\\s$' }, { pattern: '^[^!-~]{9,64}$' }])
+    expect(description.en).toContain('spaces')
+    expect(description.en).toContain('Cyrillic')
+    expect(description.en).toContain('emoji')
   })
 
   it('names what a companion does not have', () => {
