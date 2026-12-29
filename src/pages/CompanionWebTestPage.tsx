@@ -1,10 +1,11 @@
-import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { defineCopy, pickCopy } from '../locales'
 import type { Lang } from '../i18n'
 import type { PageSection } from '../lib/siteSearch'
 import { useLang } from '../hooks/useLang'
+import Bullets from '../components/page/Bullets'
 import CodeBlock from '../components/page/CodeBlock'
+import FirmwareDemo from '../components/page/FirmwareDemo'
 import OnThisPage from '../components/page/OnThisPage'
 import PageHead from '../components/page/PageHead'
 import PageLayout from '../components/page/PageLayout'
@@ -372,38 +373,20 @@ export function pageSections(lang: Lang): PageSection[] {
   return SECTION_KEYS.map(([id, key]) => ({ id, title: c[key] }))
 }
 
-/** The page of the firmware with a made-up radio (public/companion-demo). It loads after a click, in a frame that cannot reach this site. */
-function Demo({ c, lang }: { c: { try_h: string; try_start: string; try_full: string }; lang: Lang }) {
-  const [open, setOpen] = useState(false)
-  const src = `${import.meta.env.BASE_URL}companion-demo/index.html?lang=${['nl', 'de'].includes(lang) ? lang : 'en'}`
-  return (
-    <>
-      {open && (
-        <iframe
-          className="companion-demo" src={src} title={c.try_h} allow="clipboard-write"
-          sandbox="allow-scripts allow-forms allow-modals allow-downloads allow-popups"
-        />
-      )}
-      <div className="gs-links">
-        {!open && <button type="button" className="btn" onClick={() => setOpen(true)}>{c.try_start}</button>}
-        <a className="btn btn-sm" href={src} target="_blank" rel="noopener noreferrer">{c.try_full}</a>
-      </div>
-    </>
-  )
-}
-
-function Bullets({ items }: { items: readonly string[] }) {
-  return <ul className="gs-tier-list">{items.map(text => <li key={text}>{text}</li>)}</ul>
-}
-
 export default function CompanionWebTestPage() {
   const { lang } = useLang()
   const c = pickCopy(copy, lang)
   const release = <a className="btn btn-sm" href={RELEASE} target="_blank" rel="noopener noreferrer">{c.download}</a>
+  const demo = (
+    <FirmwareDemo
+      folder="companion-demo" title={c.try_h} openFull={c.try_full}
+      starts={[{ label: c.try_start, query: `?lang=${['nl', 'de'].includes(lang) ? lang : 'en'}` }]}
+    />
+  )
   const body = {
     what: <><p>{c.what}</p><div className="note privacy-box"><span>ℹ</span><p>{c.what_note}</p></div></>,
     why: <Bullets items={c.why} />,
-    try: <><p>{c.try}</p><Bullets items={c.try_l} /><Demo c={c} lang={lang} /><p className="mt-5">{c.try_real}</p></>,
+    try: <><p>{c.try}</p><Bullets items={c.try_l} />{demo}<p className="mt-5">{c.try_real}</p></>,
     setups: <>
       <table className="filter-type-table">
         <thead><tr><th>{c.s_when}</th><th>{c.s_do}</th></tr></thead>

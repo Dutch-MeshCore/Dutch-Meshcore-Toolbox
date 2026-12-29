@@ -405,8 +405,8 @@
   margin-top: 12px;
 }
 
-/* The page of the companion firmware with a made-up radio, on the page for its testers. */
-.companion-demo {
+/* A page of the firmware with a made-up radio or node behind it (FirmwareDemo). */
+.firmware-demo {
   display: block;
   width: 100%;
   height: min(820px, 85vh);

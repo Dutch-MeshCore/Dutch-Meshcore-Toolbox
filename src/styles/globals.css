@@ -3077,6 +3077,7 @@ select option {
 .filter-type-table { width: 100%; border-collapse: collapse; margin-top: .5rem; font-size: .9rem; }
 .filter-type-table th, .filter-type-table td { padding: .25rem .4rem; text-align: left; }
 .filter-type-table input { width: 6rem; }
+.filter-type-table code { overflow-wrap: anywhere; }
 
 .filter-share { margin-top: 1rem; }
 .filter-share-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin: .4rem 0; }
