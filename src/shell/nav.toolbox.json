@@ -30,6 +30,7 @@
       "label": { "nl": "Firmware", "en": "Firmware", "de": "Firmware" },
       "groups": [
         { "title": { "nl": "Op je radio", "en": "On your radio", "de": "Auf dein Funkgerät" }, "items": ["fw-flasher", "fw-console", "fw-fuota"] },
+        { "title": { "nl": "Meetesten", "en": "Help test", "de": "Mittesten" }, "items": ["fw-companion-web"] },
         { "title": { "nl": "Bijhouden", "en": "Keep up to date", "de": "Auf dem Laufenden" }, "items": ["fw-changelog"] }
       ],
       "card": {
@@ -54,6 +55,11 @@
           "id": "fw-fuota", "icon": "chip", "page": "flasher-fuota", "href": "#/flasher-fuota",
           "label": { "nl": "FUOTA-firmware", "en": "FUOTA firmware", "de": "FUOTA-Firmware" },
           "sub": { "nl": "Van derden: updates via LoRa", "en": "Third party: updates over LoRa", "de": "Von Dritten: Updates über LoRa" }
+        },
+        {
+          "id": "fw-companion-web", "icon": "terminal", "page": "companion-web-test", "href": "#/companion-web-test",
+          "label": { "nl": "Companion met webpagina", "en": "Companion with a web page", "de": "Companion mit Webseite" },
+          "sub": { "nl": "Testversie: wat je kunt verwachten", "en": "Test version: what to expect", "de": "Testversion: was dich erwartet" }
         },
         {
           "id": "fw-changelog", "icon": "file", "page": "changelog", "href": "#/changelog",
@@ -221,7 +227,7 @@
   "footer": [
     {
       "title": { "nl": "Firmware", "en": "Firmware", "de": "Firmware" },
-      "items": ["fw-flasher", "fw-console", "fw-fuota", "fw-changelog"]
+      "items": ["fw-flasher", "fw-console", "fw-fuota", "fw-companion-web", "fw-changelog"]
     },
     {
       "title": { "nl": "Handleidingen", "en": "Guides", "de": "Anleitungen" },

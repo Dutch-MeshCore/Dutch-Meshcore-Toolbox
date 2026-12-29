@@ -4,12 +4,14 @@ import type { Lang } from '../../i18n'
 import type { PageSection } from '../../lib/siteSearch'
 import { pageSections as gettingStarted } from '../../pages/GettingStartedPage'
 import { pageSections as filterGuide } from '../../pages/FilterGuidePage'
+import { pageSections as companionWebTest } from '../../pages/CompanionWebTestPage'
 import { pageSections as mqttCli } from '../../pages/MqttCliPage'
 import { pageSections as mctoMqtt } from '../../pages/MctoMqttPage'
 
 const SOURCES: Record<string, (lang: Lang) => PageSection[]> = {
   '/getting-started': gettingStarted,
   '/filter-guide': filterGuide,
+  '/companion-web-test': companionWebTest,
   '/mqtt-cli': mqttCli,
   '/mcmqtt-toml': mctoMqtt,
 }

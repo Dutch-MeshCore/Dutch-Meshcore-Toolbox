@@ -15,6 +15,7 @@ const PAGES: [string, string][] = [
   ['/getting-started', 'guide-start'],
   ['/flasher', 'fw-flasher'],
   ['/flasher-fuota', 'fw-fuota'],
+  ['/companion-web-test', 'fw-companion-web'],
   ['/changelog', 'fw-changelog'],
   ['/usb-config', 'guide-repeater'],
   ['/keygen', 'guide-keygen'],

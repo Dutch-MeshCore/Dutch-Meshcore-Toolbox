@@ -384,6 +384,13 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
     ],
     toolbox: [
       {
+        version: 'New page: help test the companion with a web page',
+        date: '2026-12-29',
+        items: [
+          <>Test firmware for 13 boards: a companion radio that you open in a browser, with Bluetooth at the same time. The new page <a href="#/companion-web-test">Companion with a web page</a> tells which apps can connect, what to expect, what to test and how to report it. Its demo lets you try the page in your browser, without a radio.</>,
+        ],
+      },
+      {
         version: 'Companion template: two text rules',
         date: '2026-12-29',
         items: [
@@ -1076,6 +1083,13 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
     ],
     toolbox: [
       {
+        version: 'Nieuwe pagina: test mee met de companion met webpagina',
+        date: '2026-12-29',
+        items: [
+          <>Testfirmware voor 13 borden: een companion-radio die je in een browser opent, met tegelijk Bluetooth. De nieuwe pagina <a href="#/companion-web-test">Companion met webpagina</a> vertelt welke apps verbinding kunnen maken, wat je kunt verwachten, wat je kunt testen en hoe je het meldt. Met de demo probeer je de pagina in je browser, zonder radio.</>,
+        ],
+      },
+      {
         version: 'Companion-sjabloon: twee tekstregels',
         date: '2026-12-29',
         items: [
@@ -1767,6 +1781,13 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
       },
     ],
     toolbox: [
+      {
+        version: 'Neue Seite: Teste den Companion mit Webseite',
+        date: '2026-12-29',
+        items: [
+          <>Testfirmware für 13 Boards: ein Companion, den du im Browser öffnest, gleichzeitig mit Bluetooth. Die neue Seite <a href="#/companion-web-test">Companion mit Webseite</a> sagt, welche Apps sich verbinden können, was dich erwartet, was du testen kannst und wie du es meldest. Mit der Demo probierst du die Seite im Browser aus, ohne Funkgerät.</>,
+        ],
+      },
       {
         version: 'Companion-Vorlage: zwei Textregeln',
         date: '2026-12-29',
