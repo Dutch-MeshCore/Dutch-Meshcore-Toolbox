@@ -384,6 +384,13 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
     ],
     toolbox: [
       {
+        version: 'Companion with a web page: shorter settings',
+        date: '2026-12-29',
+        items: [
+          <>New files of the <a href="#/companion-web-test">test firmware</a>, after the first feedback. The settings start with what most people need, and the rest is one tap away under Advanced. You choose your country for the radio settings: the Netherlands has SF7 now. The message filter is one choice, such as "Known spam names". The demo has all of it.</>,
+        ],
+      },
+      {
         version: 'New page: help test the companion with a web page',
         date: '2026-12-29',
         items: [
@@ -1082,6 +1089,13 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
       },
     ],
     toolbox: [
+      {
+        version: 'Companion met webpagina: kortere instellingen',
+        date: '2026-12-29',
+        items: [
+          <>Nieuwe bestanden van de <a href="#/companion-web-test">testfirmware</a>, na de eerste reacties. De instellingen beginnen met wat de meeste mensen nodig hebben, en de rest staat één tik verder onder Geavanceerd. Je kiest je land voor de radio-instellingen: Nederland staat nu op SF7. Het berichtenfilter is één keuze, zoals "Bekende spamnamen". In de demo zit het allemaal.</>,
+        ],
+      },
       {
         version: 'Nieuwe pagina: test mee met de companion met webpagina',
         date: '2026-12-29',

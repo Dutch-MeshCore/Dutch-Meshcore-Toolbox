@@ -186,7 +186,7 @@
       chat:[['Anouk', 'Goedemorgen allemaal'], ['Joris', 'Iemand die de repeater op de Heuvel hoort?'], ['Mila', 'Ja, 2 hops vanaf hier'],
         ['Sven', 'Nieuwe antenne staat, wat een verschil'], ['Anouk', '@[Demo-radio] leuk dat je er bent'], ['Joris', 'Test vanaf de fiets'],
         ['Mila', 'Ontvangst is hier prima vandaag'], ['Sven', 'Vanavond nog iemand op het kanaal?']],
-      spam:['WIN NU gratis munten!!!', 'Gratis munten, klik snel!!!', 'LAATSTE KANS gratis munten!!!'], spammer:'GratisMunten',
+      spam:['WIN NU gratis munten!!!', 'Gratis munten, klik snel!!!', 'LAATSTE KANS gratis munten!!!'], spammer:'VluggeJapie',
       answers:['Duidelijk ontvangen!', 'Goed te horen hier.', 'Haha, werkt prima zo.', 'Bedankt, ik kijk er even naar.'],
     },
     en:{
@@ -194,7 +194,7 @@
       chat:[['Anouk', 'Good morning everybody'], ['Joris', 'Does anyone hear the repeater on the Heuvel?'], ['Mila', 'Yes, 2 hops from here'],
         ['Sven', 'New antenna is up, what a difference'], ['Anouk', '@[Demo-radio] good to have you here'], ['Joris', 'Testing from my bike'],
         ['Mila', 'Reception is great here today'], ['Sven', 'Anyone on the channel tonight?']],
-      spam:['WIN free coins NOW!!!', 'Free coins, click fast!!!', 'LAST CHANCE free coins!!!'], spammer:'FreeCoins',
+      spam:['WIN free coins NOW!!!', 'Free coins, click fast!!!', 'LAST CHANCE free coins!!!'], spammer:'VluggeJapie',
       answers:['Received loud and clear!', 'You come in fine here.', 'Haha, works great.', 'Thanks, I will have a look.'],
     },
     de:{
@@ -202,7 +202,7 @@
       chat:[['Anouk', 'Guten Morgen zusammen'], ['Joris', 'Hört jemand den Repeater auf dem Heuvel?'], ['Mila', 'Ja, 2 Hops von hier'],
         ['Sven', 'Neue Antenne steht, was für ein Unterschied'], ['Anouk', '@[Demo-radio] schön, dass du da bist'], ['Joris', 'Test vom Fahrrad'],
         ['Mila', 'Empfang ist heute prima hier'], ['Sven', 'Heute Abend jemand auf dem Kanal?']],
-      spam:['JETZT gratis Münzen!!!', 'Gratis Münzen, schnell klicken!!!', 'LETZTE CHANCE gratis Münzen!!!'], spammer:'GratisMuenzen',
+      spam:['JETZT gratis Münzen!!!', 'Gratis Münzen, schnell klicken!!!', 'LETZTE CHANCE gratis Münzen!!!'], spammer:'VluggeJapie',
       answers:['Laut und deutlich empfangen!', 'Kommst hier gut an.', 'Haha, klappt prima.', 'Danke, ich schaue mal.'],
     },
   }[['nl', 'en', 'de'].includes(LANG) ? LANG : 'nl']
@@ -222,7 +222,7 @@
   class Remote {
     constructor(name, room, position) {
       Object.assign(this, {name, room, position, role:null, password:'admin'})
-      this.values = {name, radio:'869.618,62.5,8,8', tx:'22', 'advert.interval':'240', 'flood.max':'10', repeat:'on'}
+      this.values = {name, radio:'869.618,62.5,7,5', tx:'22', 'advert.interval':'240', 'flood.max':'10', repeat:'on'}
       const near = [HARBOUR, TOWER, keyOf('Anouk'), keyOf('Polder'), keyOf('Kerkplein')].filter(key => !same(key, keyOf(name)))
       this.neighbors = near.map((key, i) => join(key.subarray(0, 6), pack('Ib', 60 + 340 * i, 40 - 17 * i)))
     }
@@ -484,7 +484,7 @@
       dutycycle:'10.0% (auto)', 'int.thresh':'0', rxdelay:'0', 'multi.acks':'0', cad:'on', 'radio.rxgain':'on', 'radio.fem.rxgain':'on',
       'wifi.ssid':'Demo Wi-Fi', 'wifi.enabled':'1', 'tz.offset':'1.0', snmp:'off', 'ble.enabled':'0', ntp:'off', 'ntp.server':'pool.ntp.org'},
     meshClock:'off', gps:{on:true, period:60, firstfix:0}, multiplier:4.9, battery:3910, ota:'', temp:null, name:utf8('Demo-radio'), power:22,
-    location:pack('ii', 52.09e6, 5.12e6), params:pack('IIBB', 869618, 62500, 8, 8), manual:1, repeat:0, clock:0, pathMode:1, pin:0,
+    location:pack('ii', 52.09e6, 5.12e6), params:pack('IIBB', 869618, 62500, 7, 5), manual:1, repeat:0, clock:0, pathMode:1, pin:0,
     multi:0, policy:0, telemetry:1, tuning:pack('II', 0, 9000), auto:pack('BB', 4, 0), variables:{gps:'1', gps_interval:'60'}, scope:new Uint8Array(),
     override:pack('B', 0), pathSize:255, private:fill(0x5e, 64), key:keyOf('Demo-radio'),
     slots:[channel('Public', unhex('8b3387e9c5cdea6ac9e5edbaa115cd72')), hashtag('#demo'), hashtag('#test'), ...Array.from({length:5}, () => fill(0, 48))],
