@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-29T19:32:51.918Z",
+  "generated": "2026-12-29T20:08:37.776Z",
   "staticPath": "",
   "role": {
     "companion_radio_ble": {
@@ -235,7 +235,7 @@
               "files": [
                 {
                   "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/GAT562_30S_Mesh_Kit_repeater-v1.19.0.1-acfe453.zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/GAT562_30S_Mesh_Kit_repeater-v1.19.0.1-787d156.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -1012,7 +1012,7 @@
               "files": [
                 {
                   "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Heltec_mesh_solar_repeater-v1.19.0.1-acfe453.zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Heltec_mesh_solar_repeater-v1.19.0.1-787d156.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -1436,7 +1436,7 @@
               "files": [
                 {
                   "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Heltec_t096_repeater-v1.19.0.1-acfe453.zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Heltec_t096_repeater-v1.19.0.1-787d156.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -1567,7 +1567,7 @@
               "files": [
                 {
                   "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Heltec_t114_repeater-v1.19.0.1-acfe453.zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Heltec_t114_repeater-v1.19.0.1-787d156.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -1646,7 +1646,7 @@
               "files": [
                 {
                   "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Heltec_t114_without_display_repeater-v1.19.0.1-acfe453.zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Heltec_t114_without_display_repeater-v1.19.0.1-787d156.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -1716,7 +1716,7 @@
               "files": [
                 {
                   "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Heltec_tower_v2_repeater-v1.19.0.1-acfe453.zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Heltec_tower_v2_repeater-v1.19.0.1-787d156.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -1904,7 +1904,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Heltec_v2_repeater-v1.19.0.1-acfe453.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Heltec_v2_repeater-v1.19.0.1-787d156.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -1914,7 +1914,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Heltec_v2_repeater-v1.19.0.1-acfe453-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Heltec_v2_repeater-v1.19.0.1-787d156-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -2041,7 +2041,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Heltec_v3_repeater-v1.19.0.1-acfe453.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Heltec_v3_repeater-v1.19.0.1-787d156.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -2051,7 +2051,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Heltec_v3_repeater-v1.19.0.1-acfe453-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Heltec_v3_repeater-v1.19.0.1-787d156-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -2198,7 +2198,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/heltec_v4_repeater-v1.19.0.1-acfe453.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/heltec_v4_repeater-v1.19.0.1-787d156.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -2208,7 +2208,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/heltec_v4_repeater-v1.19.0.1-acfe453-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/heltec_v4_repeater-v1.19.0.1-787d156-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -2355,7 +2355,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/heltec_v4_expansionkit_repeater-v1.19.0.1-acfe453.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/heltec_v4_expansionkit_repeater-v1.19.0.1-787d156.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -2365,7 +2365,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/heltec_v4_expansionkit_repeater-v1.19.0.1-acfe453-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/heltec_v4_expansionkit_repeater-v1.19.0.1-787d156-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -2492,7 +2492,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/heltec_v4_r8_repeater-v1.19.0.1-acfe453.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/heltec_v4_r8_repeater-v1.19.0.1-787d156.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -2502,7 +2502,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/heltec_v4_r8_repeater-v1.19.0.1-acfe453-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/heltec_v4_r8_repeater-v1.19.0.1-787d156-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -2629,7 +2629,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/heltec_v4_r8_tft_repeater-v1.19.0.1-acfe453.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/heltec_v4_r8_tft_repeater-v1.19.0.1-787d156.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -2639,7 +2639,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/heltec_v4_r8_tft_repeater-v1.19.0.1-acfe453-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/heltec_v4_r8_tft_repeater-v1.19.0.1-787d156-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -2766,7 +2766,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/heltec_v4_tft_repeater-v1.19.0.1-acfe453.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/heltec_v4_tft_repeater-v1.19.0.1-787d156.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -2776,7 +2776,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/heltec_v4_tft_repeater-v1.19.0.1-acfe453-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/heltec_v4_tft_repeater-v1.19.0.1-787d156-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -3137,7 +3137,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Heltec_WSL3_repeater-v1.19.0.1-acfe453.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Heltec_WSL3_repeater-v1.19.0.1-787d156.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -3147,7 +3147,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Heltec_WSL3_repeater-v1.19.0.1-acfe453-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Heltec_WSL3_repeater-v1.19.0.1-787d156-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -3823,7 +3823,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/LilyGo_TBeam_1W_repeater-v1.19.0.1-acfe453.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/LilyGo_TBeam_1W_repeater-v1.19.0.1-787d156.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -3833,7 +3833,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/LilyGo_TBeam_1W_repeater-v1.19.0.1-acfe453-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/LilyGo_TBeam_1W_repeater-v1.19.0.1-787d156-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -3960,7 +3960,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/LilyGo_TDeck_repeater-v1.19.0.1-acfe453.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/LilyGo_TDeck_repeater-v1.19.0.1-787d156.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -3970,7 +3970,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/LilyGo_TDeck_repeater-v1.19.0.1-acfe453-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/LilyGo_TDeck_repeater-v1.19.0.1-787d156-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -4096,7 +4096,7 @@
               "files": [
                 {
                   "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/LilyGo_T-Echo_repeater-v1.19.0.1-acfe453.zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/LilyGo_T-Echo_repeater-v1.19.0.1-787d156.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -4415,7 +4415,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/LilyGo_TLora_V2_1_1_6_repeater-v1.19.0.1-acfe453.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/LilyGo_TLora_V2_1_1_6_repeater-v1.19.0.1-787d156.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -4425,7 +4425,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/LilyGo_TLora_V2_1_1_6_repeater-v1.19.0.1-acfe453-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/LilyGo_TLora_V2_1_1_6_repeater-v1.19.0.1-787d156-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -4552,7 +4552,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/LilyGo_T3S3_sx1262_repeater-v1.19.0.1-acfe453.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/LilyGo_T3S3_sx1262_repeater-v1.19.0.1-787d156.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -4562,7 +4562,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/LilyGo_T3S3_sx1262_repeater-v1.19.0.1-acfe453-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/LilyGo_T3S3_sx1262_repeater-v1.19.0.1-787d156-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -5754,7 +5754,7 @@
               "files": [
                 {
                   "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/ProMicro_repeater-v1.19.0.1-acfe453.zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/ProMicro_repeater-v1.19.0.1-787d156.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -5946,7 +5946,7 @@
               "files": [
                 {
                   "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/RAK_3401_repeater-v1.19.0.1-acfe453.zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/RAK_3401_repeater-v1.19.0.1-787d156.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -6261,7 +6261,7 @@
               "files": [
                 {
                   "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/RAK_4631_repeater-v1.19.0.1-acfe453.zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/RAK_4631_repeater-v1.19.0.1-787d156.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -6340,7 +6340,7 @@
               "files": [
                 {
                   "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/SenseCap_Solar_repeater-v1.19.0.1-acfe453.zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/SenseCap_Solar_repeater-v1.19.0.1-787d156.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -6420,7 +6420,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Station_G2_repeater-v1.19.0.1-acfe453.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Station_G2_repeater-v1.19.0.1-787d156.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -6430,7 +6430,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Station_G2_repeater-v1.19.0.1-acfe453-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Station_G2_repeater-v1.19.0.1-787d156-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -7025,7 +7025,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Tbeam_SX1262_repeater-v1.19.0.1-acfe453.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Tbeam_SX1262_repeater-v1.19.0.1-787d156.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -7035,7 +7035,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Tbeam_SX1262_repeater-v1.19.0.1-acfe453-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Tbeam_SX1262_repeater-v1.19.0.1-787d156-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -7278,7 +7278,7 @@
               "files": [
                 {
                   "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/t1000e_repeater-v1.19.0.1-acfe453.zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/t1000e_repeater-v1.19.0.1-787d156.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -7582,7 +7582,7 @@
               "files": [
                 {
                   "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/ThinkNode_M1_repeater-v1.19.0.1-acfe453.zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/ThinkNode_M1_repeater-v1.19.0.1-787d156.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -7990,7 +7990,7 @@
               "files": [
                 {
                   "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/ThinkNode_M6_repeater-v1.19.0.1-acfe453.zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/ThinkNode_M6_repeater-v1.19.0.1-787d156.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -8425,7 +8425,7 @@
               "files": [
                 {
                   "type": "uf2",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/wio_wm1110_repeater-v1.19.0.1-acfe453.uf2",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/wio_wm1110_repeater-v1.19.0.1-787d156.uf2",
                   "title": "Firmware update"
                 }
               ]
@@ -8496,7 +8496,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/wio-e5_repeater-v1.19.0.1-acfe453.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/wio-e5_repeater-v1.19.0.1-787d156.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -8573,7 +8573,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/wio-e5-mini_repeater-v1.19.0.1-acfe453.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/wio-e5-mini_repeater-v1.19.0.1-787d156.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -8649,7 +8649,7 @@
               "files": [
                 {
                   "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/WioTrackerL1_repeater-v1.19.0.1-acfe453.zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/WioTrackerL1_repeater-v1.19.0.1-787d156.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -8922,7 +8922,7 @@
               "files": [
                 {
                   "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Xiao_nrf52_repeater-v1.19.0.1-acfe453.zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Xiao_nrf52_repeater-v1.19.0.1-787d156.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -9054,7 +9054,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Xiao_S3_repeater-v1.19.0.1-acfe453.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Xiao_S3_repeater-v1.19.0.1-787d156.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -9064,7 +9064,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Xiao_S3_repeater-v1.19.0.1-acfe453-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Xiao_S3_repeater-v1.19.0.1-787d156-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -9191,7 +9191,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Xiao_S3_WIO_repeater-v1.19.0.1-acfe453.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Xiao_S3_WIO_repeater-v1.19.0.1-787d156.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -9201,7 +9201,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Xiao_S3_WIO_repeater-v1.19.0.1-acfe453-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-repeater-dev/Xiao_S3_WIO_repeater-v1.19.0.1-787d156-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
