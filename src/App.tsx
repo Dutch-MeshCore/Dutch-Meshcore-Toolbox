@@ -10,6 +10,7 @@ import FilterCliPage from './pages/FilterCliPage'
 import FilterGuidePage from './pages/FilterGuidePage'
 import FilterTemplatesPage from './pages/FilterTemplatesPage'
 import FilterTemplatesGuidePage from './pages/FilterTemplatesGuidePage'
+import CompanionWebTestPage from './pages/CompanionWebTestPage'
 import KeygenPage from './pages/KeygenPage'
 import FleetJobsPage from './pages/FleetJobsPage'
 import MctoMqttPage from './pages/MctoMqttPage'
@@ -49,6 +50,7 @@ export function AppRoutes() {
         <Route path="/fleet-jobs" element={<FleetJobsPage />} />
         <Route path="/flasher" element={<FlasherPage />} />
         <Route path="/flasher-fuota" element={<FuotaPage />} />
+        <Route path="/companion-web-test" element={<CompanionWebTestPage />} />
         <Route path="/usb-config" element={<UsbConfigPage />} />
         <Route path="/changelog" element={<ChangelogPage />} />
         <Route path="/cli-wiki" element={<CliWikiPage />} />

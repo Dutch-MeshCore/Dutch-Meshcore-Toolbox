@@ -405,6 +405,15 @@
   margin-top: 12px;
 }
 
+/* The page of the companion firmware with a made-up radio, on the page for its testers. */
+.companion-demo {
+  display: block;
+  width: 100%;
+  height: min(820px, 85vh);
+  margin-top: 12px;
+  border: 1px solid var(--line, currentColor);
+}
+
 /* Notes (the shell's .note) stacked on a page keep a gap; a role="tab" strip (the shell's .tabs) sits above its content. */
 .page .note {
   margin-bottom: .75rem;
