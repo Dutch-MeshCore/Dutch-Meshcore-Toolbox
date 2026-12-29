@@ -10,14 +10,16 @@ import { NAV, routeInfo, say } from '../shell/nav'
 import { SITE_NAME } from '../shell/strings'
 import type { Lang } from '../i18n'
 
-// The 13 tool pages (menu item id per route) and the home page.
+// The tool pages (menu item id per route) and the home page.
 const PAGES: [string, string][] = [
   ['/getting-started', 'guide-start'],
   ['/flasher', 'fw-flasher'],
   ['/flasher-fuota', 'fw-fuota'],
   ['/companion-web-test', 'fw-companion-web'],
+  ['/rx-fix-test', 'fw-rx-fix'],
   ['/changelog', 'fw-changelog'],
   ['/usb-config', 'guide-repeater'],
+  ['/observer-settings', 'guide-observer'],
   ['/keygen', 'guide-keygen'],
   ['/channel-browser', 'guide-channels'],
   ['/filter-guide', 'guide-filter'],

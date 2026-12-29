@@ -384,6 +384,20 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
     ],
     toolbox: [
       {
+        version: 'New page: help test the receive fix 0x8A3',
+        date: '2026-12-29',
+        items: [
+          <>Test firmware for radios with an SX1262, for 57 boards. It should miss fewer weak packets when there is a strong signal nearby. The new page <a href="#/rx-fix-test">Receive fix 0x8A3</a>, under Firmware, tells what it fixes, what others measured, how to test and where to report.</>,
+        ],
+      },
+      {
+        version: 'Demo: the settings page of the MQTT observer',
+        date: '2026-12-29',
+        items: [
+          <>Try the settings page of the <a href="#/observer-settings">MQTT observer</a> in your browser, without a node: the page of a node on your network, and the first setup of a new one. The page also tells how to open it on your own node.</>,
+        ],
+      },
+      {
         version: 'Companion with a web page: shorter settings',
         date: '2026-12-29',
         items: [
@@ -1090,6 +1104,20 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
     ],
     toolbox: [
       {
+        version: 'Nieuwe pagina: test mee met de ontvangstfix 0x8A3',
+        date: '2026-12-29',
+        items: [
+          <>Testfirmware voor radio's met een SX1262, voor 57 borden. Die zou minder zwakke pakketten moeten missen als er een sterk signaal in de buurt is. De nieuwe pagina <a href="#/rx-fix-test">Ontvangstfix 0x8A3</a>, onder Firmware, vertelt wat het oplost, wat anderen hebben gemeten, hoe je test en waar je het meldt.</>,
+        ],
+      },
+      {
+        version: 'Demo: de instellingenpagina van de MQTT-observer',
+        date: '2026-12-29',
+        items: [
+          <>Probeer de instellingenpagina van de <a href="#/observer-settings">MQTT-observer</a> in je browser, zonder node: de pagina van een node in je netwerk, en de eerste keer instellen van een nieuwe. Je leest er ook hoe je hem op je eigen node opent.</>,
+        ],
+      },
+      {
         version: 'Companion met webpagina: kortere instellingen',
         date: '2026-12-29',
         items: [
@@ -1795,6 +1823,20 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
       },
     ],
     toolbox: [
+      {
+        version: 'Neue Seite: Teste den Empfangsfix 0x8A3 mit',
+        date: '2026-12-29',
+        items: [
+          <>Testfirmware für Funkgeräte mit einem SX1262, für 57 Boards. Sie sollte weniger schwache Pakete verpassen, wenn ein starkes Signal in der Nähe ist. Die neue Seite <a href="#/rx-fix-test">Empfangsfix 0x8A3</a>, unter Firmware, erklärt, was sie behebt, was andere gemessen haben, wie du testest und wo du es meldest.</>,
+        ],
+      },
+      {
+        version: 'Demo: die Einstellungsseite des MQTT-Observers',
+        date: '2026-12-29',
+        items: [
+          <>Probiere die Einstellungsseite des <a href="#/observer-settings">MQTT-Observers</a> in deinem Browser aus, ohne Node: die Seite eines Nodes in deinem Netz, und die erste Einrichtung eines neuen. Du liest dort auch, wie du sie auf deinem eigenen Node öffnest.</>,
+        ],
+      },
       {
         version: 'Neue Seite: Teste den Companion mit Webseite',
         date: '2026-12-29',

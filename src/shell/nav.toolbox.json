@@ -30,7 +30,7 @@
       "label": { "nl": "Firmware", "en": "Firmware", "de": "Firmware" },
       "groups": [
         { "title": { "nl": "Op je radio", "en": "On your radio", "de": "Auf dein Funkgerät" }, "items": ["fw-flasher", "fw-console", "fw-fuota"] },
-        { "title": { "nl": "Meetesten", "en": "Help test", "de": "Mittesten" }, "items": ["fw-companion-web"] },
+        { "title": { "nl": "Meetesten", "en": "Help test", "de": "Mittesten" }, "items": ["fw-companion-web", "fw-rx-fix"] },
         { "title": { "nl": "Bijhouden", "en": "Keep up to date", "de": "Auf dem Laufenden" }, "items": ["fw-changelog"] }
       ],
       "card": {
@@ -62,6 +62,11 @@
           "sub": { "nl": "Testversie: wat je kunt verwachten", "en": "Test version: what to expect", "de": "Testversion: was dich erwartet" }
         },
         {
+          "id": "fw-rx-fix", "icon": "antenna", "page": "rx-fix-test", "href": "#/rx-fix-test",
+          "label": { "nl": "Ontvangstfix 0x8A3 (SX1262)", "en": "Receive fix 0x8A3 (SX1262)", "de": "Empfangsfix 0x8A3 (SX1262)" },
+          "sub": { "nl": "Testversie: mist je node minder?", "en": "Test version: does your node miss less?", "de": "Testversion: Verpasst dein Node weniger?" }
+        },
+        {
           "id": "fw-changelog", "icon": "file", "page": "changelog", "href": "#/changelog",
           "label": { "nl": "Changelog", "en": "Changelog", "de": "Changelog" },
           "sub": { "nl": "Wat er veranderde", "en": "What changed", "de": "Was sich geändert hat" }
@@ -73,7 +78,7 @@
       "label": { "nl": "Handleidingen", "en": "Guides", "de": "Anleitungen" },
       "groups": [
         { "title": { "nl": "Beginnen", "en": "Getting started", "de": "Einstieg" }, "items": ["guide-start"] },
-        { "title": { "nl": "Je node instellen", "en": "Set up your node", "de": "Deinen Node einrichten" }, "items": ["guide-repeater", "guide-keygen", "guide-channels"] },
+        { "title": { "nl": "Je node instellen", "en": "Set up your node", "de": "Deinen Node einrichten" }, "items": ["guide-repeater", "guide-observer", "guide-keygen", "guide-channels"] },
         { "title": { "nl": "Verdieping", "en": "Going deeper", "de": "Vertiefung" }, "items": ["guide-filter", "guide-filter-cli", "guide-filter-templates", "guide-filter-templates-contrib", "guide-geofence", "guide-mqtt", "guide-bridge", "guide-fleet", "guide-cli"] }
       ],
       "card": {
@@ -93,6 +98,11 @@
           "id": "guide-repeater", "icon": "antenna", "page": "usb-config", "href": "#/usb-config",
           "label": { "nl": "Repeater instellen", "en": "Set up a repeater", "de": "Repeater einrichten" },
           "sub": { "nl": "Naam, radio, regio en MQTT", "en": "Name, radio, region and MQTT", "de": "Name, Funk, Region und MQTT" }
+        },
+        {
+          "id": "guide-observer", "icon": "sliders", "page": "observer-settings", "href": "#/observer-settings",
+          "label": { "nl": "Instellingenpagina van de observer", "en": "Settings page of the observer", "de": "Einstellungsseite des Observers" },
+          "sub": { "nl": "Met demo: probeer hem zonder node", "en": "With a demo: try it without a node", "de": "Mit Demo: ohne Node ausprobieren" }
         },
         {
           "id": "guide-keygen", "icon": "key", "page": "keygen", "href": "#/keygen",
@@ -227,11 +237,11 @@
   "footer": [
     {
       "title": { "nl": "Firmware", "en": "Firmware", "de": "Firmware" },
-      "items": ["fw-flasher", "fw-console", "fw-fuota", "fw-companion-web", "fw-changelog"]
+      "items": ["fw-flasher", "fw-console", "fw-fuota", "fw-companion-web", "fw-rx-fix", "fw-changelog"]
     },
     {
       "title": { "nl": "Handleidingen", "en": "Guides", "de": "Anleitungen" },
-      "items": ["guide-start", "guide-repeater", "guide-keygen", "guide-channels", "guide-filter", "guide-filter-cli", "guide-filter-templates", "guide-geofence", "guide-mqtt", "guide-bridge", "guide-fleet", "guide-cli"]
+      "items": ["guide-start", "guide-repeater", "guide-observer", "guide-keygen", "guide-channels", "guide-filter", "guide-filter-cli", "guide-filter-templates", "guide-geofence", "guide-mqtt", "guide-bridge", "guide-fleet", "guide-cli"]
     },
     {
       "title": { "nl": "Community", "en": "Community", "de": "Community" },
