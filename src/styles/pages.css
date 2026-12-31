@@ -440,6 +440,7 @@
 .photo-load .panel > .section-heading + * { margin-top: 0; }
 .photo-load .panel :is(p, ul) { max-width: 75ch; }
 .photo-load h3 { font-size: var(--fs-md, 1rem); margin-bottom: 6px; }
+.photo-load .view-btns { width: fit-content; }
 .pl-take { font-size: var(--fs-lg); font-weight: 600; color: var(--heading); }
 .pl-small { font-size: .875rem; color: var(--text-muted); }
 .photo-load i:is(.pl-ordinary, .pl-part-picture) { background: var(--pl-ordinary); }

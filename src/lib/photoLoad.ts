@@ -1,36 +1,49 @@
-// What one MeshWave photo costs a MeshCore mesh, for the page /mesh-photos. All numbers are for the Dutch
-// radio settings: SF7, 62.5 kHz, CR5, a preamble of 32 symbols.
+// What one MeshWave photo costs a MeshCore mesh, for the page /mesh-photos, at the two radio settings that
+// are common in Europe. Airtime: 62.5 kHz, a preamble of 32 symbols (MeshCore uses that up to SF8).
 
 /** The photo we measured: an announcement and 51 data messages (26 blocks; the last one needs only one). */
 export const PHOTO_MESSAGES = 52
-/** Airtime of that photo for one transmitter, in seconds. */
-export const PHOTO_AIR_S = 33.3
-/** Airtime of an average message on the Dutch Public channel, in seconds. */
-export const MESSAGE_AIR_S = 0.346
-/** Airtime of all messages on the Dutch Public channel in one hour, in seconds (882 messages in 23.1 hours). */
-export const PUBLIC_HOUR_AIR_S = 13.2
 
 /** Transmit time that a radio may use on 869.4-869.65 MHz: percent, and seconds in one hour. */
 export const LIMIT_PCT = 10
 export const LIMIT_S = 360
 
-/** Medians of 108 relaying observers on 868 MHz, 31 December 2026: own transmit time and channel busy, in percent. */
-const OWN_NOW = 2.29
-const BUSY_NOW = 11.41
-/** A repeater sends a packet once and hears it 2.84 times. */
-const ON_AIR = 1 + 2.84
+export type Sf = 7 | 8
+
+export interface RadioLoad {
+  sf: Sf
+  cr: number
+  /** Airtime of the photo for one transmitter, in seconds. */
+  photoAir: number
+  /** Airtime of an average Public message at this setting, in seconds. */
+  messageAir: number
+  /** Airtime of the Dutch Public messages of one hour (882 in 23.1 hours), at this setting, in seconds. */
+  publicHourAir: number
+  /** Medians of the relaying observers on 868 MHz, 31 December 2026: own transmit time and channel busy, in percent. */
+  own: number
+  busy: number
+  /** How many copies of a packet such an observer hears. */
+  copies: number
+}
+
+/** SF7: 108 relaying observers. SF8: 362, nine out of ten at CR8. Messages: 1,930 at SF7 and 7,058 at SF8. */
+export const RADIO: Record<Sf, RadioLoad> = {
+  7: { sf: 7, cr: 5, photoAir: 33.3, messageAir: .346, publicHourAir: 13.2, own: 2.29, busy: 11.41, copies: 2.84 },
+  8: { sf: 8, cr: 8, photoAir: 89.2, messageAir: .895, publicHourAir: 34, own: 1.75, busy: 7.63, copies: 2.1 },
+}
 
 /** A repeater's own transmit time, in percent, with this many photos an hour. */
-export const ownPct = (photos: number) => OWN_NOW + photos * PHOTO_AIR_S / 36
-/** How much of the time the channel is busy around that repeater, in percent (over 100: more than fits). */
-export const busyPct = (photos: number) => BUSY_NOW + photos * PHOTO_AIR_S * ON_AIR / 36
+export const ownPct = (r: RadioLoad, photos: number) => r.own + photos * r.photoAir / 36
+/** How much of the time the channel is busy around that repeater, in percent (over 100: more than fits).
+ *  The repeater sends each packet once and hears its copies. */
+export const busyPct = (r: RadioLoad, photos: number) => r.busy + photos * r.photoAir * (1 + r.copies) / 36
 /** The share of packets that no other packet overlaps, in percent (random arrivals: e^-2G). */
-export const cleanPct = (photos: number) => 100 * Math.exp(-busyPct(photos) / 50)
+export const cleanPct = (r: RadioLoad, photos: number) => 100 * Math.exp(-busyPct(r, photos) / 50)
 
 /** Seconds of the hourly limit that ordinary traffic uses. */
-export const ORDINARY_S = LIMIT_S * OWN_NOW / LIMIT_PCT
+export const ordinaryS = (r: RadioLoad) => LIMIT_S * r.own / LIMIT_PCT
 /** Whole photos that still fit in the hourly limit next to ordinary traffic. */
-export const PHOTOS_THAT_FIT = Math.floor((LIMIT_S - ORDINARY_S) / PHOTO_AIR_S)
+export const photosThatFit = (r: RadioLoad) => Math.floor((LIMIT_S - ordinaryS(r)) / r.photoAir)
 
 /** Photos an hour in the busy evening: half of the day's photos in four hours. `reach` in percent. */
 export const photosPerHour = (people: number, perDay: number, reach: number) => people * perDay * reach / 100 / 8

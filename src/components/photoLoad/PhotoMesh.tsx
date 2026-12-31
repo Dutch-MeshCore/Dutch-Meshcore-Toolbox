@@ -1,7 +1,7 @@
 // A mesh of 30 repeaters that passes on one message or a whole photo. The ring around a repeater is its
 // transmit time for one hour: blue is ordinary traffic, red is photos.
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { LIMIT_S, LINKS, MESSAGE_AIR_S, NODES, ORDINARY_S, PHOTO_AIR_S, PHOTO_MESSAGES, hopsFrom } from '../../lib/photoLoad'
+import { LIMIT_S, LINKS, NODES, PHOTO_MESSAGES, hopsFrom, ordinaryS, type RadioLoad } from '../../lib/photoLoad'
 import { calm, prepare, useInView, useRepaint } from './canvas'
 
 interface Sent { at: number; node: number; photo: boolean; air: number }
@@ -15,11 +15,12 @@ export interface PhotoMeshCopy {
 /** The repeater next to the sender. */
 const FIRST = 2
 const PULSE_MS = 620
-const START: Totals = { sent: 0, air: 0, limit: ORDINARY_S / LIMIT_S }
 
-export default function PhotoMesh({ c, lang }: { c: PhotoMeshCopy; lang: string }) {
+/** Another radio setting is another mesh: give it a new key. */
+export default function PhotoMesh({ c, lang, radio }: { c: PhotoMeshCopy; lang: string; radio: RadioLoad }) {
+  const ordinary = ordinaryS(radio) / LIMIT_S
   const ref = useRef<HTMLCanvasElement>(null)
-  const [totals, setTotals] = useState(START)
+  const [totals, setTotals] = useState<Totals>({ sent: 0, air: 0, limit: ordinary })
   const sim = useRef({ todo: [] as Sent[], pulses: [] as Sent[], photoAir: NODES.map(() => 0), sent: 0, air: 0, frame: 0, shown: false })
 
   const paint = useCallback(() => {
@@ -53,7 +54,6 @@ export default function PhotoMesh({ c, lang }: { c: PhotoMeshCopy; lang: string 
     g.globalAlpha = 1
     const top = -Math.PI / 2
     const turn = Math.PI * 2
-    const ordinary = ORDINARY_S / LIMIT_S
     NODES.forEach((_, n) => {
       const photos = Math.min(1 - ordinary, s.photoAir[n] / LIMIT_S)
       const full = ordinary + photos >= 1
@@ -74,7 +74,7 @@ export default function PhotoMesh({ c, lang }: { c: PhotoMeshCopy; lang: string 
         g.stroke()
       }
     })
-  }, [])
+  }, [ordinary])
 
   const advance = useCallback((until: number) => {
     const s = sim.current
@@ -88,8 +88,8 @@ export default function PhotoMesh({ c, lang }: { c: PhotoMeshCopy; lang: string 
     }
     if (!i) return
     s.todo.splice(0, i)
-    setTotals({ sent: s.sent, air: s.air, limit: (ORDINARY_S + Math.max(...s.photoAir)) / LIMIT_S })
-  }, [])
+    setTotals({ sent: s.sent, air: s.air, limit: ordinary + Math.max(...s.photoAir) / LIMIT_S })
+  }, [ordinary])
 
   const send = useCallback((photos: number) => {
     const s = sim.current
@@ -99,7 +99,7 @@ export default function PhotoMesh({ c, lang }: { c: PhotoMeshCopy; lang: string 
     const hops = hopsFrom(FIRST)
     for (let i = 0; i < (photo ? PHOTO_MESSAGES * photos : 1); i++) {
       hops.forEach((h, node) => s.todo.push({
-        at: start + i * gap + h * 95 + Math.random() * 80, node, photo, air: photo ? PHOTO_AIR_S / PHOTO_MESSAGES : MESSAGE_AIR_S,
+        at: start + i * gap + h * 95 + Math.random() * 80, node, photo, air: photo ? radio.photoAir / PHOTO_MESSAGES : radio.messageAir,
       }))
     }
     s.todo.sort((a, b) => a.at - b.at)
@@ -116,11 +116,11 @@ export default function PhotoMesh({ c, lang }: { c: PhotoMeshCopy; lang: string 
       s.frame = s.todo.length || s.pulses.length ? requestAnimationFrame(step) : 0
     }
     s.frame = requestAnimationFrame(step)
-  }, [advance, paint])
+  }, [advance, paint, radio])
 
   const reset = () => {
     Object.assign(sim.current, { todo: [], pulses: [], photoAir: NODES.map(() => 0), sent: 0, air: 0 })
-    setTotals(START)
+    setTotals({ sent: 0, air: 0, limit: ordinary })
     paint()
   }
 

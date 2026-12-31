@@ -31,14 +31,18 @@ export default function ShellLayout() {
   }, [item, isHome, lang])
 
   // A new page starts at the top, unless the URL names a section (#/filter-guide#presets) or the
-  // visitor went back or forward (the browser restores the position itself).
+  // visitor went back or forward (the browser restores the position itself). A switch that only replaces the
+  // query of this page (useQueryParam) is not a new page: the visitor stays where they are.
+  const lastPath = useRef<string | null>(null)
   useEffect(() => {
+    const samePage = navigationType === 'REPLACE' && lastPath.current === location.pathname
+    lastPath.current = location.pathname
     if (location.hash) {
       let target: HTMLElement | null = null
       try { target = document.getElementById(decodeURIComponent(location.hash.slice(1))) } catch { /* malformed escape: no target */ }
       if (target) { target.scrollIntoView(); return }
     }
-    if (navigationType !== 'POP' && !location.hash) window.scrollTo(0, 0)
+    if (navigationType !== 'POP' && !samePage && !location.hash) window.scrollTo(0, 0)
   }, [location.pathname, location.hash, navigationType])
 
   // The drawer: shell.css shows it while <body> has "drawer-open", fixed under the sticky navbar.

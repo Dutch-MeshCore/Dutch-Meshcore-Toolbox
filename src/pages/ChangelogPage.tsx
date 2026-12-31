@@ -404,6 +404,7 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
         date: '2026-12-31',
         items: [
           <>The new page <a href="#/mesh-photos">Photos over the mesh</a>, under Guides, shows what one photo from the MeshWave app costs: as much transmit time as 96 ordinary messages, on every repeater that relays it. With an animated mesh, a calculator, what the 10% limit means, and what you can do about it.</>,
+          <>A switch shows it all at SF7 (the Netherlands) or SF8 (most of Europe). At SF8 one photo takes 89 seconds of transmit time instead of 33, and only three photos an hour fit in the 10%.</>,
         ],
       },
       {
@@ -1162,6 +1163,7 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
         date: '2026-12-31',
         items: [
           <>De nieuwe pagina <a href="#/mesh-photos">Foto's via het mesh</a>, onder Handleidingen, laat zien wat één foto van de app MeshWave kost: evenveel zendtijd als 96 gewone berichten, op elke repeater die hem doorgeeft. Met een geanimeerd mesh, een rekenhulp, wat de limiet van 10% betekent en wat je eraan kunt doen.</>,
+          <>Met een schakelaar zie je alles op SF7 (Nederland) of SF8 (het grootste deel van Europa). Op SF8 kost één foto 89 seconden zendtijd in plaats van 33, en passen er maar drie foto's per uur in de 10%.</>,
         ],
       },
       {
@@ -1920,6 +1922,7 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
         date: '2026-12-31',
         items: [
           <>Die neue Seite <a href="#/mesh-photos">Fotos über das Mesh</a>, unter Anleitungen, zeigt, was ein Foto aus der App MeshWave kostet: so viel Sendezeit wie 96 gewöhnliche Nachrichten, auf jedem Repeater, der es weitergibt. Mit einem animierten Mesh, einem Rechner, was das Limit von 10% bedeutet und was du tun kannst.</>,
+          <>Ein Schalter zeigt alles mit SF7 (Niederlande) oder SF8 (die meisten Länder in Europa). Mit SF8 kostet ein Foto 89 Sekunden Sendezeit statt 33, und in die 10% passen nur drei Fotos pro Stunde.</>,
         ],
       },
       {
