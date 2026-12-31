@@ -347,6 +347,7 @@
         if (sub === 'dryrun') return '> Filter: dry-run ' + (this.dry ? 'on' : 'off')
         if (sub === 'malformed') return '> Filter: malformed text scan ' + (this.malformed ? 'on' : 'off')
         if (sub === 'age') return this.ageLine()
+        if (sub === 'rules') return `> Rules: sender ${this.sender.size}/64 max 48, text ${this.text.size}/64 max 64, cut short 0`
         return help[sub] || '> Filter: command error'
       }
       const keys = () => [...this.key].map(([key, secs]) => `${key} ${secs ? secs + 's' : 'block'}`)
@@ -380,7 +381,7 @@
       if (sub !== 'sender' && sub !== 'text') return '> Filter: command error'
       const rules = this[sub]
       if (arg === 'get') {
-        if (!/^[1-8]$/.test(args[1] || '')) return '> Filter: error <rule> range is 1-8'
+        if (!(/^\d+$/.test(args[1] || '') && args[1] >= 1 && args[1] <= 64)) return '> Filter: error <rule> range is 1-64'
         const row = [...rules][args[1] - 1]
         return row ? `> ${row[1][0]} ${row[1][1]} ${this.count(sub + ' ' + row[0])} 0 ${row[0]}` : '> empty'
       }
@@ -389,7 +390,9 @@
       const [, pattern, secs = '0', prob = '100'] = args
       if (arg === 'remove') return rules.delete(pattern) ? `> Filter: ${sub} ${pattern} removed` : 'Failed'
       if (!(/^\d+$/.test(secs) && secs <= 65535 && /^\d+$/.test(prob) && prob > 0 && prob <= 100)) return '> Filter: error <secs> range is 0-65535, <prob> range is 1-100'
-      if (!rules.has(pattern) && rules.size >= 8) return 'Failed'
+      const longest = sub === 'sender' ? 48 : 64
+      if (utf8(pattern).length > longest) return `> Filter: error <pattern> max ${longest} chars`
+      if (!rules.has(pattern) && rules.size >= 64) return 'Failed'
       rules.set(pattern, [Number(secs), Number(prob)])
       return `> Filter: ${sub} ${pattern} added`
     }
@@ -502,7 +505,22 @@
   const nearby = [[HILL, 2, 38, 30], [ROOM, 3, 22, 15], [HARBOUR, 2, -11, 7], [keyOf('Weerstation'), 4, 35, 33]]
   const newcomer = contact('Mila', 1, 0x41, [52.07, 5.17], 0, 5, [...hillHash])
 
-  const send = (...frames) => { for (const frame of frames) radio.socket?.deliver(frame) }
+  // A page that asked gets each packet with its time and frequency error, see companion_rx_log_reference.md of the firmware.
+  let measured = false, packetNumber = 0
+  const clock = () => Math.floor(performance.now())
+  function withDetails(frame) {
+    const raw = frame.subarray(3), at = raw[0] % 4 % 3 ? 1 : 5, width = (raw[at] >> 6) + 1, count = raw[at] & 63
+    // Every repeater is off by its own amount, and wobbles a little.
+    const by = count ? raw[at + 1 + width * (count - 1)] : 60
+    const offset = Math.round(((by * 37 % 61 - 30) * 7.6) + (Math.random() - .5) * 16), number = packetNumber++, frames = []
+    for (let from = 0; from < raw.length; from += 159) {
+      frames.push(join(0xd3, frame.subarray(1, 3), number, raw.length, from, pack('Ii', clock(), offset), raw.subarray(from, from + 159)))
+    }
+    return frames
+  }
+  const send = (...frames) => {
+    for (const frame of frames.flatMap(one => measured && one[0] === 0x88 ? withDetails(one) : [one])) radio.socket?.deliver(frame)
+  }
   const after = (ms, work) => setTimeout(() => { if (radio.socket) work() }, ms)
   const store = row => { radio.history.push(row); if (radio.history.length > 128) { radio.history.shift(); radio.read = Math.max(0, radio.read - 1) } }
   // The raw packet as heard: signal, header (type and route), path, payload.
@@ -722,8 +740,9 @@
   function command(data) {
     const code = data[0], arg = data.subarray(1), size = arg.length, {people} = radio
     if (code === 66 && size >= 2) return localCli(arg)
-    if (code === 22 && size === 1) return [join(pack('BBBBI', 13, 27, 175, radio.slots.length, radio.pin), padded(utf8('29 Dec 2026'), 12),
+    if (code === 22 && size === 1) return [join(pack('BBBBI', 13, 27, 175, radio.slots.length, radio.pin), padded(utf8('31 Dec 2026'), 12),
       padded(utf8('Demo'), 40), padded(utf8(VERSION), 20), radio.repeat, radio.pathMode)]
+    if (code === 1) measured = false
     if (code === 1 && size >= 7) return [join(pack('BBbB', 5, 1, radio.power, 22), radio.key, radio.location, radio.multi, radio.policy, radio.telemetry, radio.manual, radio.params, radio.name)]
     if (code === 4) {
       const rows = [...people].filter(([key]) => !radio.hiddenSlots.has(key)).map(([, row]) => join(3, row))
@@ -784,6 +803,7 @@
       if (size === 1 && arg[0] === 0) return [pack('BBHIHB', 24, 0, radio.battery, uptime(), 0, 0)]
       if (size === 1 && arg[0] === 1) return [pack('BBhbbII', 24, 1, -117, -78, 38, 218, 7912)]
       if (size === 1 && arg[0] === 2) return [pack('BBIIIIIII', 24, 2, 6400, 170, 90, 80, 5200, 1200, 4)]
+      if (size === 2 && arg[0] === 209) { measured = arg[1] === 7; return [pack('BBBBI', 24, 209, 1, arg[1] & 7, clock())] }
       return [size === 5 && arg[0] === 208 ? keptSamples(read32(arg, 1)) : INVALID]
     }
     if (code === 43) return [join(23, radio.tuning)]
