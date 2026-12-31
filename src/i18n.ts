@@ -286,6 +286,10 @@ export const STRINGS = {
 
     // ChannelCard
     card_encrypted: 'Versleuteld',
+    name_not_in_app: 'Niet in de MeshCore-app',
+    name_not_in_app_why: 'De MeshCore-app kan {name} niet aanmaken: een hashtagkanaal heeft daar alleen de letters a-z, cijfers en streepjes.',
+    name_not_in_app_lower: 'Typ je de naam daar, dan kom je in {lower}. Dat is een ander kanaal.',
+    name_not_in_app_join: 'Je hebt de sleutel nodig om mee te doen.',
     card_last_seen: 'Laatste keer gezien',
     card_messages: 'Berichten',
     card_copy_name: '⎘ Naam kopiëren',
@@ -732,6 +736,10 @@ export const STRINGS = {
 
     // ChannelCard
     card_encrypted: 'Encrypted',
+    name_not_in_app: 'Not in the MeshCore app',
+    name_not_in_app_why: 'The MeshCore app cannot make {name}: a hashtag channel there has only the letters a-z, digits and hyphens.',
+    name_not_in_app_lower: 'If you type the name there, you end up in {lower}. That is another channel.',
+    name_not_in_app_join: 'You need the key to join.',
     card_last_seen: 'Last seen',
     card_messages: 'Messages',
     card_copy_name: '⎘ Copy name',
@@ -1178,6 +1186,10 @@ export const STRINGS = {
 
     // ChannelCard
     card_encrypted: 'Verschlüsselt',
+    name_not_in_app: 'Nicht in der MeshCore-App',
+    name_not_in_app_why: 'Die MeshCore-App kann {name} nicht anlegen: Ein Hashtag-Kanal hat dort nur die Buchstaben a-z, Ziffern und Bindestriche.',
+    name_not_in_app_lower: 'Wenn du den Namen dort eintippst, landest du in {lower}. Das ist ein anderer Kanal.',
+    name_not_in_app_join: 'Zum Mitmachen brauchst du den Schlüssel.',
     card_last_seen: 'Zuletzt gesehen',
     card_messages: 'Nachrichten',
     card_copy_name: '⎘ Name kopieren',

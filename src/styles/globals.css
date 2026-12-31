@@ -1483,6 +1483,27 @@ select option {
   margin: 2px 2px 0 0;
 }
 
+/* A channel name the MeshCore app cannot make: opens the details, which say why. */
+.name-warn {
+  margin-bottom: 7px;
+  padding: 2px 8px;
+  border: 1px solid color-mix(in srgb, var(--warning) 35%, var(--border));
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--warning) 8%, var(--surface));
+  color: var(--text);
+  font: inherit;
+  font-size: .75rem;
+  cursor: pointer;
+}
+
+.name-warn:hover {
+  border-color: var(--warning);
+}
+
+.name-warn--mark {
+  margin: 0 0 0 6px;
+}
+
 .tags-row {
   margin-top: 6px;
   display: flex;

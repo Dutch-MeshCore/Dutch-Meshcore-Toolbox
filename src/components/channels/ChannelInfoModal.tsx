@@ -4,6 +4,7 @@ import type { Channel } from '../../types'
 import { copyText } from '../../utils/clipboard'
 import { fmtDate } from '../../utils/formatDate'
 import { groupScopesByCountry } from '../../utils/channelReach'
+import { isAppChannelName, lowercaseChannel } from '../../utils/channelName'
 import ReachText from './ReachText'
 
 /** Open every country group when the list is this short; fold them otherwise. */
@@ -19,6 +20,7 @@ export default function ChannelInfoModal({ channel: c, onClose }: Props) {
   const [copiedKey, setCopiedKey] = useState(false)
   const [scopeQuery, setScopeQuery] = useState('')
   const scopeCount = c.scopes?.length ?? 0
+  const lower = lowercaseChannel(c.channel)
   const groups = useMemo(() => {
     const q = scopeQuery.trim().toLowerCase()
     const list = q ? (c.scopes ?? []).filter(s => s.toLowerCase().includes(q)) : c.scopes
@@ -52,6 +54,17 @@ export default function ChannelInfoModal({ channel: c, onClose }: Props) {
         </div>
 
         <div className="modal-body">
+
+          {/* A replacer function: a channel name may hold $&. */}
+          {!isAppChannelName(c.channel) && (
+            <div className="note warn" role="note">
+              {[
+                t('name_not_in_app_why').replace('{name}', () => c.channel),
+                lower && t('name_not_in_app_lower').replace('{lower}', () => lower),
+                t('name_not_in_app_join'),
+              ].filter(Boolean).join(' ')}
+            </div>
+          )}
 
           {/* Location */}
           {(c.countries?.length || c.regions?.length) ? (
