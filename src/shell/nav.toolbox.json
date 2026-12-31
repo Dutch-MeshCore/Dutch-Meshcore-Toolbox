@@ -79,7 +79,7 @@
       "groups": [
         { "title": { "nl": "Beginnen", "en": "Getting started", "de": "Einstieg" }, "items": ["guide-start"] },
         { "title": { "nl": "Je node instellen", "en": "Set up your node", "de": "Deinen Node einrichten" }, "items": ["guide-repeater", "guide-observer", "guide-keygen", "guide-channels"] },
-        { "title": { "nl": "Verdieping", "en": "Going deeper", "de": "Vertiefung" }, "items": ["guide-filter", "guide-filter-cli", "guide-filter-templates", "guide-filter-templates-contrib", "guide-geofence", "guide-mqtt", "guide-bridge", "guide-fleet", "guide-cli"] }
+        { "title": { "nl": "Verdieping", "en": "Going deeper", "de": "Vertiefung" }, "items": ["guide-filter", "guide-filter-cli", "guide-filter-templates", "guide-filter-templates-contrib", "guide-photos", "guide-geofence", "guide-mqtt", "guide-bridge", "guide-fleet", "guide-cli"] }
       ],
       "card": {
         "eyebrow": { "nl": "Kennisbank", "en": "Knowledge base", "de": "Wissensbasis" },
@@ -133,6 +133,11 @@
           "id": "guide-filter-templates-contrib", "icon": "code", "page": "filter-templates-guide", "href": "#/filter-templates-guide",
           "label": { "nl": "Sjabloon bijdragen", "en": "Contribute a template", "de": "Vorlage beitragen" },
           "sub": { "nl": "Je filtersjabloon delen via GitHub", "en": "Share your filter template on GitHub", "de": "Deine Filtervorlage über GitHub teilen" }
+        },
+        {
+          "id": "guide-photos", "icon": "antenna", "page": "mesh-photos", "href": "#/mesh-photos",
+          "label": { "nl": "Foto's via het mesh", "en": "Photos over the mesh", "de": "Fotos über das Mesh" },
+          "sub": { "nl": "Wat één foto het mesh kost", "en": "What one photo costs the mesh", "de": "Was ein Foto das Mesh kostet" }
         },
         {
           "id": "guide-geofence", "icon": "map", "page": "geofence", "href": "#/geofence",
@@ -241,7 +246,7 @@
     },
     {
       "title": { "nl": "Handleidingen", "en": "Guides", "de": "Anleitungen" },
-      "items": ["guide-start", "guide-repeater", "guide-observer", "guide-keygen", "guide-channels", "guide-filter", "guide-filter-cli", "guide-filter-templates", "guide-geofence", "guide-mqtt", "guide-bridge", "guide-fleet", "guide-cli"]
+      "items": ["guide-start", "guide-repeater", "guide-observer", "guide-keygen", "guide-channels", "guide-filter", "guide-filter-cli", "guide-filter-templates", "guide-photos", "guide-geofence", "guide-mqtt", "guide-bridge", "guide-fleet", "guide-cli"]
     },
     {
       "title": { "nl": "Community", "en": "Community", "de": "Community" },
