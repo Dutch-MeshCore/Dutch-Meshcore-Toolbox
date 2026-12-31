@@ -90,6 +90,21 @@ describe('prefab templates in public/filter-templates', () => {
     expect(template!.settings.forgedRun).toBe(FILTER_FORGED_RUN_DEFAULT)
   })
 
+  it('drops the photos of MeshWave, and not a Welsh call sign or ordinary text', () => {
+    const { template } = parseFilterTemplate(FILES['meshwave-photos.json'])
+    const patterns = template!.settings.texts.map(r => r.pattern)
+    // The filter's syntax for these two is the same as that of a RegExp.
+    const dropped = (text: string) => patterns.some(p => new RegExp(p).test(text))
+    for (const text of ['[MESHSNAP:192x192:1a2c939c824]', 'MW1RvkBvAEkyDnJ', 'MW1-EUSCQAAAAEAAAAAADwACQAAAAEAAAAEAEEACQ']) {
+      expect(dropped(text), text).toBe(true)
+    }
+    for (const text of ['MW1ABC/P on 2 m', 'MW1ABC goedemorgen', 'test from MeshWave', '[MT|abc] hello']) {
+      expect(dropped(text), text).toBe(false)
+    }
+    // An STM32 board keeps patterns of at most 23 characters.
+    for (const p of patterns) expect(p.length).toBeLessThanOrEqual(23)
+  })
+
   it('shows a valid example in the contributor guide', () => {
     expect(parseFilterTemplate(TEMPLATE_EXAMPLE).errors).toEqual([])
   })

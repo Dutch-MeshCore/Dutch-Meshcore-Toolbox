@@ -1,0 +1,75 @@
+{
+  "$schema": "./schema.json",
+  "type": "dmc-filter-template",
+  "version": 1,
+  "id": "meshwave-photos",
+  "name": {
+    "en": "Block MeshWave photos",
+    "nl": "MeshWave-foto's blokkeren",
+    "de": "MeshWave-Fotos blockieren"
+  },
+  "description": {
+    "en": "Drops the photos that the MeshWave app sends over the Public channel. One small photo is a row of more than 50 text messages, and every repeater passes them all on. Ordinary messages from MeshWave users still get through, and so do photos in private channels and direct messages. Try it in dry-run first.",
+    "nl": "Gooit de foto's weg die de app MeshWave via het Public-kanaal stuurt. Eén kleine foto is een reeks van meer dan 50 tekstberichten, en elke repeater geeft die allemaal door. Gewone berichten van MeshWave-gebruikers komen erdoor, net als foto's in privékanalen en directe berichten. Probeer het eerst in dry-run.",
+    "de": "Verwirft die Fotos, die die App MeshWave über den Public-Kanal sendet. Ein kleines Foto ist eine Reihe von mehr als 50 Textnachrichten, und jeder Repeater gibt sie alle weiter. Gewöhnliche Nachrichten von MeshWave-Nutzern kommen durch, ebenso Fotos in privaten Kanälen und Direktnachrichten. Probiere es zuerst im Dry-run."
+  },
+  "author": "DutchMeshCore",
+  "minFirmware": "v1.19.0.1",
+  "tags": [
+    "meshwave",
+    "photos",
+    "text-rules"
+  ],
+  "settings": {
+    "enabled": true,
+    "perType": [
+      {
+        "hops": 24,
+        "rateLimit": 10,
+        "rateSecs": 60,
+        "soft": 6
+      },
+      {
+        "hops": 24
+      },
+      {
+        "hops": 24
+      },
+      {
+        "hops": 24
+      },
+      {
+        "hops": 12
+      },
+      {
+        "hops": 24
+      },
+      {
+        "hops": 32
+      },
+      {
+        "hops": 24
+      },
+      {
+        "hops": 24
+      },
+      {
+        "hops": 24
+      },
+      {
+        "hops": 24
+      },
+      {
+        "hops": 24
+      }
+    ],
+    "texts": [
+      {
+        "pattern": "^MW1[A-Za-z0-9_-]{10,}"
+      },
+      {
+        "pattern": "^\\[MESH[A-Z]{3,8}:"
+      }
+    ]
+  }
+}
