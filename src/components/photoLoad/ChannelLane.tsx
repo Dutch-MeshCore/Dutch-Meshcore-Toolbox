@@ -1,25 +1,27 @@
 // One minute on the channel, simulated: packets at random moments at the chosen load. Packets that
 // overlap are drawn hollow. Blue is ordinary traffic, red is photos.
 import { useCallback, useEffect, useRef } from 'react'
-import { PHOTO_AIR_S, PHOTO_MESSAGES, busyPct } from '../../lib/photoLoad'
+import { PHOTO_MESSAGES, RADIO, busyPct, type RadioLoad } from '../../lib/photoLoad'
 import { calm, prepare, useInView, useRepaint } from './canvas'
 
 interface Packet { start: number; end: number; photo: boolean; hit: boolean }
 const WINDOW_S = 60
 /** The clock runs three times as fast as a real one. */
 const SPEED = 3
+/** Airtime of an ordinary packet at SF7, all types together (not only messages). */
+const ORDINARY_AIR_S = .44
 
-export default function ChannelLane({ photos, label }: { photos: number; label: string }) {
+export default function ChannelLane({ radio, photos, label }: { radio: RadioLoad; photos: number; label: string }) {
   const ref = useRef<HTMLCanvasElement>(null)
-  const sim = useRef({ packets: [] as Packet[], clock: 0, next: [0, 0], frame: 0, last: 0, photos: 0 })
+  const sim = useRef({ packets: [] as Packet[], clock: 0, next: [0, 0], frame: 0, last: 0, photos: 0, radio })
 
   const fill = useCallback(() => {
     const s = sim.current
     const until = s.clock + WINDOW_S
     s.packets = s.packets.filter(p => p.end > s.clock)
     for (const kind of [0, 1]) {
-      const length = kind ? PHOTO_AIR_S / PHOTO_MESSAGES : .44
-      const share = kind ? Math.min(2, (busyPct(s.photos) - busyPct(0)) / 100) : busyPct(0) / 100
+      const length = kind ? s.radio.photoAir / PHOTO_MESSAGES : ORDINARY_AIR_S * s.radio.messageAir / RADIO[7].messageAir
+      const share = kind ? Math.min(2, (busyPct(s.radio, s.photos) - s.radio.busy) / 100) : s.radio.busy / 100
       if (share <= 0) { s.next[kind] = until; continue }
       while (s.next[kind] < until) {
         const p: Packet = { start: s.next[kind], end: s.next[kind] + length, photo: kind === 1, hit: false }
@@ -71,11 +73,12 @@ export default function ChannelLane({ photos, label }: { photos: number; label: 
   useEffect(() => {
     const s = sim.current
     s.photos = photos
+    s.radio = radio
     s.packets = []
     s.next = [s.clock + Math.random() * 3, s.clock + Math.random() * 2]
     fill()
     paint()
-  }, [photos, fill, paint])
+  }, [radio, photos, fill, paint])
   useRepaint(ref, paint)
   useInView(ref, onView)
 
