@@ -32,7 +32,7 @@
   ]
 
   // ── The node and its settings ─────────────────────────────────────────────────────────────────
-  const newSlot = preset => ({preset, server:'', port:0, username:'', password:'', token:'', topic:'', audience:'', filter:'all', iata:'', neighbors:'auto'})
+  const newSlot = preset => ({preset, server:'', port:0, username:'', password:'', token:'', topic:'', audience:'', filter:'all', iata:'', neighbors:'auto', freqerror:'auto'})
   function factory() {
     return {
       radio: {
@@ -147,10 +147,10 @@
       if (value && !isIata(value)) return IATA_ERROR
       slot.iata = value.toUpperCase()
       return value ? `${is} IATA: ${slot.iata}` : `${is} IATA cleared (using mqtt.iata)`
-    } else if (field === 'neighbors') {
+    } else if (field === 'neighbors' || field === 'freqerror') {
       if (!['auto', 'on', 'off'].includes(value)) return 'Error: use auto, on, or off'
-      slot.neighbors = value
-      return `${is} neighbors: ${value}`
+      slot[field] = value
+      return `${is} ${field}: ${value}`
     } else if (field === 'filter') {
       const types = packetTypes(value)
       if (types === null) return 'Error: filter must be all, none, or a CSV of types 0-15 / names (advert,txt_msg,...)'

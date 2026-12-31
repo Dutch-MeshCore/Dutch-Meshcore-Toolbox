@@ -70,6 +70,16 @@ describe('observer demo files', () => {
     }
   })
 
+  it('keeps the frequency error choice of a broker', async () => {
+    expect(html).toContain('.freqerror')
+    const { ask, save } = start()
+    await ask('/api/login', { password: 'x' })
+    expect((await ask('/api/config')).mqtt.slots.map((s: { freqerror: string }) => s.freqerror)).toEqual(Array(6).fill('auto'))
+    const result = await save({ 'mqtt2.freqerror': 'on', 'mqtt3.freqerror': 'maybe' })
+    expect(result.results.map((r: { reply: string }) => r.reply)).toEqual(['OK - slot 2 freqerror: on', 'Error: use auto, on, or off'])
+    expect((await ask('/api/config')).mqtt.slots[1].freqerror).toBe('on')
+  })
+
   it('wants a login, keeps what is saved, and never shows a password', async () => {
     const { page, ask, save } = start()
     expect((await ask('/api/config')).status).toBe(401)

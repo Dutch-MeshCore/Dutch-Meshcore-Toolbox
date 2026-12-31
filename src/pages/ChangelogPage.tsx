@@ -44,6 +44,15 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
     firmware: [
       {
         version: 'v1.19.0.1 · dev',
+        date: '2026-12-31',
+        title: 'MQTT Observer: frequency error of each packet',
+        items: [
+          <><strong>Frequency error</strong> in the packet messages (<code>freq_error</code>): how far beside the frequency of your node each packet was sent, in Hz. Radios with an SX1262, SX1268, LLCC68 or SX1276 measure it.</>,
+          <>By default only the DutchMeshCore brokers and the EU analyzer get it. For every other broker you choose it yourself: <code>set mqttN.freqerror on</code>, or <strong>Frequency error</strong> at that broker on the settings page. <code>off</code> turns it off, also for our own brokers. <Doc href={DOCS.mqttImpl}>MQTT messages</Doc></>,
+        ],
+      },
+      {
+        version: 'v1.19.0.1 · dev',
         date: '2026-12-27',
         title: 'MQTT Observer: new settings page and a Neighbours tab',
         items: [
@@ -383,6 +392,13 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
       },
     ],
     toolbox: [
+      {
+        version: 'Frequency error in the MQTT messages',
+        date: '2026-12-31',
+        items: [
+          <>The <a href="#/mqtt-cli">MQTT page</a> describes the new field <code>freq_error</code>, the command list has <code>mqttN.freqerror</code>, and the demo of the <a href="#/observer-settings">settings page</a> has the setting too.</>,
+        ],
+      },
       {
         version: 'New page: help test the receive fix 0x8A3',
         date: '2026-12-29',
@@ -764,6 +780,15 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
     firmware: [
       {
         version: 'v1.19.0.1 · dev',
+        date: '2026-12-31',
+        title: 'MQTT Observer: frequentieafwijking van elk pakket',
+        items: [
+          <><strong>Frequentieafwijking</strong> in de pakketberichten (<code>freq_error</code>): hoe ver naast de frequentie van je node elk pakket is verzonden, in Hz. Radio's met een SX1262, SX1268, LLCC68 of SX1276 meten dit.</>,
+          <>Standaard krijgen alleen de DutchMeshCore-brokers en de EU-analyzer dit. Voor elke andere broker kies je het zelf: <code>set mqttN.freqerror on</code>, of <strong>Frequency error</strong> bij die broker op de instellingenpagina. Met <code>off</code> zet je het uit, ook voor onze eigen brokers. <Doc href={DOCS.mqttImpl}>MQTT-berichten</Doc></>,
+        ],
+      },
+      {
+        version: 'v1.19.0.1 · dev',
         date: '2026-12-27',
         title: 'MQTT Observer: nieuwe instellingenpagina met een tab voor buren',
         items: [
@@ -1103,6 +1128,13 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
       },
     ],
     toolbox: [
+      {
+        version: 'Frequentieafwijking in de MQTT-berichten',
+        date: '2026-12-31',
+        items: [
+          <>De <a href="#/mqtt-cli">MQTT-pagina</a> beschrijft het nieuwe veld <code>freq_error</code>, <code>mqttN.freqerror</code> staat in de commandolijst, en de demo van de <a href="#/observer-settings">instellingenpagina</a> heeft de instelling ook.</>,
+        ],
+      },
       {
         version: 'Nieuwe pagina: test mee met de ontvangstfix 0x8A3',
         date: '2026-12-29',
@@ -1484,6 +1516,15 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
     firmware: [
       {
         version: 'v1.19.0.1 · dev',
+        date: '2026-12-31',
+        title: 'MQTT Observer: Frequenzabweichung jedes Pakets',
+        items: [
+          <><strong>Frequenzabweichung</strong> in den Paketnachrichten (<code>freq_error</code>): wie weit neben der Frequenz deines Nodes jedes Paket gesendet wurde, in Hz. Funkgeräte mit einem SX1262, SX1268, LLCC68 oder SX1276 messen das.</>,
+          <>Standardmäßig bekommen es nur die DutchMeshCore-Broker und der EU-Analyzer. Für jeden anderen Broker wählst du es selbst: <code>set mqttN.freqerror on</code> oder <strong>Frequency error</strong> bei diesem Broker auf der Einstellungsseite. <code>off</code> schaltet es aus, auch für unsere eigenen Broker. <Doc href={DOCS.mqttImpl}>MQTT-Nachrichten</Doc></>,
+        ],
+      },
+      {
+        version: 'v1.19.0.1 · dev',
         date: '2026-12-27',
         title: 'MQTT Observer: neue Einstellungsseite mit einem Tab für Nachbarn',
         items: [
@@ -1823,6 +1864,13 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
       },
     ],
     toolbox: [
+      {
+        version: 'Frequenzabweichung in den MQTT-Nachrichten',
+        date: '2026-12-31',
+        items: [
+          <>Die <a href="#/mqtt-cli">MQTT-Seite</a> beschreibt das neue Feld <code>freq_error</code>, die Befehlsliste enthält <code>mqttN.freqerror</code>, und die Demo der <a href="#/observer-settings">Einstellungsseite</a> hat die Einstellung auch.</>,
+        ],
+      },
       {
         version: 'Neue Seite: Teste den Empfangsfix 0x8A3 mit',
         date: '2026-12-29',
