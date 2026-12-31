@@ -398,6 +398,7 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
         items: [
           <>The page <a href="#/mesh-photos">Photos over the mesh</a> was about one photo: the largest that we know of. We have now searched the whole history of the EU MeshCore Analyzer and found 14, from 12 senders. The page shows a middle-sized photo beside the large one, and the calculator lets you choose. A middle-sized photo costs as much transmit time as 54 ordinary messages at SF7, the large one 96.</>,
           <>The template <strong>Block MeshWave photos</strong> now also drops the shortest pieces of a photo. Do you use it already? Load it again. Four of the 14 photos were not on Public: the page explains how to let your repeater read another channel too.</>,
+          <>Also new: a measurement on a real repeater. One photo pushed it to 15% transmit time in one minute, against 1.5% on average that day.</>,
         ],
       },
       {
@@ -1165,6 +1166,7 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
         items: [
           <>De pagina <a href="#/mesh-photos">Foto's via het mesh</a> ging over één foto: de grootste die we kennen. We hebben nu de hele geschiedenis van de EU MeshCore Analyzer doorzocht en er 14 gevonden, van 12 afzenders. De pagina toont een middelgrote foto naast de grote, en in de rekenhulp kun je kiezen. Een middelgrote foto kost op SF7 evenveel zendtijd als 54 gewone berichten, de grote 96.</>,
           <>Het sjabloon <strong>MeshWave-foto's blokkeren</strong> gooit nu ook de kortste stukjes van een foto weg. Gebruik je het al? Laad het dan opnieuw. Vier van de 14 foto's stonden niet op Public: de pagina legt uit hoe je repeater ook een ander kanaal leest.</>,
+          <>Ook nieuw: een meting op een echte repeater. Door één foto kwam die in één minuut op 15% zendtijd, tegen 1,5% gemiddeld die dag.</>,
         ],
       },
       {
@@ -1932,6 +1934,7 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
         items: [
           <>Die Seite <a href="#/mesh-photos">Fotos über das Mesh</a> handelte von einem Foto: dem größten, das wir kennen. Jetzt haben wir die ganze Geschichte des EU MeshCore Analyzers durchsucht und 14 gefunden, von 12 Absendern. Die Seite zeigt ein mittelgroßes Foto neben dem großen, und im Rechner kannst du wählen. Ein mittelgroßes Foto kostet mit SF7 so viel Sendezeit wie 54 gewöhnliche Nachrichten, das große 96.</>,
           <>Die Vorlage <strong>MeshWave-Fotos blockieren</strong> verwirft jetzt auch die kürzesten Stücke eines Fotos. Nutzt du sie schon? Dann lade sie neu. Vier der 14 Fotos waren nicht auf Public: Die Seite erklärt, wie dein Repeater auch einen anderen Kanal liest.</>,
+          <>Auch neu: eine Messung an einem echten Repeater. Durch ein Foto kam er in einer Minute auf 15% Sendezeit, gegenüber 1,5% im Durchschnitt an diesem Tag.</>,
         ],
       },
       {

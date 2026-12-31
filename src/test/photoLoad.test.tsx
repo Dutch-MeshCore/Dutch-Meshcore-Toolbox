@@ -6,7 +6,7 @@ import { AppRoutes } from '../App'
 import { LangProvider } from '../hooks/useLang'
 import PhotoLoadPage, { COMMANDS } from '../pages/PhotoLoadPage'
 import {
-  LIMIT_PCT, LIMIT_S, NODES, PHOTO_MESSAGES, PHOTO_PARTS, PHOTOS, RADIO, busyPct, cleanPct, hopsFrom, ordinaryS, ownPct, photosPerHour, photosThatFit,
+  LIMIT_PCT, LIMIT_S, NODES, MINUTES, PHOTO_MESSAGES, PHOTO_PARTS, PHOTOS, RADIO, busyPct, cleanPct, hopsFrom, ordinaryS, ownPct, photosPerHour, photosThatFit,
 } from '../lib/photoLoad'
 import { readRepoFile } from './helpers/nodeFiles'
 
@@ -96,6 +96,13 @@ describe('the numbers', () => {
     expect(Math.round((3597 - 20) / 4806 * 100)).toBe(74)
   })
 
+  it('show one minute over 10% on the real repeater', () => {
+    // The label and the text: 32 minutes, 0 to 4% in 31 of them, and 15% in one.
+    expect(MINUTES).toHaveLength(32)
+    expect(MINUTES.filter(pct => pct > LIMIT_PCT)).toEqual([15])
+    expect(Math.max(...MINUTES.filter(pct => pct < LIMIT_PCT))).toBe(4)
+  })
+
   it('reach every repeater of the drawn mesh', () => {
     expect(hopsFrom(2)).toHaveLength(NODES.length)
     expect(Math.min(...hopsFrom(2))).toBe(0)
@@ -147,7 +154,13 @@ describe('the page', () => {
     // Just over the limit: not "10% needed, 10% allowed".
     fireEvent.click(screen.getAllByRole('button', { name: /SF8/ })[0])
     expect(said()).toMatch(/10[.,]4%.*10%/)
-    expect(document.querySelectorAll('.pl-sizes .pl-photo')).toHaveLength(PHOTOS.length)
+    expect(document.querySelectorAll('.pl-sizes:not(.pl-minutes) .pl-photo')).toHaveLength(PHOTOS.length)
+  })
+
+  it('shows the measurement on a real repeater', () => {
+    show()
+    expect(document.querySelectorAll('.pl-minutes i')).toHaveLength(MINUTES.length)
+    expect(document.querySelectorAll('.pl-minutes .pl-photo')).toHaveLength(1)
   })
 
   it('stays where the visitor is when they switch', () => {
