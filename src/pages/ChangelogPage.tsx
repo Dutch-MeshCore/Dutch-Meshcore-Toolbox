@@ -1901,7 +1901,7 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
         date: '2026-12-31',
         items: [
           <>Die neue Seite <a href="#/mesh-photos">Fotos über das Mesh</a>, unter Anleitungen, zeigt, was ein Foto aus der App MeshWave kostet: so viel Sendezeit wie 96 gewöhnliche Nachrichten, auf jedem Repeater, der es weitergibt. Mit einem animierten Mesh, einem Rechner, was das Limit von 10% bedeutet und was du tun kannst.</>,
-          <>Ein Schalter zeigt alles mit SF7 (Niederlande) oder SF8 (fast ganz Europa). Mit SF8 kostet ein Foto 89 Sekunden Sendezeit statt 33, und in die 10% passen nur drei Fotos pro Stunde.</>,
+          <>Ein Schalter zeigt alles mit SF7 (Niederlande) oder SF8 (die meisten Länder in Europa). Mit SF8 kostet ein Foto 89 Sekunden Sendezeit statt 33, und in die 10% passen nur drei Fotos pro Stunde.</>,
         ],
       },
       {

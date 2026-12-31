@@ -158,7 +158,7 @@ const copy = defineCopy('photoLoad', {
       copies: 'Elke foto telt één keer voor zenden en 2,8 keer voor horen.',
     },
     sf8: {
-      name: 'SF8 (meeste van Europa)', radio: 'SF8 en CR8',
+      name: 'SF8 (de meeste landen)', radio: 'SF8 en CR8',
       a_hour: 'De Nederlandse Public-berichten van één uur, verstuurd op SF8',
       duty_take: 'Elke zender krijgt 6 minuten per uur. Na drie foto\'s past de volgende er niet meer bij.',
       space: '10% is geen vrije ruimte. Alle repeaters delen één frequentie: als ze elk drie foto\'s per uur doorgeven, is het kanaal 31% van de tijd bezet, en overlapt bijna de helft van de pakketten een ander pakket.',
@@ -268,7 +268,7 @@ const copy = defineCopy('photoLoad', {
       copies: 'Jedes Foto zählt einmal fürs Senden und 2,8-mal fürs Hören.',
     },
     sf8: {
-      name: 'SF8 (fast ganz Europa)', radio: 'SF8 und CR8',
+      name: 'SF8 (die meisten Länder)', radio: 'SF8 und CR8',
       a_hour: 'Die niederländischen Public-Nachrichten einer Stunde, mit SF8 gesendet',
       duty_take: 'Jeder Sender bekommt 6 Minuten pro Stunde. Nach drei Fotos passt das nächste nicht mehr hinein.',
       space: '10% sind kein freier Platz. Alle Repeater teilen sich eine Frequenz: Wenn jeder drei Fotos pro Stunde weitergibt, ist der Kanal 31% der Zeit belegt, und fast die Hälfte der Pakete überlappt ein anderes.',
