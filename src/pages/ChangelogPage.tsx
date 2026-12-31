@@ -393,6 +393,14 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
     ],
     toolbox: [
       {
+        version: 'Filter template: MeshWave photos',
+        date: '2026-12-31',
+        items: [
+          <>New template <strong>Block MeshWave photos</strong>. The MeshWave app sends a photo over the Public channel as a row of text messages: more than 50 for one small photo, some of them relayed by up to 62 repeaters. The template drops those with two text rules.</>,
+          <>Ordinary messages from MeshWave users still get through. In 23 hours of Public traffic (10,496 messages) the rules matched only the photo messages. Photos in private channels and direct messages cannot be recognised.</>,
+        ],
+      },
+      {
         version: 'Frequency error in the MQTT messages',
         date: '2026-12-31',
         items: [
