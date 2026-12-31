@@ -1,7 +1,15 @@
 // What one MeshWave photo costs a MeshCore mesh, for the page /mesh-photos, at the two radio settings that
 // are common in Europe. Airtime: 62.5 kHz, a preamble of 32 symbols (MeshCore uses that up to SF8).
 
-/** The photo we measured: an announcement and 51 data messages (26 blocks; the last one needs only one). */
+/** The ten photos of 23 November to 31 December 2026 whose size we could read, from small to large: bytes in
+ *  the file, and messages on the air (a long sender name leaves room for less, so it takes more of them). */
+export const PHOTOS = [
+  { bytes: 1563, messages: 19 }, { bytes: 1913, messages: 22 }, { bytes: 1913, messages: 22 }, { bytes: 2173, messages: 25 },
+  { bytes: 2337, messages: 39 }, { bytes: 2458, messages: 28 }, { bytes: 3309, messages: 37 }, { bytes: 3977, messages: 44 },
+  { bytes: 4133, messages: 67 }, { bytes: 4806, messages: 52 },
+] as const
+
+/** The largest photo, the one the page explains: an announcement and 51 data messages (26 blocks; the last one needs only one). */
 export const PHOTO_MESSAGES = 52
 
 /** Transmit time that a radio may use on 869.4-869.65 MHz: percent, and seconds in one hour. */
@@ -13,8 +21,10 @@ export type Sf = 7 | 8
 export interface RadioLoad {
   sf: Sf
   cr: number
-  /** Airtime of the photo for one transmitter, in seconds. */
+  /** Airtime of the largest photo for one transmitter, in seconds. */
   photoAir: number
+  /** The same for a middle-sized photo: the median of the ten in PHOTOS. */
+  middleAir: number
   /** Airtime of an average Public message at this setting, in seconds. */
   messageAir: number
   /** Airtime of the Dutch Public messages of one hour (882 in 23.1 hours), at this setting, in seconds. */
@@ -28,8 +38,8 @@ export interface RadioLoad {
 
 /** SF7: 108 relaying observers. SF8: 362, nine out of ten at CR8. Messages: 1,930 at SF7 and 7,058 at SF8. */
 export const RADIO: Record<Sf, RadioLoad> = {
-  7: { sf: 7, cr: 5, photoAir: 33.3, messageAir: .346, publicHourAir: 13.2, own: 2.29, busy: 11.41, copies: 2.84 },
-  8: { sf: 8, cr: 8, photoAir: 89.2, messageAir: .895, publicHourAir: 34, own: 1.75, busy: 7.63, copies: 2.1 },
+  7: { sf: 7, cr: 5, photoAir: 33.3, middleAir: 18.7, messageAir: .346, publicHourAir: 13.2, own: 2.29, busy: 11.41, copies: 2.84 },
+  8: { sf: 8, cr: 8, photoAir: 89.2, middleAir: 49.8, messageAir: .895, publicHourAir: 34, own: 1.75, busy: 7.63, copies: 2.1 },
 }
 
 /** A repeater's own transmit time, in percent, with this many photos an hour. */

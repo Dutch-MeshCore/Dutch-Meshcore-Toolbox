@@ -95,14 +95,18 @@ describe('prefab templates in public/filter-templates', () => {
     const patterns = template!.settings.texts.map(r => r.pattern)
     // The filter's syntax for these two is the same as that of a RegExp.
     const dropped = (text: string) => patterns.some(p => new RegExp(p).test(text))
-    for (const text of ['[MESHSNAP:192x192:1a2c939c824]', 'MW1RvkBvAEkyDnJ', 'MW1-EUSCQAAAAEAAAAAADwACQAAAAEAAAAEAEEACQ']) {
+    for (const text of ['[MESHSNAP:192x192:1a2c939c824]', 'MW1RvkBvAEkyDnJ', 'MW1Mh0jQQ', 'MW1-EUSCQAAAAEAAAAAADwACQAAAAEAAAAEAEEACQ']) {
       expect(dropped(text), text).toBe(true)
     }
-    for (const text of ['MW1ABC/P on 2 m', 'MW1ABC goedemorgen', 'test from MeshWave', '[MT|abc] hello']) {
+    for (const text of ['MW1ABC/P on 2 m', 'MW1ABC goedemorgen', 'MW1ABC, 73', 'test from MeshWave', '[MT|abc] hello']) {
       expect(dropped(text), text).toBe(false)
     }
-    // An STM32 board keeps patterns of at most 23 characters.
-    for (const p of patterns) expect(p.length).toBeLessThanOrEqual(23)
+    // An STM32 board keeps patterns of at most 23 characters. And no '$' after a count: the firmware gives up
+    // on a long message then, and lets it through (tried with v1.19.0.1: 36 of 176 real messages matched).
+    for (const p of patterns) {
+      expect(p.length).toBeLessThanOrEqual(23)
+      expect(p).not.toMatch(/\}\$$/)
+    }
   })
 
   it('shows a valid example in the contributor guide', () => {

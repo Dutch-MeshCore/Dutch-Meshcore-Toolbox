@@ -6,7 +6,7 @@ import { AppRoutes } from '../App'
 import { LangProvider } from '../hooks/useLang'
 import PhotoLoadPage, { COMMANDS } from '../pages/PhotoLoadPage'
 import {
-  LIMIT_PCT, LIMIT_S, NODES, PHOTO_MESSAGES, PHOTO_PARTS, RADIO, busyPct, cleanPct, hopsFrom, ordinaryS, ownPct, photosPerHour, photosThatFit,
+  LIMIT_PCT, LIMIT_S, NODES, PHOTO_MESSAGES, PHOTO_PARTS, PHOTOS, RADIO, busyPct, cleanPct, hopsFrom, ordinaryS, ownPct, photosPerHour, photosThatFit,
 } from '../lib/photoLoad'
 import { readRepoFile } from './helpers/nodeFiles'
 
@@ -25,6 +25,11 @@ describe('the numbers', () => {
     expect(cleanPct(r, 8)).toBeLessThan(50)
     expect(ownPct(r, 8)).toBeLessThan(LIMIT_PCT)
     expect(ownPct(r, 9)).toBeGreaterThan(LIMIT_PCT)
+    const middle = { ...r, photoAir: r.middleAir }
+    expect(Math.round(r.middleAir / r.messageAir)).toBe(54)
+    expect(r.middleAir / r.publicHourAir).toBeGreaterThan(1)
+    expect(photosThatFit(middle)).toBe(14)
+    expect(busyPct(middle, 6) / busyPct(middle, 0)).toBeGreaterThanOrEqual(2)
   })
 
   it('back every claim on the page at SF8', () => {
@@ -39,17 +44,40 @@ describe('the numbers', () => {
     expect(cleanPct(r, 3)).toBeGreaterThan(50)
     expect(ownPct(r, 3)).toBeLessThan(LIMIT_PCT)
     expect(ownPct(r, 4)).toBeGreaterThan(LIMIT_PCT)
+    const middle = { ...r, photoAir: r.middleAir }
+    expect(Math.round(r.middleAir / r.messageAir)).toBe(56)
+    expect(r.middleAir / r.publicHourAir).toBeGreaterThan(1)
+    expect(photosThatFit(middle)).toBe(5)
+    expect(busyPct(middle, 2) / busyPct(middle, 0)).toBeGreaterThanOrEqual(2)
   })
 
   it('come from the LoRa formula', () => {
     // MeshCore: 13 bytes of header, 4 hops and MAC, then blocks of 16 with 5 bytes, "name: " (14) and the text.
-    const air = (text: number, sf: number, cr: number) => {
-      const bytes = 13 + 16 * Math.ceil((5 + 14 + text) / 16)
+    const air = (text: number, sf: number, cr: number, name = 12) => {
+      const bytes = 13 + 16 * Math.ceil((5 + name + 2 + text) / 16)
       return 2 ** sf / 62500 * (32 + 4.25 + 8 + Math.ceil((8 * bytes - 4 * sf + 44) / (4 * sf)) * cr)
     }
-    for (const { sf, cr, photoAir } of Object.values(RADIO)) {
+    for (const { sf, cr, photoAir, middleAir } of Object.values(RADIO)) {
       const photo = 25 * (air(142, sf, cr) + air(146, sf, cr)) + air(15, sf, cr) + air(31, sf, cr)
       expect(photo, `SF${sf}`).toBeCloseTo(photoAir, 0)
+
+      // The ten photos: bytes, bytes of a block (192 + 13) that fit in one message, and the length of the sender's name.
+      const heard = [
+        [1563, 105, 9], [1913, 105, 12], [1913, 105, 12], [2173, 105, 5], [2337, 95, 24],
+        [2458, 105, 9], [3309, 105, 4], [3977, 105, 10], [4133, 95, 12], [4806, 105, 10],
+      ]
+      const all = heard.map(([bytes, room, name]) => {
+        const texts = [30, 15]
+        for (let at = 0; at < bytes; at += 192) {
+          for (let rest = 13 + Math.min(192, bytes - at); rest > 0; rest -= room) texts.push(3 + Math.ceil((3 + Math.min(room, rest)) * 4 / 3))
+        }
+        return { bytes, messages: texts.length, air: texts.reduce((sum, text) => sum + air(text, sf, cr, name), 0) }
+      })
+      expect(PHOTOS.map(p => p.bytes)).toEqual(all.map(p => p.bytes))
+      // Of the largest one, 52 were counted; the last piece may have been part of another message.
+      PHOTOS.forEach((p, i) => expect(Math.abs(p.messages - all[i].messages)).toBeLessThanOrEqual(i === 9 ? 1 : 0))
+      const sorted = all.map(p => p.air).sort((a, b) => a - b)
+      expect((sorted[4] + sorted[5]) / 2, `SF${sf}`).toBeCloseTo(middleAir, 0)
     }
   })
 
@@ -106,6 +134,20 @@ describe('the page', () => {
     expect(said()).toMatch(/56%.*17%.*10%/)
     expect(document.querySelector('.photo-load')?.textContent).not.toMatch(/\{\w+\}/)
     for (const b of screen.getAllByRole('button', { name: /SF8/ })) expect(b.getAttribute('aria-pressed')).toBe('true')
+  })
+
+  it('calculates with the large photo, or with a middle-sized one', () => {
+    show()
+    const said = () => document.querySelector('.pl-say')?.textContent ?? ''
+    expect(said()).toContain('34%')
+    fireEvent.click(screen.getByRole('button', { name: /2[.,]4 kB/ }))
+    expect(said()).toMatch(/24%.*5[.,]5%/)
+    // The rest of the page keeps the large one.
+    expect(document.querySelectorAll('.pl-hour .pl-photo')).toHaveLength(8)
+    // Just over the limit: not "10% needed, 10% allowed".
+    fireEvent.click(screen.getAllByRole('button', { name: /SF8/ })[0])
+    expect(said()).toMatch(/10[.,]4%.*10%/)
+    expect(document.querySelectorAll('.pl-sizes .pl-photo')).toHaveLength(PHOTOS.length)
   })
 
   it('stays where the visitor is when they switch', () => {
