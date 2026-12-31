@@ -12,6 +12,7 @@ import FilterTemplatesPage from './pages/FilterTemplatesPage'
 import FilterTemplatesGuidePage from './pages/FilterTemplatesGuidePage'
 import CompanionWebTestPage from './pages/CompanionWebTestPage'
 import RxFixTestPage from './pages/RxFixTestPage'
+import PhotoLoadPage from './pages/PhotoLoadPage'
 import ObserverSettingsPage from './pages/ObserverSettingsPage'
 import KeygenPage from './pages/KeygenPage'
 import FleetJobsPage from './pages/FleetJobsPage'
@@ -54,6 +55,7 @@ export function AppRoutes() {
         <Route path="/flasher-fuota" element={<FuotaPage />} />
         <Route path="/companion-web-test" element={<CompanionWebTestPage />} />
         <Route path="/rx-fix-test" element={<RxFixTestPage />} />
+        <Route path="/mesh-photos" element={<PhotoLoadPage />} />
         <Route path="/observer-settings" element={<ObserverSettingsPage />} />
         <Route path="/usb-config" element={<UsbConfigPage />} />
         <Route path="/changelog" element={<ChangelogPage />} />

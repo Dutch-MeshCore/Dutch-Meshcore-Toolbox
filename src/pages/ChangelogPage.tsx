@@ -393,6 +393,13 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
     ],
     toolbox: [
       {
+        version: 'New page: photos over the mesh',
+        date: '2026-12-31',
+        items: [
+          <>The new page <a href="#/mesh-photos">Photos over the mesh</a>, under Guides, shows what one photo from the MeshWave app costs: as much transmit time as 96 ordinary messages, on every repeater that relays it. With an animated mesh, a calculator, what the 10% limit means, and what you can do about it.</>,
+        ],
+      },
+      {
         version: 'Filter template: MeshWave photos',
         date: '2026-12-31',
         items: [
@@ -1137,6 +1144,21 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
     ],
     toolbox: [
       {
+        version: 'Nieuwe pagina: foto\'s via het mesh',
+        date: '2026-12-31',
+        items: [
+          <>De nieuwe pagina <a href="#/mesh-photos">Foto's via het mesh</a>, onder Handleidingen, laat zien wat één foto van de app MeshWave kost: evenveel zendtijd als 96 gewone berichten, op elke repeater die hem doorgeeft. Met een geanimeerd mesh, een rekenhulp, wat de limiet van 10% betekent en wat je eraan kunt doen.</>,
+        ],
+      },
+      {
+        version: 'Filtersjabloon: MeshWave-foto\'s',
+        date: '2026-12-31',
+        items: [
+          <>Nieuw sjabloon <strong>MeshWave-foto's blokkeren</strong>. De app MeshWave stuurt een foto via het Public-kanaal als een reeks tekstberichten: meer dan 50 voor één kleine foto, waarvan sommige door 62 repeaters zijn doorgegeven. Het sjabloon gooit die weg met twee tekstregels.</>,
+          <>Gewone berichten van MeshWave-gebruikers komen erdoor. In 23 uur Public-verkeer (10.496 berichten) vonden de regels alleen de fotoberichten. Foto's in privékanalen en directe berichten zijn niet te herkennen.</>,
+        ],
+      },
+      {
         version: 'Frequentieafwijking in de MQTT-berichten',
         date: '2026-12-31',
         items: [
@@ -1872,6 +1894,21 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
       },
     ],
     toolbox: [
+      {
+        version: 'Neue Seite: Fotos über das Mesh',
+        date: '2026-12-31',
+        items: [
+          <>Die neue Seite <a href="#/mesh-photos">Fotos über das Mesh</a>, unter Anleitungen, zeigt, was ein Foto aus der App MeshWave kostet: so viel Sendezeit wie 96 gewöhnliche Nachrichten, auf jedem Repeater, der es weitergibt. Mit einem animierten Mesh, einem Rechner, was das Limit von 10% bedeutet und was du tun kannst.</>,
+        ],
+      },
+      {
+        version: 'Filtervorlage: MeshWave-Fotos',
+        date: '2026-12-31',
+        items: [
+          <>Neue Vorlage <strong>MeshWave-Fotos blockieren</strong>. Die App MeshWave sendet ein Foto über den Public-Kanal als eine Reihe von Textnachrichten: mehr als 50 für ein kleines Foto, manche davon von 62 Repeatern weitergegeben. Die Vorlage verwirft sie mit zwei Textregeln.</>,
+          <>Gewöhnliche Nachrichten von MeshWave-Nutzern kommen durch. In 23 Stunden Public-Verkehr (10.496 Nachrichten) trafen die Regeln nur die Fotonachrichten. Fotos in privaten Kanälen und Direktnachrichten lassen sich nicht erkennen.</>,
+        ],
+      },
       {
         version: 'Frequenzabweichung in den MQTT-Nachrichten',
         date: '2026-12-31',

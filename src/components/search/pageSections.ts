@@ -5,6 +5,7 @@ import type { PageSection } from '../../lib/siteSearch'
 import { pageSections as gettingStarted } from '../../pages/GettingStartedPage'
 import { pageSections as filterGuide } from '../../pages/FilterGuidePage'
 import { pageSections as companionWebTest } from '../../pages/CompanionWebTestPage'
+import { pageSections as photoLoad } from '../../pages/PhotoLoadPage'
 import { pageSections as rxFixTest } from '../../pages/RxFixTestPage'
 import { pageSections as observerSettings } from '../../pages/ObserverSettingsPage'
 import { pageSections as mqttCli } from '../../pages/MqttCliPage'
@@ -15,6 +16,7 @@ const SOURCES: Record<string, (lang: Lang) => PageSection[]> = {
   '/filter-guide': filterGuide,
   '/companion-web-test': companionWebTest,
   '/rx-fix-test': rxFixTest,
+  '/mesh-photos': photoLoad,
   '/observer-settings': observerSettings,
   '/mqtt-cli': mqttCli,
   '/mcmqtt-toml': mctoMqtt,
