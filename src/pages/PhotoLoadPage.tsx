@@ -6,7 +6,7 @@ import type { PageSection } from '../lib/siteSearch'
 import { useLang } from '../hooks/useLang'
 import { useQueryParam } from '../hooks/useQueryParam'
 import {
-  LIMIT_PCT, LIMIT_S, PHOTO_PARTS, PHOTOS, RADIO,
+  LIMIT_PCT, LIMIT_S, MINUTES, PHOTO_PARTS, PHOTOS, RADIO,
   busyPct, cleanPct, ordinaryS, ownPct, photosPerHour, photosThatFit, type PartKind,
 } from '../lib/photoLoad'
 import Bullets from '../components/page/Bullets'
@@ -92,6 +92,11 @@ const copy = defineCopy('photoLoad', {
       'The limit also counts for the radio of the sender. One large photo uses {share}% of its hour.',
     ],
     duty_check: 'Check it on your repeater with "get dutycycle". To set it: "set dutycycle auto" on DMC firmware, "set dutycycle 10" on standard MeshCore.',
+    real_h: 'Measured on a real repeater',
+    real: 'A repeater in the Netherlands reports its transmit time every minute. On 30 December 2026, at SF7, it passed on 13 messages of a photo. The photo was not even complete: the sending stopped after 13 of the 21 blocks. Still, that pushed it to 15% transmit time in one minute: the highest of the whole day, with an average of 1.5%.',
+    real_label: 'The transmit time of a repeater in 32 minutes: 0 to 4% in 31 of them, and 15% in the minute of the photo.',
+    r_ordinary: 'An ordinary minute', r_photo: 'The minute of the photo', r_limit: '10%',
+    real_note: 'Each bar is one minute. The 10% counts over a whole hour, so one such minute breaks no rule. Photo after photo for an hour does.',
     load_h: 'If more people do this',
     load: 'Choose how many people send photos. The numbers are for a repeater that relays a lot of traffic, in the four busiest hours of the evening. We assume that half of the day\'s photos are sent then.',
     size_label: 'Photo size', large: 'Large ({max} kB)', middle: 'Middle ({mid} kB)',
@@ -134,12 +139,14 @@ const copy = defineCopy('photoLoad', {
       'In the whole history of the analyzer, about 9 million channel messages, the first rule matches 176, and all of them have the format of MeshWave. Call signs such as MW1ABC get through, but a message that starts with one plus a suffix, such as MW1ABC-10, does not.',
       'The rules read Public, and up to four more channels that you choose. Four of the 14 photos were on another channel. Do you see one there? Add that channel, for example with "filter watch add #yourchannel". Small boards with an STM32 cannot do that.',
       'The repeater stops relaying the photo, but it still hears the sender.',
+      'The filter also lets 20 group messages a minute through, unless you change that. A photo brings about 30 a minute. Without the text rules, a repeater that hears them all reaches that limit, and then drops ordinary messages too. Messages that the text rules drop do not count.',
     ],
     method_h: 'How we got these numbers',
     measured_h: 'Measured',
     measured: [
       'The large photo: the EU MeshCore Analyzer heard 25 of its 52 messages. Its header gives the size (4,806 bytes) and the number of blocks (26). It was sent at SF7. Some pieces were relayed by 62 repeaters.',
       'The other photos: we searched the whole history of the analyzer for this format on 31 December 2026.',
+      'The real repeater: its own reports to the analyzer, 1,438 on that day.',
     ],
     calculated_h: 'Calculated',
     calculated: [
@@ -211,6 +218,11 @@ const copy = defineCopy('photoLoad', {
       'De limiet geldt ook voor de radio van de afzender. Eén grote foto kost {share}% van zijn uur.',
     ],
     duty_check: 'Controleer het op je repeater met "get dutycycle". Instellen doe je met "set dutycycle auto" op DMC-firmware, of "set dutycycle 10" op de gewone MeshCore.',
+    real_h: 'Gemeten op een echte repeater',
+    real: 'Een repeater in Nederland meldt elke minuut zijn zendtijd. Op 30 december 2026, op SF7, gaf hij 13 berichten van een foto door. De foto was niet eens compleet: het verzenden stopte na 13 van de 21 blokken. Toch kwam hij daardoor in één minuut op 15% zendtijd: de hoogste van de hele dag, met een gemiddelde van 1,5%.',
+    real_label: 'De zendtijd van een repeater in 32 minuten: 0 tot 4% in 31 daarvan, en 15% in de minuut van de foto.',
+    r_ordinary: 'Een gewone minuut', r_photo: 'De minuut van de foto', r_limit: '10%',
+    real_note: 'Elk balkje is één minuut. De 10% telt over een heel uur, dus één zo\'n minuut overtreedt niets. Een uur lang foto na foto wel.',
     load_h: 'Als meer mensen dit doen',
     load: 'Kies hoeveel mensen foto\'s versturen. De getallen gelden voor een repeater die veel verkeer doorgeeft, in de vier drukste uren van de avond. We gaan ervan uit dat dan de helft van de foto\'s van die dag wordt verstuurd.',
     size_label: 'Grootte van de foto', large: 'Groot ({max} kB)', middle: 'Middelgroot ({mid} kB)',
@@ -253,12 +265,14 @@ const copy = defineCopy('photoLoad', {
       'In de hele geschiedenis van de analyzer, ongeveer 9 miljoen kanaalberichten, vindt de eerste regel er 176, en die hebben allemaal het formaat van MeshWave. Roepnamen zoals MW1ABC komen erdoor, maar een bericht dat begint met een roepnaam plus toevoeging, zoals MW1ABC-10, niet.',
       'De regels lezen Public, en tot vier andere kanalen die je zelf kiest. Vier van de 14 foto\'s stonden op een ander kanaal. Zie je er daar een? Voeg dat kanaal toe, bijvoorbeeld met "filter watch add #jouwkanaal". Kleine borden met een STM32 kunnen dat niet.',
       'De repeater geeft de foto niet meer door, maar hoort de afzender nog wel.',
+      'Het filter laat ook maar 20 groepsberichten per minuut door, tenzij je dat aanpast. Een foto brengt er ongeveer 30 per minuut. Zonder de tekstregels haalt een repeater die ze allemaal hoort die limiet, en dan gooit hij ook gewone berichten weg. Berichten die de tekstregels weggooien tellen niet mee.',
     ],
     method_h: 'Hoe we aan deze getallen komen',
     measured_h: 'Gemeten',
     measured: [
       'De grote foto: de EU MeshCore Analyzer hoorde 25 van de 52 berichten. In de kop staan de grootte (4.806 bytes) en het aantal blokken (26). Hij is op SF7 verstuurd. Sommige stukjes zijn door 62 repeaters doorgegeven.',
       'De andere foto\'s: op 31 december 2026 hebben we de hele geschiedenis van de analyzer op dit formaat doorzocht.',
+      'De echte repeater: zijn eigen meldingen aan de analyzer, 1.438 op die dag.',
     ],
     calculated_h: 'Berekend',
     calculated: [
@@ -330,6 +344,11 @@ const copy = defineCopy('photoLoad', {
       'Das Limit gilt auch für das Funkgerät des Absenders. Ein großes Foto kostet {share}% seiner Stunde.',
     ],
     duty_check: 'Prüfe es auf deinem Repeater mit "get dutycycle". Einstellen: "set dutycycle auto" mit DMC-Firmware, "set dutycycle 10" mit dem normalen MeshCore.',
+    real_h: 'An einem echten Repeater gemessen',
+    real: 'Ein Repeater in den Niederlanden meldet jede Minute seine Sendezeit. Am 30. Dezember 2026, mit SF7, gab er 13 Nachrichten eines Fotos weiter. Das Foto war nicht einmal vollständig: Das Senden hörte nach 13 der 21 Blöcke auf. Trotzdem kam er dadurch in einer Minute auf 15% Sendezeit: der höchste Wert des ganzen Tages, bei einem Durchschnitt von 1,5%.',
+    real_label: 'Die Sendezeit eines Repeaters in 32 Minuten: 0 bis 4% in 31 davon, und 15% in der Minute des Fotos.',
+    r_ordinary: 'Eine gewöhnliche Minute', r_photo: 'Die Minute des Fotos', r_limit: '10%',
+    real_note: 'Jeder Balken ist eine Minute. Die 10% zählen über eine ganze Stunde, eine solche Minute verletzt also nichts. Eine Stunde lang Foto nach Foto schon.',
     load_h: 'Wenn mehr Leute das tun',
     load: 'Wähle, wie viele Leute Fotos senden. Die Zahlen gelten für einen Repeater, der viel Verkehr weitergibt, in den vier verkehrsreichsten Stunden des Abends. Wir nehmen an, dass dann die Hälfte der Fotos des Tages gesendet wird.',
     size_label: 'Größe des Fotos', large: 'Groß ({max} kB)', middle: 'Mittel ({mid} kB)',
@@ -372,12 +391,14 @@ const copy = defineCopy('photoLoad', {
       'In der ganzen Geschichte des Analyzers, etwa 9 Millionen Kanalnachrichten, trifft die erste Regel 176, und alle haben das Format von MeshWave. Rufzeichen wie MW1ABC kommen durch, aber eine Nachricht, die mit einem Rufzeichen plus Zusatz beginnt, wie MW1ABC-10, nicht.',
       'Die Regeln lesen Public, und bis zu vier weitere Kanäle, die du auswählst. Vier der 14 Fotos waren auf einem anderen Kanal. Siehst du dort eins? Füge den Kanal hinzu, zum Beispiel mit "filter watch add #deinkanal". Kleine Boards mit STM32 können das nicht.',
       'Der Repeater gibt das Foto nicht mehr weiter, hört den Absender aber noch.',
+      'Der Filter lässt außerdem nur 20 Gruppennachrichten pro Minute durch, wenn du das nicht änderst. Ein Foto bringt etwa 30 pro Minute. Ohne die Textregeln erreicht ein Repeater, der alle hört, dieses Limit und verwirft dann auch gewöhnliche Nachrichten. Nachrichten, die die Textregeln verwerfen, zählen nicht mit.',
     ],
     method_h: 'Wie wir auf diese Zahlen kommen',
     measured_h: 'Gemessen',
     measured: [
       'Das große Foto: Der EU MeshCore Analyzer hörte 25 der 52 Nachrichten. Im Kopf stehen die Größe (4.806 Bytes) und die Zahl der Blöcke (26). Es wurde mit SF7 gesendet. Manche Stücke wurden von 62 Repeatern weitergegeben.',
       'Die anderen Fotos: Am 31. Dezember 2026 haben wir die ganze Geschichte des Analyzers nach diesem Format durchsucht.',
+      'Der echte Repeater: seine eigenen Meldungen an den Analyzer, 1.438 an diesem Tag.',
     ],
     calculated_h: 'Berechnet',
     calculated: [
@@ -469,6 +490,7 @@ export default function PhotoLoadPage() {
     min: kB(PHOTOS[0].bytes), max: kB(PHOTOS[PHOTOS.length - 1].bytes), mid: kB((PHOTOS[middle - 1].bytes + PHOTOS[middle].bytes) / 2),
     sizes: PHOTOS.map(p => kB(p.bytes)).join('; '),
   }
+  const busiest = Math.max(...MINUTES)
   const mostMessages = Math.max(...PHOTOS.map(p => p.messages))
   const facts = {
     msgs: num(radio.photoAir / radio.messageAir), radio: s.radio, share: num(radio.photoAir / LIMIT_S * 100),
@@ -538,6 +560,20 @@ export default function PhotoLoadPage() {
       </ul>
       <Bullets items={[...c.duty_items.map(text => fill(text, facts)), s.space]} />
       <p>{c.duty_check}</p>
+      <h3>{c.real_h}</h3>
+      <p>{c.real}</p>
+      <WhenSeen className="pl-sizes pl-minutes" label={c.real_label}>
+        {MINUTES.map((pct, i) => (
+          <i key={i} className={pct > LIMIT_PCT ? 'pl-photo' : 'pl-ordinary'} style={{ height: `${pct / busiest * 100}%`, animationDelay: `${i * 25}ms` }} />
+        ))}
+        <b style={{ bottom: `${LIMIT_PCT / busiest * 100}%` }} />
+      </WhenSeen>
+      <ul className="pl-legend">
+        <li><i className="pl-ordinary" />{c.r_ordinary}</li>
+        <li><i className="pl-photo" />{c.r_photo}: {busiest}%</li>
+        <li><i className="pl-dashes" />{c.r_limit}</li>
+      </ul>
+      <p className="pl-small">{c.real_note}</p>
     </>,
     load: <>
       {toggle}

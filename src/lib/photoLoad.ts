@@ -58,6 +58,10 @@ export const photosThatFit = (r: RadioLoad) => Math.floor((LIMIT_S - ordinaryS(r
 /** Photos an hour in the busy evening: half of the day's photos in four hours. `reach` in percent. */
 export const photosPerHour = (people: number, perDay: number, reach: number) => people * perDay * reach / 100 / 8
 
+/** What a real repeater at SF7 reported: its transmit time in percent, minute by minute, 30 December 2026,
+ *  20:31 to 21:02 UTC. The photo came by in the 17th minute; the rest is ordinary traffic. */
+export const MINUTES = [1, 3, 2, 2, 2, 2, 3, 4, 1, 4, 1, 3, 0, 2, 3, 3, 15, 1, 0, 1, 3, 2, 1, 2, 1, 4, 1, 3, 2, 2, 3, 3] as const
+
 export type PartKind = 'announcement' | 'hidden' | 'picture'
 /** What each of the 52 messages carries. Bytes 20 to 3597 of the 4,806 are metadata (Exif and colour profile). */
 export const PHOTO_PARTS: PartKind[] = ['announcement']
