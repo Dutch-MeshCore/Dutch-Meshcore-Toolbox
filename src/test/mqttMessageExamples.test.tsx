@@ -68,6 +68,18 @@ describe('MQTT message examples', () => {
     }
   })
 
+  it('has the frequency error in each packet message, and explains it in every written language', () => {
+    for (const fw of ['repeater', 'roomServer', 'companion'] as const) {
+      const packet = MQTT_EXAMPLES[fw].find(e => e.type === 'packets')!.payload as Record<string, unknown>
+      expect(packet.freq_error, fw).toBe('-112')
+      expect(Object.keys(packet).pop(), fw).toBe('freq_error')
+    }
+    const copy = copyBlocks().get('mqttMessages') as Record<'en' | 'nl' | 'de', { notes: string[] }>
+    for (const lang of ['en', 'nl', 'de'] as const) {
+      expect(copy[lang].notes.find(n => n.includes('freq_error')), lang).toContain('mqttN.freqerror')
+    }
+  })
+
   it('names the role in each status message', () => {
     const role = (fw: keyof typeof MQTT_EXAMPLES) => (MQTT_EXAMPLES[fw][0].payload as { role: string }).role
     expect([role('repeater'), role('roomServer'), role('companion')]).toEqual(['repeater', 'room_server', 'companion'])

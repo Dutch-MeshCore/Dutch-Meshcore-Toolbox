@@ -710,6 +710,11 @@ export const DMC_MQTT_COMMANDS: CliCommand[] = [
     { cmd: `get mqtt${n}.neighbors`,  category: 'neighbors', deviceTypes: ['repeater','roomserver'], desc: `Show slot ${n} neighbour setting and whether periodic snapshots reach it.`, sinceVersion: 'v1.18.0.1', note: 'build-dependent' },
     { cmd: `set mqtt${n}.neighbors `, category: 'neighbors', deviceTypes: ['repeater','roomserver'], placeholder: `set mqtt${n}.neighbors `, desc: `Slot ${n} neighbour snapshots: auto (follow mqtt.neighbors, default) | on | off (also skips manual discover.scopes).`, sinceVersion: 'v1.18.0.1', note: 'build-dependent' },
   ]),
+  // How far beside our own frequency each packet was sent (MQTTFrequencyError.h). SX1262, SX1268, LLCC68 and SX1276 measure it.
+  ...[1, 2, 3, 4, 5, 6].flatMap((n): CliCommand[] => [
+    { cmd: `get mqtt${n}.freqerror`,  category: 'mqtt', deviceTypes: 'all', desc: `Show slot ${n} frequency error setting and whether the slot gets it.`, sinceVersion: 'v1.19.0.1-dev' },
+    { cmd: `set mqtt${n}.freqerror `, category: 'mqtt', deviceTypes: 'all', placeholder: `set mqtt${n}.freqerror `, desc: `Slot ${n}: send the frequency error of each packet (freq_error, in Hz) in the packet messages: auto (DutchMeshCore and EU analyzer only, default) | on | off.`, sinceVersion: 'v1.19.0.1-dev' },
+  ]),
   { cmd: 'get mqtt.neighbors.interval', category: 'neighbors', deviceTypes: ['repeater','roomserver'], desc: 'Show neighbour-publish interval (hours).', sinceVersion: 'v1.17', note: 'build-dependent' },
   { cmd: 'set mqtt.neighbors.interval ', category: 'neighbors', deviceTypes: ['repeater','roomserver'], placeholder: 'set mqtt.neighbors.interval ', desc: 'Set neighbour-publish interval in hours (12-336). Default 24.', sinceVersion: 'v1.17', note: 'build-dependent' },
 

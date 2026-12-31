@@ -241,6 +241,19 @@ describe('DMC companion observer variant', () => {
   })
 })
 
+describe('frequency error per MQTT slot', () => {
+  it('is in the lists of both observers, for all six slots', () => {
+    for (const fw of ['dmc-mqtt', 'dmc-comp-obs'] as const) {
+      const type = fw === 'dmc-mqtt' ? FW_DEVICE_TYPES.repeater.id : FW_DEVICE_TYPES.companion.id
+      const cmds = getCommandsForContext(fw, type).map(c => c.cmd)
+      for (let n = 1; n <= 6; n++) {
+        expect(cmds, fw).toContain(`get mqtt${n}.freqerror`)
+        expect(cmds, fw).toContain(`set mqtt${n}.freqerror `)
+      }
+    }
+  })
+})
+
 describe('observer catch-up 2026-11-22 commands', () => {
   const mq = getCommandsForContext('dmc-mqtt', FW_DEVICE_TYPES.repeater.id)
   const has = (cmd: string) => mq.some(c => c.cmd === cmd)

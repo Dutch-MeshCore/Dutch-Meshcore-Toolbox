@@ -393,6 +393,10 @@ export const CLI_DESC_NL: Record<string, string> = {
     [`set mqtt${n}.neighbors `, `Buursnapshots voor slot ${n}: auto (volgt mqtt.neighbors, standaard) | on | off (slaat ook handmatige discover.scopes over).`],
   ])),
   ...Object.fromEntries([1, 2, 3, 4, 5, 6].flatMap(n => [
+    [`get mqtt${n}.freqerror`, `Toon de instelling voor de frequentieafwijking van slot ${n} en of het slot die krijgt.`],
+    [`set mqtt${n}.freqerror `, `Slot ${n}: stuur de frequentieafwijking van elk pakket (freq_error, in Hz) mee in de pakketberichten: auto (alleen DutchMeshCore en EU-analyzer, standaard) | on | off.`],
+  ])),
+  ...Object.fromEntries([1, 2, 3, 4, 5, 6].flatMap(n => [
     [`get mqtt${n}.iata`, `Toon de afwijkende regiocode van slot ${n}.`],
     [`set mqtt${n}.iata `, `Regiocode voor de topics van slot ${n} in plaats van mqtt.iata; leeg laten om te wissen.`],
   ])),
