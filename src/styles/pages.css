@@ -459,6 +459,9 @@
 .pl-parts i { aspect-ratio: 2; border-radius: 4px; animation: pl-pop .3s both; }
 @keyframes pl-pop { from { opacity: .1; transform: scale(.7); } }
 
+.pl-sizes { display: flex; align-items: flex-end; gap: clamp(3px, .8vw, 8px); height: 110px; max-width: 480px; border-bottom: 1px solid var(--border-strong); }
+.pl-sizes i { flex: 1; border-radius: 3px 3px 0 0; animation: pl-pop .3s both; }
+
 .photo-load ul:is(.pl-bars, .pl-legend) { list-style: none; padding: 0; max-width: none; }
 .pl-bars { display: grid; gap: 14px; }
 .pl-bars li > span { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; margin-bottom: 4px; }
