@@ -393,6 +393,13 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
     ],
     toolbox: [
       {
+        version: 'Companion with a web page: more about each packet',
+        date: '2026-12-31',
+        items: [
+          <>New files of the <a href="#/companion-web-test">test firmware</a>. Click a packet on the Packets page to see its frequency error: how far beside the frequency of your radio it was sent. Long packets show up too now. The filter page holds up to 64 rules for senders and 64 for texts, instead of 8. The demo has all of it.</>,
+        ],
+      },
+      {
         version: 'New page: photos over the mesh',
         date: '2026-12-31',
         items: [
@@ -1144,6 +1151,13 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
     ],
     toolbox: [
       {
+        version: 'Companion met webpagina: meer over elk pakket',
+        date: '2026-12-31',
+        items: [
+          <>Nieuwe bestanden van de <a href="#/companion-web-test">testfirmware</a>. Klik op de pagina Pakketten op een pakket en je ziet de frequentiefout: hoe ver naast de frequentie van je radio het is verstuurd. Lange pakketten staan er nu ook bij. Op de filterpagina passen tot 64 regels voor afzenders en 64 voor teksten, in plaats van 8. In de demo zit het allemaal.</>,
+        ],
+      },
+      {
         version: 'Nieuwe pagina: foto\'s via het mesh',
         date: '2026-12-31',
         items: [
@@ -1894,6 +1908,13 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
       },
     ],
     toolbox: [
+      {
+        version: 'Companion mit Webseite: mehr zu jedem Paket',
+        date: '2026-12-31',
+        items: [
+          <>Neue Dateien der <a href="#/companion-web-test">Testfirmware</a>. Klicke auf der Seite Pakete auf ein Paket und du siehst den Frequenzfehler: wie weit neben der Frequenz deines Funkgeräts es gesendet wurde. Lange Pakete sind jetzt auch dabei. Die Filterseite fasst bis zu 64 Regeln für Absender und 64 für Texte, statt 8. In der Demo ist alles dabei.</>,
+        ],
+      },
       {
         version: 'Neue Seite: Fotos über das Mesh',
         date: '2026-12-31',
