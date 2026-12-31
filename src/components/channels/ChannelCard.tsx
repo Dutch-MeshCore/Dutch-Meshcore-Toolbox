@@ -4,6 +4,7 @@ import { copyText } from '../../utils/clipboard'
 import { fmtDate, relativeTime } from '../../utils/formatDate'
 import { useLang } from '../../hooks/useLang'
 import { capList, countryCode, summaryScopes } from '../../utils/channelReach'
+import { isAppChannelName } from '../../utils/channelName'
 import ReachText from './ReachText'
 
 /** Cards stay a fixed shape: global channels have over a thousand scopes. */
@@ -68,6 +69,12 @@ export default function ChannelCard({ channel: c, selected, onToggleSelect, onCo
         </div>
         {c.encrypted && <div className="badges"><span className="scope-tag">🔒 {t('card_encrypted')}</span></div>}
       </div>
+
+      {!isAppChannelName(c.channel) && (
+        <button type="button" className="name-warn" onClick={() => onInfo(c)}>
+          <span aria-hidden="true">⚠</span> {t('name_not_in_app')}
+        </button>
+      )}
 
       {(countries.shown.length || regions.shown.length) ? (
         <div className="card-place">

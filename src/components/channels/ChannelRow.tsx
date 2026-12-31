@@ -5,6 +5,7 @@ import { copyText } from '../../utils/clipboard'
 import { fmtDate, relativeTime } from '../../utils/formatDate'
 import { computeChannelHash } from '../../utils/channelHash'
 import { capList, countryCode } from '../../utils/channelReach'
+import { isAppChannelName } from '../../utils/channelName'
 
 const MAX_COUNTRIES = 4
 const MAX_REGIONS = 2
@@ -65,6 +66,17 @@ export default function ChannelRow({ channel: c, selected, onToggleSelect, onCop
         >
           {c.channel}
         </span>
+        {!isAppChannelName(c.channel) && (
+          <button
+            type="button"
+            className="name-warn name-warn--mark"
+            title={t('name_not_in_app')}
+            aria-label={t('name_not_in_app')}
+            onClick={() => onInfo(c)}
+          >
+            ⚠
+          </button>
+        )}
       </td>
       <td>
         <span

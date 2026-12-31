@@ -26,30 +26,32 @@ export function exportJson(channels: Channel[], filename = 'channels.json') {
   dl(JSON.stringify(channels.map(stripInternal), null, 2), filename)
 }
 
-export function exportCoreScope(channels: Channel[]) {
-  // Build channelKeys object and hashChannels array
+/**
+ * The channelKeys and hashChannels of a CoreScope config. Names stay as they are: the key of a hashtag
+ * channel comes from its exact name, so #Test and #test are two channels.
+ */
+export function coreScopeConfig(channels: Channel[]) {
   const channelKeys: Record<string, string> = {}
   const hashChannelsSet = new Set<string>()
 
   channels.forEach(c => {
     const hash = (c.channel_hash || '').toLowerCase()
-    const channelName = c.channel.toLowerCase()
     if (hash) {
-      channelKeys[channelName] = hash
-      hashChannelsSet.add(channelName)
+      channelKeys[c.channel] = hash
+      hashChannelsSet.add(c.channel)
     }
   })
 
   // Sort hashChannels alphabetically
   const hashChannels = Array.from(hashChannelsSet).sort()
 
-  // Export CoreScopeConfig.json
-  const configData = {
-    channelKeys,
-    hashChannels
-  }
+  return { channelKeys, hashChannels }
+}
+
+export function exportCoreScope(channels: Channel[]) {
+  const configData = coreScopeConfig(channels)
   dl(JSON.stringify(configData, null, 2), 'CoreScopeConfig.json')
 
   // Export CoreScope-channel-rainbow.json (simple mapping)
-  dl(JSON.stringify(channelKeys, null, 2), 'CoreScope-channel-rainbow.json')
+  dl(JSON.stringify(configData.channelKeys, null, 2), 'CoreScope-channel-rainbow.json')
 }
