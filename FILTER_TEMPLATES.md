@@ -55,6 +55,7 @@ A prefab template must not contain:
 - commands that are not in merged DMC firmware, or that an STM32 repeater leaves out (the whitelist, per-flow
   limits, watch list, allow exceptions, key rules and the other rules of `DMC_FILTER_LITE`): the test checks
   every template against an STM32 lite build of `dmc-dev`;
+- a sender pattern over 15 bytes or a text pattern over 23: an STM32 repeater refuses it;
 - settings that only fit one radio, such as the path prefix of your own neighbour.
 
 ## Templates for a companion
@@ -67,6 +68,10 @@ The format is that of a repeater template, with `"$schema": "../schema.json"`. `
 companion does: `enabled`, `malformed`, `ageMins`, `paths`, `pathFirst`, `senders`, `texts`, `allows` (without a
 channel), `keyRules`, `forgedHops` and `forgedRun`, with at most 8 of each kind of rule. The test checks this
 (`companionTemplateErrors`).
+
+Companion firmware of 31 December 2026 and later takes sender patterns of 48 bytes and text patterns of 64. Older
+firmware and STM32 keep 15 and 23. A template with longer patterns must say so in its description. Give it a file of
+its own: the web page of older firmware leaves out a template with a pattern that is too long.
 
 On a companion a template is added to the rules the user already has, unless they choose to erase those first.
 A companion has `filter dryrun` too, but a template cannot turn it on, so describe what goes missing. Name and description are in English, Dutch and German,

@@ -5,7 +5,7 @@ import {
   REQUIRED_TEMPLATE_FIELDS, SETTINGS_FIELDS, TEMPLATE_TYPE,
 } from '../lib/config/filterTemplates'
 import {
-  ALL_FILTER_FEATURES, FILTER_FORGED_RUN_DEFAULT, FORGED_HOPS_NL, defaultFilterSettings, cloneFilterSettings,
+  ALL_FILTER_FEATURES, FILTER_FORGED_RUN_DEFAULT, FILTER_SENDER_LEN, FILTER_TEXT_LEN, FORGED_HOPS_NL, defaultFilterSettings, cloneFilterSettings,
 } from '../lib/config/filterCommands'
 import { TEMPLATE_EXAMPLE } from '../pages/FilterTemplatesGuidePage'
 
@@ -32,6 +32,11 @@ const DMC_DEV = {
 const NOT_FOR_LITE: Record<string, RegExp> = {
   'spam-made-up-hops.json': /^filter forged add /,
 }
+
+/** The patterns of a template file, before loading leaves out the ones that are too long. */
+const rawPatterns = (file: string, kind: 'senders' | 'texts'): string[] =>
+  (JSON.parse(file).settings[kind] ?? []).map((r: { pattern: string }) => r.pattern)
+const longest = (patterns: string[]) => Math.max(0, ...patterns.map(p => new TextEncoder().encode(p).length))
 
 const KEY = '8b3387e9c5cdea6ac9e5edbaa115cd72'
 
@@ -72,6 +77,11 @@ describe('prefab templates in public/filter-templates', () => {
     expect(plan.skipped).toEqual([])
   })
 
+  it.each(TEMPLATE_FILES)('%s has patterns that fit on an STM32 board', file => {
+    expect(longest(rawPatterns(FILES[file], 'senders'))).toBeLessThanOrEqual(FILTER_SENDER_LEN)
+    expect(longest(rawPatterns(FILES[file], 'texts'))).toBeLessThanOrEqual(FILTER_TEXT_LEN)
+  })
+
   it.each(Object.keys(NOT_FOR_LITE))('%s says it is not for STM32, which skips only the rule it is about', file => {
     const { template } = parseFilterTemplate(FILES[file])
     for (const lang of ['en', 'nl', 'de'] as const) {
@@ -101,12 +111,9 @@ describe('prefab templates in public/filter-templates', () => {
     for (const text of ['MW1ABC/P on 2 m', 'MW1ABC goedemorgen', 'MW1ABC, 73', 'test from MeshWave', '[MT|abc] hello']) {
       expect(dropped(text), text).toBe(false)
     }
-    // An STM32 board keeps patterns of at most 23 characters. And no '$' after a count: the firmware gives up
+    // No '$' after a count: the firmware gives up
     // on a long message then, and lets it through (tried with v1.19.0.1: 36 of 176 real messages matched).
-    for (const p of patterns) {
-      expect(p.length).toBeLessThanOrEqual(23)
-      expect(p).not.toMatch(/\}\$$/)
-    }
+    for (const p of patterns) expect(p).not.toMatch(/\}\$$/)
   })
 
   it('shows a valid example in the contributor guide', () => {
@@ -159,12 +166,28 @@ describe('companion templates in public/filter-templates/companion', () => {
     const { template } = parseFilterTemplate(COMPANION[file])
     const { send } = planTemplate(template!)
     expect(send.length).toBeGreaterThan(1)
+    // Loading leaves out a pattern that is too long for every firmware.
+    for (const kind of ['senders', 'texts'] as const) {
+      expect(template!.settings[kind].map(r => r.pattern)).toEqual(rawPatterns(COMPANION[file], kind))
+    }
+    if (longest(rawPatterns(COMPANION[file], 'senders')) > FILTER_SENDER_LEN || longest(rawPatterns(COMPANION[file], 'texts')) > FILTER_TEXT_LEN) {
+      for (const lang of ['en', 'nl', 'de'] as const) expect(templateText(template!.description, lang)).toContain('STM32')
+    }
     // The companion refuses a longer command.
     for (const line of send) expect(line.length).toBeLessThan(158)
   })
 
   it('has the measured list of made-up hops', () => {
     expect(JSON.parse(COMPANION['spam-dutch-channels.json']).settings.forgedHops).toEqual([...FORGED_HOPS_NL])
+  })
+
+  it('adds newer made-up hops to that list, without the two that real routes use', () => {
+    const hops: string[] = JSON.parse(COMPANION['spam-dutch-channels-long.json']).settings.forgedHops
+    expect(hops).toEqual(expect.arrayContaining([...FORGED_HOPS_NL]))
+    expect(new Set(hops).size).toBe(hops.length)
+    expect(hops).not.toContain('6ED2')
+    expect(hops).not.toContain('9DF4')
+    expect(parseFilterTemplate(COMPANION['spam-dutch-channels-long.json']).template!.settings.forgedHops).toEqual(hops)
   })
 
   it('hides Dutch spam by its text too: spaces added at the end, and texts without ordinary characters', () => {

@@ -473,7 +473,7 @@ describe('serializeFilterSettings / parseSharedFilterSettings', () => {
       advertHours: 9999,
       paths: ['a1b2', 'XYZ', 'abc'],
       watch: ['#ok', 'nohash'],
-      senders: [{ pattern: 'has space' }, { pattern: 'ThisNameIsWayTooLong' }, { pattern: 'Ok', secs: 1e6, prob: 0 }],
+      senders: [{ pattern: 'has space' }, { pattern: 'é'.repeat(25) }, { pattern: 'Ok', secs: 1e6, prob: 0 }],
       perType: [{ rateLimit: 5, soft: 9 }],
     }))!
     expect(out.advertHours).toBe(720)

@@ -43,6 +43,9 @@ export const FILTER_RULE_MAX = 8
 export const FILTER_WATCH_MAX = 4
 export const FILTER_SENDER_LEN = 15
 export const FILTER_TEXT_LEN = 23
+/** Firmware of 31 December 2026 and later, except on STM32. In bytes. */
+export const FILTER_SENDER_LEN_LONG = 48
+export const FILTER_TEXT_LEN_LONG = 64
 export const FILTER_ADVERT_MAX_HOURS = 720
 export const FILTER_AGE_MAX_MINS = 10080
 export const FILTER_ALLOW_MAX = 8
@@ -1721,7 +1724,7 @@ function cleanNames(v: unknown, max: number, valid: (s: string) => boolean = () 
     .slice(0, max)
 }
 
-function cleanRules(v: unknown, maxLen: number): FilterRule[] {
+function cleanRules(v: unknown, maxBytes: number): FilterRule[] {
   if (!Array.isArray(v)) return []
   const seen = new Set<string>()
   const out: FilterRule[] = []
@@ -1729,7 +1732,7 @@ function cleanRules(v: unknown, maxLen: number): FilterRule[] {
     if (!r || typeof r !== 'object') continue
     const rr = r as Record<string, unknown>
     const pattern = typeof rr.pattern === 'string' ? rr.pattern : ''
-    if (!pattern || /\s/.test(pattern) || pattern.length > maxLen || seen.has(pattern)) continue
+    if (!pattern || /\s/.test(pattern) || new TextEncoder().encode(pattern).length > maxBytes || seen.has(pattern)) continue
     seen.add(pattern)
     out.push({
       pattern,
@@ -1904,8 +1907,8 @@ export function parseSharedFilterSettings(text: string): FilterSettings | null {
     (Array.isArray(raw.forgedHops) ? raw.forgedHops : []).map(h => (typeof h === 'string' ? h.toUpperCase() : h)),
     FILTER_FORGED_MAX, isValidForgedHop)
   s.forgedRun = clampInt(raw.forgedRun, FILTER_FORGED_RUN_MIN, FILTER_FORGED_RUN_MAX) ?? FILTER_FORGED_RUN_DEFAULT
-  s.senders = cleanRules(raw.senders, FILTER_SENDER_LEN)
-  s.texts = cleanRules(raw.texts, FILTER_TEXT_LEN)
+  s.senders = cleanRules(raw.senders, FILTER_SENDER_LEN_LONG)
+  s.texts = cleanRules(raw.texts, FILTER_TEXT_LEN_LONG)
 
   if (Array.isArray(raw.perType)) {
     for (let i = 0; i < PAYLOAD_TYPE_COUNT; i++) {
