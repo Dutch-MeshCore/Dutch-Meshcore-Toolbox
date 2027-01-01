@@ -1,0 +1,173 @@
+{
+  "$schema": "../schema.json",
+  "type": "dmc-filter-template",
+  "version": 1,
+  "id": "spam-dutch-channels-long",
+  "name": {
+    "en": "Spam on the Dutch channels, longer rules",
+    "nl": "Spam op de Nederlandse kanalen, langere regels",
+    "de": "Spam auf den niederländischen Kanälen, längere Regeln"
+  },
+  "description": {
+    "en": "For companion firmware of 31 December 2026 or later, not for STM32. Hides channel messages with names like DeBaron, D e B a r o n, NL-Grn-Ilse87 or anna-zolder, random characters (also Chinese or Japanese), three or more spaces at the end, broken messages, and messages whose first 3 hops are all on a list of 109. Miss someone? Allow the name; if that does not help, remove the hashes of their hops.",
+    "nl": "Voor companion-firmware vanaf 31 december 2026, niet voor STM32. Verbergt kanaalberichten met namen als DeBaron, D e B a r o n, NL-Grn-Ilse87 of anna-zolder, willekeurige tekens (ook Chinees of Japans), drie of meer spaties achteraan, kapotte berichten, en berichten waarvan de eerste 3 hops op een lijst van 109 staan. Mis je iemand? Sta de naam toe; helpt dat niet, haal de hashes van de hops weg.",
+    "de": "Für Companion-Firmware ab 31. Dezember 2026, nicht für STM32. Blendet Kanalnachrichten aus: Namen wie DeBaron, D e B a r o n, NL-Grn-Ilse87 oder anna-zolder, zufällige Zeichen (auch Chinesisch oder Japanisch), drei oder mehr Leerzeichen am Ende, kaputte Nachrichten, und wenn die ersten 3 Hops auf einer 109er-Liste stehen. Fehlt jemand? Erlaube den Namen, sonst entferne die Hashes der Hops."
+  },
+  "author": "MeshMore, first 52 hops by EU MeshCore Analyzer",
+  "minFirmware": "v1.19.0.1-dev",
+  "tags": [
+    "spam",
+    "made-up-hops",
+    "personas"
+  ],
+  "settings": {
+    "enabled": true,
+    "malformed": true,
+    "senders": [
+      {
+        "pattern": "DeBaron*|VluggeJapie*|ClownBassie*|Robin[0-9]*"
+      },
+      {
+        "pattern": "Adriaan[0-9]*|.{3,20}-zolder|.{3,20}-actief"
+      },
+      {
+        "pattern": "[A-z]{1,2}\\s[A-z]\\s[A-z]\\s[A-z]\\s*"
+      },
+      {
+        "pattern": "NL-[A-Z][a-z]{2}-*|NL-[A-Z]{3}-[a-z]{3}*"
+      },
+      {
+        "pattern": "NL-[A-Z]{3}-[A-Z][a-z]{2,20}[0-9]{2}"
+      },
+      {
+        "pattern": "NL-[A-Z]{3}-[A-Z][a-z]{3,15}[A-Z][a-z]{2,20}"
+      },
+      {
+        "pattern": "[A-z]{3,20}[-_]qr[tv]|.{3,20}-zend|.{3,20}-keet"
+      },
+      {
+        "pattern": ".{3,20}-golf|.{3,20}-kar|.{3,20}-rij|.{3,20}-log"
+      }
+    ],
+    "texts": [
+      {
+        "pattern": "\\s\\s\\s$"
+      },
+      {
+        "pattern": "[^!-~\\s😀️⭐]{8}"
+      }
+    ],
+    "forgedHops": [
+      "011E",
+      "01C8",
+      "0490",
+      "055F",
+      "0990",
+      "0C1E",
+      "1113",
+      "133E",
+      "238F",
+      "2519",
+      "3131",
+      "38C9",
+      "4747",
+      "47DD",
+      "54B7",
+      "5531",
+      "57BA",
+      "5A1C",
+      "64D4",
+      "66C2",
+      "6767",
+      "6A61",
+      "7167",
+      "77A8",
+      "79E9",
+      "7D01",
+      "7E57",
+      "8364",
+      "8888",
+      "89E4",
+      "8B47",
+      "94F0",
+      "9633",
+      "985D",
+      "9A31",
+      "A299",
+      "A303",
+      "AD3F",
+      "B133",
+      "B464",
+      "B4F5",
+      "BF0C",
+      "CCE5",
+      "D2AF",
+      "D2DE",
+      "DED4",
+      "E280",
+      "F0CB",
+      "F1E4",
+      "F4CD",
+      "F6C1",
+      "FB74",
+      "016E",
+      "01C7",
+      "02B2",
+      "0570",
+      "0FB2",
+      "11A0",
+      "2124",
+      "223E",
+      "2488",
+      "31EA",
+      "338F",
+      "3406",
+      "3CA2",
+      "3CC6",
+      "3CEE",
+      "400E",
+      "40F7",
+      "41CB",
+      "41EB",
+      "465F",
+      "5BE5",
+      "5D51",
+      "657E",
+      "6633",
+      "692D",
+      "7824",
+      "78FF",
+      "7A5F",
+      "7E78",
+      "8086",
+      "8A61",
+      "8B1A",
+      "8CB1",
+      "8D69",
+      "9399",
+      "990A",
+      "AB1D",
+      "ACA5",
+      "ACCB",
+      "AD1D",
+      "B056",
+      "B34D",
+      "BDA6",
+      "C9EA",
+      "CC2F",
+      "CC73",
+      "D07A",
+      "D54A",
+      "D89C",
+      "DB37",
+      "DEAF",
+      "E09F",
+      "E0CB",
+      "E1F9",
+      "F61E",
+      "F978",
+      "FBBE"
+    ],
+    "forgedRun": 3
+  }
+}

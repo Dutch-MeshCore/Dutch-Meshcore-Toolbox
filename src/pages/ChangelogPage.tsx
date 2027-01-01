@@ -393,6 +393,14 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
     ],
     toolbox: [
       {
+        version: 'Filter template for companions: the newest Dutch spam',
+        date: '2027-01-01',
+        items: [
+          <>New template <strong>Spam on the Dutch channels, longer rules</strong>. The spam uses other names now: of the spam from 28 to 31 December the existing template hid 26%, the new one 55%. It also hides fewer messages of people (0.14% instead of 0.26%), but fewer repeated copies too (91% instead of 93%). Almost half of the newest spam still gets through.</>,
+          <>It needs companion firmware of 31 December 2026 or later, and does not fit on STM32. Do you use the existing template? Choose to erase your rules first.</>,
+        ],
+      },
+      {
         version: 'Photos over the mesh: 14 photos, two sizes',
         date: '2026-12-31',
         items: [
@@ -1161,6 +1169,14 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
     ],
     toolbox: [
       {
+        version: 'Filtersjabloon voor companions: de nieuwste Nederlandse spam',
+        date: '2027-01-01',
+        items: [
+          <>Nieuw sjabloon <strong>Spam op de Nederlandse kanalen, langere regels</strong>. De spam gebruikt nu andere namen: van de spam van 28 tot en met 31 december verborg het bestaande sjabloon 26%, het nieuwe 55%. Het verbergt ook minder berichten van mensen (0,14% in plaats van 0,26%), maar ook minder herhaalde kopieën (91% in plaats van 93%). Bijna de helft van de nieuwste spam komt er nog door.</>,
+          <>Het heeft companion-firmware van 31 december 2026 of later nodig, en past niet op STM32. Gebruik je het bestaande sjabloon? Kies er dan voor om eerst je regels te wissen.</>,
+        ],
+      },
+      {
         version: 'Foto\'s via het mesh: 14 foto\'s, twee groottes',
         date: '2026-12-31',
         items: [
@@ -1928,6 +1944,14 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
       },
     ],
     toolbox: [
+      {
+        version: 'Filtervorlage für Companions: der neueste niederländische Spam',
+        date: '2027-01-01',
+        items: [
+          <>Neue Vorlage <strong>Spam auf den niederländischen Kanälen, längere Regeln</strong>. Der Spam benutzt jetzt andere Namen: Vom Spam vom 28. bis 31. Dezember blendete die bestehende Vorlage 26% aus, die neue 55%. Sie blendet auch weniger Nachrichten von Menschen aus (0,14% statt 0,26%), aber auch weniger wiederholte Kopien (91% statt 93%). Fast die Hälfte des neuesten Spams kommt noch durch.</>,
+          <>Sie braucht Companion-Firmware vom 31. Dezember 2026 oder neuer und passt nicht auf STM32. Nutzt du die bestehende Vorlage? Dann lösche zuerst deine Regeln.</>,
+        ],
+      },
       {
         version: 'Fotos über das Mesh: 14 Fotos, zwei Größen',
         date: '2026-12-31',
