@@ -48,9 +48,9 @@ describe('filter echo', () => {
     expect(file).not.toContain('echoMins')
   })
 
-  it('is listed for the DMC companion only, with both warnings', () => {
+  it('is listed for the DMC companions only, with both warnings', () => {
     const find = (v: string) => FIRMWARE_VARIANTS[v].commands.find(c => c.cmd === 'filter echo ')
-    for (const v of Object.keys(FIRMWARE_VARIANTS)) expect(!!find(v), v).toBe(v === 'dmc-companion')
+    for (const v of Object.keys(FIRMWARE_VARIANTS)) expect(!!find(v), v).toBe(v === 'dmc-companion' || v === 'dmc-comp-obs')
     expect(localizedDesc(find('dmc-companion')!, 'en')).toMatch(/only you, not the mesh.*Risk/)
     expect(localizedDesc(find('dmc-companion')!, 'nl')).toMatch(/alleen jou, niet de mesh.*Risico/)
     expect(localizedDesc(find('dmc-companion')!, 'de')).toMatch(/nur dir, nicht dem Mesh.*Risiko/)

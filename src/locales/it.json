@@ -554,7 +554,7 @@
     },
     "filterEcho": {
       "label": "Nascondi i messaggi ripetuti (echo, minuti, 0 = off)",
-      "hint": "Nasconde un messaggio di canale quando lo stesso mittente e lo stesso testo sono già stati mostrati su quel canale negli ultimi minuti indicati (1-1440). Richiede un dev build del DMC Companion dal 2 gennaio 2027 in poi. Il Companion Observer e Meshcomod non lo hanno ancora.",
+      "hint": "Nasconde un messaggio di canale quando lo stesso mittente e lo stesso testo sono già stati mostrati su quel canale negli ultimi minuti indicati (1-1440). Richiede un dev build del DMC Companion o del DMC Companion Observer da gennaio 2027 in poi. Meshcomod non lo ha.",
       "meshTitle": "Questo aiuta solo te, non la mesh.",
       "mesh": "I messaggi ripetuti vengono comunque inviati e inoltrati, e occupano lo stesso tempo di trasmissione. Il tuo companion smette solo di mostrarteli.",
       "riskTitle": "Puoi perdere messaggi veri.",

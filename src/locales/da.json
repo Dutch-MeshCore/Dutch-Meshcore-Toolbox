@@ -554,7 +554,7 @@
     },
     "filterEcho": {
       "label": "Skjul gentagne beskeder (echo, minutter, 0 = fra)",
-      "hint": "Skjuler en kanalbesked, når samme afsender og tekst allerede er vist på den kanal inden for de seneste angivne minutter (1-1440). Kræver en dev build af DMC Companion fra 2. januar 2027 eller senere. Companion Observer og Meshcomod har det ikke endnu.",
+      "hint": "Skjuler en kanalbesked, når samme afsender og tekst allerede er vist på den kanal inden for de seneste angivne minutter (1-1440). Kræver en dev build af DMC Companion eller DMC Companion Observer fra januar 2027 eller senere. Meshcomod har det ikke.",
       "meshTitle": "Det hjælper kun dig, ikke meshen.",
       "mesh": "Gentagne beskeder sendes og videresendes stadig og bruger lige så meget sendetid. Din companion holder kun op med at vise dem til dig.",
       "riskTitle": "Du kan gå glip af rigtige beskeder.",

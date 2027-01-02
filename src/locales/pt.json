@@ -554,7 +554,7 @@
     },
     "filterEcho": {
       "label": "Ocultar mensagens repetidas (echo, minutos, 0 = off)",
-      "hint": "Oculta uma mensagem de canal quando o mesmo remetente e texto já foram mostrados nesse canal nos últimos minutos indicados (1-1440). Requer um dev build do DMC Companion de 2 de janeiro de 2027 ou posterior. O Companion Observer e o Meshcomod ainda não o têm.",
+      "hint": "Oculta uma mensagem de canal quando o mesmo remetente e texto já foram mostrados nesse canal nos últimos minutos indicados (1-1440). Requer um dev build do DMC Companion ou do DMC Companion Observer de janeiro de 2027 ou posterior. O Meshcomod não o tem.",
       "meshTitle": "Isto só o ajuda a si, não à mesh.",
       "mesh": "As mensagens repetidas continuam a ser enviadas e retransmitidas, e gastam o mesmo tempo de emissão. O seu companion apenas deixa de as mostrar.",
       "riskTitle": "Pode perder mensagens reais.",

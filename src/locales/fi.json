@@ -554,7 +554,7 @@
     },
     "filterEcho": {
       "label": "Piilota toistetut viestit (echo, minuuttia, 0 = pois)",
-      "hint": "Piilottaa kanavaviestin, kun sama lähettäjä ja teksti on jo näytetty kyseisellä kanavalla annettujen viime minuuttien aikana (1-1440). Vaatii DMC Companionin dev buildin 2. tammikuuta 2027 tai myöhemmin. Companion Observerissa ja Meshcomodissa sitä ei vielä ole.",
+      "hint": "Piilottaa kanavaviestin, kun sama lähettäjä ja teksti on jo näytetty kyseisellä kanavalla annettujen viime minuuttien aikana (1-1440). Vaatii DMC Companionin tai DMC Companion Observerin dev buildin tammikuulta 2027 tai myöhemmin. Meshcomodissa sitä ei ole.",
       "meshTitle": "Tämä auttaa vain sinua, ei meshiä.",
       "mesh": "Toistetut viestit lähetetään ja välitetään edelleen, ja ne vievät yhtä paljon lähetysaikaa. Companion vain lakkaa näyttämästä niitä sinulle.",
       "riskTitle": "Voit menettää oikeita viestejä.",

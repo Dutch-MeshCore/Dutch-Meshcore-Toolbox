@@ -48,7 +48,7 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
         date: '2027-01-02',
         title: 'Companion: hide repeated messages',
         items: [
-          <><strong><code>filter echo &lt;minutes&gt;</code></strong> hides a channel message when the same sender and text were already shown on that channel in the last so many minutes. It is meant for recordings of old messages that somebody sends again. Off by default, in the companion dev builds from 2 January 2027. <Doc href={DOCS.echo}>Echoes</Doc></>,
+          <><strong><code>filter echo &lt;minutes&gt;</code></strong> hides a channel message when the same sender and text were already shown on that channel in the last so many minutes. It is meant for recordings of old messages that somebody sends again. Off by default, in the dev builds of every DMC companion from January 2027: the DMC Companion, the one with a web page (a field on the page itself) and the DMC Companion Observer. <Doc href={DOCS.echo}>Echoes</Doc></>,
           <><strong>It helps only you, not the mesh</strong>: the messages are still sent and relayed, and use just as much airtime.</>,
           <><strong>You can miss real messages</strong>: it also hides what people send again on purpose, about 41% of those with a time of 60 minutes.</>,
         ],
@@ -841,7 +841,7 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
         date: '2027-01-02',
         title: 'Companion: herhaalde berichten verbergen',
         items: [
-          <><strong><code>filter echo &lt;minuten&gt;</code></strong> verbergt een kanaalbericht als dezelfde afzender en tekst in de laatste zoveel minuten al op dat kanaal zijn getoond. Het is bedoeld tegen opnames van oude berichten die iemand opnieuw stuurt. Staat standaard uit, in de dev-builds van de companion vanaf 2 januari 2027. <Doc href={DOCS.echo}>Echo&apos;s</Doc></>,
+          <><strong><code>filter echo &lt;minuten&gt;</code></strong> verbergt een kanaalbericht als dezelfde afzender en tekst in de laatste zoveel minuten al op dat kanaal zijn getoond. Het is bedoeld tegen opnames van oude berichten die iemand opnieuw stuurt. Staat standaard uit, in de dev-builds van elke DMC-companion vanaf januari 2027: de DMC Companion, die met een webpagina (een veld op de pagina zelf) en de DMC Companion Observer. <Doc href={DOCS.echo}>Echo&apos;s</Doc></>,
           <><strong>Het helpt alleen jou, niet de mesh</strong>: de berichten worden nog steeds verzonden en doorgestuurd, en kosten evenveel zendtijd.</>,
           <><strong>Je kunt echte berichten missen</strong>: het verbergt ook wat mensen expres opnieuw sturen, ongeveer 41% daarvan bij een tijd van 60 minuten.</>,
         ],
@@ -1634,7 +1634,7 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
         date: '2027-01-02',
         title: 'Companion: wiederholte Nachrichten ausblenden',
         items: [
-          <><strong><code>filter echo &lt;Minuten&gt;</code></strong> blendet eine Kanalnachricht aus, wenn derselbe Absender und Text in den letzten so vielen Minuten auf diesem Kanal schon angezeigt wurden. Gedacht ist es gegen Aufnahmen alter Nachrichten, die jemand erneut sendet. Standardmäßig aus, in den Dev-Builds des Companion ab dem 2. Januar 2027. <Doc href={DOCS.echo}>Echos</Doc></>,
+          <><strong><code>filter echo &lt;Minuten&gt;</code></strong> blendet eine Kanalnachricht aus, wenn derselbe Absender und Text in den letzten so vielen Minuten auf diesem Kanal schon angezeigt wurden. Gedacht ist es gegen Aufnahmen alter Nachrichten, die jemand erneut sendet. Standardmäßig aus, in den Dev-Builds jedes DMC-Companion ab Januar 2027: dem DMC Companion, dem mit Webseite (ein Feld auf der Seite selbst) und dem DMC Companion Observer. <Doc href={DOCS.echo}>Echos</Doc></>,
           <><strong>Es hilft nur dir, nicht dem Mesh</strong>: Die Nachrichten werden weiterhin gesendet und weitergeleitet und kosten genauso viel Sendezeit.</>,
           <><strong>Du kannst echte Nachrichten verpassen</strong>: Es blendet auch aus, was Menschen absichtlich erneut senden, bei 60 Minuten etwa 41% davon.</>,
         ],
