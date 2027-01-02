@@ -98,6 +98,12 @@ describe('what readFilterFile leaves out', () => {
     ])
   })
 
+  // `filter echo` of a companion: left out of templates, but a backup of your own radio may have it.
+  it('knows the echo time of a companion, and says so when it is out of range', () => {
+    expect(readFilterFile(JSON.stringify({ enabled: true, echoMins: 30 }))).toMatchObject({ dropped: [], template: { settings: { echoMins: 30 } } })
+    expect(readFilterFile(JSON.stringify({ enabled: true, echoMins: 'x' })).dropped).toMatchObject([{ field: 'echoMins', reason: 'value' }])
+  })
+
   it('reports nothing for what the toolbox itself writes', () => {
     const s = settings()
     s.channels = ['#a', 'Public']; s.hashOnly = ['#a']; s.paths = ['A1B2']; s.snrMin = -7.5
