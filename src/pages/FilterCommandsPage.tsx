@@ -15,7 +15,7 @@ import { ANSWERS, LIMITS, RECIPE_GROUPS, SYNTAX } from '../data/filterRecipes'
 const copy = defineCopy('filterCommands', {
   en: {
     lead: 'The filter commands you need most, by what you want to do. Copy one, change the name or number, and send it to your repeater.',
-    scope: 'The filter decides what your repeater relays. People can still get a message through another repeater, and you still see it on your own companion.',
+    scope: 'The filter decides what your repeater relays. People can still get a message through another repeater, and your own companion still shows it when it hears the sender or another repeater.',
     type_h: 'Where do I type this?',
     type_app: 'In the MeshCore app: open your repeater, log in with the admin password, and use its command line.',
     type_usb: 'Or connect the repeater over USB and use the serial console.',
@@ -37,7 +37,7 @@ const copy = defineCopy('filterCommands', {
   },
   nl: {
     lead: 'De filtercommando\'s die je het meest nodig hebt, op wat je wilt doen. Kopieer er een, pas de naam of het getal aan en stuur hem naar je repeater.',
-    scope: 'Het filter bepaalt wat jouw repeater doorstuurt. Anderen kunnen een bericht nog via een andere repeater krijgen, en jij ziet het nog op je eigen companion.',
+    scope: 'Het filter bepaalt wat jouw repeater doorstuurt. Anderen kunnen een bericht nog via een andere repeater krijgen, en je eigen companion toont het nog als hij de afzender of een andere repeater hoort.',
     type_h: 'Waar typ ik dit?',
     type_app: 'In de MeshCore-app: open je repeater, log in met het adminwachtwoord en gebruik de opdrachtregel.',
     type_usb: 'Of sluit de repeater via USB aan en gebruik de seriële console.',
@@ -59,7 +59,7 @@ const copy = defineCopy('filterCommands', {
   },
   de: {
     lead: 'Die Filterbefehle, die du am meisten brauchst, nach dem, was du tun willst. Kopiere einen, ändere den Namen oder die Zahl und sende ihn an deinen Repeater.',
-    scope: 'Der Filter bestimmt, was dein Repeater weiterleitet. Andere können eine Nachricht noch über einen anderen Repeater bekommen, und du siehst sie noch auf deinem eigenen Companion.',
+    scope: 'Der Filter bestimmt, was dein Repeater weiterleitet. Andere können eine Nachricht noch über einen anderen Repeater bekommen, und dein eigener Companion zeigt sie noch, wenn er den Absender oder einen anderen Repeater hört.',
     type_h: 'Wo gebe ich das ein?',
     type_app: 'In der MeshCore-App: öffne deinen Repeater, melde dich mit dem Admin-Passwort an und nutze die Befehlszeile.',
     type_usb: 'Oder schließe den Repeater per USB an und nutze die serielle Konsole.',
@@ -116,6 +116,7 @@ export default function FilterCommandsPage() {
       {RECIPE_GROUPS.map(g => (
         <div key={g.id} className="panel">
           <SectionHeading id={g.id} className="panel-legend">{sayLabel(g.title, lang)}</SectionHeading>
+          {g.note && <p className="note">{sayLabel(g.note, lang)}</p>}
           {g.recipes.map(r => (
             <div key={r.id} className="recipe" data-recipe={r.id}>
               <h3 className="section-title">{sayLabel(r.title, lang)}</h3>

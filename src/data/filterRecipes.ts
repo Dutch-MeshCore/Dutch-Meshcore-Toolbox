@@ -21,6 +21,7 @@ export interface Recipe {
 export interface RecipeGroup {
   id: string
   title: Texts
+  note?: Texts
   recipes: Recipe[]
 }
 
@@ -50,12 +51,12 @@ export const RECIPE_GROUPS: RecipeGroup[] = defineLabels([
         code: 'filter dryrun off',
       },
       {
-        id: 'basic', since: 'v1.17.1',
+        id: 'basic', since: 'v1.18.0.1',
         title: { nl: 'Basisinstelling voor een gewone repeater', en: 'Basic settings for an ordinary repeater', de: 'Grundeinstellung für einen gewöhnlichen Repeater' },
         text: {
-          nl: 'Gooit kapotte berichten op Public weg en laat hooguit 20 kanaalberichten en 20 directe berichten per minuut door, tot 32 hops ver.',
-          en: 'Drops broken messages on Public and lets through at most 20 channel messages and 20 direct messages a minute, up to 32 hops for channels.',
-          de: 'Verwirft kaputte Nachrichten auf Public und lässt höchstens 20 Kanalnachrichten und 20 Direktnachrichten pro Minute durch, Kanäle bis 32 Hops.',
+          nl: 'Gooit kapotte berichten op Public weg en laat hooguit 20 kanaalberichten en 20 directe berichten per minuut door. Filter on beperkt ook al het andere verkeer dat rondgaat: kanaalberichten tot 32 hops, de rest tot 8 hops, en per soort 5 pakketten per minuut (adverts 10). Is jouw repeater de enige verbinding voor een gebied? Begin dan met dry-run.',
+          en: 'Drops broken messages on Public and lets through at most 20 channel messages and 20 direct messages a minute. Filter on also limits all other flooded traffic: channel messages to 32 hops, the rest to 8 hops, and 5 packets a minute of each kind (adverts 10). Is your repeater the only link for an area? Then start with dry-run.',
+          de: 'Verwirft kaputte Nachrichten auf Public und lässt höchstens 20 Kanalnachrichten und 20 Direktnachrichten pro Minute durch. Filter on begrenzt auch allen anderen Flood-Verkehr: Kanalnachrichten bis 32 Hops, den Rest bis 8 Hops, und je Art 5 Pakete pro Minute (Adverts 10). Ist dein Repeater die einzige Verbindung für ein Gebiet? Dann fang mit Dry-run an.',
         },
         code: 'filter malformed on\nfilter rate 05 20 60\nfilter rate 02 20 60\nfilter hops 05 32\nfilter on',
       },
@@ -64,6 +65,11 @@ export const RECIPE_GROUPS: RecipeGroup[] = defineLabels([
   {
     id: 'sender',
     title: { nl: 'Eén afzender of tekst aanpakken', en: 'Deal with one sender or text', de: 'Einen Absender oder Text behandeln' },
+    note: {
+      nl: 'Deze regels werken alleen als het filter aanstaat. Zet het aan met filter on. Dat zet ook de standaardlimieten aan: zie de basisinstelling hierboven.',
+      en: 'These rules only work while the filter is on. Switch it on with filter on. That also switches on the default limits: see the basic settings above.',
+      de: 'Diese Regeln wirken nur, wenn der Filter an ist. Schalte ihn mit filter on ein. Das schaltet auch die Standardlimits ein: siehe die Grundeinstellung oben.',
+    },
     recipes: [
       {
         id: 'block-sender', since: 'v1.18.0.1',
@@ -158,6 +164,11 @@ export const RECIPE_GROUPS: RecipeGroup[] = defineLabels([
   {
     id: 'channel',
     title: { nl: 'Kanalen, adverts en repeaters', en: 'Channels, adverts and repeaters', de: 'Kanäle, Adverts und Repeater' },
+    note: {
+      nl: 'Deze regels werken alleen als het filter aanstaat. Zet het aan met filter on. Dat zet ook de standaardlimieten aan: zie de basisinstelling hierboven.',
+      en: 'These rules only work while the filter is on. Switch it on with filter on. That also switches on the default limits: see the basic settings above.',
+      de: 'Diese Regeln wirken nur, wenn der Filter an ist. Schalte ihn mit filter on ein. Das schaltet auch die Standardlimits ein: siehe die Grundeinstellung oben.',
+    },
     recipes: [
       {
         id: 'mute-channel', since: 'v1.17.1',
@@ -174,9 +185,9 @@ export const RECIPE_GROUPS: RecipeGroup[] = defineLabels([
         id: 'old-messages', since: 'v1.18.0.1',
         title: { nl: 'Oude berichten die blijven rondgaan', en: 'Old messages that keep going round', de: 'Alte Nachrichten, die weiter kreisen' },
         text: {
-          nl: 'Laat berichten van meer dan 60 minuten oud vallen, op Public en op je volglijst. De klok van de repeater moet goed staan: controleer dat met clock.',
-          en: 'Drops messages more than 60 minutes old, on Public and your watch list. The clock of the repeater must be right: check it with clock.',
-          de: 'Verwirft Nachrichten, die älter als 60 Minuten sind, auf Public und deiner Beobachtungsliste. Die Uhr des Repeaters muss stimmen: prüfe sie mit clock.',
+          nl: 'Laat berichten vallen die meer dan 60 minuten oud zijn of meer dan 60 minuten in de toekomst liggen, op Public en op je volglijst. De klok van de repeater moet goed staan: controleer dat met clock.',
+          en: 'Drops messages more than 60 minutes old, or stamped more than 60 minutes ahead, on Public and your watch list. The clock of the repeater must be right: check it with clock.',
+          de: 'Verwirft Nachrichten, die älter als 60 Minuten sind oder mehr als 60 Minuten in der Zukunft liegen, auf Public und deiner Beobachtungsliste. Die Uhr des Repeaters muss stimmen: prüfe sie mit clock.',
         },
         code: 'filter age 60',
         undo: 'filter age off',
@@ -196,9 +207,9 @@ export const RECIPE_GROUPS: RecipeGroup[] = defineLabels([
         id: 'block-repeater', since: 'v1.18.0.1',
         title: { nl: 'Alles via één repeater blokkeren', en: 'Block everything through one repeater', de: 'Alles über einen Repeater blockieren' },
         text: {
-          nl: 'Gebruik het begin van de sleutel van die repeater, liefst 4 tekens of meer. Twee tekens raken ook andere repeaters.',
-          en: 'Use the start of the key of that repeater, preferably 4 characters or more. Two characters hit other repeaters too.',
-          de: 'Nimm den Anfang des Schlüssels dieses Repeaters, am besten 4 Zeichen oder mehr. Zwei Zeichen treffen auch andere Repeater.',
+          nl: 'Gebruik het begin van de sleutel van die repeater, liefst precies 4 tekens. Dat werkt op verkeer met 2 of 3 bytes per hop, niet op verkeer met 1 byte. Twee tekens werken overal, maar raken ook andere repeaters.',
+          en: 'Use the start of the key of that repeater, preferably exactly 4 characters. That works on traffic with 2 or 3 bytes per hop, not on traffic with 1 byte. Two characters work everywhere, but hit other repeaters too.',
+          de: 'Nimm den Anfang des Schlüssels dieses Repeaters, am besten genau 4 Zeichen. Das wirkt auf Verkehr mit 2 oder 3 Bytes pro Hop, nicht auf Verkehr mit 1 Byte. Zwei Zeichen wirken überall, treffen aber auch andere Repeater.',
         },
         code: 'filter path add A1B2',
         undo: 'filter path remove A1B2',
@@ -211,11 +222,11 @@ export const RECIPE_GROUPS: RecipeGroup[] = defineLabels([
     recipes: [
       {
         id: 'status', since: 'v1.17.1',
-        title: { nl: 'Staat het aan, en wat hield het tegen?', en: 'Is it on, and what did it stop?', de: 'Ist er an, und was hat er aufgehalten?' },
+        title: { nl: 'Staat het filter aan?', en: 'Is the filter on?', de: 'Ist der Filter an?' },
         text: {
-          nl: 'Eén regel met aan of uit en de tellers. Staat er (dry-run) achter, dan telt het filter alleen.',
-          en: 'One line with on or off and the counts. With (dry-run) behind it, the filter only counts.',
-          de: 'Eine Zeile mit an oder aus und den Zählern. Steht (dry-run) dahinter, zählt der Filter nur.',
+          nl: 'Toont aan of uit, en hoeveel er is tegengehouden door hops, rate, kanaal, hash en malformed. Afzender- en tekstregels tellen hier niet mee: zie hieronder. Staat er (dry-run) achter, dan telt het filter alleen.',
+          en: 'Shows on or off, and how much was stopped by hops, rate, channel, hash and malformed. Sender and text rules are not in these counts: see below. With (dry-run) behind it, the filter only counts.',
+          de: 'Zeigt an oder aus und wie viel Hops, Rate, Kanal, Hash und Malformed aufgehalten haben. Absender- und Textregeln zählen hier nicht mit: siehe unten. Steht (dry-run) dahinter, zählt der Filter nur.',
         },
         code: 'filter',
       },
@@ -233,9 +244,9 @@ export const RECIPE_GROUPS: RecipeGroup[] = defineLabels([
         id: 'hits', since: 'v1.18.0.1',
         title: { nl: 'Hoe vaak raakte elke regel iets?', en: 'How often did each rule hit?', de: 'Wie oft hat jede Regel getroffen?' },
         text: {
-          nl: 'Blijft een regel op 0 staan terwijl de spam doorgaat, dan klopt het patroon niet of staat het kanaal niet op je volglijst.',
-          en: 'If a rule stays at 0 while the spam goes on, the pattern is wrong or the channel is not on your watch list.',
-          de: 'Bleibt eine Regel bei 0, während der Spam weitergeht, stimmt das Muster nicht oder der Kanal steht nicht auf deiner Beobachtungsliste.',
+          nl: 'Blijft een regel op 0 staan terwijl de spam doorgaat, dan staat het filter uit, klopt het patroon niet, of staat het kanaal niet op je volglijst.',
+          en: 'If a rule stays at 0 while the spam goes on, the filter is off, the pattern is wrong, or the channel is not on your watch list.',
+          de: 'Bleibt eine Regel bei 0, während der Spam weitergeht, ist der Filter aus, stimmt das Muster nicht oder der Kanal steht nicht auf deiner Beobachtungsliste.',
         },
         code: 'filter stats sender\nfilter stats text\nfilter stats channel',
       },
@@ -315,7 +326,7 @@ export const LIMITS: LimitRow[] = defineLabels([
 ])
 
 export const ANSWERS: { answer: string; text: Texts }[] = defineLabels([
-  { answer: 'Failed', text: { nl: 'De regel staat er al, de lijst is vol, of er is niets om weg te halen. Kijk met filter sender list of filter text list.', en: 'The rule is there already, the list is full, or there is nothing to remove. Look with filter sender list or filter text list.', de: 'Die Regel gibt es schon, die Liste ist voll, oder es gibt nichts zu entfernen. Sieh mit filter sender list oder filter text list nach.' } },
+  { answer: 'Failed', text: { nl: 'De regel staat er al, de lijst is vol, of er is niets om weg te halen. Bekijk de lijst, bijvoorbeeld met filter sender list.', en: 'The rule is there already, the list is full, or there is nothing to remove. Look at the list, for example with filter sender list.', de: 'Die Regel gibt es schon, die Liste ist voll, oder es gibt nichts zu entfernen. Sieh dir die Liste an, zum Beispiel mit filter sender list.' } },
   { answer: 'error <pattern> max 23 chars', text: { nl: 'Te lang voor deze firmware. Gebruik een korter stuk van de tekst.', en: 'Too long for this firmware. Use a shorter part of the text.', de: 'Zu lang für diese Firmware. Nimm einen kürzeren Teil des Textes.' } },
   { answer: 'error bad <pattern> syntax', text: { nl: 'Er mist een haakje ] of }, of er staat niets naast een |.', en: 'A bracket ] or } is missing, or there is nothing next to a |.', de: 'Eine Klammer ] oder } fehlt, oder neben einem | steht nichts.' } },
   { answer: 'command error', text: { nl: 'Deze firmware kent het commando niet. Controleer de spelling, of werk je repeater bij.', en: 'This firmware does not know the command. Check the spelling, or update your repeater.', de: 'Diese Firmware kennt den Befehl nicht. Prüfe die Schreibweise oder aktualisiere deinen Repeater.' } },

@@ -39,6 +39,13 @@ describe('the recipes', () => {
     for (const s of SYNTAX) expect(s.since, s.write).toBe(extended(s.example) ? 'v1.19.0.1' : 'v1.18.0.1')
   })
 
+  it.each(['nl', 'en', 'de'] as const)('say that rules need the filter on, and what switching it on does (%s)', lang => {
+    for (const id of ['sender', 'channel']) expect(RECIPE_GROUPS.find(g => g.id === id)?.note?.[lang], id).toContain('filter on')
+    const basic = recipes.find(r => r.id === 'basic')!
+    expect(basic.text[lang]).toMatch(/\b8 hops/i)
+    expect(basic.since).toBe('v1.18.0.1') // v1.17.1 drops all of Public while the clock is not set
+  })
+
   it('say how to take back every rule they add', () => {
     for (const r of recipes.filter(x => / add /.test(x.code))) expect(r.undo, r.id).toMatch(/ remove /)
   })
