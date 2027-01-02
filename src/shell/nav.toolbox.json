@@ -78,7 +78,7 @@
       "label": { "nl": "Handleidingen", "en": "Guides", "de": "Anleitungen" },
       "groups": [
         { "title": { "nl": "Beginnen", "en": "Getting started", "de": "Einstieg" }, "items": ["guide-start"] },
-        { "title": { "nl": "Je node instellen", "en": "Set up your node", "de": "Deinen Node einrichten" }, "items": ["guide-repeater", "guide-observer", "guide-keygen", "guide-channels"] },
+        { "title": { "nl": "Je node instellen", "en": "Set up your node", "de": "Deinen Node einrichten" }, "items": ["guide-repeater", "guide-filter-commands", "guide-observer", "guide-keygen", "guide-channels"] },
         { "title": { "nl": "Verdieping", "en": "Going deeper", "de": "Vertiefung" }, "items": ["guide-filter", "guide-filter-cli", "guide-filter-templates", "guide-filter-templates-contrib", "guide-photos", "guide-geofence", "guide-mqtt", "guide-bridge", "guide-fleet", "guide-cli"] }
       ],
       "card": {
@@ -113,6 +113,11 @@
           "id": "guide-channels", "icon": "hash", "page": "channel-browser", "href": "#/channel-browser",
           "label": { "nl": "Kanalen vinden", "en": "Find channels", "de": "Kanäle finden" },
           "sub": { "nl": "Sleutels kopiëren en exporteren", "en": "Copy and export keys", "de": "Schlüssel kopieren und exportieren" }
+        },
+        {
+          "id": "guide-filter-commands", "icon": "terminal", "page": "filter-commands", "href": "#/filter-commands",
+          "label": { "nl": "Meest gebruikte filtercommando's", "en": "Most used filter commands", "de": "Meistgenutzte Filterbefehle" },
+          "sub": { "nl": "Kopiëren, aanpassen en versturen", "en": "Copy, adjust and send", "de": "Kopieren, anpassen und senden" }
         },
         {
           "id": "guide-filter", "icon": "filter", "page": "filter-guide", "href": "#/filter-guide",
@@ -246,7 +251,7 @@
     },
     {
       "title": { "nl": "Handleidingen", "en": "Guides", "de": "Anleitungen" },
-      "items": ["guide-start", "guide-repeater", "guide-observer", "guide-keygen", "guide-channels", "guide-filter", "guide-filter-cli", "guide-filter-templates", "guide-photos", "guide-geofence", "guide-mqtt", "guide-bridge", "guide-fleet", "guide-cli"]
+      "items": ["guide-start", "guide-repeater", "guide-filter-commands", "guide-observer", "guide-keygen", "guide-channels", "guide-filter", "guide-filter-cli", "guide-filter-templates", "guide-photos", "guide-geofence", "guide-mqtt", "guide-bridge", "guide-fleet", "guide-cli"]
     },
     {
       "title": { "nl": "Community", "en": "Community", "de": "Community" },

@@ -21,6 +21,8 @@ export class SerialCLI {
     this.debug = debug; // Initialize debug mode
     // 'arrow' (server CLI) or 'plain' (companion console) for the last reply.
     this.lastReplyStyle = null;
+    // Set by a timeout: the late reply may still come, so the next reply must follow its own echo.
+    this.lateReply = false;
   }
 
   /**
@@ -217,13 +219,14 @@ export class SerialCLI {
     // companion console (`  reply`, official CLI Rescue or meshcomod) are parsed
     // by extractReply. The style is kept so callers can tell a companion apart.
     if (!isLogCommand) {
-      const found = extractReply(this.readBuffer, command);
+      const found = extractReply(this.readBuffer, command, this.lateReply);
       if (!found) {
         if (this.debug) console.log("SerialCLI: No complete reply yet for", command);
         return;
       }
       if (this.debug) console.log(`SerialCLI: Found ${found.style} reply: "${found.reply}"`);
       this.lastReplyStyle = found.style;
+      this.lateReply = false;
       this.readBuffer = this.readBuffer.substring(found.consumed);
       this.completeCommand(found.reply);
       return;
@@ -366,6 +369,7 @@ export class SerialCLI {
         console.error("SerialCLI:", timeoutMsg);
         reject(new Error(timeoutMsg));
         this.currentCommand = null; // Clear current command on timeout
+        this.lateReply = true;
 
         // Try the next command after a delay
         if (this.commandQueue.length > 0) {

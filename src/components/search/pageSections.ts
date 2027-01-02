@@ -3,6 +3,7 @@
 import type { Lang } from '../../i18n'
 import type { PageSection } from '../../lib/siteSearch'
 import { pageSections as gettingStarted } from '../../pages/GettingStartedPage'
+import { pageSections as filterCommands } from '../../pages/FilterCommandsPage'
 import { pageSections as filterGuide } from '../../pages/FilterGuidePage'
 import { pageSections as companionWebTest } from '../../pages/CompanionWebTestPage'
 import { pageSections as photoLoad } from '../../pages/PhotoLoadPage'
@@ -13,6 +14,7 @@ import { pageSections as mctoMqtt } from '../../pages/MctoMqttPage'
 
 const SOURCES: Record<string, (lang: Lang) => PageSection[]> = {
   '/getting-started': gettingStarted,
+  '/filter-commands': filterCommands,
   '/filter-guide': filterGuide,
   '/companion-web-test': companionWebTest,
   '/rx-fix-test': rxFixTest,

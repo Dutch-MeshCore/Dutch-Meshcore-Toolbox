@@ -12,9 +12,11 @@ import FilterImportPanel from '../components/config/FilterImportPanel'
 import FilterRadioConnect from '../components/config/FilterRadioConnect'
 import { partialExportText } from '../components/config/clippedLists'
 import {
-  COMPANION_TEMPLATE_DIR, loadPrefabTemplates, parseFilterTemplate, serializeFilterTemplate, templateIdFrom,
+  COMPANION_TEMPLATE_DIR, loadPrefabTemplates, serializeFilterTemplate, templateIdFrom,
   templateKeys, templateText, type FilterTemplate,
 } from '../lib/config/filterTemplates'
+import { readFilterFile, type DroppedEntry, type FileError } from '../lib/config/filterFile'
+import DroppedNote, { fileErrorText } from '../components/config/DroppedNote'
 
 const copy = defineCopy('filterTemplates', {
   en: {
@@ -26,8 +28,8 @@ const copy = defineCopy('filterTemplates', {
     exportAuthor: 'Author',
     exportFw: 'Minimum firmware',
     exportBtn: 'Download template',
-    loadLocal: 'Load a template file',
-    loadErr: 'That file is not a valid filter template:',
+    loadLocal: 'Load a file: a template, or the download of "Share settings"',
+    loadErr: 'That file could not be loaded.',
     loaded: 'Template loaded.',
     prefab: 'Templates',
     local: 'Loaded from a file',
@@ -55,8 +57,8 @@ const copy = defineCopy('filterTemplates', {
     exportAuthor: 'Auteur',
     exportFw: 'Minimale firmware',
     exportBtn: 'Sjabloon downloaden',
-    loadLocal: 'Een sjabloonbestand laden',
-    loadErr: 'Dat bestand is geen geldig filtersjabloon:',
+    loadLocal: 'Een bestand laden: een sjabloon, of de download van "Instellingen delen"',
+    loadErr: 'Dat bestand kon niet geladen worden.',
     loaded: 'Sjabloon geladen.',
     prefab: 'Sjablonen',
     local: 'Uit een bestand geladen',
@@ -84,8 +86,8 @@ const copy = defineCopy('filterTemplates', {
     exportAuthor: 'Autor',
     exportFw: 'Mindest-Firmware',
     exportBtn: 'Vorlage herunterladen',
-    loadLocal: 'Eine Vorlagendatei laden',
-    loadErr: 'Diese Datei ist keine gültige Filtervorlage:',
+    loadLocal: 'Eine Datei laden: eine Vorlage oder den Download von "Einstellungen teilen"',
+    loadErr: 'Diese Datei konnte nicht geladen werden.',
     loaded: 'Vorlage geladen.',
     prefab: 'Vorlagen',
     local: 'Aus einer Datei geladen',
@@ -132,7 +134,8 @@ export default function FilterTemplatesPage() {
   const [prefabErrors, setPrefabErrors] = useState<string[]>([])
   const [companion, setCompanion] = useState<FilterTemplate[]>([])
   const [local, setLocal] = useState<FilterTemplate[]>([])
-  const [localErrors, setLocalErrors] = useState<string[]>([])
+  const [localError, setLocalError] = useState<FileError | null>(null)
+  const [dropped, setDropped] = useState<DroppedEntry[]>([])
   const [shown, setShown] = useState<string | null>(null)
   const [importing, setImporting] = useState<string | null>(null)
   const [exp, setExp] = useState({ name: '', description: '', author: '', fw: 'v1.19.0.1-dev' })
@@ -157,9 +160,10 @@ export default function FilterTemplatesPage() {
   ], [prefab, local])
 
   async function loadFile(file: File) {
-    const { template, errors } = parseFilterTemplate(await file.text())
-    if (!template) { setLocalErrors(errors); toast(c.loadErr, 'err'); return }
-    setLocalErrors([])
+    const { template, dropped, error } = readFilterFile(await file.text(), file.name)
+    setLocalError(error)
+    setDropped(dropped)
+    if (!template) { toast(c.loadErr, 'err'); return }
     setLocal(l => [...l.filter(x => x.id !== template.id), template])
     setShown(`local:${template.id}`)
     toast(c.loaded, 'ok')
@@ -225,9 +229,8 @@ export default function FilterTemplatesPage() {
               id="tpl-file" type="file" accept="application/json,.json"
               onChange={e => { const f = e.target.files?.[0]; if (f) void loadFile(f); e.target.value = '' }}
             />
-            {localErrors.length > 0 && (
-              <div className="note" role="alert"><p>{c.loadErr}</p><ul>{localErrors.map(x => <li key={x}><code>{x}</code></li>)}</ul></div>
-            )}
+            {localError && <p className="note" role="alert">{c.loadErr} {fileErrorText(localError, lang)}</p>}
+            <DroppedNote dropped={dropped} />
           </div>
         </FilterRadioConnect>
 
@@ -244,8 +247,8 @@ export default function FilterTemplatesPage() {
             <div key={key} className="panel" data-template={t.id}>
               <h3 className="panel-legend">{templateText(t.name, lang)}</h3>
               <p className="field-hint">
-                {isLocal && <>{c.local} · </>}
-                {fill(c.by, { author: t.author })} · {fill(c.minFw, { fw: t.minFirmware })}
+                {[isLocal && c.local, t.author && fill(c.by, { author: t.author }), t.minFirmware && fill(c.minFw, { fw: t.minFirmware })]
+                  .filter(Boolean).join(' · ')}
                 {t.tags.length > 0 && <> · {t.tags.map(tag => <code key={tag} className="ml-5">{tag}</code>)}</>}
               </p>
               <p>{templateText(t.description, lang)}</p>
@@ -269,7 +272,6 @@ export default function FilterTemplatesPage() {
                   key={isImporting ? 'import' : 'preview'}
                   target={t.settings} radio={radio} importing={isImporting} keys={keys}
                   onCancel={() => setImporting(null)}
-                  onSent={msg => { toast(msg, 'ok'); setImporting(null) }}
                 />
               )}
             </div>

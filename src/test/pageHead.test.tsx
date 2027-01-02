@@ -23,6 +23,7 @@ const PAGES: [string, string][] = [
   ['/keygen', 'guide-keygen'],
   ['/channel-browser', 'guide-channels'],
   ['/filter-guide', 'guide-filter'],
+  ['/filter-commands', 'guide-filter-commands'],
   ['/mesh-photos', 'guide-photos'],
   ['/filter-cli', 'guide-filter-cli'],
   ['/mqtt-cli', 'guide-mqtt'],

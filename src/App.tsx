@@ -8,6 +8,7 @@ import IndexPage from './pages/IndexPage'
 import MqttCliPage from './pages/MqttCliPage'
 import FilterCliPage from './pages/FilterCliPage'
 import FilterGuidePage from './pages/FilterGuidePage'
+import FilterCommandsPage from './pages/FilterCommandsPage'
 import FilterTemplatesPage from './pages/FilterTemplatesPage'
 import FilterTemplatesGuidePage from './pages/FilterTemplatesGuidePage'
 import CompanionWebTestPage from './pages/CompanionWebTestPage'
@@ -42,6 +43,7 @@ export function AppRoutes() {
         <Route path="/channel-browser" element={<IndexPage />} />
         <Route path="/mqtt-cli" element={<MqttCliPage />} />
         <Route path="/filter-cli" element={<FilterCliPage />} />
+        <Route path="/filter-commands" element={<FilterCommandsPage />} />
         <Route path="/filter-guide" element={<FilterGuidePage />} />
         <Route path="/filter-templates" element={<FilterTemplatesPage />} />
         <Route path="/filter-templates-guide" element={<FilterTemplatesGuidePage />} />

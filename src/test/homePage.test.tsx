@@ -59,7 +59,7 @@ describe('home page content', () => {
   it('covers the filter pages, the CLI wiki and the changelog', () => {
     renderAt('/')
     const hrefs = [...screen.getByRole('main').querySelectorAll('a.tool-card')].map(a => a.getAttribute('href'))
-    for (const r of ['/filter-guide', '/filter-cli', '/cli-wiki', '/changelog']) expect(hrefs).toContain(r)
+    for (const r of ['/filter-commands', '/filter-guide', '/filter-cli', '/cli-wiki', '/changelog']) expect(hrefs).toContain(r)
   })
 
   it('has no "New here" button row and no decorative image with alt text', () => {
