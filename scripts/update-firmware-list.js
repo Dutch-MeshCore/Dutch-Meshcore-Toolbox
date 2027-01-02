@@ -528,6 +528,12 @@ async function buildMeshcomodConfig() {
   return meshcomodConfigFromReleases(await fetchAllReleases('Elektr0Vodka', 'meshcomod'))
 }
 
+// The channel of a release without a version in its tag: the last word of the tag.
+// `observer-mqtt-dev` → `dev`, `observer-mqtt-poll` → `poll`.
+export function rollingChannel(tag) {
+  return tag.match(/([a-z]+)$/i)?.[1].toLowerCase() ?? 'dev'
+}
+
 // MQTT observer firmware – GitHub Releases on the fork whose tag contains `mqtt`
 // (e.g. `repeater-mqtt-*`, `dmc-room-server-mqtt-*`). The `dmc-repeater-*` (non-MQTT)
 // releases are excluded by the tag filter. Asset filenames carry the version, so the
@@ -539,14 +545,15 @@ export function dmcMqttConfigFromReleases(allReleases) {
     // Some assets (e.g. room-server) carry only `dev-<hash>` in the filename, so take
     // the canonical version from the release tag (sans `v` to match the repeater list).
     const tagVer = dmcTagVersion(rel.tag_name)
-    // Rolling dev channel (e.g. `observer-mqtt-dev`): the tag has no semver, so the
-    // version comes from the filename. Append `-dev` so these builds are labelled
-    // `1.17.1-dev` and never collide with the stable `1.17.1` MQTT builds.
-    const devChannel = !tagVer && /(?:^|[-_])dev$/i.test(rel.tag_name)
+    // Rolling channel (`observer-mqtt-dev`, `observer-mqtt-poll`): the tag has no semver,
+    // so the version comes from the filename. Append the last word of the tag, so these
+    // builds are labelled `1.17.1-dev` or `1.19.0.1-poll`: never mistaken for the stable
+    // `1.17.1` MQTT builds, and a dev build to the flasher.
+    const channel = tagVer ? '' : rollingChannel(rel.tag_name)
     return (rel.assets ?? []).flatMap(a => {
       const p = parseDmcAsset(a.name, a.browser_download_url)
       if (!p) return []
-      const versionKey = tagVer || (devChannel ? `${p.versionKey.replace(/^v/, '')}-dev` : p.versionKey)
+      const versionKey = tagVer || (channel ? `${p.versionKey.replace(/^v/, '')}-${channel}` : p.versionKey)
       return [{ ...p, versionKey, created: a.created_at }]
     })
   })

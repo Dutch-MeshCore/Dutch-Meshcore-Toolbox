@@ -66,6 +66,8 @@ export function compareVersionsDesc(a: string, b: string): number {
   if (preA !== preB) {
     if (!preA) return -1
     if (!preB) return 1
+    // The poll test channel is a side track: below the dev build of the same version.
+    if ((preA === '-poll') !== (preB === '-poll')) return preA === '-poll' ? 1 : -1
     return preB.localeCompare(preA, undefined, { numeric: true })
   }
   return mb[3].localeCompare(ma[3])

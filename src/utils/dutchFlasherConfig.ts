@@ -177,10 +177,10 @@ interface GHFile {
   /** Optional version override (e.g. derived from a release tag) used when the
    *  asset filename carries no semver. Falls back to the parsed filename version. */
   version?: string
-  /** Rolling dev channel (e.g. `observer-mqtt-dev`): the version comes from the
-   *  filename and is labelled `<semver>-dev` so it never collides with the stable
-   *  MQTT builds of the same semver. */
-  devChannel?: boolean
+  /** Rolling channel (`dev`, `poll`), from a release without a version in its tag: the
+   *  version comes from the filename and is labelled `<semver>-<channel>` so it is never
+   *  mistaken for the stable MQTT build of the same semver. */
+  channel?: string
 }
 
 interface FirmwareVariant {
@@ -236,8 +236,8 @@ export function buildDmcConfig(files: GHFile[]): FlasherConfig {
     const url = f.download_url ?? `${PREBUILT_RAW_BASE}/${f.name}`
     // Release tags carry the canonical version; some assets (e.g. room-server) have
     // only `dev-<hash>` in the filename, so prefer the tag-derived override.
-    const versionKey = f.devChannel
-      ? `${parsed.versionKey.replace(/^v/, '')}-dev`
+    const versionKey = f.channel
+      ? `${parsed.versionKey.replace(/^v/, '')}-${f.channel}`
       : f.version ?? parsed.versionKey
 
     const device = map.get(parsed.deviceKey) ?? { deviceKey: parsed.deviceKey, roles: new Map() }
@@ -651,10 +651,10 @@ export async function fetchDmcConfig(): Promise<FlasherConfig> {
     .filter(r => /mqtt/i.test(r.tag_name))
     .flatMap(r => {
       const version = dmcTagVersion(r.tag_name)
-      // Rolling dev channel (e.g. `observer-mqtt-dev`): tag has no semver, so the
-      // filename semver is used and labelled `-dev` (see buildDmcConfig).
-      const devChannel = !version && /(?:^|[-_])dev$/i.test(r.tag_name)
-      return r.assets.map(a => ({ name: a.name, download_url: a.browser_download_url, version, devChannel }))
+      // Rolling channel (`observer-mqtt-dev`, `observer-mqtt-poll`): tag has no semver,
+      // so the filename semver is used and labelled with the channel (see buildDmcConfig).
+      const channel = version ? undefined : rollingChannel(r.tag_name)
+      return r.assets.map(a => ({ name: a.name, download_url: a.browser_download_url, version, channel }))
     })
   // PacketLog shares the `dmc-repeater-` prefix, so keep the two release sets disjoint.
   const packetlogReleases = releases.filter(r => r.tag_name.startsWith(PACKETLOG_TAG_PREFIX))
@@ -670,6 +670,11 @@ export async function fetchDmcConfig(): Promise<FlasherConfig> {
   )
   writeCache(DMC_CACHE_KEY, config)
   return config
+}
+
+/** The channel of a release without a version in its tag: the last word. Mirrors update-firmware-list.js. */
+export function rollingChannel(tag: string): string {
+  return tag.match(/([a-z]+)$/i)?.[1].toLowerCase() ?? 'dev'
 }
 
 /** Extract a semver-ish version from a release tag, e.g. `repeater-mqtt-v1.16.0`

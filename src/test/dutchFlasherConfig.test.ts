@@ -133,18 +133,18 @@ describe('buildDmcConfig', () => {
 
   it('labels rolling dev-channel builds `<semver>-dev` from the filename version', () => {
     // The `observer-mqtt-dev` release has no semver in its tag, so fetchDmcConfig marks
-    // its files devChannel and the version must come from the filename with a `-dev`
+    // its files with the channel and the version must come from the filename with a `-dev`
     // suffix, never a bare `v1.17.1` that collides with the stable 1.17.1 MQTT builds.
     const config = buildDmcConfig([
       {
         name: 'Heltec_v3_repeater_observer_mqtt-v1.17.1-29011959.bin',
         download_url: 'https://example.test/dev-app.bin',
-        devChannel: true,
+        channel: 'dev',
       },
       {
         name: 'Heltec_v3_repeater_observer_mqtt-v1.17.1-29011959-merged.bin',
         download_url: 'https://example.test/dev-merged.bin',
-        devChannel: true,
+        channel: 'dev',
       },
     ])
 
