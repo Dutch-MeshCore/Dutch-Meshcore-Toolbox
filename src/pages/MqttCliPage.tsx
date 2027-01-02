@@ -1,4 +1,5 @@
 import { defineCopy, defineLabels, pickCopy, sayLabel } from '../locales'
+import { Link } from 'react-router-dom'
 import { useMemo, useState } from 'react'
 import { useLang } from '../hooks/useLang'
 import PageHead from '../components/page/PageHead'
@@ -11,7 +12,6 @@ import MqttMessageExamples, { mqttMessagesTitle } from '../components/mqtt/MqttM
 import type { PageSection } from '../lib/siteSearch'
 import type { Lang } from '../i18n'
 import { parseServerUrl } from '../utils/mqttUtils'
-import { LINKS } from '../data/links'
 import { FIRMWARE_DEFAULT_SLOTS, MQTT_CLI_PRESETS as PRESETS, type MqttCliPreset } from '../data/mqtt'
 
 type Credential = MqttCliPreset['credentials'][number]
@@ -71,9 +71,11 @@ const copy = defineCopy('mqttCli', {
     emailHint: 'Optioneel, voor eigendomsverificatie of observermeldingen.',
     slots: 'MQTT-slots (1-6)',
     slotWarningTitle: 'Experimentele slots 3-6',
-    slotWarning: 'Met PSRAM kun je 6 slots instellen, die allemaal tegelijk actief kunnen zijn (builds van voor 5 december 2026: 5). Zonder PSRAM zijn er 2 tegelijk actief en worden slots 4 tot en met 6 niet gebruikt; de instelling blijft bewaard. Een eigen build is niet nodig.',
+    slotWarning: 'Met PSRAM kun je 6 slots instellen, die allemaal tegelijk actief kunnen zijn (v1.19.0 en ouder: 5). Zonder PSRAM zijn er 2 tegelijk actief en worden slots 4 tot en met 6 niet gebruikt; de instelling blijft bewaard. Een eigen build is niet nodig.',
     output: 'Gegenereerde opdrachten',
     copyAll: 'Alles kopiëren',
+    duplicate: '{preset} staat in twee slots. De firmware weigert dat: kies in een van de twee iets anders.',
+    incomplete: 'Regels met <...> zijn nog niet af en gaan niet mee met Alles kopiëren. Vul hierboven in wat ontbreekt.',
     empty: 'Selecteer een preset om opdrachten te genereren.',
     token: 'Token',
     help: 'Commandoreferentie',
@@ -115,9 +117,11 @@ const copy = defineCopy('mqttCli', {
     emailHint: 'Optional, for ownership verification or observer notifications.',
     slots: 'MQTT slots (1-6)',
     slotWarningTitle: 'Experimental slots 3-6',
-    slotWarning: 'With PSRAM you can set 6 slots, all of them active at a time (builds before 5 December 2026: 5). Without PSRAM 2 are active at a time and slots 4 through 6 are not used; the setting is kept. No custom build is needed.',
+    slotWarning: 'With PSRAM you can set 6 slots, all of them active at a time (v1.19.0 and older: 5). Without PSRAM 2 are active at a time and slots 4 through 6 are not used; the setting is kept. No custom build is needed.',
     output: 'Generated commands',
     copyAll: 'Copy all',
+    duplicate: '{preset} is in two slots. The firmware refuses that: choose something else in one of them.',
+    incomplete: 'Lines with <...> are not finished and are left out of Copy all. Fill in above what is missing.',
     empty: 'Select a preset to generate commands.',
     token: 'Token',
     help: 'Command reference',
@@ -159,9 +163,11 @@ const copy = defineCopy('mqttCli', {
     emailHint: 'Optional, zur Eigentumsprüfung oder für observer-Benachrichtigungen.',
     slots: 'MQTT-Slots (1-6)',
     slotWarningTitle: 'Experimentelle Slots 3-6',
-    slotWarning: 'Mit PSRAM lassen sich 6 Slots einstellen, alle gleichzeitig aktiv (Builds vor dem 5. Dezember 2026: 5). Ohne PSRAM sind 2 gleichzeitig aktiv und die Slots 4 bis 6 werden nicht benutzt; die Einstellung bleibt gespeichert. Ein eigener Build ist nicht nötig.',
+    slotWarning: 'Mit PSRAM lassen sich 6 Slots einstellen, alle gleichzeitig aktiv (v1.19.0 und älter: 5). Ohne PSRAM sind 2 gleichzeitig aktiv und die Slots 4 bis 6 werden nicht benutzt; die Einstellung bleibt gespeichert. Ein eigener Build ist nicht nötig.',
     output: 'Generierte Befehle',
     copyAll: 'Alle kopieren',
+    duplicate: '{preset} steht in zwei Slots. Die Firmware lehnt das ab: wähle in einem davon etwas anderes.',
+    incomplete: 'Zeilen mit <...> sind noch nicht fertig und werden von Alle kopieren ausgelassen. Ergänze oben, was fehlt.',
     empty: 'Wähle ein Preset, um Befehle zu generieren.',
     token: 'Token',
     help: 'Befehlsreferenz',
@@ -291,10 +297,13 @@ export default function MqttCliPage() {
   const iata = iataSelect === 'other' ? normalizeIata(iataCustom) : iataSelect
 
   const commands = useMemo(() => {
-    const lines: Array<{ type: 'comment' | 'cmd'; text: string }> = []
+    // `todo`: still has a <placeholder> the visitor has to fill in, so it is shown but not copied.
+    const lines: Array<{ type: 'comment' | 'cmd' | 'todo'; text: string }> = []
     const active = slots.map((id, idx) => ({ preset: presetMap[id], idx })).filter(s => s.preset.id !== 'none')
-    // Choosing None for a slot the firmware fills by default has to switch it off.
-    const turnedOff = slots.map((id, idx) => ({ id, idx })).filter(s => s.id === 'none' && FIRMWARE_DEFAULT_SLOTS[s.idx] !== 'none')
+    // Choosing None for a slot the firmware fills by default has to switch it off. So does moving
+    // its preset: the firmware refuses a preset that is still in another slot.
+    const turnedOff = slots.map((id, idx) => ({ id, idx, was: FIRMWARE_DEFAULT_SLOTS[idx] }))
+      .filter(s => s.was !== 'none' && s.id !== s.was && (s.id === 'none' || slots.includes(s.was)))
     const hasWifi = wifiSsid.trim() !== '' || wifiPassword.trim() !== ''
     if (active.length === 0 && turnedOff.length === 0 && !hasWifi && !email.trim()) return lines
 
@@ -306,7 +315,7 @@ export default function MqttCliPage() {
 
     if (active.some(s => s.preset.needsIata)) {
       lines.push({ type: 'comment', text: sayLabel(COMMENTS.iata, lang) })
-      lines.push({ type: 'cmd', text: `set mqtt.iata ${iata || 'XXX'}` })
+      lines.push(iata ? { type: 'cmd', text: `set mqtt.iata ${iata}` } : { type: 'todo', text: 'set mqtt.iata <code>' })
     }
 
     if (email.trim()) {
@@ -319,6 +328,11 @@ export default function MqttCliPage() {
       lines.push({ type: 'cmd', text: 'set mqtt.status on' })
       lines.push({ type: 'cmd', text: 'set mqtt.raw on' })
       lines.push({ type: 'cmd', text: 'set mqtt.interval 1' })
+    }
+
+    for (const { idx } of turnedOff) {
+      lines.push({ type: 'comment', text: `Slot ${idx + 1} - ${presetMap.none.label}` })
+      lines.push({ type: 'cmd', text: `set mqtt${idx + 1}.preset none` })
     }
 
     for (const { preset, idx } of active) {
@@ -338,15 +352,12 @@ export default function MqttCliPage() {
         if (cfg.topic) lines.push({ type: 'cmd', text: `set mqtt${idx + 1}.topic ${cfg.topic}` })
       } else {
         for (const key of preset.credentials) {
-          lines.push({ type: 'cmd', text: `set mqtt${idx + 1}.${key} ${credentials[idx][key] || `<${key}>`}` })
+          const value = credentials[idx][key]
+          lines.push({ type: value ? 'cmd' : 'todo', text: `set mqtt${idx + 1}.${key} ${value || `<${key}>`}` })
         }
       }
     }
 
-    for (const { idx } of turnedOff) {
-      lines.push({ type: 'comment', text: `Slot ${idx + 1} - ${presetMap.none.label}` })
-      lines.push({ type: 'cmd', text: `set mqtt${idx + 1}.preset none` })
-    }
 
     lines.push({ type: 'comment', text: sayLabel(COMMENTS.reboot, lang) })
     lines.push({ type: 'cmd', text: 'reboot' })
@@ -367,16 +378,20 @@ export default function MqttCliPage() {
         if (i !== index) return cfg
         const next = { ...cfg, ...patch }
         if ('server' in patch) {
-          const { port, audience } = parseServerUrl(patch.server ?? '')
-          if (port && !cfg.port) next.port = port
-          if (audience && !cfg.audience) next.audience = audience
+          // Follow the address while it is typed, but leave a value of your own alone.
+          const before = parseServerUrl(cfg.server)
+          const now = parseServerUrl(patch.server ?? '')
+          if (!cfg.port || cfg.port === before.port) next.port = now.port
+          if (!cfg.audience || cfg.audience === before.audience) next.audience = now.audience
         }
         return next
       })
     )
   }
 
-  const copyAllText = commands.filter(line => line.type === 'cmd').map(line => line.text).join('\n')
+  const duplicate = slots.find((id, i) => id !== 'none' && id !== 'custom' && slots.indexOf(id) !== i)
+  const incomplete = commands.some(line => line.type === 'todo')
+  const copyAllText = duplicate ? '' : commands.filter(line => line.type === 'cmd').map(line => line.text).join('\n')
 
   return (
     <>
@@ -412,7 +427,7 @@ export default function MqttCliPage() {
               <h4>Links</h4>
               <div className="quick-links">
                 <a className="quick-link" href="https://www.iata.org/en/publications/directories/code-search/" target="_blank" rel="noopener noreferrer">IATA</a>
-                <a className="quick-link" href={LINKS.meshcoreFlasher.url} target="_blank" rel="noopener noreferrer">MeshCore Flasher</a>
+                <Link className="quick-link" to="/flasher">DMC Flasher</Link>
                 <a className="quick-link" href="https://github.com/Dutch-MeshCore/MeshCore" target="_blank" rel="noopener noreferrer">Firmware Repo</a>
               </div>
             </div>
@@ -616,6 +631,8 @@ export default function MqttCliPage() {
               <CopyButton variant="primary" label={c.copyAll} text={copyAllText} disabled={copyAllText === ''} />
             </div>
           </div>
+          {duplicate && <p className="note" role="alert">{c.duplicate.replace('{preset}', duplicate)}</p>}
+          {incomplete && <p className="field-hint">{c.incomplete}</p>}
           <div className="output-box">
             {commands.length === 0 ? (
               <p className="empty-msg">{c.empty}</p>
@@ -624,7 +641,7 @@ export default function MqttCliPage() {
             ) : (
               <div key={index} className="cmd-line">
                 <code>{line.text}</code>
-                <CopyButton text={line.text} />
+                {line.type === 'cmd' && <CopyButton text={line.text} />}
               </div>
             ))}
           </div>

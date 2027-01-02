@@ -270,7 +270,7 @@ export default function GeofencePage() {
     const id = `geofence-${vars.lat}-${vars.lon}-${radiusKm}km`.replace(/\./g, '-').replace(/[^a-z0-9-]/g, '').replace(/-+/g, '-').slice(0, 48)
     const text = serializeFilterTemplate({
       id, name: fill(c.tplName, vars), description: fill(c.tplDesc, vars), author: 'DMC geofence generator',
-      minFirmware: 'v1.18.0.1', tags: ['geofence'],
+      minFirmware: 'v1.19.0.1', tags: ['geofence'],
     }, settings)
     const url = URL.createObjectURL(new Blob([text], { type: 'application/json' }))
     const a = document.createElement('a')

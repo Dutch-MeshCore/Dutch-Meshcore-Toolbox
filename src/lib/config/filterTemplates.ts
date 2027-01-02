@@ -298,3 +298,21 @@ export async function loadPrefabTemplates(
   }
   return { templates, errors }
 }
+
+/** Dev-only rules, newest first, with the date of the first dev build that has them. */
+const DEV_RULES: readonly [day: string, uses: (s: FilterSettings) => boolean][] = [
+  ['26', s => s.forgedHops.length > 0],
+  ['18', s => s.loopCheck || s.whitelistEnabled || s.flow.enabled || s.pathFirst > 0 || s.keyRules.length > 0],
+]
+
+/**
+ * The firmware a template needs, as shown to a visitor. A label such as `v1.19.0.1-dev` reads like the
+ * stable v1.19.0.1, which lacks these rules, so name the date of the dev build instead.
+ */
+export function firmwareLabel(t: Pick<FilterTemplate, 'minFirmware' | 'settings'>, lang: string): string {
+  const day = t.minFirmware.endsWith('-dev') ? DEV_RULES.find(([, uses]) => uses(t.settings))?.[0] : undefined
+  if (!day) return t.minFirmware
+  if (lang === 'nl') return `dev-build van ${day} december 2026`
+  if (lang === 'de') return `Dev-Build vom ${day}. Dezember 2026`
+  return `dev build of ${day} December 2026`
+}

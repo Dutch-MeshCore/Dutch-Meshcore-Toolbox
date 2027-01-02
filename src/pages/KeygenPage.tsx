@@ -287,9 +287,9 @@ export default function KeygenPage() {
                 <ol>
                   <li>{t('modal_companion_1')}</li>
                   <li>{t('modal_companion_2')}</li>
-                  <li>{t('modal_companion_3')}</li>
+                  <li dangerouslySetInnerHTML={{ __html: t('modal_companion_3') }} />
                   <li dangerouslySetInnerHTML={{ __html: t('modal_companion_4') }} />
-                  <li>{t('modal_companion_5')}</li>
+                  <li dangerouslySetInnerHTML={{ __html: t('modal_companion_5') }} />
                   <li><strong>{t('modal_companion_6')}</strong></li>
                 </ol>
               </div>
@@ -307,7 +307,7 @@ export default function KeygenPage() {
                 <ol>
                   <li>{t('modal_lora_1')}</li>
                   <li>{t('modal_lora_2')}</li>
-                  <li>{t('modal_lora_3')}</li>
+                  <li dangerouslySetInnerHTML={{ __html: t('modal_lora_3') }} />
                   <li dangerouslySetInnerHTML={{ __html: t('modal_lora_4') }} />
                   <li>{t('modal_lora_5')}</li>
                 </ol>
@@ -316,7 +316,7 @@ export default function KeygenPage() {
                 <h4>📄 {t('modal_json_title')}</h4>
                 <ol>
                   <li>{t('modal_json_1')}</li>
-                  <li>{t('modal_json_2')}</li>
+                  <li dangerouslySetInnerHTML={{ __html: t('modal_json_2') }} />
                   <li>{t('modal_json_3')}</li>
                 </ol>
               </div>

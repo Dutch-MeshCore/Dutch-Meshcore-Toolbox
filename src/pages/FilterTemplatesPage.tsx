@@ -13,7 +13,7 @@ import FilterRadioConnect from '../components/config/FilterRadioConnect'
 import { partialExportText } from '../components/config/clippedLists'
 import {
   COMPANION_TEMPLATE_DIR, loadPrefabTemplates, serializeFilterTemplate, templateIdFrom,
-  templateKeys, templateText, type FilterTemplate,
+  firmwareLabel, templateKeys, templateText, type FilterTemplate,
 } from '../lib/config/filterTemplates'
 import { readFilterFile, type DroppedEntry, type FileError } from '../lib/config/filterFile'
 import DroppedNote, { fileErrorText } from '../components/config/DroppedNote'
@@ -21,7 +21,7 @@ import DroppedNote, { fileErrorText } from '../components/config/DroppedNote'
 const copy = defineCopy('filterTemplates', {
   en: {
     lead: 'Ready-made packet filter settings: preview the commands, download them, or send them to your repeater over USB.',
-    replaceNote: 'A template sets the whole filter: anything it does not mention goes back to the firmware default. The command preview shows exactly what changes.',
+    replaceNote: 'A template sets the whole filter: anything it does not mention goes back to the firmware default. The command preview shows exactly what changes. Those defaults have limits too: most packet types stop at 8 hops and at 5 floods a minute for the whole repeater, adverts at 10 a minute, direct messages at 20, and channel messages at 32 hops and 20 a minute.',
     exportTitle: 'Save this radio\'s filter as a template',
     exportName: 'Name',
     exportDesc: 'Description',
@@ -46,11 +46,11 @@ const copy = defineCopy('filterTemplates', {
     guide: 'How the filter works',
     cli: 'Set the filter by hand',
     companions: 'For companions',
-    companionsLead: 'For the receive filter of a DMC companion: it hides messages from you and changes nothing for others. On a companion with a web page, open its Settings, Filter Templates, and choose Get templates. On another companion, send the commands from its command console; firmware without a rule answers its command with an error.',
+    companionsLead: 'For the receive filter of a DMC companion: it hides messages from you. With repeat on, the companion also stops passing on what the malformed, age, path and made-up hops rules catch. On a companion with a web page, open its Settings, Filter Templates, and choose Get templates. On another companion, send the commands from its command console; firmware without a rule answers its command with an error. Templates with pattern signs such as [a-z] or {6,} need a dev build: the stable v1.19.0 accepts such a rule, but it never matches.',
   },
   nl: {
     lead: 'Kant-en-klare pakketfilterinstellingen: bekijk de opdrachten, download ze, of stuur ze via USB naar je repeater.',
-    replaceNote: 'Een sjabloon stelt het hele filter in: alles wat het niet noemt, gaat terug naar de standaard van de firmware. Het opdrachtvoorbeeld toont precies wat er verandert.',
+    replaceNote: 'Een sjabloon stelt het hele filter in: alles wat het niet noemt, gaat terug naar de standaard van de firmware. Het opdrachtvoorbeeld toont precies wat er verandert. Ook die standaard heeft grenzen: de meeste pakkettypen stoppen na 8 hops en bij 5 floods per minuut voor de hele repeater, advertenties bij 10 per minuut, directe berichten bij 20, en kanaalberichten na 32 hops en bij 20 per minuut.',
     exportTitle: 'Het filter van deze radio als sjabloon bewaren',
     exportName: 'Naam',
     exportDesc: 'Beschrijving',
@@ -75,11 +75,11 @@ const copy = defineCopy('filterTemplates', {
     guide: 'Hoe het filter werkt',
     cli: 'Het filter met de hand instellen',
     companions: 'Voor companions',
-    companionsLead: 'Voor het ontvangstfilter van een DMC-companion: het verbergt berichten voor jou en verandert niets voor anderen. Open op een companion met een webpagina de Instellingen, Filtersjablonen, en kies Sjablonen ophalen. Stuur op een andere companion de opdrachten vanuit de opdrachtconsole; firmware zonder een regel antwoordt op die opdracht met een fout.',
+    companionsLead: 'Voor het ontvangstfilter van een DMC-companion: het verbergt berichten voor jou. Met repeat aan geeft de companion ook niet meer door wat de regels malformed, age, path en verzonnen hops tegenhouden. Open op een companion met een webpagina de Instellingen, Filtersjablonen, en kies Sjablonen ophalen. Stuur op een andere companion de opdrachten vanuit de opdrachtconsole; firmware zonder een regel antwoordt op die opdracht met een fout. Sjablonen met patroontekens als [a-z] of {6,} hebben een dev-build nodig: de stabiele v1.19.0 neemt zo\'n regel aan, maar die vindt nooit iets.',
   },
   de: {
     lead: 'Fertige Paketfilter-Einstellungen: Befehle ansehen, herunterladen oder per USB an deinen Repeater senden.',
-    replaceNote: 'Eine Vorlage setzt den ganzen Filter: alles, was sie nicht nennt, geht auf den Firmware-Standard zurück. Die Befehlsvorschau zeigt genau, was sich ändert.',
+    replaceNote: 'Eine Vorlage setzt den ganzen Filter: alles, was sie nicht nennt, geht auf den Firmware-Standard zurück. Die Befehlsvorschau zeigt genau, was sich ändert. Auch dieser Standard hat Grenzen: Die meisten Pakettypen enden nach 8 Hops und bei 5 Floods pro Minute für den ganzen Repeater, Adverts bei 10 pro Minute, Direktnachrichten bei 20, und Kanalnachrichten nach 32 Hops und bei 20 pro Minute.',
     exportTitle: 'Den Filter dieses Funkgeräts als Vorlage speichern',
     exportName: 'Name',
     exportDesc: 'Beschreibung',
@@ -104,7 +104,7 @@ const copy = defineCopy('filterTemplates', {
     guide: 'Wie der Filter funktioniert',
     cli: 'Den Filter von Hand einstellen',
     companions: 'Für Companions',
-    companionsLead: 'Für den Empfangsfilter eines DMC-Companions: Er blendet Nachrichten für dich aus und ändert nichts für andere. Öffne auf einem Companion mit Webseite die Einstellungen, Filtervorlagen, und wähle Vorlagen holen. Sende auf einem anderen Companion die Befehle aus der Befehlskonsole; Firmware ohne eine Regel antwortet auf diesen Befehl mit einem Fehler.',
+    companionsLead: 'Für den Empfangsfilter eines DMC-Companions: Er blendet Nachrichten für dich aus. Mit eingeschaltetem Repeat gibt der Companion auch nicht mehr weiter, was die Regeln malformed, age, path und erfundene Hops abfangen. Öffne auf einem Companion mit Webseite die Einstellungen, Filtervorlagen, und wähle Vorlagen holen. Sende auf einem anderen Companion die Befehle aus der Befehlskonsole; Firmware ohne eine Regel antwortet auf diesen Befehl mit einem Fehler. Vorlagen mit Musterzeichen wie [a-z] oder {6,} brauchen einen Dev-Build: Die stabile v1.19.0 nimmt so eine Regel an, aber sie trifft nie.',
   },
 } as const)
 
@@ -247,7 +247,7 @@ export default function FilterTemplatesPage() {
             <div key={key} className="panel" data-template={t.id}>
               <h3 className="panel-legend">{templateText(t.name, lang)}</h3>
               <p className="field-hint">
-                {[isLocal && c.local, t.author && fill(c.by, { author: t.author }), t.minFirmware && fill(c.minFw, { fw: t.minFirmware })]
+                {[isLocal && c.local, t.author && fill(c.by, { author: t.author }), t.minFirmware && fill(c.minFw, { fw: firmwareLabel(t, lang) })]
                   .filter(Boolean).join(' · ')}
                 {t.tags.length > 0 && <> · {t.tags.map(tag => <code key={tag} className="ml-5">{tag}</code>)}</>}
               </p>

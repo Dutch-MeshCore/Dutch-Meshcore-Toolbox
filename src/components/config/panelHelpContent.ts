@@ -117,7 +117,7 @@ export const PANEL_HELP: Record<PanelHelpId, Record<BaseLang, HelpContent>> = {
   radio: {
     nl: {
       title: 'Radio-instellingen',
-      intro: 'Bepaalt de LoRa-parameters van de radio. Alle nodes die met elkaar praten moeten dezelfde frequentie, bandbreedte, spreading factor en coding rate gebruiken.',
+      intro: 'Bepaalt de LoRa-parameters van de radio. Alle nodes die met elkaar praten moeten dezelfde frequentie, bandbreedte en spreading factor gebruiken. De coding rate mag verschillen: de ontvanger leest die uit het pakket.',
       fields: [
         { label: 'Preset', body: 'Kiest een kant-en-klare set radio-instellingen voor jouw regio. Selecteren vult frequentie, bandbreedte, SF en coding rate in.' },
         { label: 'Frequentie (MHz)', body: 'Draaggolffrequentie. Moet binnen de voor jouw regio toegestane band vallen en gelijk zijn aan die van je buren.' },
@@ -130,7 +130,7 @@ export const PANEL_HELP: Record<PanelHelpId, Record<BaseLang, HelpContent>> = {
     },
     en: {
       title: 'Radio settings',
-      intro: 'Sets the radio LoRa parameters. Every node that talks to each other must share the same frequency, bandwidth, spreading factor and coding rate.',
+      intro: 'Sets the radio LoRa parameters. Every node that talks to each other must share the same frequency, bandwidth and spreading factor. The coding rate may differ: the receiver reads it from the packet.',
       fields: [
         { label: 'Preset', body: 'Picks a ready-made set of radio settings for your region. Selecting one fills in frequency, bandwidth, SF and coding rate.' },
         { label: 'Frequency (MHz)', body: 'Carrier frequency. Must fall in the band allowed for your region and match your neighbours.' },
@@ -143,7 +143,7 @@ export const PANEL_HELP: Record<PanelHelpId, Record<BaseLang, HelpContent>> = {
     },
     de: {
       title: 'Funkeinstellungen',
-      intro: 'Legt die LoRa-Parameter des Funkmoduls fest. Alle Nodes, die miteinander kommunizieren, müssen dieselbe Frequenz, Bandbreite, Spreading Factor und Coding Rate verwenden.',
+      intro: 'Legt die LoRa-Parameter des Funkmoduls fest. Alle Nodes, die miteinander kommunizieren, müssen dieselbe Frequenz, Bandbreite und denselben Spreading Factor verwenden. Die Coding Rate darf abweichen: Der Empfänger liest sie aus dem Paket.',
       fields: [
         { label: 'Preset', body: 'Wählt einen fertigen Satz Funkeinstellungen für deine Region. Die Auswahl füllt Frequenz, Bandbreite, SF und Coding Rate aus.' },
         { label: 'Frequenz (MHz)', body: 'Trägerfrequenz. Muss im für deine Region erlaubten Band liegen und mit deinen Nachbarn übereinstimmen.' },
@@ -348,8 +348,8 @@ export const PANEL_HELP: Record<PanelHelpId, Record<BaseLang, HelpContent>> = {
       intro: 'DMC-repeaterfirmware met duty-cycle-regiogating (v1.18.0.1 en nieuwer: gewone, PacketLog- en MQTT-build). Als de repeater een groot deel van de tijd zendt, laat hij flood-verkeer tussen regio\'s vallen, van de buitenste laag naar binnen. De binnenste regio en de thuisregio blijven altijd open, en het gaten wordt nooit opgeslagen.',
       fields: [
         { label: 'dc.gate inschakelen', body: 'Zet duty-cycle-regiogating aan (standaard uit). Een repeater zonder benoemde regio\'s gate nooit.' },
-        { label: 'Drempel', body: 'Echte TX-duty-cycle: het deel van de kloktijd dat de repeater de afgelopen 60 s zond. Niet de duty-cycle-limiet (set dutycycle), die per uur geldt. Op een 1%-subband is 1-2 beter. Standaard 5 (builds van vóór v1.19.0.1: 35). Eerdere DMC-builds maten een % van het budget (standaard 70); na de update begint de drempel op 5.' },
-        { label: 'Hysterese', body: 'Herstelmarge in procentpunten: regio\'s gaan weer open zodra de duty-cycle onder drempel min hysterese zakt (standaard 2, dus onder 3%). Voorkomt schommelen. Houd hem lager dan de drempel, anders gaan dichtgezette regio\'s nooit meer open. Kom je van een build van vóór 19 oktober 2026, zet hem dan op 2: de oude opgeslagen waarde 10 blijft bewaard.' },
+        { label: 'Drempel', body: 'Echte TX-duty-cycle: het deel van de kloktijd dat de repeater de afgelopen 60 s zond. Niet de duty-cycle-limiet (set dutycycle), die per uur geldt. Op een 1%-subband is 1-2 beter. Standaard 5 (builds van vóór v1.19.0.1: 35). Kom je van een oudere build, controleer de waarde dan: een opgeslagen 35 blijft staan. Zet hem op 5.' },
+        { label: 'Hysterese', body: 'Herstelmarge in procentpunten: regio\'s gaan weer open zodra de duty-cycle onder drempel min hysterese zakt (standaard 2, dus onder 3%). Voorkomt schommelen. Houd hem lager dan de drempel, anders gaan dichtgezette regio\'s nooit meer open. Kom je van een build van vóór v1.19.0.1, zet hem dan op 2: de oude opgeslagen waarde 10 blijft bewaard.' },
       ],
     },
     en: {
@@ -357,8 +357,8 @@ export const PANEL_HELP: Record<PanelHelpId, Record<BaseLang, HelpContent>> = {
       intro: 'DMC repeater firmware with duty-cycle region gating (v1.18.0.1 and newer: plain, PacketLog and MQTT build). When the repeater is transmitting a large share of the time, it sheds inter-region flood traffic from the outermost layer inward. The innermost region and the home region always stay open, and the gate is never saved.',
       fields: [
         { label: 'Enable dc.gate', body: 'Turns duty-cycle region gating on (off by default). A repeater with no named regions never gates.' },
-        { label: 'Threshold', body: 'True TX duty cycle: the share of wall-clock time the repeater spent transmitting over the last 60 s. Not the duty-cycle limit (set dutycycle), which applies per hour. On a 1% sub-band 1-2 is better. Default 5 (builds before v1.19.0.1: 35). Earlier DMC builds measured a % of the budget (default 70); after the update the threshold starts at 5.' },
-        { label: 'Hysteresis', body: 'Recovery margin in percentage points: regions re-open once the duty cycle drops below threshold minus hysteresis (default 2, so below 3%). Prevents flapping. Keep it below the threshold, or gated regions never re-open. Coming from a build before 19 October 2026, set it to 2: the old stored value of 10 is kept.' },
+        { label: 'Threshold', body: 'True TX duty cycle: the share of wall-clock time the repeater spent transmitting over the last 60 s. Not the duty-cycle limit (set dutycycle), which applies per hour. On a 1% sub-band 1-2 is better. Default 5 (builds before v1.19.0.1: 35). Coming from an older build, check the value: a stored 35 is kept. Set it to 5.' },
+        { label: 'Hysteresis', body: 'Recovery margin in percentage points: regions re-open once the duty cycle drops below threshold minus hysteresis (default 2, so below 3%). Prevents flapping. Keep it below the threshold, or gated regions never re-open. Coming from a build before v1.19.0.1, set it to 2: the old stored value of 10 is kept.' },
       ],
     },
     de: {
@@ -366,8 +366,8 @@ export const PANEL_HELP: Record<PanelHelpId, Record<BaseLang, HelpContent>> = {
       intro: 'DMC-Repeater-Firmware mit Duty-Cycle-Regionen-Gating (v1.18.0.1 und neuer: normaler, PacketLog- und MQTT-Build). Sendet der Repeater einen großen Teil der Zeit, verwirft er Flood-Verkehr zwischen Regionen, von der äußersten Ebene nach innen. Die innerste Region und die Heimatregion bleiben immer offen, und das Gating wird nie gespeichert.',
       fields: [
         { label: 'dc.gate aktivieren', body: 'Schaltet das Duty-Cycle-Regionen-Gating ein (standardmäßig aus). Ein Repeater ohne benannte Regionen gated nie.' },
-        { label: 'Schwelle', body: 'Echter TX-Duty-Cycle: der Anteil der Uhrzeit, in dem der Repeater in den letzten 60 s gesendet hat. Nicht das Duty-Cycle-Limit (set dutycycle), das pro Stunde gilt. Auf einem 1-%-Subband ist 1-2 besser. Standard 5 (Builds vor v1.19.0.1: 35). Frühere DMC-Builds maßen einen % des Budgets (Standard 70); nach dem Update beginnt die Schwelle bei 5.' },
-        { label: 'Hysterese', body: 'Erholungsspanne in Prozentpunkten: Regionen öffnen wieder, sobald der Duty-Cycle unter Schwelle minus Hysterese fällt (Standard 2, also unter 3 %). Verhindert Flattern. Halte sie kleiner als die Schwelle, sonst öffnen gesperrte Regionen nie wieder. Kommst du von einem Build vor dem 19. Oktober 2026, stelle sie auf 2: der alte gespeicherte Wert 10 bleibt erhalten.' },
+        { label: 'Schwelle', body: 'Echter TX-Duty-Cycle: der Anteil der Uhrzeit, in dem der Repeater in den letzten 60 s gesendet hat. Nicht das Duty-Cycle-Limit (set dutycycle), das pro Stunde gilt. Auf einem 1-%-Subband ist 1-2 besser. Standard 5 (Builds vor v1.19.0.1: 35). Kommst du von einem älteren Build, prüfe den Wert: eine gespeicherte 35 bleibt erhalten. Stelle sie auf 5.' },
+        { label: 'Hysterese', body: 'Erholungsspanne in Prozentpunkten: Regionen öffnen wieder, sobald der Duty-Cycle unter Schwelle minus Hysterese fällt (Standard 2, also unter 3 %). Verhindert Flattern. Halte sie kleiner als die Schwelle, sonst öffnen gesperrte Regionen nie wieder. Kommst du von einem Build vor v1.19.0.1, stelle sie auf 2: der alte gespeicherte Wert 10 bleibt erhalten.' },
       ],
     },
   },
