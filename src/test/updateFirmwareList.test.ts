@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { buildDmcConfig, buildDmcRepeaterConfig, dmcTagVersion } from '../utils/dutchFlasherConfig'
-import { compareVersionsDesc, sortVersionsDesc } from '../utils/flasherUtils'
+import { buildDmcConfig, buildDmcRepeaterConfig, dmcTagVersion, rollingChannel } from '../utils/dutchFlasherConfig'
+import { compareVersionsDesc, sortVersionsDesc, versionChannel } from '../utils/flasherUtils'
 import { meshcoreDevConfigFromReleases } from '../utils/communityFirmwareConfigs'
 import type { FlasherConfig } from '../types'
 
@@ -203,9 +203,36 @@ describe('version labels', () => {
 
     const bin = 'Heltec_v3_repeater_observer_mqtt-v1.18.0.1-f09ac79.bin'
     const script = dmcMqttConfigFromReleases([{ tag_name: 'observer-mqtt-dev', assets: [asset(bin)] }])
-    const ts = buildDmcConfig([{ name: bin, download_url: 'https://example.test/x.bin', devChannel: true }])
+    const ts = buildDmcConfig([{ name: bin, download_url: 'https://example.test/x.bin', channel: 'dev' }])
     expect(versionsOf(script, 'Heltec V3')).toEqual(['1.18.0.1-dev'])
     expect(versionsOf(ts, 'Heltec V3')).toEqual(['1.18.0.1-dev'])
+  })
+})
+
+describe('the poll test channel', () => {
+  // `observer-mqtt-poll` carries the same version number as the stable release. Without its
+  // own label it was listed as "v1.19.0.1", marked stable and above the real 1.19.0.1.
+  const bin = (sha: string) => `Heltec_v3_repeater_observer_mqtt-v1.19.0.1-${sha}.bin`
+
+  it('is listed apart from the stable release, and as a dev build', async () => {
+    const { dmcMqttConfigFromReleases, rollingChannel: fromScript } = await load()
+    for (const fn of [rollingChannel, fromScript]) expect(fn('observer-mqtt-poll')).toBe('poll')
+    const script = dmcMqttConfigFromReleases([
+      { tag_name: 'observer-mqtt-poll', assets: [asset(bin('c36511b'))] },
+      { tag_name: 'dmc-repeater-mqtt-v1.19.0.1', assets: [asset(bin('2daf2e6'))] },
+    ])
+    expect([...versionsOf(script, 'Heltec V3')].sort()).toEqual(['1.19.0.1', '1.19.0.1-poll'])
+    expect(versionChannel('1.19.0.1-poll')).toBe('dev')
+  })
+
+  it('comes after the dev build of the same version', () => {
+    expect(sortVersionsDesc(['1.19.0.1-poll', '1.19.0.1-dev', '1.19.0.1'])).toEqual(['1.19.0.1', '1.19.0.1-dev', '1.19.0.1-poll'])
+  })
+
+  it('never lists a release without a version in its tag as stable', async () => {
+    const { dmcMqttConfigFromReleases } = await load()
+    const cfg = dmcMqttConfigFromReleases([{ tag_name: 'observer-mqtt-something', assets: [asset(bin('c36511b'))] }])
+    expect(versionsOf(cfg, 'Heltec V3').map((v: string) => versionChannel(v))).toEqual(['dev'])
   })
 })
 
