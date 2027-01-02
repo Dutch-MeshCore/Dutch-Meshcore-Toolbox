@@ -552,6 +552,14 @@
       "cRulesHint": "As regras são verificadas de cima para baixo; a primeira regra que decide esconde a mensagem.",
       "remove": "Remover {ch}"
     },
+    "filterEcho": {
+      "label": "Ocultar mensagens repetidas (echo, minutos, 0 = off)",
+      "hint": "Oculta uma mensagem de canal quando o mesmo remetente e texto já foram mostrados nesse canal nos últimos minutos indicados (1-1440). Requer um dev build do DMC Companion ou do DMC Companion Observer de janeiro de 2027 ou posterior. O Meshcomod (EV Fork) tem-no a partir da pre13.",
+      "meshTitle": "Isto só o ajuda a si, não à mesh.",
+      "mesh": "As mensagens repetidas continuam a ser enviadas e retransmitidas, e gastam o mesmo tempo de emissão. O seu companion apenas deixa de as mostrar.",
+      "riskTitle": "Pode perder mensagens reais.",
+      "risk": "O filtro não distingue uma gravação reproduzida de alguém que envia o mesmo texto outra vez de propósito. Vê-o uma vez, e não que foi enviado de novo, também quando alguém repete uma pergunta ou um pedido de ajuda. Numa medição, 60 minutos ocultaram também cerca de 41% das mensagens que as pessoas enviaram de novo. Um tempo mais curto oculta menos dessas, mas também menos gravações."
+    },
     "regionShare": {
       "title": "Partilhar definições",
       "hint": "Exporta as definições atuais para partilhar, ou importa uma configuração que alguém partilhou contigo.",
@@ -1075,7 +1083,7 @@
       "comp_no": "não",
       "comp_yes": "sim",
       "comp_row_junk": "malformadas, idade, caminho",
-      "comp_row_personal": "remetente, texto",
+      "comp_row_personal": "remetente, texto, echo",
       "s_comp_notes": "Comandos: \"filter\", \"filter on|off|reset\", \"filter malformed on|off\", \"filter age <minutes>|off\", \"filter path add|remove|list\", \"filter sender|text add|remove|list\" e \"filter stats <topic>\", a partir da linha de comandos da app, da série USB ou da CLI remota. Não existem definições de hops, rate, channel, hash, dry-run, advert ou watch: as verificações de conteúdo correm em todos os canais cuja chave o companion possui. Só o tráfego flood é verificado, nunca as mensagens diretas. O registo RX em bruto que o rádio envia para a app não é filtrado. A linha de estado diz \"Filter on: Hidden [ Malformed | Age | Path | Sender | Text ]\"; as definições são guardadas em /cfilter.json. O gerador Filter CLI tem um alvo companion.",
       "s_reco_h": "Configurações recomendadas",
       "s_reco_note": "Para bloquear o spammer de julho de 2026, inclui \"filter rate 02 5 60\" (está no exemplo de repetidor movimentado, não no típico).",
@@ -1694,6 +1702,7 @@
     "cfilter:filter malformed off": "Permite texto de grupo malformado.",
     "cfilter:filter age": "Mostra o limite de idade das mensagens.",
     "cfilter:filter age ": "Descarta texto de grupo com mais de N minutos (1-10080), ou \"off\". Inativo até o relógio estar definido, o que a app normalmente faz.",
+    "filter echo ": "Oculta uma mensagem de canal quando o mesmo remetente e texto já foram mostrados nesse canal nos últimos N minutos (1-1440), ou \"off\" (predefinição). Só o ajuda a si, não à mesh: as mensagens continuam a ser enviadas e retransmitidas. Risco: também oculta mensagens reenviadas de propósito.",
     "cfilter:filter path add ": "Descarta flood adverts, texto de grupo e dados de grupo reencaminhados por um prefixo de ID de repetidor (2-8 dígitos hexadecimais, máx. 8). Um advert bloqueado deixa de atualizar o contacto. Exemplo: filter path add a1b2",
     "cfilter:filter sender add ": "Esconde ou limita texto de grupo de um remetente: <name> [secs] [prob]. secs 0 = esconde todas as correspondências, caso contrário é mostrada uma mensagem a cada secs; prob 1-100 = fração das correspondências decididas. Termina um nome com * para um prefixo. Máx. 15 caracteres, 8 regras. Exemplo: filter sender add Bot*",
     "cfilter:filter text add ": "Esconde ou limita texto de grupo que contém uma palavra: <pattern> [secs] [prob]. Começa com ^ para corresponder só ao início. Máx. 23 caracteres, 8 regras. Exemplo: filter text add ^!ping 300",

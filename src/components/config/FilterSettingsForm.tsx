@@ -16,6 +16,7 @@ import {
   type FilterSettings, type FilterFeatures, type FilterListKind, type FilterRule, type AdvertCache, type AirMeter, type KeyRule,
 } from '../../lib/config/filterCommands'
 import { useLang } from '../../hooks/useLang'
+import FilterEchoField from './FilterEcho'
 
 interface Props {
   value: FilterSettings
@@ -825,6 +826,8 @@ export default function FilterSettingsForm({ value, onChange, features = ALL_FIL
           )}
         </div>
       )}
+
+      {features.echo && <FilterEchoField value={value.echoMins} onChange={mins => patch(s => { s.echoMins = mins })} />}
 
       {repeater && features.unscoped && (
         <div className="field-row mt-5">

@@ -552,6 +552,14 @@
       "cRulesHint": "Reguły są sprawdzane od góry do dołu; pierwsza reguła, która rozstrzyga, ukrywa wiadomość.",
       "remove": "Usuń {ch}"
     },
+    "filterEcho": {
+      "label": "Ukryj powtórzone wiadomości (echo, minuty, 0 = wył.)",
+      "hint": "Ukrywa wiadomość na kanale, gdy ten sam nadawca i tekst były już pokazane na tym kanale w ciągu ostatnich podanych minut (1-1440). Wymaga dev buildu DMC Companion lub DMC Companion Observer ze stycznia 2027 lub nowszego. Meshcomod (EV Fork) ma to od pre13.",
+      "meshTitle": "To pomaga tylko tobie, nie sieci mesh.",
+      "mesh": "Powtórzone wiadomości są nadal wysyłane i przekazywane i zużywają tyle samo czasu antenowego. Twój companion tylko przestaje ci je pokazywać.",
+      "riskTitle": "Możesz przegapić prawdziwe wiadomości.",
+      "risk": "Filtr nie odróżnia odtworzonego nagrania od kogoś, kto celowo wysyła ten sam tekst jeszcze raz. Widzisz go raz, ale nie to, że wysłano go ponownie, także gdy ktoś powtarza pytanie lub wołanie o pomoc. W pomiarze 60 minut ukryło też około 41% wiadomości, które ludzie sami wysłali ponownie. Krótszy czas ukrywa ich mniej, ale też mniej nagrań."
+    },
     "regionShare": {
       "title": "Udostępnij ustawienia",
       "hint": "Wyeksportuj bieżące ustawienia, aby je udostępnić, lub zaimportuj konfigurację udostępnioną przez kogoś innego.",
@@ -1236,7 +1244,7 @@
       "comp_no": "nie",
       "comp_yes": "tak",
       "comp_row_junk": "uszkodzone, wiek, ścieżka",
-      "comp_row_personal": "nadawca, tekst",
+      "comp_row_personal": "nadawca, tekst, echo",
       "s_comp_notes": "Polecenia: \"filter\", \"filter on|off|reset\", \"filter malformed on|off\", \"filter age <minutes>|off\", \"filter path add|remove|list\", \"filter sender|text add|remove|list\" oraz \"filter stats <topic>\", z wiersza poleceń aplikacji, portu szeregowego USB lub zdalnego CLI. Nie ma ustawień hops, rate, channel, hash, dry-run, advert ani watch: sprawdzanie treści działa na każdym kanale, do którego companion ma klucz. Sprawdzany jest tylko ruch flood, nigdy wiadomości bezpośrednie. Surowy log RX, który radio wysyła do aplikacji, nie jest filtrowany. Linia statusu brzmi \"Filter on: Hidden [ Malformed | Age | Path | Sender | Text ]\"; ustawienia są zapisane w /cfilter.json. Generator Filter CLI ma cel companion.",
       "s_reco_h": "Zalecane konfiguracje",
       "s_reco_note": "Aby zablokować spamera z lipca 2026, koniecznie dodaj \"filter rate 02 5 60\" (jest w przykładzie dla ruchliwego przekaźnika, nie w typowym).",
@@ -1694,6 +1702,7 @@
     "cfilter:filter malformed off": "Dopuszcza uszkodzone wiadomości grupowe.",
     "cfilter:filter age": "Pokazuje limit wieku wiadomości.",
     "cfilter:filter age ": "Odrzuca wiadomości grupowe starsze niż N minut (1-10080) lub \"off\". Nieaktywne do ustawienia zegara, co zwykle robi aplikacja.",
+    "filter echo ": "Ukrywa wiadomość na kanale, gdy ten sam nadawca i tekst były już pokazane na tym kanale w ciągu ostatnich N minut (1-1440), lub \"off\" (domyślnie). Pomaga tylko tobie, nie sieci mesh: wiadomości są nadal wysyłane i przekazywane. Ryzyko: ukrywa też wiadomości celowo wysłane ponownie.",
     "cfilter:filter path add ": "Odrzuca flood adverty, wiadomości grupowe i dane grupowe przekazane przez prefiks ID przekaźnika (2-8 cyfr hex, maks. 8). Zablokowany advert nie odświeża już kontaktu. Przykład: filter path add a1b2",
     "cfilter:filter sender add ": "Ukrywa lub dławi wiadomości grupowe od nadawcy: <name> [secs] [prob]. secs 0 = ukryj każde dopasowanie, inaczej pokazywana jest jedna wiadomość na secs; prob 1-100 = udział rozstrzyganych dopasowań. Zakończ nazwę znakiem * dla prefiksu. Maks. 15 znaków, 8 reguł. Przykład: filter sender add Bot*",
     "cfilter:filter text add ": "Ukrywa lub dławi wiadomości grupowe zawierające słowo: <pattern> [secs] [prob]. Zacznij od ^, aby dopasować tylko na początku. Maks. 23 znaki, 8 reguł. Przykład: filter text add ^!ping 300",

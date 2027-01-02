@@ -298,13 +298,20 @@
     constructor() { this.reset() }
     reset() {
       Object.assign(this, {on:false, malformed:false, age:0, path:[], sender:new Map(), text:new Map(), sig:Array(8).fill(null),
-        first:0, allow:[], key:new Map(), forged:[], run:3, dry:false, hits:new Map()})
+        first:0, allow:[], key:new Map(), forged:[], run:3, dry:false, echo:0, shown:new Map(), hits:new Map()})
     }
     count(name) { return this.hits.get(name) || 0 }
     hit(name) { this.hits.set(name, this.count(name) + 1); return !this.dry }
     // True: hide this message.
-    hides(sender, text) {
+    hides(slot, sender, text) {
       if (!this.on) return false
+      const id = [slot, sender.trim(), text.trim()].join('\0'), now = Date.now()
+      if (this.echo && now - this.shown.get(id) < this.echo * 60000) return this.hit('echo')
+      const hidden = this.rulesHide(sender, text)
+      if (this.echo && !hidden) this.shown.set(id, now)
+      return hidden
+    }
+    rulesHide(sender, text) {
       const matches = (pattern, value, name = true) => patternOf(pattern, name).test(value)
       if (this.allow.some(pattern => matches(pattern, sender))) return false
       for (const kind of ['sender', 'text']) for (const pattern of this[kind].keys()) {
@@ -327,6 +334,7 @@
       }
       return out || 'None'
     }
+    echoLine() { return this.echo ? `> Echo: max ${this.echo}m, hidden ${this.count('echo')}` : '> Filter: echo off' }
     ageLine() { return this.age ? `> Message age: max ${this.age}m, dropped 0` : '> Filter: message age limit off' }
     command(line) {
       const [sub, ...args] = line.split(/\s+/).slice(1).filter(Boolean), [arg] = args
@@ -347,13 +355,14 @@
         if (sub === 'dryrun') return '> Filter: dry-run ' + (this.dry ? 'on' : 'off')
         if (sub === 'malformed') return '> Filter: malformed text scan ' + (this.malformed ? 'on' : 'off')
         if (sub === 'age') return this.ageLine()
+        if (sub === 'echo') return this.echoLine()
         if (sub === 'rules') return `> Rules: sender ${this.sender.size}/64 max 48, text ${this.text.size}/64 max 64, cut short 0`
         return help[sub] || '> Filter: command error'
       }
       const keys = () => [...this.key].map(([key, secs]) => `${key} ${secs ? secs + 's' : 'block'}`)
       const sigs = show => this.sig.flatMap((rule, i) => rule ? [show(i + 1, rule)] : []).join(', ') || 'None'
       if (sub === 'stats') return {
-        malformed:() => '> Filter: no malformed drops recorded', age:() => this.ageLine(),
+        malformed:() => '> Filter: no malformed drops recorded', age:() => this.ageLine(), echo:() => this.echoLine(),
         path:() => this.path.map(prefix => prefix + ': 0').join() || 'None',
         sender:() => [...this.sender.keys()].map(p => `${p}: ${this.count('sender ' + p)}`).join() || 'None',
         text:() => [...this.text.keys()].map(p => `${p}: ${this.count('text ' + p)}`).join() || 'None',
@@ -361,7 +370,7 @@
         key:() => this.pages(keys().map(row => row + ': 0'), args[1], ', '),
         forged:() => this.forged.length ? `> Forged: ${this.forged.length} hashes, run ${this.run}, dropped 0` : '> Filter: forged list empty, inactive',
       }[arg]?.() ?? help.stats
-      if (sub === 'help') return {limits:'> filter [age]\n> filter stats [age]', route:'> filter [path|key|forged]\n> filter stats [path|key|forged]',
+      if (sub === 'help') return {limits:'> filter [age|echo]\n> filter stats [age|echo]', route:'> filter [path|key|forged]\n> filter stats [path|key|forged]',
         content:'> filter [sender|text|sig|allow|malformed]\n> filter stats [sender|text|sig|allow|malformed]'}[arg] || '> Filter: command error'
       if (sub === 'dryrun' || sub === 'malformed') {
         if (arg !== 'on' && arg !== 'off') return `> Filter: syntax error 'filter ${sub} <on | off>'`
@@ -371,6 +380,12 @@
       if (sub === 'age') {
         if (arg !== 'off' && !(/^\d+$/.test(arg) && Number(arg) <= 10080)) return '> Filter: error <minutes> range is 1-10080, or off'
         this.age = arg === 'off' ? 0 : Number(arg)
+        return '> Filter: OK'
+      }
+      if (sub === 'echo') {
+        if (arg !== 'off' && !(/^\d+$/.test(arg) && Number(arg) <= 1440)) return '> Filter: error <minutes> range is 1-1440, or off'
+        this.echo = arg === 'off' ? 0 : Number(arg)
+        if (!this.echo) this.shown.clear()
         return '> Filter: OK'
       }
       if (sub === 'path') return this.paths(args, help.path)
@@ -533,7 +548,7 @@
     if (!secret || !secret.some(Boolean)) return
     const time = seconds(), text = `${sender}: ${body}`, payload = groupPayload(secret, pack('I', time), utf8(text))
     heard(5, route(path), payload)
-    if (!radio.filter.hides(sender, body)) {
+    if (!radio.filter.hides(slot, sender, body)) {
       store(message(slot, text, {path:0x40 | path.length, time}))
       send(WAITING)
     }

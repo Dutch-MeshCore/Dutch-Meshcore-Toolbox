@@ -48,6 +48,8 @@ export const FILTER_SENDER_LEN_LONG = 48
 export const FILTER_TEXT_LEN_LONG = 64
 export const FILTER_ADVERT_MAX_HOURS = 720
 export const FILTER_AGE_MAX_MINS = 10080
+/** `filter echo <1-1440>`, companion only. */
+export const FILTER_ECHO_MAX_MINS = 1440
 export const FILTER_ALLOW_MAX = 8
 export const FILTER_SNR_MIN = -30
 export const FILTER_SNR_MAX = 20
@@ -160,6 +162,11 @@ export interface FilterSettings {
   dryrun: boolean
   advertHours: number
   ageMins: number
+  /**
+   * `filter echo`, companion only: minutes in which a channel message with a sender and
+   * text that were already shown is hidden; 0 = off.
+   */
+  echoMins: number
   /** Blocked path prefixes, upper-case hex (2-8 digits). */
   paths: string[]
   senders: FilterRule[]
@@ -240,6 +247,8 @@ export interface FilterFeatures {
   dryrun: boolean
   advert: boolean
   age: boolean
+  /** `filter echo`: hide a repeated channel message (DMC companion since MeshCore PR #227). */
+  echo: boolean
   path: boolean
   rules: boolean
   /** Allow exceptions and private (keyed) watch channels. */
@@ -287,6 +296,7 @@ export const ALL_FILTER_FEATURES: FilterFeatures = {
   soft: true, channelHash: true, dryrun: true, advert: true, age: true, path: true, rules: true,
   allow: true, snr: true, loop: true, whitelist: true, unscoped: true, flow: true, watch: true,
   whitelistLimit: true, pathFirst: true, longPathList: true, key: true, guard: true, air: true, forged: true, lite: false, companion: false,
+  echo: false, // companion only
 }
 
 /** What the companion receive filter supports (meshcomod companion-v1.18.0.1-pre2). */
@@ -294,6 +304,7 @@ export const COMPANION_FILTER_FEATURES: FilterFeatures = {
   soft: false, channelHash: false, dryrun: false, advert: false, age: true, path: true, rules: true,
   allow: false, snr: false, loop: false, whitelist: false, unscoped: false, flow: false, watch: false,
   whitelistLimit: false, pathFirst: false, longPathList: false, key: false, guard: false, air: false, forged: false, lite: false, companion: true,
+  echo: true,
 }
 
 /** How many path prefixes the firmware holds. */
@@ -371,6 +382,7 @@ export function defaultFilterSettings(): FilterSettings {
     dryrun: false,
     advertHours: 0,
     ageMins: 0,
+    echoMins: 0,
     paths: [],
     senders: [],
     texts: [],
@@ -409,6 +421,7 @@ export function cloneFilterSettings(s: FilterSettings): FilterSettings {
     dryrun: s.dryrun,
     advertHours: s.advertHours,
     ageMins: s.ageMins,
+    echoMins: s.echoMins ?? 0, // absent in settings saved before it existed
     paths: [...s.paths],
     senders: s.senders.map(r => ({ ...r })),
     texts: s.texts.map(r => ({ ...r })),
@@ -516,6 +529,7 @@ export const SETTING_DEPENDS_ON: Record<
   // Public only.
   malformed: 'free',
   advertHours: 'free',
+  echoMins: 'free',
   advertTime: 'free',
   advertSkewMins: 'free',
   snrMin: 'free',
@@ -877,6 +891,9 @@ export function buildFilterCommands(
   }
   if (features.age && next.ageMins !== base.ageMins) {
     cmds.push(`filter age ${next.ageMins > 0 ? next.ageMins : 'off'}`)
+  }
+  if (features.echo && (next.echoMins ?? 0) !== (base.echoMins ?? 0)) {
+    cmds.push(`filter echo ${next.echoMins > 0 ? next.echoMins : 'off'}`)
   }
   if (features.dryrun && next.dryrun !== base.dryrun) {
     cmds.push(`filter dryrun ${next.dryrun ? 'on' : 'off'}`)
@@ -1412,6 +1429,13 @@ export function parseFilterAge(reply: string): number | null {
   return m ? parseInt(m[1], 10) : null
 }
 
+/** `filter echo`: `> Echo: max 60m, hidden 12`, or `> Filter: echo off`. Minutes (0 = off), null when unsupported. */
+export function parseFilterEcho(reply: string): number | null {
+  if (/^(?:>\s*)?Filter: echo off/i.test(reply)) return 0
+  const m = reply.match(/^(?:>\s*)?Echo:\s*max\s+(\d+)m/i)
+  return m ? parseInt(m[1], 10) : null
+}
+
 /**
  * The replies without a list: an error, or the usage line of a command. Matched from the
  * start and with the words that follow, because a list can hold the same words: `#unknown`,
@@ -1460,6 +1484,7 @@ export interface FilterReplies {
   dryrun?: string
   advert?: string
   age?: string
+  echo?: string
   paths?: string
   senders?: string
   texts?: string
@@ -1545,6 +1570,7 @@ export function assembleFilterSettings(replies: FilterReplies): FilterSettings {
   s.dryrun = parseFilterDryrun(replies.dryrun ?? '') ?? false
   s.advertHours = parseFilterAdvert(replies.advert ?? '') ?? 0
   s.ageMins = parseFilterAge(replies.age ?? '') ?? 0
+  s.echoMins = parseFilterEcho(replies.echo ?? '') ?? 0
   s.paths = parseFilterPaths(replies.paths ?? '') ?? []
   s.senders = parseFilterRules(replies.senders ?? '') ?? []
   s.texts = parseFilterRules(replies.texts ?? '') ?? []
@@ -1582,6 +1608,7 @@ export function detectFilterFeatures(replies: FilterReplies): FilterFeatures {
     dryrun: parseFilterDryrun(replies.dryrun ?? '') !== null,
     advert: parseFilterAdvert(replies.advert ?? '') !== null,
     age: parseFilterAge(replies.age ?? '') !== null,
+    echo: parseFilterEcho(replies.echo ?? '') !== null,
     path: parseFilterPaths(replies.paths ?? '') !== null,
     rules: parseFilterRules(replies.senders ?? '') !== null,
     allow: parseFilterAllows(replies.allows ?? '') !== null,
@@ -1635,6 +1662,7 @@ export async function readFilterFromDevice(
       status, hops: '', rate: '', channels: '', hash: '',
       malformed: await send('filter malformed'),
       age: await send('filter age'),
+      echo: await send('filter echo'),
       paths: await send('filter path list'),
       senders: await send('filter sender list'),
       texts: await send('filter text list'),
@@ -1864,6 +1892,8 @@ export function parseSharedFilterSettings(text: string): FilterSettings | null {
   if (advert !== null) s.advertHours = advert
   const age = clampInt(raw.ageMins, 0, FILTER_AGE_MAX_MINS)
   if (age !== null) s.ageMins = age
+  const echo = clampInt(raw.echoMins, 0, FILTER_ECHO_MAX_MINS)
+  if (echo !== null) s.echoMins = echo
 
   // Before the toolbox knew hash-only entries it read `#bot (23 hash)` as the name.
   const marker = /^(\S+) \([0-9a-fA-F]{1,2} hash\)$/

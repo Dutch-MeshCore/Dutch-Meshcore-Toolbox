@@ -11,6 +11,7 @@ import CodeBlock from '../components/page/CodeBlock'
 import { useToast } from '../hooks/useToast'
 import Toast from '../components/ui/Toast'
 import FilterSettingsForm from '../components/config/FilterSettingsForm'
+import { FilterEchoWarning } from '../components/config/FilterEcho'
 import FilterShareControls from '../components/config/FilterShareControls'
 import { useSerialDevice } from '../hooks/useSerialDevice'
 import {
@@ -105,7 +106,9 @@ const copy = defineCopy('filterGuide', {
     s_comp: 'The DMC Companion Filter and Companion Observer firmware (v1.18.0.1) and Meshcomod (EV Fork) have their own filter, built on the same rule engine and list syntax. It keeps junk and unwanted channel messages away from the app, the web client and the touch screen instead of deciding what the mesh forwards. It is off by default.',
     comp_tbl_reason: 'Check', comp_tbl_verdict: 'Result', comp_tbl_shown: 'Shown in the app', comp_tbl_repeated: 'Repeated (repeat on)',
     comp_drop: 'dropped', comp_hide: 'hidden', comp_no: 'no', comp_yes: 'yes',
-    comp_row_junk: 'malformed, age, path', comp_row_personal: 'sender, text',
+    comp_row_junk: 'malformed, age, path', comp_row_personal: 'sender, text, echo',
+    s_echo_h: 'Repeated messages (echo)',
+    s_echo: '"filter echo <minutes>" (1-1440, or "off") hides a channel message when the same sender and text were already shown on that channel in the last so many minutes. It is meant for recordings: somebody sends old messages again as new packets, which the normal duplicate check of the mesh does not recognise. Spaces at the ends do not count. The first message is always shown, and after the time has passed the next one too. It also applies to senders in "filter allow", because a recording carries their name. Direct messages are never checked, and your own messages go out as normal. "filter echo" shows how many were hidden. Off by default; in the dev builds of the DMC Companion (also the one with a web page) and the DMC Companion Observer from January 2027, and in Meshcomod (EV Fork) from pre13.',
     s_comp_notes: 'Commands: "filter", "filter on|off|reset", "filter malformed on|off", "filter age <minutes>|off", "filter path add|remove|list", "filter sender|text add|remove|list" and "filter stats <topic>", from the app\'s command line, USB serial or remote CLI. There are no hops, rate, channel, hash, dry-run, advert or watch settings: the content checks run on every channel the companion holds the key for. Only flood traffic is checked, never direct messages. The raw RX log the radio sends to the app is not filtered. The status line reads "Filter on: Hidden [ Malformed | Age | Path | Sender | Text ]"; settings are saved in /cfilter.json. The Filter CLI generator has a companion target.',
     s_reco_h: 'Recommended configurations',
     s_reco_note: 'To block the July 2026 spammer, make sure to include "filter rate 02 5 60" (it is in the busy example, not the typical one).',
@@ -215,7 +218,9 @@ const copy = defineCopy('filterGuide', {
     s_comp: 'De DMC Companion Filter- en Companion Observer-firmware (v1.18.0.1) en Meshcomod (EV Fork) hebben een eigen filter, met dezelfde regelengine en lijstsyntaxis. Het houdt rommel en ongewenste kanaalberichten weg uit de app, de webclient en het touchscreen, in plaats van te bepalen wat de mesh doorstuurt. Het staat standaard uit.',
     comp_tbl_reason: 'Controle', comp_tbl_verdict: 'Resultaat', comp_tbl_shown: 'Getoond in de app', comp_tbl_repeated: 'Doorgestuurd (repeat aan)',
     comp_drop: 'verwijderd', comp_hide: 'verborgen', comp_no: 'nee', comp_yes: 'ja',
-    comp_row_junk: 'malformed, age, path', comp_row_personal: 'sender, text',
+    comp_row_junk: 'malformed, age, path', comp_row_personal: 'sender, text, echo',
+    s_echo_h: 'Herhaalde berichten (echo)',
+    s_echo: '"filter echo <minuten>" (1-1440, of "off") verbergt een kanaalbericht als dezelfde afzender en tekst in de laatste zoveel minuten al op dat kanaal zijn getoond. Het is bedoeld tegen opnames: iemand stuurt oude berichten opnieuw als nieuwe pakketten, en die herkent de gewone dubbelcontrole van de mesh niet. Spaties aan het begin en eind tellen niet mee. Het eerste bericht wordt altijd getoond, en na afloop van de tijd het volgende ook. Het geldt ook voor afzenders in "filter allow", want een opname draagt hun naam. Directe berichten worden nooit gecontroleerd, en je eigen berichten gaan gewoon de lucht in. "filter echo" toont hoeveel er verborgen zijn. Staat standaard uit; in de dev-builds van de DMC Companion (ook die met een webpagina) en de DMC Companion Observer vanaf januari 2027, en in Meshcomod (EV Fork) vanaf pre13.',
     s_comp_notes: 'Opdrachten: "filter", "filter on|off|reset", "filter malformed on|off", "filter age <minuten>|off", "filter path add|remove|list", "filter sender|text add|remove|list" en "filter stats <onderwerp>", via de opdrachtregel van de app, USB-serieel of remote CLI. Er zijn geen hops-, rate-, kanaal-, hash-, dry-run-, advertentie- of volglijstinstellingen: de inhoudscontroles lopen op elk kanaal waarvan de companion de sleutel heeft. Alleen flood-verkeer wordt gecontroleerd, nooit directe berichten. Het ruwe RX-log dat de radio naar de app stuurt, wordt niet gefilterd. De statusregel luidt "Filter on: Hidden [ Malformed | Age | Path | Sender | Text ]"; de instellingen staan in /cfilter.json. De Filter CLI-generator heeft een companion-doel.',
     s_reco_h: 'Aanbevolen configuraties',
     s_reco_note: 'Om de spammer van juli 2026 te blokkeren, neem "filter rate 02 5 60" op (het staat in het drukke voorbeeld, niet in het typische).',
@@ -325,7 +330,9 @@ const copy = defineCopy('filterGuide', {
     s_comp: 'Die DMC-Companion-Filter- und Companion-Observer-Firmware (v1.18.0.1) und Meshcomod (EV Fork) haben einen eigenen Filter mit derselben Regel-Engine und Listensyntax. Er hält Müll und unerwünschte Kanalnachrichten von der App, dem Webclient und dem Touchscreen fern, statt zu entscheiden, was das Mesh weiterleitet. Er ist standardmäßig aus.',
     comp_tbl_reason: 'Prüfung', comp_tbl_verdict: 'Ergebnis', comp_tbl_shown: 'In der App angezeigt', comp_tbl_repeated: 'Weitergeleitet (repeat an)',
     comp_drop: 'verworfen', comp_hide: 'ausgeblendet', comp_no: 'nein', comp_yes: 'ja',
-    comp_row_junk: 'malformed, age, path', comp_row_personal: 'sender, text',
+    comp_row_junk: 'malformed, age, path', comp_row_personal: 'sender, text, echo',
+    s_echo_h: 'Wiederholte Nachrichten (Echo)',
+    s_echo: '"filter echo <Minuten>" (1-1440, oder "off") blendet eine Kanalnachricht aus, wenn derselbe Absender und Text in den letzten so vielen Minuten auf diesem Kanal schon angezeigt wurden. Gedacht ist es gegen Aufnahmen: Jemand sendet alte Nachrichten als neue Pakete noch einmal, und die erkennt die normale Duplikatprüfung des Mesh nicht. Leerzeichen am Anfang und Ende zählen nicht. Die erste Nachricht wird immer angezeigt, nach Ablauf der Zeit auch die nächste. Es gilt auch für Absender in "filter allow", denn eine Aufnahme trägt ihren Namen. Direktnachrichten werden nie geprüft, und deine eigenen Nachrichten gehen normal hinaus. "filter echo" zeigt, wie viele ausgeblendet wurden. Standardmäßig aus; in den Dev-Builds des DMC Companion (auch dem mit Webseite) und des DMC Companion Observer ab Januar 2027, und in Meshcomod (EV Fork) ab pre13.',
     s_comp_notes: 'Befehle: "filter", "filter on|off|reset", "filter malformed on|off", "filter age <Minuten>|off", "filter path add|remove|list", "filter sender|text add|remove|list" und "filter stats <Thema>", über die Befehlszeile der App, USB-seriell oder Remote-CLI. Es gibt keine Hops-, Rate-, Kanal-, Hash-, Dry-run-, Advert- oder Beobachtungslisten-Einstellungen: die Inhaltsprüfungen laufen auf jedem Kanal, dessen Schlüssel der Companion hat. Nur Flood-Verkehr wird geprüft, nie Direktnachrichten. Das rohe RX-Log, das das Funkmodul an die App schickt, wird nicht gefiltert. Die Statuszeile lautet "Filter on: Hidden [ Malformed | Age | Path | Sender | Text ]"; die Einstellungen liegen in /cfilter.json. Der Filter-CLI-Generator hat ein Companion-Ziel.',
     s_reco_h: 'Empfohlene Konfigurationen',
     s_reco_note: 'Um den Spammer vom Juli 2026 zu blockieren, füge unbedingt "filter rate 02 5 60" hinzu (es steht im Beispiel für den ausgelasteten Repeater, nicht im typischen).',
@@ -598,6 +605,9 @@ export default function FilterGuidePage() {
             </tbody>
           </table>
           <p>{c.s_comp_notes}</p>
+          <h3 className="section-title mt-6">{c.s_echo_h}</h3>
+          <p>{c.s_echo}</p>
+          <FilterEchoWarning />
         </div>
 
         <div className="panel">

@@ -200,7 +200,7 @@ describe('buildFilterCommands', () => {
     next.ageMins = 5
     next.paths = ['AA']
     next.senders = [{ pattern: 'X', secs: 0, prob: 100 }]
-    const none = { soft: false, channelHash: false, dryrun: false, advert: false, age: false, path: false, rules: false, allow: false, snr: false, loop: false, whitelist: false, unscoped: false, flow: false, watch: false, whitelistLimit: false, pathFirst: false, longPathList: false, key: false, guard: false, air: false, forged: false, lite: false, companion: false }
+    const none = { soft: false, channelHash: false, dryrun: false, advert: false, age: false, path: false, rules: false, allow: false, snr: false, loop: false, whitelist: false, unscoped: false, flow: false, watch: false, whitelistLimit: false, pathFirst: false, longPathList: false, key: false, guard: false, air: false, forged: false, lite: false, companion: false, echo: false }
     expect(buildFilterCommands(next, base, none)).toEqual([])
   })
 
@@ -369,7 +369,7 @@ describe('filter reply parsers', () => {
       hops: '', rate: '[TYPE: LIMIT,SECS]\n00: 5,60', channels: 'None', hash: '', malformed: '',
       dryrun: err, advert: err, age: err, paths: err, senders: err, texts: err, watch: err,
     })
-    expect(f).toEqual({ soft: false, channelHash: false, dryrun: false, advert: false, age: false, path: false, rules: false, allow: false, snr: false, loop: false, whitelist: false, unscoped: false, flow: false, watch: false, whitelistLimit: false, pathFirst: false, longPathList: false, key: false, guard: false, air: false, forged: false, lite: false, companion: false })
+    expect(f).toEqual({ soft: false, channelHash: false, dryrun: false, advert: false, age: false, path: false, rules: false, allow: false, snr: false, loop: false, whitelist: false, unscoped: false, flow: false, watch: false, whitelistLimit: false, pathFirst: false, longPathList: false, key: false, guard: false, air: false, forged: false, lite: false, companion: false, echo: false })
   })
 })
 
@@ -523,6 +523,7 @@ describe('companion receive filter (meshcomod)', () => {
       filter: status,
       'filter malformed': '> Filter: malformed text scan on',
       'filter age': '> Message age: max 60m, dropped 0',
+      'filter echo': '> Echo: max 45m, hidden 12',
       'filter path list': 'A1B2',
       'filter sender list': 'Bot* block',
       'filter text list': '^!ping throttle 300s',
@@ -531,11 +532,12 @@ describe('companion receive filter (meshcomod)', () => {
       sent.push(cmd)
       return replies[cmd] ?? '> Filter: command error'
     })
-    expect(sent).toEqual(['filter', 'filter malformed', 'filter age', 'filter path list', 'filter sender list', 'filter text list'])
+    expect(sent).toEqual(['filter', 'filter malformed', 'filter age', 'filter echo', 'filter path list', 'filter sender list', 'filter text list'])
     expect(out!.features).toEqual(COMPANION_FILTER_FEATURES)
     expect(out!.settings.enabled).toBe(true)
     expect(out!.settings.malformed).toBe(true)
     expect(out!.settings.ageMins).toBe(60)
+    expect(out!.settings.echoMins).toBe(45)
     expect(out!.settings.paths).toEqual(['A1B2'])
     expect(out!.settings.senders).toEqual([{ pattern: 'Bot*', secs: 0, prob: 100 }])
     expect(out!.settings.texts).toEqual([{ pattern: '^!ping', secs: 300, prob: 100 }])
