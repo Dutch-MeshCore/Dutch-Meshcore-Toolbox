@@ -404,6 +404,18 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
     ],
     toolbox: [
       {
+        version: "Filter commands to copy, and uploads that tell you what happened",
+        date: '2027-01-02',
+        items: [
+          <>New page <a href="#/filter-commands">Most used filter commands</a>: copy a command by what you want to do, such as blocking a bot or slowing someone down. Each one names the firmware it works on and how to take it back, with a table of all pattern signs.</>,
+          <><strong>Filter templates</strong> and <strong>Share settings</strong> now accept each other's files, and a backup of USB Setup. Name, author and firmware are no longer required.</>,
+          <>When something in a file cannot be used, the page lists it with the reason, instead of leaving it out without a word.</>,
+          <>Sending to a radio goes on after a command without an answer. Afterwards the radio is read again, and you see exactly what is missing. Try again sends only that.</>,
+          <>After an import with dry run first, the page says that the filter still blocks nothing, with a button to switch dry-run off.</>,
+          <>The filter pages named many features as dev builds that are in the stable v1.19.0 or v1.19.0.1. That is corrected.</>,
+        ],
+      },
+      {
         version: 'filter echo on the companion filter pages',
         date: '2027-01-02',
         items: [
@@ -1197,6 +1209,18 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
     ],
     toolbox: [
       {
+        version: "Filtercommando's om te kopiëren, en uploads die zeggen wat er gebeurde",
+        date: '2027-01-02',
+        items: [
+          <>Nieuwe pagina <a href="#/filter-commands">Meest gebruikte filtercommando's</a>: kopieer een commando op wat je wilt doen, zoals een bot blokkeren of iemand afremmen. Bij elk staat op welke firmware het werkt en hoe je het terugdraait, met een tabel van alle patroontekens.</>,
+          <><strong>Filtersjablonen</strong> en <strong>Instellingen delen</strong> nemen nu elkaars bestanden aan, en een back-up van USB-instellingen. Naam, auteur en firmware zijn niet meer verplicht.</>,
+          <>Kan iets uit een bestand niet gebruikt worden, dan noemt de pagina het met de reden, in plaats van het stil weg te laten.</>,
+          <>Versturen naar een radio gaat door na een commando zonder antwoord. Daarna wordt de radio opnieuw gelezen en zie je precies wat er ontbreekt. Opnieuw proberen stuurt alleen dat.</>,
+          <>Na een import met eerst een dry run zegt de pagina dat het filter nog niets blokkeert, met een knop om dry-run uit te zetten.</>,
+          <>De filterpagina's noemden veel functies een dev-build terwijl ze in de stabiele v1.19.0 of v1.19.0.1 zitten. Dat is verbeterd.</>,
+        ],
+      },
+      {
         version: 'filter echo op de pagina\'s voor het companionfilter',
         date: '2027-01-02',
         items: [
@@ -1989,6 +2013,18 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
       },
     ],
     toolbox: [
+      {
+        version: "Filterbefehle zum Kopieren, und Uploads, die sagen, was passiert ist",
+        date: '2027-01-02',
+        items: [
+          <>Neue Seite <a href="#/filter-commands">Meistgenutzte Filterbefehle</a>: kopiere einen Befehl nach dem, was du tun willst, etwa einen Bot blockieren oder jemanden bremsen. Bei jedem steht, auf welcher Firmware er funktioniert und wie du ihn zurücknimmst, mit einer Tabelle aller Musterzeichen.</>,
+          <><strong>Filtervorlagen</strong> und <strong>Einstellungen teilen</strong> nehmen jetzt die Dateien der anderen Seite an, und eine Sicherung der USB-Einstellungen. Name, Autor und Firmware sind nicht mehr Pflicht.</>,
+          <>Lässt sich etwas aus einer Datei nicht verwenden, nennt die Seite es mit dem Grund, statt es stillschweigend wegzulassen.</>,
+          <>Das Senden an ein Funkgerät geht nach einem Befehl ohne Antwort weiter. Danach wird das Funkgerät neu gelesen, und du siehst genau, was fehlt. Erneut versuchen sendet nur das.</>,
+          <>Nach einem Import mit Dry-run zuerst sagt die Seite, dass der Filter noch nichts blockiert, mit einem Knopf zum Ausschalten.</>,
+          <>Die Filterseiten nannten viele Funktionen Dev-Build, obwohl sie in der stabilen v1.19.0 oder v1.19.0.1 sind. Das ist korrigiert.</>,
+        ],
+      },
       {
         version: 'filter echo auf den Seiten für den Companion-Filter',
         date: '2027-01-02',

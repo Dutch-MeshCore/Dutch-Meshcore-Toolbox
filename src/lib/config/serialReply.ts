@@ -35,9 +35,13 @@ function findEcho(buffer: string, command: string): { end: number; crlf: boolean
  * until a complete reply line has arrived. A plain reply only counts when it
  * directly follows a companion-style echo, so server log output is never taken
  * for one. Plain multi-line replies (e.g. `filter help`) come back as their first line.
+ *
+ * With `needEcho` an arrow reply counts only behind the echo of this command. That is for after
+ * a command that timed out: its reply can still arrive, and must not pass for this one's.
  */
-export function extractReply(buffer: string, command: string): ExtractedReply | null {
+export function extractReply(buffer: string, command: string, needEcho = false): ExtractedReply | null {
   const echo = findEcho(buffer, command)
+  if (needEcho && echo === null) return null
 
   const arrow = buffer.indexOf(ARROW, echo?.end ?? 0)
   if (arrow !== -1) {

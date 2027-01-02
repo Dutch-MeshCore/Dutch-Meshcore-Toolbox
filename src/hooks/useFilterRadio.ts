@@ -5,6 +5,7 @@ import { useCallback, useRef, useState } from 'react'
 import {
   readFilterFromDevice, type AdvertCache, type FilterFeatures, type FilterSettings,
 } from '../lib/config/filterCommands'
+import { sendFilterCommands, type SendResult } from '../lib/config/filterSend'
 
 interface Cli {
   connect: (baud: number) => Promise<boolean>
@@ -64,28 +65,27 @@ export function useFilterRadio() {
     setState('disconnected')
   }, [])
 
-  /** Send commands in order; returns each reply. Re-reads the filter afterwards. */
-  const send = useCallback(async (cmds: string[], onProgress?: (done: number) => void) => {
+  /**
+   * Send commands in order, then read the filter again. Returns what came of each command and
+   * what the radio has now. When the radio does not answer that read, `after` is null and the
+   * connection is closed: nothing may be compared with what it had before.
+   */
+  const send = useCallback(async (
+    cmds: string[], onProgress?: (done: number) => void,
+  ): Promise<{ results: SendResult[]; after: FilterRadio | null }> => {
     const cli = cliRef.current
     if (!cli) throw new Error('not connected')
-    const replies: string[] = []
     setBusy(true)
+    let results: SendResult[]
     try {
-      for (let i = 0; i < cmds.length; i++) {
-        replies.push(await cli.sendCommand(cmds[i]))
-        onProgress?.(i + 1)
-      }
+      results = await sendFilterCommands(cmd => cli.sendCommand(cmd), cmds, onProgress)
     } finally {
       setBusy(false)
     }
-    await read()
-    return replies
-  }, [read])
+    const after = await read().catch(() => null)
+    if (!after) await disconnect()
+    return { results, after }
+  }, [read, disconnect])
 
   return { supported, state, radio, busy, connect, disconnect, send, read }
-}
-
-/** A reply that reports a failed filter command. */
-export function isFailedReply(reply: string): boolean {
-  return /\berror\b|^\s*>?\s*Failed|unknown command/i.test(reply)
 }

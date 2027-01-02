@@ -60,6 +60,11 @@ function listNames(lists: FilterListKind[], rates: number[], names: ListNames): 
   return out.join(', ')
 }
 
+/** The names of these lists, as the user knows them. */
+export function listNamesText(lists: FilterListKind[], lang: Lang): string {
+  return listNames(lists, [], pickCopy(copy, lang).names)
+}
+
 /** The settings that belong to another one, under whose name the user knows them. */
 const PART_OF: Partial<Record<keyof FilterSettings, keyof FilterSettings | FilterListKind>> = {
   whitelistLimitHour: 'whitelistLimit', airLimit: 'airGate', watchKeys: 'watch',

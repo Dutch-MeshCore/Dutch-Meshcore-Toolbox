@@ -502,3 +502,10 @@
   .pl-calc { grid-template-columns: minmax(0, 1fr); }
   .pl-say { min-height: 0; }
 }
+
+/* ── Most used filter commands ──────────────────────────────────────────────── */
+.recipe + .recipe { margin-top: 28px; }
+.recipe-undo { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+
+/* Bullets inside a notice stay inside its box. */
+.note ul { padding-left: 1.2em; }

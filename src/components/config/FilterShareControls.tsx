@@ -5,9 +5,10 @@ import { skippedText } from './clippedLists'
 import {
   keepClippedLists,
   serializeFilterSettings,
-  parseSharedFilterSettings,
   type FilterSettings,
 } from '../../lib/config/filterCommands'
+import { readFilterFile, type DroppedEntry } from '../../lib/config/filterFile'
+import DroppedNote, { fileErrorText } from './DroppedNote'
 
 interface Props {
   value: FilterSettings
@@ -20,7 +21,7 @@ interface Props {
 const copy = defineCopy('filterShare', {
   en: {
     title: 'Share settings',
-    hint: 'Export the current settings to share, or import a config someone shared with you.',
+    hint: 'Export the current settings to share, or import a config someone shared with you. A filter template works here too.',
     copy: 'Copy', download: 'Download', importFile: 'Import file', load: 'Load',
     paste: 'Paste shared settings here to import',
     copied: 'Settings copied to clipboard.', copyErr: 'Could not copy to clipboard.',
@@ -29,7 +30,7 @@ const copy = defineCopy('filterShare', {
   },
   nl: {
     title: 'Instellingen delen',
-    hint: 'Exporteer de huidige instellingen om te delen, of importeer een config die iemand met je deelde.',
+    hint: 'Exporteer de huidige instellingen om te delen, of importeer een config die iemand met je deelde. Een filtersjabloon werkt hier ook.',
     copy: 'Kopieer', download: 'Download', importFile: 'Bestand importeren', load: 'Laden',
     paste: 'Plak hier gedeelde instellingen om te importeren',
     copied: 'Instellingen naar klembord gekopieerd.', copyErr: 'Kon niet naar het klembord kopiëren.',
@@ -38,7 +39,7 @@ const copy = defineCopy('filterShare', {
   },
   de: {
     title: 'Einstellungen teilen',
-    hint: 'Exportiere die aktuellen Einstellungen zum Teilen oder importiere eine geteilte Konfiguration.',
+    hint: 'Exportiere die aktuellen Einstellungen zum Teilen oder importiere eine geteilte Konfiguration. Eine Filtervorlage funktioniert hier auch.',
     copy: 'Kopieren', download: 'Download', importFile: 'Datei importieren', load: 'Laden',
     paste: 'Geteilte Einstellungen hier zum Importieren einfügen',
     copied: 'Einstellungen in die Zwischenablage kopiert.', copyErr: 'Kopieren in die Zwischenablage fehlgeschlagen.',
@@ -52,7 +53,7 @@ export default function FilterShareControls({ value, onImport, onToast, lastRead
   const c = pickCopy(copy, lang)
   const [pasteText, setPasteText] = useState('')
   // Lists the last import left alone, since the node or the file has only part of them.
-  const [skipped, setSkipped] = useState<{ text: string; read?: FilterSettings }>({ text: '' })
+  const [skipped, setSkipped] = useState<{ text: string; dropped: DroppedEntry[]; read?: FilterSettings }>({ text: '', dropped: [] })
 
   function toast(msg: string, kind: 'ok' | 'err') { onToast?.(msg, kind) }
 
@@ -76,11 +77,11 @@ export default function FilterShareControls({ value, onImport, onToast, lastRead
   }
 
   function applyImported(text: string): boolean {
-    const parsed = parseSharedFilterSettings(text)
-    if (!parsed) { toast(c.importErr, 'err'); return false }
-    const kept = keepClippedLists(parsed, value, true)
+    const { template, dropped, error } = readFilterFile(text)
+    if (!template) { toast(error ? fileErrorText(error, lang) : c.importErr, 'err'); return false }
+    const kept = keepClippedLists(template.settings, value, true)
     onImport(kept.settings)
-    setSkipped({ text: skippedText(kept.skipped, lang), read: lastRead })
+    setSkipped({ text: skippedText(kept.skipped, lang), dropped, read: lastRead })
     toast(c.imported, 'ok')
     return true
   }
@@ -124,6 +125,7 @@ export default function FilterShareControls({ value, onImport, onToast, lastRead
         </button>
       </div>
       {skipped.text && skipped.read === lastRead && <p className="note" role="status">{skipped.text}</p>}
+      {skipped.read === lastRead && <DroppedNote dropped={skipped.dropped} />}
     </div>
   )
 }

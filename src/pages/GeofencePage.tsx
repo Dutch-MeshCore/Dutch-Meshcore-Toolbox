@@ -6,8 +6,6 @@ import { useLang } from '../hooks/useLang'
 import PageHead from '../components/page/PageHead'
 import PageLayout from '../components/page/PageLayout'
 import SectionHeading from '../components/page/SectionHeading'
-import { useToast } from '../hooks/useToast'
-import Toast from '../components/ui/Toast'
 import { useFilterRadio } from '../hooks/useFilterRadio'
 import FilterRadioConnect from '../components/config/FilterRadioConnect'
 import FilterImportPanel from '../components/config/FilterImportPanel'
@@ -197,7 +195,6 @@ const NL_CENTRE: [number, number] = [52.2, 5.3]
 export default function GeofencePage() {
   const { lang } = useLang()
   const c = pickCopy(copy, lang)
-  const { toasts, toast } = useToast()
   const radio = useFilterRadio()
 
   const [mapSource, setMapSource] = useState<Source | null>(null)
@@ -497,12 +494,10 @@ export default function GeofencePage() {
               key={importing ? 'import' : 'preview'}
               target={target} radio={radio} importing={importing} fromRadio
               onCancel={() => setImporting(false)}
-              onSent={msg => { toast(msg, 'ok'); setImporting(false) }}
             />
           </div>
         )}
       </PageLayout>
-      <Toast toasts={toasts} />
     </>
   )
 }
