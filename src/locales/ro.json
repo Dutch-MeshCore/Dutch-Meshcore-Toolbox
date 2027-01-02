@@ -552,6 +552,14 @@
       "cRulesHint": "Regulile sunt verificate de sus în jos; prima regulă care decide ascunde mesajul.",
       "remove": "Elimină {ch}"
     },
+    "filterEcho": {
+      "label": "Ascunde mesajele repetate (echo, minute, 0 = oprit)",
+      "hint": "Ascunde un mesaj de canal când același expeditor și text au fost deja afișate pe acel canal în ultimele minute indicate (1-1440). Necesită un dev build DMC Companion din 2 ianuarie 2027 sau mai nou. Companion Observer și Meshcomod nu îl au încă.",
+      "meshTitle": "Asta te ajută doar pe tine, nu și mesh-ul.",
+      "mesh": "Mesajele repetate sunt în continuare trimise și retransmise și consumă la fel de mult timp de emisie. Companion-ul tău doar nu ți le mai arată.",
+      "riskTitle": "Poți pierde mesaje reale.",
+      "risk": "Filtrul nu deosebește o înregistrare redată de cineva care trimite intenționat același text din nou. Îl vezi o dată, dar nu și că a fost trimis din nou, chiar și când cineva repetă o întrebare sau un apel de ajutor. Într-o măsurătoare, 60 de minute au ascuns și circa 41% dintre mesajele pe care oamenii le-au trimis din nou. Un timp mai scurt ascunde mai puține dintre acestea, dar și mai puține înregistrări."
+    },
     "regionShare": {
       "title": "Partajează setările",
       "hint": "Exportă setările curente pentru a le partaja sau importă o configurație primită de la altcineva.",
@@ -1075,7 +1083,7 @@
       "comp_no": "nu",
       "comp_yes": "da",
       "comp_row_junk": "malformat, vârstă, rută",
-      "comp_row_personal": "expeditor, text",
+      "comp_row_personal": "expeditor, text, echo",
       "s_comp_notes": "Comenzi: „filter”, „filter on|off|reset”, „filter malformed on|off”, „filter age <minutes>|off”, „filter path add|remove|list”, „filter sender|text add|remove|list” și „filter stats <topic>”, din linia de comandă a aplicației, serial USB sau CLI la distanță. Nu există setări hops, rate, channel, hash, dry-run, advert sau watch: verificările de conținut rulează pe fiecare canal pentru care companion-ul deține cheia. Este verificat doar traficul flood, niciodată mesajele directe. Jurnalul RX brut pe care radioul îl trimite aplicației nu este filtrat. Linia de stare arată „Filter on: Hidden [ Malformed | Age | Path | Sender | Text ]”; setările sunt salvate în /cfilter.json. Generatorul Filter CLI are o țintă companion.",
       "s_reco_h": "Configurații recomandate",
       "s_reco_note": "Pentru a bloca spammerul din iulie 2026, asigură-te că incluzi „filter rate 02 5 60” (este în exemplul aglomerat, nu în cel tipic).",
@@ -1694,6 +1702,7 @@
     "cfilter:filter malformed off": "Permite textul de grup malformat.",
     "cfilter:filter age": "Afișează limita de vârstă a mesajului.",
     "cfilter:filter age ": "Elimină textul de grup mai vechi de N minute (1-10080), sau „off”. Inactiv până când ceasul este setat, lucru pe care aplicația îl face de obicei.",
+    "filter echo ": "Ascunde un mesaj de canal când același expeditor și text au fost deja afișate pe acel canal în ultimele N minute (1-1440), sau \"off\" (implicit). Te ajută doar pe tine, nu și mesh-ul: mesajele sunt în continuare trimise și retransmise. Risc: ascunde și mesajele retrimise intenționat.",
     "cfilter:filter path add ": "Elimină flood advert-urile, textele de grup și datele de grup retransmise de un prefix de ID de repetor (2-8 cifre hex, max 8). Un advert blocat nu mai reîmprospătează contactul. Exemplu: filter path add a1b2",
     "cfilter:filter sender add ": "Ascunde sau limitează textul de grup de la un expeditor: <name> [secs] [prob]. secs 0 = ascunde fiecare potrivire, altfel este afișat un mesaj la fiecare secs; prob 1-100 = partea de potriviri asupra căreia se decide. Încheie un nume cu * pentru un prefix. Max 15 caractere, 8 reguli. Exemplu: filter sender add Bot*",
     "cfilter:filter text add ": "Ascunde sau limitează textele de grup care conțin un cuvânt: <pattern> [secs] [prob]. Începe cu ^ pentru a potrivi doar la început. Max 23 de caractere, 8 reguli. Exemplu: filter text add ^!ping 300",

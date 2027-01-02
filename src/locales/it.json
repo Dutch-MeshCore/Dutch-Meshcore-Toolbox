@@ -552,6 +552,14 @@
       "cRulesHint": "Le regole sono controllate dall'alto verso il basso; la prima regola che decide nasconde il messaggio.",
       "remove": "Rimuovi {ch}"
     },
+    "filterEcho": {
+      "label": "Nascondi i messaggi ripetuti (echo, minuti, 0 = off)",
+      "hint": "Nasconde un messaggio di canale quando lo stesso mittente e lo stesso testo sono già stati mostrati su quel canale negli ultimi minuti indicati (1-1440). Richiede un dev build del DMC Companion dal 2 gennaio 2027 in poi. Il Companion Observer e Meshcomod non lo hanno ancora.",
+      "meshTitle": "Questo aiuta solo te, non la mesh.",
+      "mesh": "I messaggi ripetuti vengono comunque inviati e inoltrati, e occupano lo stesso tempo di trasmissione. Il tuo companion smette solo di mostrarteli.",
+      "riskTitle": "Puoi perdere messaggi veri.",
+      "risk": "Il filtro non distingue una registrazione riprodotta da qualcuno che invia di nuovo lo stesso testo di proposito. Lo vedi una volta, e non che è stato inviato di nuovo, anche se qualcuno ripete una domanda o una richiesta di aiuto. In una misurazione, 60 minuti hanno nascosto anche circa il 41% dei messaggi che le persone inviavano di nuovo. Un tempo più breve ne nasconde meno, ma anche meno registrazioni."
+    },
     "regionShare": {
       "title": "Condividi impostazioni",
       "hint": "Esporta le impostazioni attuali per condividerle, oppure importa una configurazione che qualcuno ha condiviso con te.",
@@ -1075,7 +1083,7 @@
       "comp_no": "no",
       "comp_yes": "sì",
       "comp_row_junk": "malformati, età, percorso",
-      "comp_row_personal": "mittente, testo",
+      "comp_row_personal": "mittente, testo, echo",
       "s_comp_notes": "Comandi: \"filter\", \"filter on|off|reset\", \"filter malformed on|off\", \"filter age <minutes>|off\", \"filter path add|remove|list\", \"filter sender|text add|remove|list\" e \"filter stats <topic>\", dalla riga di comando dell'app, dalla seriale USB o dalla CLI remota. Non ci sono impostazioni hops, rate, channel, hash, dry-run, advert o watch: i controlli sul contenuto girano su ogni canale di cui il companion possiede la chiave. Viene controllato solo il traffico flood, mai i messaggi diretti. Il log RX grezzo che la radio invia all'app non viene filtrato. La riga di stato recita \"Filter on: Hidden [ Malformed | Age | Path | Sender | Text ]\"; le impostazioni sono salvate in /cfilter.json. Il generatore Filter CLI ha un target companion.",
       "s_reco_h": "Configurazioni consigliate",
       "s_reco_note": "Per bloccare lo spammer di luglio 2026, assicurati di includere \"filter rate 02 5 60\" (è nell'esempio per repeater trafficato, non in quello tipico).",
@@ -1694,6 +1702,7 @@
     "cfilter:filter malformed off": "Consente i testi di gruppo malformati.",
     "cfilter:filter age": "Mostra il limite di età dei messaggi.",
     "cfilter:filter age ": "Scarta i testi di gruppo più vecchi di N minuti (1-10080), oppure \"off\". Inattivo finché l'orologio non è impostato, cosa che l'app di solito fa.",
+    "filter echo ": "Nasconde un messaggio di canale quando lo stesso mittente e lo stesso testo sono già stati mostrati su quel canale negli ultimi N minuti (1-1440), oppure \"off\" (predefinito). Aiuta solo te, non la mesh: i messaggi vengono comunque inviati e inoltrati. Rischio: nasconde anche i messaggi inviati di nuovo di proposito.",
     "cfilter:filter path add ": "Scarta flood advert, testi di gruppo e dati di gruppo inoltrati da un prefisso di ID repeater (2-8 cifre esadecimali, max 8). Un advert bloccato non aggiorna più il contatto. Esempio: filter path add a1b2",
     "cfilter:filter sender add ": "Nasconde o limita i testi di gruppo di un mittente: <name> [secs] [prob]. secs 0 = nasconde ogni corrispondenza, altrimenti viene mostrato un messaggio ogni secs; prob 1-100 = quota di corrispondenze decise. Termina un nome con * per un prefisso. Max 15 caratteri, 8 regole. Esempio: filter sender add Bot*",
     "cfilter:filter text add ": "Nasconde o limita i testi di gruppo che contengono una parola: <pattern> [secs] [prob]. Inizia con ^ per far corrispondere solo all'inizio. Max 23 caratteri, 8 regole. Esempio: filter text add ^!ping 300",

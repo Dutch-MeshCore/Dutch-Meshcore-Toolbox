@@ -552,6 +552,14 @@
       "cRulesHint": "A szabályokat fentről lefelé ellenőrzi; az első döntő szabály elrejti az üzenetet.",
       "remove": "{ch} eltávolítása"
     },
+    "filterEcho": {
+      "label": "Ismételt üzenetek elrejtése (echo, perc, 0 = ki)",
+      "hint": "Elrejt egy csatornaüzenetet, ha ugyanaz a feladó és szöveg a megadott utolsó percekben (1-1440) már megjelent azon a csatornán. A DMC Companion 2027. január 2-i vagy újabb dev buildje szükséges hozzá. A Companion Observer és a Meshcomod még nem tudja.",
+      "meshTitle": "Ez csak neked segít, a meshnek nem.",
+      "mesh": "Az ismételt üzeneteket továbbra is elküldik és továbbítják, és ugyanannyi adásidőt használnak. A companion csak nem mutatja meg őket neked.",
+      "riskTitle": "Valódi üzenetekről maradhatsz le.",
+      "risk": "A szűrő nem tudja megkülönböztetni a visszajátszott felvételt attól, aki szándékosan újra elküldi ugyanazt a szöveget. Egyszer látod, de azt nem, hogy újra elküldték, akkor sem, ha valaki egy kérdést vagy segélykérést ismétel meg. Egy mérésben 60 perc azoknak az üzeneteknek is körülbelül 41%-át elrejtette, amelyeket az emberek maguk küldtek újra. A rövidebb idő ezekből kevesebbet rejt el, de felvételből is kevesebbet."
+    },
     "regionShare": {
       "title": "Beállítások megosztása",
       "hint": "Az aktuális beállítások exportálása megosztáshoz, vagy a másoktól kapott konfiguráció importálása.",
@@ -1075,7 +1083,7 @@
       "comp_no": "nem",
       "comp_yes": "igen",
       "comp_row_junk": "hibás, kor, útvonal",
-      "comp_row_personal": "feladó, szöveg",
+      "comp_row_personal": "feladó, szöveg, echo",
       "s_comp_notes": "Parancsok: „filter”, „filter on|off|reset”, „filter malformed on|off”, „filter age <minutes>|off”, „filter path add|remove|list”, „filter sender|text add|remove|list” és „filter stats <topic>”, az alkalmazás parancssorából, USB soros porton vagy távoli CLI-n keresztül. Nincsenek hops, rate, channel, hash, dry-run, advert vagy watch beállítások: a tartalmi ellenőrzések minden olyan csatornán futnak, amelynek kulcsát a companion birtokolja. Csak a flood forgalmat ellenőrzi, a közvetlen üzeneteket soha. A rádió által az alkalmazásnak küldött nyers RX-napló nincs szűrve. Az állapotsor így néz ki: „Filter on: Hidden [ Malformed | Age | Path | Sender | Text ]”; a beállítások a /cfilter.json fájlban tárolódnak. A Filter CLI generátornak van companion célja.",
       "s_reco_h": "Ajánlott konfigurációk",
       "s_reco_note": "A 2026. júliusi spammer blokkolásához adja hozzá a „filter rate 02 5 60” parancsot (a forgalmas példában szerepel, a tipikusban nem).",
@@ -1694,6 +1702,7 @@
     "cfilter:filter malformed off": "A hibás csoportszöveg engedélyezése.",
     "cfilter:filter age": "Az üzenetkor-korlát megjelenítése.",
     "cfilter:filter age ": "Az N percnél régebbi (1–10080) csoportszöveg eldobása, vagy „off”. Inaktív, amíg az óra nincs beállítva, amit az alkalmazás általában megtesz.",
+    "filter echo ": "Elrejt egy csatornaüzenetet, ha ugyanaz a feladó és szöveg az utolsó N percben (1-1440) már megjelent azon a csatornán, vagy \"off\" (alapértelmezett). Csak neked segít, a meshnek nem: az üzeneteket továbbra is elküldik és továbbítják. Kockázat: a szándékosan újraküldött üzeneteket is elrejti.",
     "cfilter:filter path add ": "Az egy átjátszó-azonosító előtag által továbbított flood advertek, csoportszövegek és csoportadatok eldobása (2–8 hex számjegy, max. 8). A blokkolt advert már nem frissíti a kapcsolatot. Példa: filter path add a1b2",
     "cfilter:filter sender add ": "Egy feladó csoportszövegének elrejtése vagy szabályozása: <name> [secs] [prob]. secs 0 = minden egyezés elrejtése, egyébként secs-enként egy üzenet jelenik meg; prob 1–100 = az egyezések eldöntött része. A névnél *-gal zárva előtagot jelöl. Max. 15 karakter, 8 szabály. Példa: filter sender add Bot*",
     "cfilter:filter text add ": "Egy szót tartalmazó csoportszövegek elrejtése vagy szabályozása: <pattern> [secs] [prob]. ^-szel kezdve csak az elején egyezik. Max. 23 karakter, 8 szabály. Példa: filter text add ^!ping 300",

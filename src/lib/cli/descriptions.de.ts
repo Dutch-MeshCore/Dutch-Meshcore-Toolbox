@@ -506,6 +506,8 @@ export const CLI_DESC_DE: Record<string, string> = {
   "dmccomp:set ble.name ": "Bluetooth-Namen einstellen (Neustart zum Anwenden). Ohne Namen wird er auf den Standard zurückgesetzt.",
   "dmccomp:get buzzer": "Anzeigen, ob der Summer an ist.",
   "dmccomp:set buzzer ": "Summer ein- oder ausschalten: on | off.",
+  "filter echo": "Die Zeit des Echofilters anzeigen und wie viele wiederholte Nachrichten er ausgeblendet hat.",
+  "filter echo ": "Eine Kanalnachricht ausblenden, wenn derselbe Absender und Text in den letzten N Minuten (1-1440) auf diesem Kanal schon angezeigt wurden, oder \"off\" (Standard). Hilft nur dir, nicht dem Mesh: Die Nachrichten werden weiterhin gesendet und weitergeleitet. Risiko: Es blendet auch Nachrichten aus, die Menschen absichtlich erneut senden.",
   "dmccomp:filter age ": "Gruppentext verwerfen, dessen Zeitstempel mehr als N Minuten in der Vergangenheit oder Zukunft liegt (1-10080), oder \"off\". Erst aktiv, wenn die Uhr gestellt ist; das erledigt meist die App.",
   "dmccomp:get mac": "WLAN- und Bluetooth-MAC-Adressen anzeigen (ESP32; sonst n/a).",
   "dmccomp:get wifi.mac": "WLAN-MAC-Adresse anzeigen (ESP32).",

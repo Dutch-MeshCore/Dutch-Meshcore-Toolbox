@@ -486,7 +486,7 @@ describe('importing next to a clipped list', () => {
     const s = clippedNode([])
     Object.assign(s, {
       enabled: true, dryrun: true, whitelistEnabled: true, whitelistHashOnly: ['#w'], whitelistLimit: 200, whitelistLimitHour: 4,
-      airLimit: 50, pathFirst: 1, forgedRun: 4, ageMins: 600,
+      airLimit: 50, pathFirst: 1, forgedRun: 4, ageMins: 600, echoMins: 30,
     })
     return s
   }

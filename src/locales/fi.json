@@ -552,6 +552,14 @@
       "cRulesHint": "Säännöt tarkistetaan ylhäältä alas; ensimmäinen päättävä sääntö piilottaa viestin.",
       "remove": "Poista {ch}"
     },
+    "filterEcho": {
+      "label": "Piilota toistetut viestit (echo, minuuttia, 0 = pois)",
+      "hint": "Piilottaa kanavaviestin, kun sama lähettäjä ja teksti on jo näytetty kyseisellä kanavalla annettujen viime minuuttien aikana (1-1440). Vaatii DMC Companionin dev buildin 2. tammikuuta 2027 tai myöhemmin. Companion Observerissa ja Meshcomodissa sitä ei vielä ole.",
+      "meshTitle": "Tämä auttaa vain sinua, ei meshiä.",
+      "mesh": "Toistetut viestit lähetetään ja välitetään edelleen, ja ne vievät yhtä paljon lähetysaikaa. Companion vain lakkaa näyttämästä niitä sinulle.",
+      "riskTitle": "Voit menettää oikeita viestejä.",
+      "risk": "Suodatin ei erota toistettua tallennetta siitä, että joku lähettää saman tekstin tarkoituksella uudelleen. Näet sen kerran, mutta et sitä, että se lähetettiin uudelleen, myös kun joku toistaa kysymyksen tai avunpyynnön. Mittauksessa 60 minuuttia piilotti myös noin 41% viesteistä, jotka ihmiset itse lähettivät uudelleen. Lyhyempi aika piilottaa niitä vähemmän, mutta myös vähemmän tallenteita."
+    },
     "regionShare": {
       "title": "Jaa asetukset",
       "hint": "Vie nykyiset asetukset jaettavaksi tai tuo asetukset, jotka joku on jakanut sinulle.",
@@ -1075,7 +1083,7 @@
       "comp_no": "ei",
       "comp_yes": "kyllä",
       "comp_row_junk": "virheellinen, ikä, path",
-      "comp_row_personal": "lähettäjä, teksti",
+      "comp_row_personal": "lähettäjä, teksti, echo",
       "s_comp_notes": "Komennot: ”filter”, ”filter on|off|reset”, ”filter malformed on|off”, ”filter age <minutes>|off”, ”filter path add|remove|list”, ”filter sender|text add|remove|list” ja ”filter stats <topic>”, sovelluksen komentoriviltä, USB-sarjaportista tai remote CLI:stä. Asetuksia hops, rate, channel, hash, dry-run, advert tai watch ei ole: sisältötarkistukset ajetaan jokaisella kanavalla, jonka avaimen companion tuntee. Vain flood-liikennettä tarkistetaan, ei koskaan suoria viestejä. Raakaa RX-lokia, jonka radio lähettää sovellukselle, ei suodateta. Tilarivi on muotoa ”Filter on: Hidden [ Malformed | Age | Path | Sender | Text ]”; asetukset tallennetaan tiedostoon /cfilter.json. Filter CLI -generaattorissa on companion-kohde.",
       "s_reco_h": "Suositellut konfiguraatiot",
       "s_reco_note": "Estääksesi heinäkuun 2026 roskapostittajan muista sisällyttää ”filter rate 02 5 60” (se on vilkkaan toistimen esimerkissä, ei tyypillisessä).",
@@ -1694,6 +1702,7 @@
     "cfilter:filter malformed off": "Salli virheellinen ryhmäteksti.",
     "cfilter:filter age": "Näytä viestin ikäraja.",
     "cfilter:filter age ": "Pudota ryhmäteksti, joka on vanhempi kuin N minuuttia (1-10080), tai ”off”. Ei käytössä ennen kuin kello on asetettu, minkä sovellus yleensä tekee.",
+    "filter echo ": "Piilottaa kanavaviestin, kun sama lähettäjä ja teksti on jo näytetty kyseisellä kanavalla viimeisten N minuutin aikana (1-1440), tai \"off\" (oletus). Auttaa vain sinua, ei meshiä: viestit lähetetään ja välitetään edelleen. Riski: piilottaa myös tarkoituksella uudelleen lähetetyt viestit.",
     "cfilter:filter path add ": "Pudota flood-advertit, ryhmäteksti ja ryhmädata, jotka toistimen ID-etuliite on välittänyt (2-8 hex-numeroa, enintään 8). Estetty advert ei enää päivitä yhteystietoa. Esimerkki: filter path add a1b2",
     "cfilter:filter sender add ": "Piilota tai hidasta lähettäjän ryhmätekstiä: <name> [secs] [prob]. secs 0 = piilota jokainen osuma, muuten yksi viesti secs-sekunnin välein näytetään; prob 1-100 = osuus osumista, jonka sääntö ratkaisee. Lopeta nimi merkkiin * etuliitettä varten. Enintään 15 merkkiä, 8 sääntöä. Esimerkki: filter sender add Bot*",
     "cfilter:filter text add ": "Piilota tai hidasta ryhmätekstiä, joka sisältää sanan: <pattern> [secs] [prob]. Aloita merkillä ^ täsmätäksesi vain alussa. Enintään 23 merkkiä, 8 sääntöä. Esimerkki: filter text add ^!ping 300",

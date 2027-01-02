@@ -21,6 +21,7 @@ const DOCS = {
   mqttImpl: `${FW_REPO}/blob/${FW_REF}/MQTT_IMPLEMENTATION.md`,
   compObs: `${FW_REPO}/blob/${FW_REF}/MQTT_IMPLEMENTATION.md#companion-observer`,
   companionFilter: `${FW_REPO}/blob/${FW_REF}/docs/companion_filter_reference.md`,
+  echo: `${FW_REPO}/blob/dmc-dev/docs/companion_filter_reference.md#echoes`,
   branch: `${FW_REPO}/tree/${FW_REF}`,
   fleet: `${FW_REPO}/blob/${FW_REF}/docs/fleet_reference.md`,
   rxps: `${FW_REPO}/blob/${FW_REF}/docs/rx_power_save.md`,
@@ -42,6 +43,16 @@ type LangKey = 'en' | 'nl' | 'de'
 const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
   en: {
     firmware: [
+      {
+        version: 'v1.19.0.1 · dev',
+        date: '2027-01-02',
+        title: 'Companion: hide repeated messages',
+        items: [
+          <><strong><code>filter echo &lt;minutes&gt;</code></strong> hides a channel message when the same sender and text were already shown on that channel in the last so many minutes. It is meant for recordings of old messages that somebody sends again. Off by default, in the companion dev builds from 2 January 2027. <Doc href={DOCS.echo}>Echoes</Doc></>,
+          <><strong>It helps only you, not the mesh</strong>: the messages are still sent and relayed, and use just as much airtime.</>,
+          <><strong>You can miss real messages</strong>: it also hides what people send again on purpose, about 41% of those with a time of 60 minutes.</>,
+        ],
+      },
       {
         version: 'v1.19.0.1 · dev',
         date: '2026-12-31',
@@ -392,6 +403,13 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
       },
     ],
     toolbox: [
+      {
+        version: 'filter echo on the companion filter pages',
+        date: '2027-01-02',
+        items: [
+          <>The <strong>Filter CLI</strong> page has the new setting when you choose Companion, and the filter guide and command list explain it. Each place also says what it does not do and what you can miss. It is not in filter templates: everyone switches it on for themselves.</>,
+        ],
+      },
       {
         version: 'Filter template for companions: the newest Dutch spam',
         date: '2027-01-01',
@@ -820,6 +838,16 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
     firmware: [
       {
         version: 'v1.19.0.1 · dev',
+        date: '2027-01-02',
+        title: 'Companion: herhaalde berichten verbergen',
+        items: [
+          <><strong><code>filter echo &lt;minuten&gt;</code></strong> verbergt een kanaalbericht als dezelfde afzender en tekst in de laatste zoveel minuten al op dat kanaal zijn getoond. Het is bedoeld tegen opnames van oude berichten die iemand opnieuw stuurt. Staat standaard uit, in de dev-builds van de companion vanaf 2 januari 2027. <Doc href={DOCS.echo}>Echo&apos;s</Doc></>,
+          <><strong>Het helpt alleen jou, niet de mesh</strong>: de berichten worden nog steeds verzonden en doorgestuurd, en kosten evenveel zendtijd.</>,
+          <><strong>Je kunt echte berichten missen</strong>: het verbergt ook wat mensen expres opnieuw sturen, ongeveer 41% daarvan bij een tijd van 60 minuten.</>,
+        ],
+      },
+      {
+        version: 'v1.19.0.1 · dev',
         date: '2026-12-31',
         title: 'MQTT Observer: frequentieafwijking van elk pakket',
         items: [
@@ -1168,6 +1196,13 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
       },
     ],
     toolbox: [
+      {
+        version: 'filter echo op de pagina\'s voor het companionfilter',
+        date: '2027-01-02',
+        items: [
+          <>De pagina <strong>Filter CLI</strong> heeft de nieuwe instelling als je Companion kiest, en de filtergids en opdrachtenlijst leggen hem uit. Overal staat erbij wat hij niet doet en wat je kunt missen. Hij zit niet in filtersjablonen: iedereen zet hem zelf aan.</>,
+        ],
+      },
       {
         version: 'Filtersjabloon voor companions: de nieuwste Nederlandse spam',
         date: '2027-01-01',
@@ -1596,6 +1631,16 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
     firmware: [
       {
         version: 'v1.19.0.1 · dev',
+        date: '2027-01-02',
+        title: 'Companion: wiederholte Nachrichten ausblenden',
+        items: [
+          <><strong><code>filter echo &lt;Minuten&gt;</code></strong> blendet eine Kanalnachricht aus, wenn derselbe Absender und Text in den letzten so vielen Minuten auf diesem Kanal schon angezeigt wurden. Gedacht ist es gegen Aufnahmen alter Nachrichten, die jemand erneut sendet. Standardmäßig aus, in den Dev-Builds des Companion ab dem 2. Januar 2027. <Doc href={DOCS.echo}>Echos</Doc></>,
+          <><strong>Es hilft nur dir, nicht dem Mesh</strong>: Die Nachrichten werden weiterhin gesendet und weitergeleitet und kosten genauso viel Sendezeit.</>,
+          <><strong>Du kannst echte Nachrichten verpassen</strong>: Es blendet auch aus, was Menschen absichtlich erneut senden, bei 60 Minuten etwa 41% davon.</>,
+        ],
+      },
+      {
+        version: 'v1.19.0.1 · dev',
         date: '2026-12-31',
         title: 'MQTT Observer: Frequenzabweichung jedes Pakets',
         items: [
@@ -1944,6 +1989,13 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
       },
     ],
     toolbox: [
+      {
+        version: 'filter echo auf den Seiten für den Companion-Filter',
+        date: '2027-01-02',
+        items: [
+          <>Die Seite <strong>Filter CLI</strong> hat die neue Einstellung, wenn du Companion wählst, und die Filteranleitung und die Befehlsliste erklären sie. Überall steht dabei, was sie nicht tut und was du verpassen kannst. Sie ist nicht in Filtervorlagen: Jeder schaltet sie selbst ein.</>,
+        ],
+      },
       {
         version: 'Filtervorlage für Companions: der neueste niederländische Spam',
         date: '2027-01-01',
