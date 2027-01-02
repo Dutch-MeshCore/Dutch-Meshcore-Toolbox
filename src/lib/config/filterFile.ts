@@ -3,6 +3,7 @@
 // strict validateFilterTemplate instead; a file of your own should load and say what is wrong.
 
 import {
+  defaultFilterSettings,
   FILTER_ALLOW_MAX, FILTER_CHANNEL_LEN, FILTER_CHANNEL_MAX, FILTER_FORGED_MAX, FILTER_KEY_MAX, FILTER_PATH_MAX_LONG,
   FILTER_RULE_MAX, FILTER_SENDER_LEN, FILTER_SENDER_LEN_LONG, FILTER_TEXT_LEN_LONG, FILTER_WATCH_MAX, FILTER_WHITELIST_MAX,
   isValidForgedHop, isValidKeyPrefix, isValidPathPrefix, normalizeWhitelistEntry, parseSharedFilterSettings,
@@ -160,6 +161,9 @@ function changedValues(raw: unknown, used: unknown, field: string): DroppedEntry
   return [{ field, entry: show(raw), reason: 'value', ...(used !== undefined && { used: show(used) }) }]
 }
 
+/** Every setting, also one that SETTINGS_FIELDS keeps out of templates (echoMins). */
+const KNOWN_FIELDS = new Set<string>([...Object.keys(defaultFilterSettings()), ...SETTINGS_FIELDS])
+
 /** Lists whose entries only say something about another list: what is wrong with them shows there. */
 const PART_OF_LIST = ['hashOnly', 'whitelistHashOnly', 'watchKeys', 'clipped']
 
@@ -169,7 +173,7 @@ function droppedEntries(raw: Obj, s: FilterSettings): DroppedEntry[] {
   for (const f of lists) out.push(...droppedFromList(f, LISTS[f]!, raw, s))
   for (const [k, v] of Object.entries(raw)) {
     if ((lists as string[]).includes(k) || PART_OF_LIST.includes(k)) continue
-    if (!(SETTINGS_FIELDS as string[]).includes(k)) out.push({ field: k, entry: show(v), reason: 'unknown' })
+    if (!KNOWN_FIELDS.has(k)) out.push({ field: k, entry: show(v), reason: 'unknown' })
     else out.push(...changedValues(v, s[k as keyof FilterSettings], k))
   }
   return out
