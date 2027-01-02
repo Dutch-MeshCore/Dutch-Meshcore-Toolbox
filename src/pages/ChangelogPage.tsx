@@ -404,6 +404,17 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
     ],
     toolbox: [
       {
+        version: 'Outdated information corrected',
+        date: '2027-01-02',
+        items: [
+          <><a href="#/mqtt-cli">MQTT CLI</a>: a slot is emptied before its preset moves to another one, because the firmware refuses a preset that is in two slots. Without an airport code there is no more <code>XXX</code> line, and unfinished lines stay out of Copy all. Two broker presets added.</>,
+          <><a href="#/cli-wiki">CLI Wiki</a>: clock mesh, battery gate, radio2, fleet and the allow and SNR rules are marked as released in v1.19.0.1. About fifty explanations say more exactly what a command does, and the read-only password was added.</>,
+          <><strong>Region gating</strong>: a repeater updated from v1.18.0.1 or v1.19.0 keeps the old values 35 and 10. Set them to 5 and 2 yourself.</>,
+          <>Filter pages: the limits that apply by default, the longest pattern, and what does not work yet on the stable companion. The busy example no longer raises the hop limit for direct messages.</>,
+          <>Getting started names both DMC companion builds and the radio setting to change first.</>,
+        ],
+      },
+      {
         version: "Filter commands to copy, and uploads that tell you what happened",
         date: '2027-01-02',
         items: [
@@ -1209,6 +1220,17 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
     ],
     toolbox: [
       {
+        version: 'Verouderde informatie verbeterd',
+        date: '2027-01-02',
+        items: [
+          <><a href="#/mqtt-cli">MQTT CLI</a>: een slot wordt eerst leeggemaakt voordat zijn preset naar een ander gaat, want de firmware weigert een preset die in twee slots staat. Zonder luchthavencode komt er geen <code>XXX</code>-regel meer, en onvolledige regels gaan niet mee met Alles kopiëren. Twee broker-presets toegevoegd.</>,
+          <><a href="#/cli-wiki">CLI Wiki</a>: clock mesh, batterijpoort, radio2, fleet en de allow- en SNR-regels staan nu als uitgebracht in v1.19.0.1. Ongeveer vijftig uitleggen zeggen preciezer wat een commando doet, en het alleen-lezen-wachtwoord is toegevoegd.</>,
+          <><strong>Regiogating</strong>: een repeater die is bijgewerkt vanaf v1.18.0.1 of v1.19.0 houdt de oude waarden 35 en 10. Zet ze zelf op 5 en 2.</>,
+          <>Filterpagina's: de grenzen die standaard gelden, het langste patroon, en wat op de stabiele companion nog niet werkt. Het drukke voorbeeld verhoogt de hoplimiet voor directe berichten niet meer.</>,
+          <>Aan de slag noemt beide DMC-companion-builds en de radio-instelling die je eerst moet wijzigen.</>,
+        ],
+      },
+      {
         version: "Filtercommando's om te kopiëren, en uploads die zeggen wat er gebeurde",
         date: '2027-01-02',
         items: [
@@ -2013,6 +2035,17 @@ const content: Record<LangKey, { firmware: Entry[]; toolbox: Entry[] }> = {
       },
     ],
     toolbox: [
+      {
+        version: 'Veraltete Informationen korrigiert',
+        date: '2027-01-02',
+        items: [
+          <><a href="#/mqtt-cli">MQTT CLI</a>: Ein Slot wird geleert, bevor sein Preset in einen anderen wechselt, denn die Firmware lehnt ein Preset in zwei Slots ab. Ohne Flughafencode gibt es keine <code>XXX</code>-Zeile mehr, und unfertige Zeilen fehlen bei Alle kopieren. Zwei Broker-Presets ergänzt.</>,
+          <><a href="#/cli-wiki">CLI Wiki</a>: clock mesh, Batteriesperre, radio2, Fleet und die Allow- und SNR-Regeln stehen jetzt als veröffentlicht in v1.19.0.1. Rund fünfzig Erklärungen sagen genauer, was ein Befehl tut, und das Nur-Lese-Passwort kam dazu.</>,
+          <><strong>Regionen-Gating</strong>: Ein Repeater, der von v1.18.0.1 oder v1.19.0 aktualisiert wurde, behält die alten Werte 35 und 10. Stelle sie selbst auf 5 und 2.</>,
+          <>Filterseiten: die Limits, die standardmäßig gelten, das längste Muster, und was auf dem stabilen Companion noch nicht geht. Das Beispiel für den ausgelasteten Repeater erhöht das Hop-Limit für Direktnachrichten nicht mehr.</>,
+          <>Erste Schritte nennt beide DMC-Companion-Builds und die Funkeinstellung, die du zuerst ändern musst.</>,
+        ],
+      },
       {
         version: "Filterbefehle zum Kopieren, und Uploads, die sagen, was passiert ist",
         date: '2027-01-02',

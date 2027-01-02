@@ -64,11 +64,10 @@ describe('CLI registry against the released firmware', () => {
     expect(on('dmc-mqtt', 'roomserver', 'neighbors')).toBe(true)
   })
 
-  // Filter.cpp: `add [hash]` is on dmc-dev since 2026-12-01 and not in v1.18.0.1, which would block
-  // a channel named "hash". So the badge must not read as if v1.18.0.1 had it.
-  it('marks hash-only channel blocking as newer than v1.18.0.1, on repeaters', () => {
+  // Filter.cpp: `add [hash]` is in v1.19.0 and not in v1.18.0.1, which would block a channel named "hash".
+  it('marks hash-only channel blocking as v1.19.0, on repeaters', () => {
     for (const v of ['dmc-repeater', 'dmc-mqtt']) {
-      expect(find(v, 'filter channel add hash ').sinceVersion).toBe('v1.18.0.1-dev')
+      expect(find(v, 'filter channel add hash ').sinceVersion).toBe('v1.19.0')
       expect(on(v, 'roomserver', 'filter channel add hash ')).toBe(false)
     }
   })
@@ -76,6 +75,39 @@ describe('CLI registry against the released firmware', () => {
   it('calls nothing a dev feature that shipped in v1.18.0.1', () => {
     const all = Object.values(FIRMWARE_VARIANTS).flatMap(v => v.commands)
     expect(all.filter(c => c.sinceVersion === 'v1.18-dev').map(c => c.cmd)).toEqual([])
+  })
+
+  // Read from the tags dmc-repeater-v1.19.0 (none of these) and dmc-repeater-v1.19.0.1 (all of them).
+  it('marks what the stable v1.19.0.1 has as v1.19.0.1, and the rules after it as dev', () => {
+    for (const v of ['dmc-repeater', 'dmc-mqtt']) {
+      for (const c of FIRMWARE_VARIANTS[v].commands) {
+        if (/^(clock mesh|radio2|fleet|[gs]et (radio\.rxps|cpu\.freq|bat\.gate)|filter (allow|snr))/.test(c.cmd)) {
+          expect(c.sinceVersion, c.cmd).toBe('v1.19.0.1')
+        }
+        if (/^filter (loop|whitelist|flow|key|forged|air gate)/.test(c.cmd)) expect(c.sinceVersion, c.cmd).toBe('v1.19.0.1-dev')
+      }
+      expect(has(v, 'set ro.password ')).toBe(true)
+    }
+  })
+
+  // Filter.cpp and Fleet.cpp on dmc-dev; `fleet status` is in v1.19.0.1 too.
+  it('lists the rule-list and direct-message commands of the dev builds', () => {
+    for (const cmd of ['filter rules', 'filter sender clear', 'filter text clear', 'filter forged dm on', 'filter forged dm off']) {
+      expect(find('dmc-repeater', cmd)?.sinceVersion, cmd).toBe('v1.19.0.1-dev')
+      for (const lang of ['nl', 'de']) expect(localizedDesc(find('dmc-repeater', cmd), lang)).not.toBe(find('dmc-repeater', cmd).desc)
+    }
+  })
+
+  it('warns where a command does something else than it seems', () => {
+    for (const lang of ['en', 'nl', 'de']) {
+      const d = (cmd: string) => localizedDesc(find('dmc-mqtt', cmd), lang)
+      expect(d('set bridge.source ')).toMatch(/\brx\b.*\btx\b/)
+      expect(d('set timezone.offset ')).toContain('-12')
+      expect(d('ota branch ')).toContain('poll')
+      expect(d('get radio.fem.rxgain')).not.toContain('Wio Tracker')
+      expect(d('set mqtt.config on')).toMatch(/repeater/i)
+      expect(d('filter channel add ')).not.toContain('2026-12-01')
+    }
   })
 
   it('gives examples and defaults the firmware accepts, in every language', () => {
@@ -114,10 +146,12 @@ describe('official v1.19.0', () => {
     }
   })
 
-  it('keeps the DMC builds on what v1.18.0.1 has', () => {
+  // The DMC tags have the GPS guard code, but no DMC build sets the GPS_GUARD flag.
+  it('leaves the GPS guard out of the DMC builds, and the read-only password in from v1.19.0', () => {
     for (const v of ['dmc-repeater', 'dmc-mqtt']) {
       expect(find(v, 'gps fix').sinceVersion).toBe('v1.18.0.1')
-      for (const cmd of ['get ro.password', 'gps guard', 'gps fence ']) expect(has(v, cmd), `${v} ${cmd}`).toBe(false)
+      expect(find(v, 'set ro.password ').sinceVersion).toBe('v1.19.0')
+      for (const cmd of ['gps guard', 'gps fence ']) expect(has(v, cmd), `${v} ${cmd}`).toBe(false)
     }
     for (const v of ['dmc-companion', 'dmc-comp-obs', 'meshcomod']) {
       expect(FIRMWARE_VARIANTS[v].commands.some(c => c.sinceVersion === 'v1.19.0'), v).toBe(false)

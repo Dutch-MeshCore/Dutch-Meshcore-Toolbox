@@ -30,7 +30,7 @@ const copy = defineCopy('filterCli', {
     target: 'Firmware',
     targetRepeater: 'DMC-repeater',
     targetCompanion: 'Companion (DMC, Meshcomod)',
-    companionIntro: 'Het ontvangstfilter van de DMC Companion Filter- en Companion Observer-firmware (v1.18.0.1) en van de Meshcomod (EV Fork)-companion (pre-release). Plak de opdrachten in de opdrachtregel van de app; hops, rate, kanalen, hash en de volglijst bestaan daar niet.',
+    companionIntro: 'Het ontvangstfilter van de DMC Companion Filter- en Companion Observer-firmware (vanaf v1.18.0.1) en van de Meshcomod (EV Fork)-companion (pre-release). Plak de opdrachten in de opdrachtregel van de app; hops, rate, kanalen, hash en de volglijst bestaan daar niet.',
     repeaterOnly: 'alleen repeater',
     templates: 'Filtersjablonen',
     mostUsed: 'Meest gebruikte commando\'s',
@@ -48,7 +48,7 @@ const copy = defineCopy('filterCli', {
     target: 'Firmware',
     targetRepeater: 'DMC repeater',
     targetCompanion: 'Companion (DMC, Meshcomod)',
-    companionIntro: 'The receive filter of the DMC Companion Filter and Companion Observer firmware (v1.18.0.1) and of the Meshcomod (EV Fork) companion (pre-release). Paste the commands into the app\'s command line; hops, rate, channels, hash and the watch list do not exist there.',
+    companionIntro: 'The receive filter of the DMC Companion Filter and Companion Observer firmware (from v1.18.0.1) and of the Meshcomod (EV Fork) companion (pre-release). Paste the commands into the app\'s command line; hops, rate, channels, hash and the watch list do not exist there.',
     repeaterOnly: 'repeater only',
     templates: 'Filter templates',
     mostUsed: 'Most used commands',
@@ -66,7 +66,7 @@ const copy = defineCopy('filterCli', {
     target: 'Firmware',
     targetRepeater: 'DMC-Repeater',
     targetCompanion: 'Companion (DMC, Meshcomod)',
-    companionIntro: 'Der Empfangsfilter der DMC-Companion-Filter- und Companion-Observer-Firmware (v1.18.0.1) und des Meshcomod (EV Fork)-Companions (Pre-Release). Füge die Befehle in die Befehlszeile der App ein; Hops, Rate, Kanäle, Hash und die Beobachtungsliste gibt es dort nicht.',
+    companionIntro: 'Der Empfangsfilter der DMC-Companion-Filter- und Companion-Observer-Firmware (ab v1.18.0.1) und des Meshcomod (EV Fork)-Companions (Pre-Release). Füge die Befehle in die Befehlszeile der App ein; Hops, Rate, Kanäle, Hash und die Beobachtungsliste gibt es dort nicht.',
     repeaterOnly: 'nur Repeater',
     templates: 'Filtervorlagen',
     mostUsed: 'Meistgenutzte Befehle',
@@ -78,7 +78,7 @@ const HELP_GROUPS: HelpGroup[] = defineLabels([
   {
     rows: [
       { cmd: 'filter on', also: 'filter off', text: { nl: 'Filter in-/uitschakelen.', en: 'Enable/disable the filter.', de: 'Filter aktivieren/deaktivieren.' } },
-      { cmd: 'filter reset', text: { nl: 'Herstel standaardwaarden.', en: 'Restore default settings.', de: 'Standardwerte wiederherstellen.' } },
+      { cmd: 'filter reset', text: { nl: 'Terug naar de standaard: zet het filter uit en wist alle regels en lijsten.', en: 'Back to the defaults: turns the filter off and deletes all rules and lists.', de: 'Zurück zum Standard: schaltet den Filter aus und löscht alle Regeln und Listen.' } },
       { cmd: 'filter hops <type> <0–64>', repeaterOnly: true, text: { nl: 'Max. hops per payload-type.', en: 'Max hops per payload type.', de: 'Max. Hops pro Payload-Typ.' } },
       { cmd: 'filter rate <type> <limit> <secs> [soft]', repeaterOnly: true, text: { nl: 'Snelheidslimiet per type; optionele zachte grens laat vanaf daar willekeurig vallen.', en: 'Rate limit per type; optional soft cutoff drops probabilistically from there.', de: 'Ratenlimit pro Typ; optionale weiche Grenze verwirft ab dort zufällig.' } },
       { cmd: 'filter channel add [hash]|remove <#name|Public>', repeaterOnly: true, text: { nl: 'Blokkeer GRP_TXT-kanaal (vanaf 18 december 2026 ook GRP_DATA); met hash alleen op de hash-byte (vanaf v1.19.0).', en: 'Block a GRP_TXT channel (GRP_DATA too from 18 December 2026); with hash on the hash byte alone (from v1.19.0).', de: 'GRP_TXT-Kanal blockieren (ab 18. Dezember 2026 auch GRP_DATA); mit hash nur anhand des Hash-Bytes (ab v1.19.0).' } },
@@ -96,7 +96,7 @@ const HELP_GROUPS: HelpGroup[] = defineLabels([
       { cmd: 'filter key add <hex 8–16> [secs]', also: 'filter key remove <hex> | list [from] | clear', repeaterOnly: true, text: { nl: 'Advertenties en logins van één node blokkeren of afremmen op zijn volledige sleutel; vóór alle andere regels (dev-build vanaf 18 december 2026).', en: 'Block or throttle the adverts and logins of one node by its full key; checked before every other rule (dev build from 18 December 2026).', de: 'Adverts und Logins eines Nodes über seinen vollen Schlüssel blockieren oder drosseln; vor allen anderen Regeln geprüft (Dev-Build ab 18. Dezember 2026).' } },
       { cmd: 'filter forged add <hash,hash,…>', also: 'filter forged remove <hash,…> | list [from] | clear | run <2–8>', repeaterOnly: true, text: { nl: 'Kanaalfloods niet doorsturen waarvan de eerste hops (standaard 3) allemaal op je lijst met verzonnen hops staan (dev-build vanaf 26 december 2026).', en: 'Do not relay channel floods whose first hops (3 by default) are all on your list of made-up hops (dev build from 26 December 2026).', de: 'Kanal-Floods nicht weiterleiten, deren erste Hops (standardmäßig 3) alle auf deiner Liste erfundener Hops stehen (Dev-Build ab 26. Dezember 2026).' } },
       { cmd: 'filter sender|text add <pattern> [secs] [prob]', text: { nl: 'Afzender of tekst blokkeren, afremmen of doseren.', en: 'Block, throttle or dose a sender or text.', de: 'Absender oder Text blockieren, drosseln oder dosieren.' } },
-      { cmd: '[a-z]  x{n,m}  .{n,m}  a|b  $  \\c', text: { nl: 'Patroonsyntax voor afzender- en tekstregels: een set, een aantal, willekeurige tekens, het een of het ander, einde, een letterlijk teken (vanaf v1.19.0.1).', en: 'Pattern syntax for sender and text rules: a set, a count, any characters, either, end, a literal character (from v1.19.0.1).', de: 'Mustersyntax für Absender- und Textregeln: eine Menge, eine Anzahl, beliebige Zeichen, das eine oder andere, Ende, ein wörtliches Zeichen (ab v1.19.0.1).' } },
+      { cmd: '[a-z]  x{n,m}  .{n,m}  a|b  $  \\c', text: { nl: 'Patroonsyntax voor afzender- en tekstregels: een set, een aantal, willekeurige tekens, het een of het ander, einde, een letterlijk teken (repeater vanaf v1.19.0.1; companion alleen in dev-builds).', en: 'Pattern syntax for sender and text rules: a set, a count, any characters, either, end, a literal character (repeater from v1.19.0.1; companion in dev builds only).', de: 'Mustersyntax für Absender- und Textregeln: eine Menge, eine Anzahl, beliebige Zeichen, das eine oder andere, Ende, ein wörtliches Zeichen (Repeater ab v1.19.0.1; Companion nur in Dev-Builds).' } },
       { cmd: '\\s', text: { nl: 'Een spatie in een patroon; de CLI splitst op spaties. Bijv. .{0,64}\\s = naam eindigt op een spatie. Op oudere builds is \\s een letterlijke s (vanaf v1.19.0.1).', en: 'A space in a pattern, since the CLI splits at spaces. E.g. .{0,64}\\s = name ends in a space. On older builds \\s is a literal s (from v1.19.0.1).', de: 'Ein Leerzeichen im Muster, da die CLI an Leerzeichen trennt. Z. B. .{0,64}\\s = Name endet auf ein Leerzeichen. Auf älteren Builds ist \\s ein wörtliches s (ab v1.19.0.1).' } },
       { cmd: 'filter watch add|remove <#name>', repeaterOnly: true, text: { nl: '#kanaal leesbaar maken voor de regels.', en: 'Let the rules read a #channel.', de: '#Kanal für die Regeln lesbar machen.' } },
       { cmd: 'filter watch add <name> <32|64 hex>', repeaterOnly: true, text: { nl: 'Privékanaal met sleutel leesbaar maken; de sleutel wordt nooit meer getoond (vanaf v1.19.0.1).', en: 'Let the rules read a private channel by its key; the key is never shown again (from v1.19.0.1).', de: 'Privaten Kanal per Schlüssel lesbar machen; der Schlüssel wird nie wieder angezeigt (ab v1.19.0.1).' } },
@@ -145,7 +145,7 @@ export default function FilterCliPage() {
         <div className="fw-banner">
           <span className="fw-banner-icon">🇳🇱</span>
           <div className="fw-banner-text">
-            <strong>{target === 'companion' ? 'Meshcomod (EV Fork)' : c.bannerTitle}</strong>
+            <strong>{target === 'companion' ? 'DMC Companion, Meshcomod (EV Fork)' : c.bannerTitle}</strong>
             <p>{target === 'companion' ? c.companionIntro : c.bannerSub}</p>
           </div>
           <a href="https://dutchmeshcore.nl" target="_blank" rel="noopener noreferrer">dutchmeshcore.nl</a>

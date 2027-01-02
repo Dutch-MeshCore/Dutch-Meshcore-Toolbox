@@ -17,7 +17,7 @@ export const MQTT_PRESETS: readonly string[] = [
   'okimesh-1', 'okimesh-2', 'inwmesh', 'bostonmesh', 'rflab', 'ipnt.uk', 'flmesh',
   'corecomms', 'meshtexas', 'mesh-chaun14', 'wcmesh', 'atvirastinklas', 'gomesh',
   'idahomesh', 'ntxmesh', 'bsmesh', 'marwoj', 'sacmesh', 'upstatemesh', 'comchan',
-  'virginiamesh',
+  'virginiamesh', 'nodakmesh', 'westmichmesh',
 ] as const
 
 /** Presets that stay in "wait" until the slot has these credentials (MQTTBridge.cpp, MQTTPresets.h). */

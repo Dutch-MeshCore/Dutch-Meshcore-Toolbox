@@ -2,9 +2,9 @@ import type { Sourced } from './source'
 import { MQTT_PRESETS, PRESET_CREDENTIALS } from '../lib/config/mqttCommands'
 
 // The DMC firmware release whose preset table and docs the broker facts were read from.
-const FIRMWARE_PRESETS = 'Dutch-MeshCore/MeshCore dmc-repeater-mqtt-v1.18.0.1 src/helpers/MQTTPresets.h'
-const FIRMWARE_DOCS = 'Dutch-MeshCore/MeshCore dmc-repeater-mqtt-v1.18.0.1 MQTT_IMPLEMENTATION.md'
-const CHECKED = '2026-12-01'
+const FIRMWARE_PRESETS = 'Dutch-MeshCore/MeshCore dmc-repeater-mqtt-v1.19.0.1 src/helpers/MQTTPresets.h'
+const FIRMWARE_DOCS = 'Dutch-MeshCore/MeshCore dmc-repeater-mqtt-v1.19.0.1 MQTT_IMPLEMENTATION.md'
+const CHECKED = '2027-01-02'
 
 export interface MqttCollector extends Sourced {
   /** Firmware preset name (`set mqttN.preset <preset>`). */
@@ -50,7 +50,7 @@ export const MQTT_ANALYZER = {
   port: 443,
   audience: 'mqtt.meshcore-analyzer.eu',
   source: FIRMWARE_PRESETS,
-  lastChecked: '2026-12-02',
+  lastChecked: CHECKED,
 } as const
 
 // ─── Brokers of the MCtoMQTT config generator ────────────────────────────────

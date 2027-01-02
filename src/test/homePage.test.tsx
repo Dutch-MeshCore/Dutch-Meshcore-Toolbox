@@ -82,7 +82,7 @@ describe('home page content', () => {
     renderAt('/')
     const lines = [...screen.getByRole('main').querySelectorAll('.freshness')].map(e => e.textContent)
     expect(lines.length).toBeGreaterThanOrEqual(3)
-    expect(lines.every(l => l === 'Checked on 1 December 2026')).toBe(true)
+    for (const l of lines) expect(l).toMatch(/^Checked on (1 December 2026|2 January 2027)$/)
     cleanup()
     act(() => setLang('nl'))
     renderAt('/')

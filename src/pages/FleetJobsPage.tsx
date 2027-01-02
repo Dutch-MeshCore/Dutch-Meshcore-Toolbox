@@ -28,7 +28,8 @@ const copy = defineCopy('fleetJobs', {
     pubHex: 'Public key (hex)',
     pubB64: 'Public key (base64)',
     keyId: 'Key id',
-    enrol: 'Enrol a repeater with this key (USB Setup, Fleet jobs panel, or its console):',
+    enrol: 'Enrol a repeater with this key (USB Setup, Fleet jobs panel, or its console). It needs DMC firmware v1.19.0.1 or newer; STM32 boards do not have fleet jobs:',
+    enrolLevel: 'maxlevel admin lets this key change settings. Without it a repeater only accepts jobs that read.',
     noKey: 'Make or load a key first.',
     jobTitle: '2. Job',
     channel: 'Fleet channel (#name or 32/64 hex)',
@@ -91,7 +92,8 @@ const copy = defineCopy('fleetJobs', {
     pubHex: 'Publieke sleutel (hex)',
     pubB64: 'Publieke sleutel (base64)',
     keyId: 'Sleutel-id',
-    enrol: 'Meld een repeater aan met deze sleutel (USB Setup, paneel Fleet-jobs, of de console):',
+    enrol: 'Meld een repeater aan met deze sleutel (USB Setup, paneel Fleet-jobs, of de console). Dit vraagt DMC-firmware v1.19.0.1 of nieuwer; STM32-borden hebben geen fleet-jobs:',
+    enrolLevel: 'Met maxlevel admin mag deze sleutel instellingen wijzigen. Zonder die regel neemt een repeater alleen leesopdrachten aan.',
     noKey: 'Maak of laad eerst een sleutel.',
     jobTitle: '2. Job',
     channel: 'Fleet-kanaal (#naam of 32/64 hex)',
@@ -154,7 +156,8 @@ const copy = defineCopy('fleetJobs', {
     pubHex: 'Öffentlicher Schlüssel (Hex)',
     pubB64: 'Öffentlicher Schlüssel (Base64)',
     keyId: 'Schlüssel-ID',
-    enrol: 'Einen Repeater mit diesem Schlüssel anmelden (USB Setup, Panel Fleet-Jobs, oder seine Konsole):',
+    enrol: 'Einen Repeater mit diesem Schlüssel anmelden (USB Setup, Panel Fleet-Jobs, oder seine Konsole). Das braucht DMC-Firmware v1.19.0.1 oder neuer; STM32-Boards haben keine Fleet-Jobs:',
+    enrolLevel: 'Mit maxlevel admin darf dieser Schlüssel Einstellungen ändern. Ohne diese Zeile nimmt ein Repeater nur Leseaufträge an.',
     noKey: 'Erst einen Schlüssel erzeugen oder laden.',
     jobTitle: '2. Job',
     channel: 'Fleet-Kanal (#name oder 32/64 Hex)',
@@ -391,7 +394,8 @@ export default function FleetJobsPage() {
               {c.download}
             </button>
             <p className="field-hint mt-5">{c.enrol}</p>
-            <pre className="code-block">{`fleet channel #my-fleet\nfleet key set 0 ${key.pubBase64} admin\nfleet tags nl-ut\nfleet on`}</pre>
+            <pre className="code-block">{`fleet channel #my-fleet\nfleet key set 0 ${key.pubBase64} admin\nfleet maxlevel admin\nfleet tags nl-ut\nfleet on`}</pre>
+            <p className="field-hint mt-5">{c.enrolLevel}</p>
           </div>
         )}
       </section>
