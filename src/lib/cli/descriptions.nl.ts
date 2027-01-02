@@ -507,6 +507,8 @@ export const CLI_DESC_NL: Record<string, string> = {
   "dmccomp:set ble.name ": "Stel de Bluetooth-naam in (herstart om toe te passen). Zonder naam gaat hij terug naar de standaard.",
   "dmccomp:get buzzer": "Toon of de buzzer aan staat.",
   "dmccomp:set buzzer ": "Zet de buzzer aan of uit: on | off.",
+  "filter echo": "Toon de tijd van het echofilter en hoeveel herhaalde berichten het verborg.",
+  "filter echo ": "Verberg een kanaalbericht als dezelfde afzender en tekst in de laatste N minuten (1-1440) al op dat kanaal zijn getoond, of \"off\" (standaard). Helpt alleen jou, niet de mesh: de berichten worden nog steeds verzonden en doorgestuurd. Risico: het verbergt ook berichten die mensen expres opnieuw sturen.",
   "dmccomp:filter age ": "Verwijder groepstekst met een tijdstempel van meer dan N minuten in het verleden of de toekomst (1-10080), of \"off\". Pas actief als de klok is ingesteld; dat doet de app meestal.",
   "dmccomp:get mac": "Toon de wifi- en Bluetooth-MAC-adressen (ESP32; elders n/a).",
   "dmccomp:get wifi.mac": "Toon het wifi-MAC-adres (ESP32).",

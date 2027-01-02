@@ -552,6 +552,14 @@
       "cRulesHint": "Las reglas se comprueban de arriba abajo; la primera regla que decide oculta el mensaje.",
       "remove": "Quitar {ch}"
     },
+    "filterEcho": {
+      "label": "Ocultar mensajes repetidos (echo, minutos, 0 = desactivado)",
+      "hint": "Oculta un mensaje de canal cuando el mismo remitente y texto ya se mostraron en ese canal en los últimos minutos indicados (1-1440). Necesita un dev build del DMC Companion o del DMC Companion Observer de enero de 2027 o posterior. Meshcomod (EV Fork) lo tiene desde la pre13.",
+      "meshTitle": "Esto solo te ayuda a ti, no a la mesh.",
+      "mesh": "Los mensajes repetidos se siguen enviando y retransmitiendo, y usan el mismo tiempo de emisión. Tu companion solo deja de mostrártelos.",
+      "riskTitle": "Puedes perderte mensajes reales.",
+      "risk": "El filtro no distingue una grabación reproducida de alguien que envía el mismo texto otra vez a propósito. Lo ves una vez, y no que se volvió a enviar, también cuando alguien repite una pregunta o una petición de ayuda. En una medición, 60 minutos ocultaron también cerca del 41% de los mensajes que las personas volvieron a enviar. Un tiempo más corto oculta menos de esos, pero también menos grabaciones."
+    },
     "regionShare": {
       "title": "Compartir ajustes",
       "hint": "Exporta los ajustes actuales para compartirlos, o importa una configuración que alguien ha compartido contigo.",
@@ -1075,7 +1083,7 @@
       "comp_no": "no",
       "comp_yes": "sí",
       "comp_row_junk": "malformado, antigüedad, ruta",
-      "comp_row_personal": "remitente, texto",
+      "comp_row_personal": "remitente, texto, echo",
       "s_comp_notes": "Comandos: «filter», «filter on|off|reset», «filter malformed on|off», «filter age <minutes>|off», «filter path add|remove|list», «filter sender|text add|remove|list» y «filter stats <topic>», desde la línea de comandos de la app, la serie USB o la CLI remota. No hay ajustes de hops, rate, channel, hash, dry-run, advert ni watch: las comprobaciones de contenido se ejecutan en cada canal cuya clave tiene el companion. Solo se comprueba el tráfico flood, nunca los mensajes directos. El registro RX en bruto que la radio envía a la app no se filtra. La línea de estado dice «Filter on: Hidden [ Malformed | Age | Path | Sender | Text ]»; los ajustes se guardan en /cfilter.json. El generador de la CLI del filtro tiene un destino companion.",
       "s_reco_h": "Configuraciones recomendadas",
       "s_reco_note": "Para bloquear al spammer de julio de 2026, asegúrate de incluir «filter rate 02 5 60» (está en el ejemplo de repetidor muy activo, no en el típico).",
@@ -1694,6 +1702,7 @@
     "cfilter:filter malformed off": "Permite los textos de grupo malformados.",
     "cfilter:filter age": "Muestra el límite de antigüedad de mensajes.",
     "cfilter:filter age ": "Descarta textos de grupo más antiguos que N minutos (1-10080), o \"off\". Inactivo hasta que se ajusta el reloj, lo que la app suele hacer.",
+    "filter echo ": "Oculta un mensaje de canal cuando el mismo remitente y texto ya se mostraron en ese canal en los últimos N minutos (1-1440), o \"off\" (por defecto). Solo te ayuda a ti, no a la mesh: los mensajes se siguen enviando y retransmitiendo. Riesgo: también oculta mensajes que se reenvían a propósito.",
     "cfilter:filter path add ": "Descarta adverts flood, textos de grupo y datos de grupo retransmitidos por un prefijo de ID de repetidor (2-8 dígitos hex, máx. 8). Un advert bloqueado ya no refresca el contacto. Ejemplo: filter path add a1b2",
     "cfilter:filter sender add ": "Oculta o limita textos de grupo de un remitente: <name> [secs] [prob]. secs 0 = ocultar cada coincidencia, si no se muestra un mensaje cada secs; prob 1-100 = parte de las coincidencias que se deciden. Termina un nombre con * para un prefijo. Máx. 15 caracteres, 8 reglas. Ejemplo: filter sender add Bot*",
     "cfilter:filter text add ": "Oculta o limita textos de grupo que contienen una palabra: <pattern> [secs] [prob]. Empieza con ^ para coincidir solo al principio. Máx. 23 caracteres, 8 reglas. Ejemplo: filter text add ^!ping 300",

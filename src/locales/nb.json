@@ -552,6 +552,14 @@
       "cRulesHint": "Reglene sjekkes ovenfra og ned; den første regelen som avgjør, skjuler meldingen.",
       "remove": "Fjern {ch}"
     },
+    "filterEcho": {
+      "label": "Skjul gjentatte meldinger (echo, minutter, 0 = av)",
+      "hint": "Skjuler en kanalmelding når samme avsender og tekst allerede er vist på den kanalen i løpet av de siste angitte minuttene (1-1440). Krever en dev build av DMC Companion eller DMC Companion Observer fra januar 2027 eller senere. Meshcomod (EV Fork) har det fra pre13.",
+      "meshTitle": "Dette hjelper bare deg, ikke meshen.",
+      "mesh": "Gjentatte meldinger sendes og videresendes fortsatt og bruker like mye sendetid. Din companion slutter bare å vise dem til deg.",
+      "riskTitle": "Du kan gå glipp av ekte meldinger.",
+      "risk": "Filteret kan ikke skille et avspilt opptak fra noen som sender den samme teksten på nytt med vilje. Du ser den én gang, men ikke at den ble sendt på nytt, heller ikke når noen gjentar et spørsmål eller et rop om hjelp. I en måling skjulte 60 minutter også omtrent 41% av meldingene som folk selv sendte på nytt. En kortere tid skjuler færre av dem, men også færre opptak."
+    },
     "regionShare": {
       "title": "Del innstillinger",
       "hint": "Eksporter gjeldende innstillinger for å dele dem, eller importer en konfigurasjon noen har delt med deg.",
@@ -1075,7 +1083,7 @@
       "comp_no": "nei",
       "comp_yes": "ja",
       "comp_row_junk": "ugyldig, alder, path",
-      "comp_row_personal": "avsender, tekst",
+      "comp_row_personal": "avsender, tekst, echo",
       "s_comp_notes": "Kommandoer: «filter», «filter on|off|reset», «filter malformed on|off», «filter age <minutes>|off», «filter path add|remove|list», «filter sender|text add|remove|list» og «filter stats <topic>», fra kommandolinjen i appen, USB-serial eller remote CLI. Det finnes ingen innstillinger for hops, rate, channel, hash, dry-run, advert eller watch: innholdskontrollene kjører på hver kanal companion har nøkkelen til. Bare flood-trafikk kontrolleres, aldri direktemeldinger. Den rå RX-loggen radioen sender til appen filtreres ikke. Statuslinjen lyder «Filter on: Hidden [ Malformed | Age | Path | Sender | Text ]»; innstillingene lagres i /cfilter.json. Filter-CLI-generatoren har et companion-mål.",
       "s_reco_h": "Anbefalte konfigurasjoner",
       "s_reco_note": "For å blokkere spammeren fra juli 2026, sørg for å ta med «filter rate 02 5 60» (den står i eksempelet for travle repeatere, ikke i det typiske).",
@@ -1694,6 +1702,7 @@
     "cfilter:filter malformed off": "Tillat ugyldig gruppetekst.",
     "cfilter:filter age": "Vis aldersgrensen for meldinger.",
     "cfilter:filter age ": "Forkast gruppetekst eldre enn N minutter (1-10080), eller «off». Inaktiv til klokken er stilt, noe appen vanligvis gjør.",
+    "filter echo ": "Skjuler en kanalmelding når samme avsender og tekst allerede er vist på den kanalen de siste N minuttene (1-1440), eller \"off\" (standard). Hjelper bare deg, ikke meshen: meldingene sendes og videresendes fortsatt. Risiko: skjuler også meldinger som sendes på nytt med vilje.",
     "cfilter:filter path add ": "Forkast flood-adverter, gruppetekst og gruppedata videresendt av et repeater-ID-prefiks (2-8 hex-sifre, maks 8). En blokkert advert oppdaterer ikke lenger kontakten. Eksempel: filter path add a1b2",
     "cfilter:filter sender add ": "Skjul eller strupe gruppetekst fra en avsender: <name> [secs] [prob]. secs 0 = skjul hvert treff, ellers vises én melding per secs; prob 1-100 = andel av treffene som avgjøres. Avslutt et navn med * for et prefiks. Maks 15 tegn, 8 regler. Eksempel: filter sender add Bot*",
     "cfilter:filter text add ": "Skjul eller strupe gruppetekst som inneholder et ord: <pattern> [secs] [prob]. Start med ^ for å matche bare i begynnelsen. Maks 23 tegn, 8 regler. Eksempel: filter text add ^!ping 300",
