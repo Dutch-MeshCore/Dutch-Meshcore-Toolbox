@@ -554,7 +554,7 @@
     },
     "filterEcho": {
       "label": "Skjul gjentatte meldinger (echo, minutter, 0 = av)",
-      "hint": "Skjuler en kanalmelding når samme avsender og tekst allerede er vist på den kanalen i løpet av de siste angitte minuttene (1-1440). Krever en dev build av DMC Companion eller DMC Companion Observer fra januar 2027 eller senere. Meshcomod har det ikke.",
+      "hint": "Skjuler en kanalmelding når samme avsender og tekst allerede er vist på den kanalen i løpet av de siste angitte minuttene (1-1440). Krever en dev build av DMC Companion eller DMC Companion Observer fra januar 2027 eller senere. Meshcomod (EV Fork) har det fra pre13.",
       "meshTitle": "Dette hjelper bare deg, ikke meshen.",
       "mesh": "Gjentatte meldinger sendes og videresendes fortsatt og bruker like mye sendetid. Din companion slutter bare å vise dem til deg.",
       "riskTitle": "Du kan gå glipp av ekte meldinger.",

@@ -554,7 +554,7 @@
     },
     "filterEcho": {
       "label": "Ukryj powtórzone wiadomości (echo, minuty, 0 = wył.)",
-      "hint": "Ukrywa wiadomość na kanale, gdy ten sam nadawca i tekst były już pokazane na tym kanale w ciągu ostatnich podanych minut (1-1440). Wymaga dev buildu DMC Companion lub DMC Companion Observer ze stycznia 2027 lub nowszego. Meshcomod tego nie ma.",
+      "hint": "Ukrywa wiadomość na kanale, gdy ten sam nadawca i tekst były już pokazane na tym kanale w ciągu ostatnich podanych minut (1-1440). Wymaga dev buildu DMC Companion lub DMC Companion Observer ze stycznia 2027 lub nowszego. Meshcomod (EV Fork) ma to od pre13.",
       "meshTitle": "To pomaga tylko tobie, nie sieci mesh.",
       "mesh": "Powtórzone wiadomości są nadal wysyłane i przekazywane i zużywają tyle samo czasu antenowego. Twój companion tylko przestaje ci je pokazywać.",
       "riskTitle": "Możesz przegapić prawdziwe wiadomości.",

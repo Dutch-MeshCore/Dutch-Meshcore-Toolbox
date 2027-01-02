@@ -554,7 +554,7 @@
     },
     "filterEcho": {
       "label": "Ascunde mesajele repetate (echo, minute, 0 = oprit)",
-      "hint": "Ascunde un mesaj de canal când același expeditor și text au fost deja afișate pe acel canal în ultimele minute indicate (1-1440). Necesită un dev build DMC Companion sau DMC Companion Observer din ianuarie 2027 sau mai nou. Meshcomod nu îl are.",
+      "hint": "Ascunde un mesaj de canal când același expeditor și text au fost deja afișate pe acel canal în ultimele minute indicate (1-1440). Necesită un dev build DMC Companion sau DMC Companion Observer din ianuarie 2027 sau mai nou. Meshcomod (EV Fork) îl are din pre13.",
       "meshTitle": "Asta te ajută doar pe tine, nu și mesh-ul.",
       "mesh": "Mesajele repetate sunt în continuare trimise și retransmise și consumă la fel de mult timp de emisie. Companion-ul tău doar nu ți le mai arată.",
       "riskTitle": "Poți pierde mesaje reale.",

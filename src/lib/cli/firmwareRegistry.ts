@@ -995,8 +995,8 @@ const COMP_OBS_FILTER = MESHCOMOD_COMMANDS
     desc: 'Drop group text stamped more than N minutes in the past or the future (1-10080), or "off". Inactive until the clock is set, which the app usually does.',
   })
 
-// MeshCore PR #227, on every DMC companion. Meshcomod does not have it.
-const DMC_COMPANION_ECHO: CliCommand[] = [
+// MeshCore PR #227, on every DMC companion and, from pre13, on Meshcomod (EV Fork).
+const COMPANION_ECHO: CliCommand[] = [
   { cmd: 'filter echo', category: 'filter', deviceTypes: ['companion'], desc: 'Show the time of the echo filter and how many repeated messages it hid.', sinceVersion: 'v1.19.0.1-dev' },
   { cmd: 'filter echo ', category: 'filter', deviceTypes: ['companion'], placeholder: 'filter echo ', desc: 'Hide a channel message when the same sender and text were already shown on that channel in the last N minutes (1-1440), or "off" (default). Helps only you, not the mesh: the messages are still sent and relayed. Risk: it also hides messages that people send again on purpose.', sinceVersion: 'v1.19.0.1-dev' },
 ]
@@ -1053,7 +1053,7 @@ export const FIRMWARE_VARIANTS: Record<string, FirmwareVariant> = {
       { labelKey: 'wiki_doc_changelog', href: 'https://github.com/Elektr0Vodka/meshcomod/blob/main/changelog_ev.md' },
     ],
     deviceTypes: ['companion'],
-    commands: [...MESHCOMOD_BASE, ...MESHCOMOD_COMMANDS],
+    commands: [...MESHCOMOD_BASE, ...MESHCOMOD_COMMANDS, ...COMPANION_ECHO],
   },
   'dmc-comp-obs': {
     id: 'dmc-comp-obs',
@@ -1068,7 +1068,7 @@ export const FIRMWARE_VARIANTS: Record<string, FirmwareVariant> = {
       { labelKey: 'wiki_doc_observer_upstream', href: 'https://github.com/agessaman/MeshCore/tree/observer-firmware' },
     ],
     deviceTypes: ['companion'],
-    commands: [...COMP_OBS_BASE, ...COMP_OBS_OBSERVER, ...COMP_OBS_WIFI_IP, ...DMC_COMPANION_SHARED, ...DMC_COMPANION_SERVER, ...COMP_OBS_FILTER, ...DMC_COMPANION_ECHO],
+    commands: [...COMP_OBS_BASE, ...COMP_OBS_OBSERVER, ...COMP_OBS_WIFI_IP, ...DMC_COMPANION_SHARED, ...DMC_COMPANION_SERVER, ...COMP_OBS_FILTER, ...COMPANION_ECHO],
   },
   'dmc-companion': {
     id: 'dmc-companion',
@@ -1081,7 +1081,7 @@ export const FIRMWARE_VARIANTS: Record<string, FirmwareVariant> = {
       { labelKey: 'wiki_doc_filter', href: 'https://github.com/Dutch-MeshCore/MeshCore/blob/dmc-dev/docs/companion_filter_reference.md' },
     ],
     deviceTypes: ['companion'],
-    commands: [...COMPANION_STOCK, ...DMC_COMPANION_SHARED, ...DMC_COMPANION_SERVER, ...DMC_COMPANION_NET, ...COMP_OBS_FILTER, ...DMC_COMPANION_ECHO],
+    commands: [...COMPANION_STOCK, ...DMC_COMPANION_SHARED, ...DMC_COMPANION_SERVER, ...DMC_COMPANION_NET, ...COMP_OBS_FILTER, ...COMPANION_ECHO],
   },
 }
 

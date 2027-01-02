@@ -6,7 +6,7 @@ import { FILTER_ECHO_MAX_MINS } from '../../lib/config/filterCommands'
 const copy = defineCopy('filterEcho', {
   en: {
     label: 'Hide repeated messages (echo, minutes, 0 = off)',
-    hint: 'Hides a channel message when the same sender and text were already shown on that channel in the last so many minutes (1-1440). Needs a DMC Companion or DMC Companion Observer dev build from January 2027 or later. Meshcomod does not have it.',
+    hint: 'Hides a channel message when the same sender and text were already shown on that channel in the last so many minutes (1-1440). Needs a DMC Companion or DMC Companion Observer dev build from January 2027 or later. Meshcomod (EV Fork) has it from pre13.',
     meshTitle: 'This helps only you, not the mesh.',
     mesh: 'Repeated messages are still sent and relayed, and use just as much airtime. Your companion only stops showing them to you.',
     riskTitle: 'You can miss real messages.',
@@ -14,7 +14,7 @@ const copy = defineCopy('filterEcho', {
   },
   nl: {
     label: 'Herhaalde berichten verbergen (echo, minuten, 0 = uit)',
-    hint: 'Verbergt een kanaalbericht als dezelfde afzender en tekst in de laatste zoveel minuten (1-1440) al op dat kanaal zijn getoond. Heeft een dev-build van de DMC Companion of DMC Companion Observer vanaf januari 2027 nodig. Meshcomod heeft dit niet.',
+    hint: 'Verbergt een kanaalbericht als dezelfde afzender en tekst in de laatste zoveel minuten (1-1440) al op dat kanaal zijn getoond. Heeft een dev-build van de DMC Companion of DMC Companion Observer vanaf januari 2027 nodig. Meshcomod (EV Fork) heeft dit vanaf pre13.',
     meshTitle: 'Dit helpt alleen jou, niet de mesh.',
     mesh: 'Herhaalde berichten worden nog steeds verzonden en doorgestuurd, en kosten evenveel zendtijd. Je companion laat ze alleen niet meer aan jou zien.',
     riskTitle: 'Je kunt echte berichten missen.',
@@ -22,7 +22,7 @@ const copy = defineCopy('filterEcho', {
   },
   de: {
     label: 'Wiederholte Nachrichten ausblenden (Echo, Minuten, 0 = aus)',
-    hint: 'Blendet eine Kanalnachricht aus, wenn derselbe Absender und Text in den letzten so vielen Minuten (1-1440) auf diesem Kanal schon angezeigt wurden. Braucht einen Dev-Build des DMC Companion oder DMC Companion Observer ab Januar 2027. Meshcomod hat das nicht.',
+    hint: 'Blendet eine Kanalnachricht aus, wenn derselbe Absender und Text in den letzten so vielen Minuten (1-1440) auf diesem Kanal schon angezeigt wurden. Braucht einen Dev-Build des DMC Companion oder DMC Companion Observer ab Januar 2027. Meshcomod (EV Fork) hat das ab pre13.',
     meshTitle: 'Das hilft nur dir, nicht dem Mesh.',
     mesh: 'Wiederholte Nachrichten werden weiterhin gesendet und weitergeleitet und kosten genauso viel Sendezeit. Dein Companion zeigt sie dir nur nicht mehr an.',
     riskTitle: 'Du kannst echte Nachrichten verpassen.',

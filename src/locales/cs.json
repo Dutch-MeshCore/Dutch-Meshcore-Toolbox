@@ -554,7 +554,7 @@
     },
     "filterEcho": {
       "label": "Skrýt opakované zprávy (echo, minuty, 0 = vyp.)",
-      "hint": "Skryje zprávu v kanálu, pokud byl stejný odesílatel a text v tomto kanálu už zobrazen během posledních zadaných minut (1-1440). Vyžaduje dev build DMC Companion nebo DMC Companion Observer z ledna 2027 nebo novější. Meshcomod to nemá.",
+      "hint": "Skryje zprávu v kanálu, pokud byl stejný odesílatel a text v tomto kanálu už zobrazen během posledních zadaných minut (1-1440). Vyžaduje dev build DMC Companion nebo DMC Companion Observer z ledna 2027 nebo novější. Meshcomod (EV Fork) to má od pre13.",
       "meshTitle": "Pomáhá to jen vám, ne síti mesh.",
       "mesh": "Opakované zprávy se dál odesílají a přeposílají a zabírají stejně vysílacího času. Váš companion vám je jen přestane zobrazovat.",
       "riskTitle": "Můžete přijít o skutečné zprávy.",

@@ -554,7 +554,7 @@
     },
     "filterEcho": {
       "label": "Dölj upprepade meddelanden (echo, minuter, 0 = av)",
-      "hint": "Döljer ett kanalmeddelande när samma avsändare och text redan har visats i den kanalen under de senaste angivna minuterna (1-1440). Kräver en dev build av DMC Companion eller DMC Companion Observer från januari 2027 eller senare. Meshcomod har det inte.",
+      "hint": "Döljer ett kanalmeddelande när samma avsändare och text redan har visats i den kanalen under de senaste angivna minuterna (1-1440). Kräver en dev build av DMC Companion eller DMC Companion Observer från januari 2027 eller senare. Meshcomod (EV Fork) har det från pre13.",
       "meshTitle": "Det här hjälper bara dig, inte meshen.",
       "mesh": "Upprepade meddelanden skickas och vidarebefordras fortfarande och tar lika mycket sändningstid. Din companion slutar bara visa dem för dig.",
       "riskTitle": "Du kan missa riktiga meddelanden.",

@@ -554,7 +554,7 @@
     },
     "filterEcho": {
       "label": "Ismételt üzenetek elrejtése (echo, perc, 0 = ki)",
-      "hint": "Elrejt egy csatornaüzenetet, ha ugyanaz a feladó és szöveg a megadott utolsó percekben (1-1440) már megjelent azon a csatornán. A DMC Companion vagy a DMC Companion Observer 2027. januári vagy újabb dev buildje szükséges hozzá. A Meshcomod nem tudja.",
+      "hint": "Elrejt egy csatornaüzenetet, ha ugyanaz a feladó és szöveg a megadott utolsó percekben (1-1440) már megjelent azon a csatornán. A DMC Companion vagy a DMC Companion Observer 2027. januári vagy újabb dev buildje szükséges hozzá. A Meshcomod (EV Fork) a pre13 óta tudja.",
       "meshTitle": "Ez csak neked segít, a meshnek nem.",
       "mesh": "Az ismételt üzeneteket továbbra is elküldik és továbbítják, és ugyanannyi adásidőt használnak. A companion csak nem mutatja meg őket neked.",
       "riskTitle": "Valódi üzenetekről maradhatsz le.",
