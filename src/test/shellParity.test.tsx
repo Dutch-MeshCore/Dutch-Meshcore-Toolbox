@@ -19,6 +19,7 @@ interface Canon { tag: string; attrs: Record<string, string>; children: (Canon |
 function canon(el: Element): Canon {
   const attrs: Record<string, string> = {}
   for (const name of el.getAttributeNames().sort()) {
+    if (name === 'data-discover') continue // React Router 7 puts this on every <Link>; nothing styles or reads it here
     let value = el.getAttribute(name) ?? ''
     if (name === 'class') {
       value = value.split(/\s+/).filter(Boolean).sort().join(' ')
