@@ -549,6 +549,14 @@
       "cRulesHint": "Pravidla se kontrolují shora dolů; první pravidlo, které rozhodne, zprávu skryje.",
       "remove": "Odebrat {ch}"
     },
+    "filterEcho": {
+      "label": "Skrýt opakované zprávy (echo, minuty, 0 = vyp.)",
+      "hint": "Skryje zprávu v kanálu, pokud byl stejný odesílatel a text v tomto kanálu už zobrazen během posledních zadaných minut (1-1440). Vyžaduje dev build DMC Companion nebo DMC Companion Observer z ledna 2027 nebo novější. Meshcomod (EV Fork) to má od pre13.",
+      "meshTitle": "Pomáhá to jen vám, ne síti mesh.",
+      "mesh": "Opakované zprávy se dál odesílají a přeposílají a zabírají stejně vysílacího času. Váš companion vám je jen přestane zobrazovat.",
+      "riskTitle": "Můžete přijít o skutečné zprávy.",
+      "risk": "Filtr nerozezná přehranou nahrávku od někoho, kdo stejný text záměrně pošle znovu. Uvidíte ho jednou, ale ne to, že byl poslán znovu, i když někdo opakuje otázku nebo volání o pomoc. Při měření skrylo 60 minut také asi 41% zpráv, které lidé sami poslali znovu. Kratší doba jich skryje méně, ale také méně nahrávek."
+    },
     "regionShare": {
       "title": "Sdílet nastavení",
       "hint": "Exportuj aktuální nastavení ke sdílení, nebo importuj konfiguraci, kterou s tebou někdo sdílel.",
@@ -1220,7 +1228,7 @@
       "comp_no": "ne",
       "comp_yes": "ano",
       "comp_row_junk": "poškozené, stáří, cesta",
-      "comp_row_personal": "odesílatel, text",
+      "comp_row_personal": "odesílatel, text, echo",
       "s_reco_h": "Doporučené konfigurace",
       "reco_typical_h": "Typický veřejný repeater",
       "reco_busy_h": "Vytížený nebo zneužívaný repeater",
@@ -1637,6 +1645,7 @@
     "cfilter:filter malformed off": "Povolí poškozené skupinové zprávy.",
     "cfilter:filter age": "Zobrazí limit stáří zprávy.",
     "cfilter:filter age ": "Zahodí skupinové zprávy starší než N minut (1-10080), nebo \"off\". Neaktivní, dokud nejsou nastaveny hodiny, což aplikace obvykle udělá.",
+    "filter echo ": "Skryje zprávu v kanálu, pokud byl stejný odesílatel a text v tomto kanálu už zobrazen během posledních N minut (1-1440), nebo \"off\" (výchozí). Pomáhá jen vám, ne síti mesh: zprávy se dál odesílají a přeposílají. Riziko: skryje i zprávy záměrně poslané znovu.",
     "cfilter:filter path add ": "Zahodí flood adverty, skupinové zprávy a skupinová data předaná repeaterem s daným prefixem ID (2-8 hex číslic, max. 8). Blokovaný advert už kontakt neobnovuje. Příklad: filter path add a1b2",
     "cfilter:filter sender add ": "Skryje nebo omezí skupinové zprávy od odesílatele: <name> [secs] [prob]. secs 0 = skrýt každou shodu, jinak se zobrazí jedna zpráva za secs; prob 1-100 = podíl rozhodovaných shod. Název zakonči * pro prefix. Max. 15 znaků, 8 pravidel. Příklad: filter sender add Bot*",
     "cfilter:filter text add ": "Skryje nebo omezí skupinové zprávy obsahující slovo: <pattern> [secs] [prob]. Začni ^ pro shodu jen na začátku. Max. 23 znaků, 8 pravidel. Příklad: filter text add ^!ping 300",

@@ -549,6 +549,14 @@
       "cAgeHint": "Kräver en inställd klocka på companion (appen ställer vanligtvis in den); inaktivt tills dess.",
       "cRulesHint": "Reglerna kontrolleras uppifrån och ned; den första regel som avgör döljer meddelandet."
     },
+    "filterEcho": {
+      "label": "Dölj upprepade meddelanden (echo, minuter, 0 = av)",
+      "hint": "Döljer ett kanalmeddelande när samma avsändare och text redan har visats i den kanalen under de senaste angivna minuterna (1-1440). Kräver en dev build av DMC Companion eller DMC Companion Observer från januari 2027 eller senare. Meshcomod (EV Fork) har det från pre13.",
+      "meshTitle": "Det här hjälper bara dig, inte meshen.",
+      "mesh": "Upprepade meddelanden skickas och vidarebefordras fortfarande och tar lika mycket sändningstid. Din companion slutar bara visa dem för dig.",
+      "riskTitle": "Du kan missa riktiga meddelanden.",
+      "risk": "Filtret kan inte skilja en uppspelad inspelning från någon som skickar samma text igen med flit. Du ser det en gång, men inte att det skickades igen, även när någon upprepar en fråga eller ett rop på hjälp. I en mätning dolde 60 minuter också cirka 41% av de meddelanden som folk själva skickade igen. En kortare tid döljer färre av dem, men också färre inspelningar."
+    },
     "regionShare": {
       "title": "Dela inställningar",
       "hint": "Exportera de nuvarande inställningarna för att dela dem, eller importera en konfiguration som någon har delat med dig.",
@@ -1062,7 +1070,7 @@
       "comp_no": "nej",
       "comp_yes": "ja",
       "comp_row_junk": "felaktig, ålder, path",
-      "comp_row_personal": "avsändare, text",
+      "comp_row_personal": "avsändare, text, echo",
       "s_reco_h": "Rekommenderade konfigurationer",
       "reco_typical_h": "Typisk offentlig repeater",
       "reco_busy_h": "Hårt belastad eller utnyttjad repeater",
@@ -1637,6 +1645,7 @@
     "cfilter:filter malformed off": "Tillåt felaktiga gruppmeddelanden.",
     "cfilter:filter age": "Visa gränsen för meddelandets ålder.",
     "cfilter:filter age ": "Släpp gruppmeddelanden äldre än N minuter (1-10080), eller \"off\". Inaktivt tills klockan är inställd, vilket appen vanligtvis gör.",
+    "filter echo ": "Döljer ett kanalmeddelande när samma avsändare och text redan har visats i den kanalen under de senaste N minuterna (1-1440), eller \"off\" (standard). Hjälper bara dig, inte meshen: meddelandena skickas och vidarebefordras fortfarande. Risk: döljer också meddelanden som skickas igen med flit.",
     "cfilter:filter path add ": "Släpp flood-adverts, gruppmeddelanden och gruppdata som relayats av ett repeater-ID-prefix (2-8 hexsiffror, max 8). En blockerad advert uppdaterar inte längre kontakten. Exempel: filter path add a1b2",
     "cfilter:filter sender add ": "Dölj eller strypa gruppmeddelanden från en avsändare: <name> [secs] [prob]. secs 0 = dölj varje träff, annars visas ett meddelande per secs; prob 1-100 = andel av träffarna som avgörs. Avsluta ett namn med * för ett prefix. Max 15 tecken, 8 regler. Exempel: filter sender add Bot*",
     "cfilter:filter text add ": "Dölj eller strypa gruppmeddelanden som innehåller ett ord: <pattern> [secs] [prob]. Börja med ^ för att bara matcha i början. Max 23 tecken, 8 regler. Exempel: filter text add ^!ping 300",

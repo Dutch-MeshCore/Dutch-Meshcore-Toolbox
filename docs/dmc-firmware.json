@@ -1,5 +1,5 @@
 {
-  "generated": "2027-01-02T11:04:00.068Z",
+  "generated": "2027-01-02T14:22:31.193Z",
   "staticPath": "",
   "role": {
     "companion_radio_ble": {
@@ -24351,7 +24351,7 @@
               "files": [
                 {
                   "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-companion-dev/Heltec_t114_companion_radio_ble-v1.19.0.1-8d203c0.zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-companion-dev/Heltec_t114_companion_radio_ble-v1.19.0.1-e37000c.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -24675,7 +24675,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-companion-dev/Heltec_v3_companion_radio_ble-v1.19.0.1-8d203c0.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-companion-dev/Heltec_v3_companion_radio_ble-v1.19.0.1-e37000c.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -24685,7 +24685,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-companion-dev/Heltec_v3_companion_radio_ble-v1.19.0.1-8d203c0-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-companion-dev/Heltec_v3_companion_radio_ble-v1.19.0.1-e37000c-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -24744,7 +24744,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-companion-dev/Heltec_v3_companion_radio_wifi-v1.19.0.1-8d203c0.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-companion-dev/Heltec_v3_companion_radio_wifi-v1.19.0.1-e37000c.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -24754,7 +24754,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-companion-dev/Heltec_v3_companion_radio_wifi-v1.19.0.1-8d203c0-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-companion-dev/Heltec_v3_companion_radio_wifi-v1.19.0.1-e37000c-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -24821,7 +24821,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-companion-dev/heltec_v4_companion_radio_ble-v1.19.0.1-8d203c0.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-companion-dev/heltec_v4_companion_radio_ble-v1.19.0.1-e37000c.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -24831,7 +24831,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-companion-dev/heltec_v4_companion_radio_ble-v1.19.0.1-8d203c0-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-companion-dev/heltec_v4_companion_radio_ble-v1.19.0.1-e37000c-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -24890,7 +24890,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-companion-dev/heltec_v4_companion_radio_wifi-v1.19.0.1-8d203c0.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-companion-dev/heltec_v4_companion_radio_wifi-v1.19.0.1-e37000c.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -24900,7 +24900,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-companion-dev/heltec_v4_companion_radio_wifi-v1.19.0.1-8d203c0-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-companion-dev/heltec_v4_companion_radio_wifi-v1.19.0.1-e37000c-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -27173,7 +27173,7 @@
               "files": [
                 {
                   "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-companion-dev/RAK_WisMesh_Tag_companion_radio_ble-v1.19.0.1-8d203c0.zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-companion-dev/RAK_WisMesh_Tag_companion_radio_ble-v1.19.0.1-e37000c.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -27822,7 +27822,7 @@
               "files": [
                 {
                   "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-companion-dev/t1000e_companion_radio_ble-v1.19.0.1-8d203c0.zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-companion-dev/t1000e_companion_radio_ble-v1.19.0.1-e37000c.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -28444,7 +28444,7 @@
               "files": [
                 {
                   "type": "nrf-dfu-zip",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-companion-dev/WioTrackerL1_companion_radio_ble-v1.19.0.1-8d203c0.zip",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-companion-dev/WioTrackerL1_companion_radio_ble-v1.19.0.1-e37000c.zip",
                   "title": "Firmware update"
                 }
               ]
@@ -28753,7 +28753,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-companion-dev/Xiao_S3_WIO_companion_radio_ble-v1.19.0.1-8d203c0.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-companion-dev/Xiao_S3_WIO_companion_radio_ble-v1.19.0.1-e37000c.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -28763,7 +28763,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-companion-dev/Xiao_S3_WIO_companion_radio_ble-v1.19.0.1-8d203c0-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-companion-dev/Xiao_S3_WIO_companion_radio_ble-v1.19.0.1-e37000c-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -28879,7 +28879,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-companion-observer-dev/Heltec_v3_companion_observer_wifi-v1.19.0.1-ee61a5d.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-companion-observer-dev/Heltec_v3_companion_observer_wifi-v1.19.0.1-d21597d.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -28889,7 +28889,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-companion-observer-dev/Heltec_v3_companion_observer_wifi-v1.19.0.1-ee61a5d-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-companion-observer-dev/Heltec_v3_companion_observer_wifi-v1.19.0.1-d21597d-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -28956,7 +28956,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-companion-observer-dev/heltec_v4_companion_observer_wifi-v1.19.0.1-ee61a5d.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-companion-observer-dev/heltec_v4_companion_observer_wifi-v1.19.0.1-d21597d.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -28966,7 +28966,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-companion-observer-dev/heltec_v4_companion_observer_wifi-v1.19.0.1-ee61a5d-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-companion-observer-dev/heltec_v4_companion_observer_wifi-v1.19.0.1-d21597d-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -29033,7 +29033,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-companion-observer-dev/heltec_v4_expansionkit_companion_observer_wifi-v1.19.0.1-ee61a5d.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-companion-observer-dev/heltec_v4_expansionkit_companion_observer_wifi-v1.19.0.1-d21597d.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -29043,7 +29043,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-companion-observer-dev/heltec_v4_expansionkit_companion_observer_wifi-v1.19.0.1-ee61a5d-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-companion-observer-dev/heltec_v4_expansionkit_companion_observer_wifi-v1.19.0.1-d21597d-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],
@@ -29167,7 +29167,7 @@
               "files": [
                 {
                   "type": "flash-update",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-companion-observer-dev/Xiao_S3_WIO_companion_observer_wifi-v1.19.0.1-ee61a5d.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-companion-observer-dev/Xiao_S3_WIO_companion_observer_wifi-v1.19.0.1-d21597d.bin",
                   "title": "App update – keeps bootloader, partition table & config"
                 }
               ],
@@ -29177,7 +29177,7 @@
               "files": [
                 {
                   "type": "flash-wipe",
-                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-companion-observer-dev/Xiao_S3_WIO_companion_observer_wifi-v1.19.0.1-ee61a5d-merged.bin",
+                  "name": "https://github.com/Dutch-MeshCore/MeshCore/releases/download/dmc-companion-observer-dev/Xiao_S3_WIO_companion_observer_wifi-v1.19.0.1-d21597d-merged.bin",
                   "title": "Full flash – merged binary (bootloader + partition + app)"
                 }
               ],

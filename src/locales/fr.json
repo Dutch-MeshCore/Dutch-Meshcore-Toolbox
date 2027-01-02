@@ -549,6 +549,14 @@
       "cRulesHint": "Les règles sont vérifiées de haut en bas ; la première règle qui tranche masque le message.",
       "remove": "Supprimer {ch}"
     },
+    "filterEcho": {
+      "label": "Masquer les messages répétés (echo, minutes, 0 = désactivé)",
+      "hint": "Masque un message de canal lorsque le même expéditeur et le même texte ont déjà été affichés sur ce canal au cours des dernières minutes indiquées (1-1440). Nécessite un dev build du DMC Companion ou du DMC Companion Observer à partir de janvier 2027. Meshcomod (EV Fork) l'a à partir de pre13.",
+      "meshTitle": "Cela n'aide que vous, pas le mesh.",
+      "mesh": "Les messages répétés sont toujours envoyés et relayés, et consomment autant de temps d'antenne. Votre companion cesse seulement de vous les afficher.",
+      "riskTitle": "Vous pouvez manquer de vrais messages.",
+      "risk": "Le filtre ne distingue pas un enregistrement rejoué d'une personne qui renvoie volontairement le même texte. Vous le voyez une fois, sans savoir qu'il a été renvoyé, même si quelqu'un répète une question ou un appel à l'aide. Lors d'une mesure, 60 minutes ont aussi masqué environ 41% des messages que les gens renvoyaient eux-mêmes. Une durée plus courte en masque moins, mais aussi moins d'enregistrements."
+    },
     "regionShare": {
       "title": "Partager les réglages",
       "hint": "Exportez les réglages actuels pour les partager, ou importez une configuration que quelqu'un a partagée avec vous.",
@@ -1062,7 +1070,7 @@
       "comp_no": "non",
       "comp_yes": "oui",
       "comp_row_junk": "malformé, âge, chemin",
-      "comp_row_personal": "expéditeur, texte",
+      "comp_row_personal": "expéditeur, texte, echo",
       "s_reco_h": "Configurations recommandées",
       "reco_typical_h": "Repeater public typique",
       "reco_busy_h": "Repeater chargé ou abusé",
@@ -1637,6 +1645,7 @@
     "cfilter:filter malformed off": "Autorise les textes de groupe malformés.",
     "cfilter:filter age": "Affiche la limite d'âge des messages.",
     "cfilter:filter age ": "Rejette les textes de groupe plus anciens que N minutes (1-10080), ou \"off\". Inactif tant que l'horloge n'est pas réglée, ce que l'application fait généralement.",
+    "filter echo ": "Masque un message de canal lorsque le même expéditeur et le même texte ont déjà été affichés sur ce canal au cours des N dernières minutes (1-1440), ou \"off\" (par défaut). N'aide que vous, pas le mesh : les messages sont toujours envoyés et relayés. Risque : masque aussi les messages renvoyés volontairement.",
     "cfilter:filter path add ": "Rejette les adverts flood, textes de groupe et données de groupe relayés par un préfixe d'ID de repeater (2-8 chiffres hex, 8 max.). Un advert bloqué ne rafraîchit plus le contact. Exemple : filter path add a1b2",
     "cfilter:filter sender add ": "Masque ou limite les textes de groupe d'un expéditeur : <name> [secs] [prob]. secs 0 = masquer chaque correspondance, sinon un message par secs est affiché ; prob 1-100 = part des correspondances tranchées. Terminez un nom par * pour un préfixe. 15 caractères max., 8 règles. Exemple : filter sender add Bot*",
     "cfilter:filter text add ": "Masque ou limite les textes de groupe contenant un mot : <pattern> [secs] [prob]. Commencez par ^ pour ne correspondre qu'au début. 23 caractères max., 8 règles. Exemple : filter text add ^!ping 300",

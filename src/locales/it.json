@@ -549,6 +549,14 @@
       "cRulesHint": "Le regole sono controllate dall'alto verso il basso; la prima regola che decide nasconde il messaggio.",
       "remove": "Rimuovi {ch}"
     },
+    "filterEcho": {
+      "label": "Nascondi i messaggi ripetuti (echo, minuti, 0 = off)",
+      "hint": "Nasconde un messaggio di canale quando lo stesso mittente e lo stesso testo sono già stati mostrati su quel canale negli ultimi minuti indicati (1-1440). Richiede un dev build del DMC Companion o del DMC Companion Observer da gennaio 2027 in poi. Meshcomod (EV Fork) lo ha dalla pre13.",
+      "meshTitle": "Questo aiuta solo te, non la mesh.",
+      "mesh": "I messaggi ripetuti vengono comunque inviati e inoltrati, e occupano lo stesso tempo di trasmissione. Il tuo companion smette solo di mostrarteli.",
+      "riskTitle": "Puoi perdere messaggi veri.",
+      "risk": "Il filtro non distingue una registrazione riprodotta da qualcuno che invia di nuovo lo stesso testo di proposito. Lo vedi una volta, e non che è stato inviato di nuovo, anche se qualcuno ripete una domanda o una richiesta di aiuto. In una misurazione, 60 minuti hanno nascosto anche circa il 41% dei messaggi che le persone inviavano di nuovo. Un tempo più breve ne nasconde meno, ma anche meno registrazioni."
+    },
     "regionShare": {
       "title": "Condividi impostazioni",
       "hint": "Esporta le impostazioni attuali per condividerle, oppure importa una configurazione che qualcuno ha condiviso con te.",
@@ -1062,7 +1070,7 @@
       "comp_no": "no",
       "comp_yes": "sì",
       "comp_row_junk": "malformati, età, percorso",
-      "comp_row_personal": "mittente, testo",
+      "comp_row_personal": "mittente, testo, echo",
       "s_reco_h": "Configurazioni consigliate",
       "reco_typical_h": "Repeater pubblico tipico",
       "reco_busy_h": "Repeater trafficato o abusato",
@@ -1637,6 +1645,7 @@
     "cfilter:filter malformed off": "Consente i testi di gruppo malformati.",
     "cfilter:filter age": "Mostra il limite di età dei messaggi.",
     "cfilter:filter age ": "Scarta i testi di gruppo più vecchi di N minuti (1-10080), oppure \"off\". Inattivo finché l'orologio non è impostato, cosa che l'app di solito fa.",
+    "filter echo ": "Nasconde un messaggio di canale quando lo stesso mittente e lo stesso testo sono già stati mostrati su quel canale negli ultimi N minuti (1-1440), oppure \"off\" (predefinito). Aiuta solo te, non la mesh: i messaggi vengono comunque inviati e inoltrati. Rischio: nasconde anche i messaggi inviati di nuovo di proposito.",
     "cfilter:filter path add ": "Scarta flood advert, testi di gruppo e dati di gruppo inoltrati da un prefisso di ID repeater (2-8 cifre esadecimali, max 8). Un advert bloccato non aggiorna più il contatto. Esempio: filter path add a1b2",
     "cfilter:filter sender add ": "Nasconde o limita i testi di gruppo di un mittente: <name> [secs] [prob]. secs 0 = nasconde ogni corrispondenza, altrimenti viene mostrato un messaggio ogni secs; prob 1-100 = quota di corrispondenze decise. Termina un nome con * per un prefisso. Max 15 caratteri, 8 regole. Esempio: filter sender add Bot*",
     "cfilter:filter text add ": "Nasconde o limita i testi di gruppo che contengono una parola: <pattern> [secs] [prob]. Inizia con ^ per far corrispondere solo all'inizio. Max 23 caratteri, 8 regole. Esempio: filter text add ^!ping 300",

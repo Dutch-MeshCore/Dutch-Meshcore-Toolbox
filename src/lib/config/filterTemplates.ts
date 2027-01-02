@@ -41,8 +41,11 @@ export interface FilterTemplate {
 export const TEMPLATE_FIELDS = ['$schema', 'type', 'version', 'id', 'name', 'description', 'author', 'minFirmware', 'tags', 'settings'] as const
 export const REQUIRED_TEMPLATE_FIELDS = ['type', 'version', 'id', 'name', 'description', 'author', 'minFirmware', 'tags', 'settings'] as const
 
-/** The keys a template's `settings` may use: those of FilterSettings (`clipped` has no default). */
-export const SETTINGS_FIELDS = [...Object.keys(defaultFilterSettings()), 'clipped'] as (keyof FilterSettings)[]
+/**
+ * The keys a template's `settings` may use: those of FilterSettings (`clipped` has no default).
+ * Not echoMins: it can hide real messages, so everyone switches it on for themselves.
+ */
+export const SETTINGS_FIELDS = [...Object.keys(defaultFilterSettings()).filter(k => k !== 'echoMins'), 'clipped'] as (keyof FilterSettings)[]
 
 /** The settings a companion has. The rest of FilterSettings is for repeaters. */
 export const COMPANION_SETTINGS_FIELDS: readonly (keyof FilterSettings)[] = [
@@ -191,6 +194,7 @@ export function serializeFilterTemplate(
   const shared = JSON.parse(serializeFilterSettings(settings)).settings as Record<string, unknown>
   if (withKeys && Object.keys(settings.watchKeys ?? {}).length > 0) shared.watchKeys = { ...settings.watchKeys }
   else delete shared.watchKeys
+  delete shared.echoMins
   return JSON.stringify({
     $schema: './schema.json',
     type: TEMPLATE_TYPE,
