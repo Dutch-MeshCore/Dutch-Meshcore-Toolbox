@@ -1,5 +1,5 @@
 {
-  "generated": "2027-01-02T14:22:31.193Z",
+  "generated": "2027-01-02T15:35:44.996Z",
   "staticPath": "",
   "role": {
     "companion_radio_ble": {
@@ -16973,7 +16973,7 @@
           "title": "DutchMeshCore MQTT",
           "subTitle": "Repeater + Observer + MQTT",
           "version": {
-            "v1.19.0.1 – App update": {
+            "1.19.0.1-poll – App update": {
               "files": [
                 {
                   "type": "flash-update",
@@ -16983,7 +16983,7 @@
               ],
               "notes": "Updates firmware only. Bootloader and saved settings are preserved."
             },
-            "v1.19.0.1 – Full flash": {
+            "1.19.0.1-poll – Full flash": {
               "files": [
                 {
                   "type": "flash-wipe",
@@ -17010,7 +17010,7 @@
           "title": "DutchMeshCore MQTT",
           "subTitle": "Repeater + Observer + MQTT",
           "version": {
-            "v1.19.0.1 – App update": {
+            "1.19.0.1-poll – App update": {
               "files": [
                 {
                   "type": "flash-update",
@@ -17020,7 +17020,7 @@
               ],
               "notes": "Updates firmware only. Bootloader and saved settings are preserved."
             },
-            "v1.19.0.1 – Full flash": {
+            "1.19.0.1-poll – Full flash": {
               "files": [
                 {
                   "type": "flash-wipe",
@@ -18275,7 +18275,7 @@
           "title": "DutchMeshCore MQTT",
           "subTitle": "Repeater + Observer + MQTT",
           "version": {
-            "v1.19.0.1 – App update": {
+            "1.19.0.1-poll – App update": {
               "files": [
                 {
                   "type": "flash-update",
@@ -18285,7 +18285,7 @@
               ],
               "notes": "Updates firmware only. Bootloader and saved settings are preserved."
             },
-            "v1.19.0.1 – Full flash": {
+            "1.19.0.1-poll – Full flash": {
               "files": [
                 {
                   "type": "flash-wipe",
@@ -18541,7 +18541,7 @@
           "title": "DutchMeshCore MQTT",
           "subTitle": "Repeater + Observer + MQTT",
           "version": {
-            "v1.19.0.1 – App update": {
+            "1.19.0.1-poll – App update": {
               "files": [
                 {
                   "type": "flash-update",
@@ -18551,7 +18551,7 @@
               ],
               "notes": "Updates firmware only. Bootloader and saved settings are preserved."
             },
-            "v1.19.0.1 – Full flash": {
+            "1.19.0.1-poll – Full flash": {
               "files": [
                 {
                   "type": "flash-wipe",
@@ -18807,7 +18807,7 @@
           "title": "DutchMeshCore MQTT",
           "subTitle": "Repeater + Observer + MQTT",
           "version": {
-            "v1.19.0.1 – App update": {
+            "1.19.0.1-poll – App update": {
               "files": [
                 {
                   "type": "flash-update",
@@ -18817,7 +18817,7 @@
               ],
               "notes": "Updates firmware only. Bootloader and saved settings are preserved."
             },
-            "v1.19.0.1 – Full flash": {
+            "1.19.0.1-poll – Full flash": {
               "files": [
                 {
                   "type": "flash-wipe",
@@ -19073,7 +19073,7 @@
           "title": "DutchMeshCore MQTT",
           "subTitle": "Repeater + Observer + MQTT",
           "version": {
-            "v1.19.0.1 – App update": {
+            "1.19.0.1-poll – App update": {
               "files": [
                 {
                   "type": "flash-update",
@@ -19083,7 +19083,7 @@
               ],
               "notes": "Updates firmware only. Bootloader and saved settings are preserved."
             },
-            "v1.19.0.1 – Full flash": {
+            "1.19.0.1-poll – Full flash": {
               "files": [
                 {
                   "type": "flash-wipe",
@@ -19259,7 +19259,7 @@
           "title": "DutchMeshCore MQTT",
           "subTitle": "Repeater + Observer + MQTT",
           "version": {
-            "v1.19.0.1 – App update": {
+            "1.19.0.1-poll – App update": {
               "files": [
                 {
                   "type": "flash-update",
@@ -19269,7 +19269,7 @@
               ],
               "notes": "Updates firmware only. Bootloader and saved settings are preserved."
             },
-            "v1.19.0.1 – Full flash": {
+            "1.19.0.1-poll – Full flash": {
               "files": [
                 {
                   "type": "flash-wipe",
@@ -19405,7 +19405,7 @@
           "title": "DutchMeshCore MQTT",
           "subTitle": "Repeater + Observer + MQTT",
           "version": {
-            "v1.19.0.1 – App update": {
+            "1.19.0.1-poll – App update": {
               "files": [
                 {
                   "type": "flash-update",
@@ -19415,7 +19415,7 @@
               ],
               "notes": "Updates firmware only. Bootloader and saved settings are preserved."
             },
-            "v1.19.0.1 – Full flash": {
+            "1.19.0.1-poll – Full flash": {
               "files": [
                 {
                   "type": "flash-wipe",
@@ -20129,7 +20129,7 @@
           "title": "DutchMeshCore MQTT",
           "subTitle": "Repeater + Observer + MQTT",
           "version": {
-            "v1.19.0.1 – App update": {
+            "1.19.0.1-poll – App update": {
               "files": [
                 {
                   "type": "flash-update",
@@ -20139,7 +20139,7 @@
               ],
               "notes": "Updates firmware only. Bootloader and saved settings are preserved."
             },
-            "v1.19.0.1 – Full flash": {
+            "1.19.0.1-poll – Full flash": {
               "files": [
                 {
                   "type": "flash-wipe",
@@ -20687,7 +20687,7 @@
           "title": "DutchMeshCore MQTT",
           "subTitle": "Repeater + Observer + MQTT",
           "version": {
-            "v1.19.0.1 – App update": {
+            "1.19.0.1-poll – App update": {
               "files": [
                 {
                   "type": "flash-update",
@@ -20697,7 +20697,7 @@
               ],
               "notes": "Updates firmware only. Bootloader and saved settings are preserved."
             },
-            "v1.19.0.1 – Full flash": {
+            "1.19.0.1-poll – Full flash": {
               "files": [
                 {
                   "type": "flash-wipe",
@@ -20953,7 +20953,7 @@
           "title": "DutchMeshCore MQTT",
           "subTitle": "Repeater + Observer + MQTT",
           "version": {
-            "v1.19.0.1 – App update": {
+            "1.19.0.1-poll – App update": {
               "files": [
                 {
                   "type": "flash-update",
@@ -20963,7 +20963,7 @@
               ],
               "notes": "Updates firmware only. Bootloader and saved settings are preserved."
             },
-            "v1.19.0.1 – Full flash": {
+            "1.19.0.1-poll – Full flash": {
               "files": [
                 {
                   "type": "flash-wipe",
@@ -21471,7 +21471,7 @@
           "title": "DutchMeshCore MQTT",
           "subTitle": "Repeater + Observer + MQTT",
           "version": {
-            "v1.19.0.1 – App update": {
+            "1.19.0.1-poll – App update": {
               "files": [
                 {
                   "type": "flash-update",
@@ -21481,7 +21481,7 @@
               ],
               "notes": "Updates firmware only. Bootloader and saved settings are preserved."
             },
-            "v1.19.0.1 – Full flash": {
+            "1.19.0.1-poll – Full flash": {
               "files": [
                 {
                   "type": "flash-wipe",
@@ -21737,7 +21737,7 @@
           "title": "DutchMeshCore MQTT",
           "subTitle": "Repeater + Observer + MQTT",
           "version": {
-            "v1.19.0.1 – App update": {
+            "1.19.0.1-poll – App update": {
               "files": [
                 {
                   "type": "flash-update",
@@ -21747,7 +21747,7 @@
               ],
               "notes": "Updates firmware only. Bootloader and saved settings are preserved."
             },
-            "v1.19.0.1 – Full flash": {
+            "1.19.0.1-poll – Full flash": {
               "files": [
                 {
                   "type": "flash-wipe",
@@ -21963,7 +21963,7 @@
           "title": "DutchMeshCore MQTT",
           "subTitle": "Repeater + Observer + MQTT",
           "version": {
-            "v1.19.0.1 – App update": {
+            "1.19.0.1-poll – App update": {
               "files": [
                 {
                   "type": "flash-update",
@@ -21973,7 +21973,7 @@
               ],
               "notes": "Updates firmware only. Bootloader and saved settings are preserved."
             },
-            "v1.19.0.1 – Full flash": {
+            "1.19.0.1-poll – Full flash": {
               "files": [
                 {
                   "type": "flash-wipe",
@@ -22109,7 +22109,7 @@
           "title": "DutchMeshCore MQTT",
           "subTitle": "Repeater + Observer + MQTT",
           "version": {
-            "v1.19.0.1 – App update": {
+            "1.19.0.1-poll – App update": {
               "files": [
                 {
                   "type": "flash-update",
@@ -22119,7 +22119,7 @@
               ],
               "notes": "Updates firmware only. Bootloader and saved settings are preserved."
             },
-            "v1.19.0.1 – Full flash": {
+            "1.19.0.1-poll – Full flash": {
               "files": [
                 {
                   "type": "flash-wipe",
@@ -22847,7 +22847,7 @@
           "title": "DutchMeshCore MQTT",
           "subTitle": "Repeater + Observer + MQTT",
           "version": {
-            "v1.19.0.1 – App update": {
+            "1.19.0.1-poll – App update": {
               "files": [
                 {
                   "type": "flash-update",
@@ -22857,7 +22857,7 @@
               ],
               "notes": "Updates firmware only. Bootloader and saved settings are preserved."
             },
-            "v1.19.0.1 – Full flash": {
+            "1.19.0.1-poll – Full flash": {
               "files": [
                 {
                   "type": "flash-wipe",
@@ -23199,7 +23199,7 @@
           "title": "DutchMeshCore MQTT",
           "subTitle": "Repeater + Observer + MQTT",
           "version": {
-            "v1.19.0.1 – App update": {
+            "1.19.0.1-poll – App update": {
               "files": [
                 {
                   "type": "flash-update",
@@ -23209,7 +23209,7 @@
               ],
               "notes": "Updates firmware only. Bootloader and saved settings are preserved."
             },
-            "v1.19.0.1 – Full flash": {
+            "1.19.0.1-poll – Full flash": {
               "files": [
                 {
                   "type": "flash-wipe",
@@ -23345,7 +23345,7 @@
           "title": "DutchMeshCore MQTT",
           "subTitle": "Repeater + Observer + MQTT",
           "version": {
-            "v1.19.0.1 – App update": {
+            "1.19.0.1-poll – App update": {
               "files": [
                 {
                   "type": "flash-update",
@@ -23355,7 +23355,7 @@
               ],
               "notes": "Updates firmware only. Bootloader and saved settings are preserved."
             },
-            "v1.19.0.1 – Full flash": {
+            "1.19.0.1-poll – Full flash": {
               "files": [
                 {
                   "type": "flash-wipe",
